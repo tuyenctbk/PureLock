@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dh</string>
     <string name="clipboard_secret_label">Rahasia PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Sebelumnya)</string>
+
+    <string name="qr_scanner_header_title">Pindai Kode QR 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Pindai QR / Impor Tangkapan Layar</string>
+    <string name="qr_scanner_no_code_found">Tidak ada kode QR valid yang ditemukan pada gambar yang dipilih</string>
+    <string name="qr_scanner_perm_needed_title">Izin Kamera Diperlukan</string>
+    <string name="qr_scanner_perm_needed_desc">Akses kamera diperlukan untuk memindai kode QR secara langsung. Semuanya berjalan 100% offline di perangkat Anda.</string>
+    <string name="qr_scanner_btn_grant_cam">Berikan Izin Kamera</string>
+    <string name="qr_scanner_btn_from_gallery">Impor Gambar QR dari Galeri</string>
+    <string name="qr_scanner_decoding_image">Mendekode gambar secara offline…</string>
+    <string name="qr_scanner_hint_align_code">Sejajarkan kode QR di dalam bingkai untuk memindai otomatis</string>
+    <string name="qr_scanner_action_cd">Pindai Kode QR atau Impor Gambar</string>
+    <string name="qr_scanner_dashboard_action_cd">Pindai Kode QR 2FA</string>
+    <string name="cd_close_scanner">Tutup pemindai QR</string>
+    <string name="cd_toggle_torch">Nyalakan/matikan senter kamera</string>
+    <string name="vault_detail_empty_title">Tidak Ada Entri yang Dipilih</string>
+    <string name="vault_detail_empty_desc">Pilih entri dari daftar untuk melihat kredensial terenkripsi, kode 2FA langsung, dan riwayat kata sandi.</string>
 </resources>

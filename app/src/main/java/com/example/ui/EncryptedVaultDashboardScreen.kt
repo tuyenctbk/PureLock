@@ -107,6 +107,9 @@ fun EncryptedVaultDashboardScreen(
     var expandGeneratorOnOpen by remember { mutableStateOf(false) }
     var editingItem by remember { mutableStateOf<EncryptedVaultEntity?>(null) }
     var showGeneratorStudioDialog by remember { mutableStateOf(false) }
+    var showScanQrFlow by remember { mutableStateOf(false) }
+    var scannedPrefill by remember { mutableStateOf<com.example.service.ScannedQrResult?>(null) }
+    var selectedDetailItemId by remember { mutableStateOf<Long?>(null) }
     val clipboardAutoClearSec by viewModel.clipboardAutoClearSec.collectAsState()
 
     LaunchedEffect(openGeneratorOnLaunch) {
@@ -223,17 +226,18 @@ fun EncryptedVaultDashboardScreen(
                 .background(MaterialTheme.colorScheme.background)
                 .padding(innerPadding)
         ) {
-            val useTwoColumnLayout = maxWidth >= 720.dp
-            val maxContentWidth = if (useTwoColumnLayout) 960.dp else 640.dp
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .widthIn(max = maxContentWidth)
-                    .align(Alignment.TopCenter)
-                    .padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                // Header Bar OR Contextual Bulk Action Bar
+            val isWideScreen = maxWidth >= 720.dp
+            val activeDetailItem = remember(displayedItems, selectedDetailItemId) {
+                displayedItems.find { it.id == selectedDetailItemId } ?: displayedItems.firstOrNull()
+            }
+
+            @Composable
+            fun VaultListColumn(columnModifier: Modifier = Modifier) {
+                LazyColumn(
+                    modifier = columnModifier,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    // Header Bar OR Contextual Bulk Action Bar
                 item {
                     Spacer(modifier = Modifier.height(6.dp))
                     if (isSelectionMode) {
@@ -400,6 +404,26 @@ fun EncryptedVaultDashboardScreen(
                                                 modifier = Modifier.size(18.dp)
                                             )
                                         }
+                                    }
+                                }
+
+                                IconButton(
+                                    onClick = { showScanQrFlow = true },
+                                    modifier = Modifier.testTag("btn_vault_scan_qr")
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(38.dp)
+                                            .clip(CircleShape)
+                                            .background(MaterialTheme.colorScheme.surfaceVariant),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.QrCodeScanner,
+                                            contentDescription = stringResource(R.string.qr_scanner_dashboard_action_cd),
+                                            tint = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.size(18.dp)
+                                        )
                                     }
                                 }
 
@@ -769,112 +793,6 @@ fun EncryptedVaultDashboardScreen(
                             }
                         }
                     }
-                } else if (useTwoColumnLayout) {
-                    // Responsive 2-column grid for tablets, unfolded foldables, and wide screens
-                    val itemRows = displayedItems.chunked(2)
-                    items(itemRows, key = { row -> row.joinToString("_") { it.id.toString() } }) { rowItems ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .animateItem(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            verticalAlignment = Alignment.Top
-                        ) {
-                            rowItems.forEach { item ->
-                                val isRevealed = revealedItemIds.contains(item.id)
-                                val isRecentlyCopied = activeCopiedItemId == item.id
-                                val totpConfig = if (selectedCategory != VaultFilterCategory.TRASH) parsedTotpConfigs[item.id] else null
-
-                                Box(modifier = Modifier.weight(1f)) {
-                                    VaultItemCard(
-                                        item = item,
-                                        isRevealed = isRevealed,
-                                        isRecentlyCopied = isRecentlyCopied,
-                                        isInTrash = selectedCategory == VaultFilterCategory.TRASH,
-                                        isSelectionMode = isSelectionMode,
-                                        isSelected = item.id in validSelectedIds,
-                                        totpConfig = totpConfig,
-                                        totpClockMillis = totpClockMillis,
-                                        onToggleSelect = {
-                                            selectedItemIds = if (item.id in selectedItemIds) {
-                                                selectedItemIds - item.id
-                                            } else {
-                                                selectedItemIds + item.id
-                                            }
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        },
-                                        onEnterSelection = {
-                                            isSelectionMode = true
-                                            selectedItemIds = selectedItemIds + item.id
-                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        },
-                                        onToggleReveal = {
-                                            revealedItemIds = if (isRevealed) {
-                                                revealedItemIds - item.id
-                                            } else {
-                                                revealedItemIds + item.id
-                                            }
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        },
-                                        onCopySecret = {
-                                            viewModel.copyVaultItemToClipboard(item)
-                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        },
-                                        onCopyLiveTotp = { liveCode ->
-                                            viewModel.copySensitiveTextToClipboard(
-                                                itemId = item.id,
-                                                label = item.title,
-                                                sensitiveText = liveCode
-                                            )
-                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            Toast.makeText(
-                                                context,
-                                                context.getString(R.string.totp_code_copied_toast, TotpAuthenticatorService.formatCode(liveCode)),
-                                                Toast.LENGTH_SHORT
-                                            ).show()
-                                        },
-                                        onShowTotpQr = {
-                                            if (totpConfig != null) {
-                                                totpQrEntry = item to totpConfig
-                                            }
-                                        },
-                                        passwordHistoryCount = passwordHistoryMap[item.id]?.size ?: 0,
-                                        onShowPasswordHistory = {
-                                            historyTargetItem = item
-                                        },
-                                        onToggleFavorite = {
-                                            viewModel.toggleVaultItemFavorite(item.id, !item.isFavorite)
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        },
-                                        onTogglePin = {
-                                            viewModel.toggleVaultItemPin(item.id, !item.isPinned)
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        },
-                                        onEdit = {
-                                            editingItem = item
-                                            showAddEditDialog = true
-                                        },
-                                        onMoveToTrash = {
-                                            revealedItemIds = revealedItemIds - item.id
-                                            if (editingItem?.id == item.id) editingItem = null
-                                            viewModel.moveVaultItemToTrash(item.id)
-                                            Toast.makeText(context, context.getString(R.string.vault_item_moved_to_trash, item.title), Toast.LENGTH_SHORT).show()
-                                        },
-                                        onRestore = {
-                                            viewModel.restoreVaultItemFromTrash(item.id)
-                                            Toast.makeText(context, context.getString(R.string.vault_item_restored, item.title), Toast.LENGTH_SHORT).show()
-                                        },
-                                        onPermanentDelete = {
-                                            itemToDelete = item
-                                        }
-                                    )
-                                }
-                            }
-                            if (rowItems.size == 1) {
-                                Spacer(modifier = Modifier.weight(1f))
-                            }
-                        }
-                    }
                 } else {
                     // Encrypted Entries List with smooth placement animation
                     items(displayedItems, key = { it.id }) { item ->
@@ -890,6 +808,10 @@ fun EncryptedVaultDashboardScreen(
                                 isInTrash = selectedCategory == VaultFilterCategory.TRASH,
                                 isSelectionMode = isSelectionMode,
                                 isSelected = item.id in validSelectedIds,
+                                isDetailSelected = isWideScreen && activeDetailItem?.id == item.id,
+                                onClickItem = {
+                                    selectedDetailItemId = item.id
+                                },
                                 totpConfig = totpConfig,
                                 totpClockMillis = totpClockMillis,
                                 onToggleSelect = {
@@ -974,6 +896,131 @@ fun EncryptedVaultDashboardScreen(
                 }
             }
         }
+
+        if (isWideScreen) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .weight(0.44f)
+                        .fillMaxHeight()
+                ) {
+                    VaultListColumn(columnModifier = Modifier.fillMaxSize())
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(0.56f)
+                        .fillMaxHeight()
+                ) {
+                    VaultEntryDetailPane(
+                        item = activeDetailItem,
+                        isInTrash = selectedCategory == VaultFilterCategory.TRASH,
+                        totpConfig = if (activeDetailItem != null && selectedCategory != VaultFilterCategory.TRASH) parsedTotpConfigs[activeDetailItem.id] else null,
+                        totpClockMillis = totpClockMillis,
+                        passwordHistoryCount = activeDetailItem?.let { passwordHistoryMap[it.id]?.size } ?: 0,
+                        isRecentlyCopied = activeCopiedItemId == activeDetailItem?.id,
+                        onCopySecret = {
+                            activeDetailItem?.let {
+                                viewModel.copyVaultItemToClipboard(it)
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            }
+                        },
+                        onCopyUsername = {
+                            activeDetailItem?.let {
+                                viewModel.copySensitiveTextToClipboard(it.id, it.title, it.username)
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
+                        },
+                        onCopyWebsite = {
+                            activeDetailItem?.let {
+                                viewModel.copySensitiveTextToClipboard(it.id, it.title, it.websiteOrApp)
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
+                        },
+                        onCopyLiveTotp = { liveCode ->
+                            activeDetailItem?.let {
+                                viewModel.copySensitiveTextToClipboard(it.id, it.title, liveCode)
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                Toast.makeText(
+                                    context,
+                                    context.getString(R.string.totp_code_copied_toast, TotpAuthenticatorService.formatCode(liveCode)),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        },
+                        onShowTotpQr = {
+                            activeDetailItem?.let { item ->
+                                parsedTotpConfigs[item.id]?.let { cfg ->
+                                    totpQrEntry = item to cfg
+                                }
+                            }
+                        },
+                        onShowPasswordHistory = {
+                            activeDetailItem?.let { historyTargetItem = it }
+                        },
+                        onToggleFavorite = {
+                            activeDetailItem?.let {
+                                viewModel.toggleVaultItemFavorite(it.id, !it.isFavorite)
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
+                        },
+                        onTogglePin = {
+                            activeDetailItem?.let {
+                                viewModel.toggleVaultItemPin(it.id, !it.isPinned)
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
+                        },
+                        onEdit = {
+                            activeDetailItem?.let {
+                                editingItem = it
+                                showAddEditDialog = true
+                            }
+                        },
+                        onMoveToTrash = {
+                            activeDetailItem?.let {
+                                revealedItemIds = revealedItemIds - it.id
+                                if (editingItem?.id == it.id) editingItem = null
+                                viewModel.moveVaultItemToTrash(it.id)
+                                Toast.makeText(context, context.getString(R.string.vault_item_moved_to_trash, it.title), Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        onRestore = {
+                            activeDetailItem?.let {
+                                viewModel.restoreVaultItemFromTrash(it.id)
+                                Toast.makeText(context, context.getString(R.string.vault_item_restored, it.title), Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        onPermanentDelete = {
+                            activeDetailItem?.let { itemToDelete = it }
+                        },
+                        onAddNewItem = {
+                            editingItem = null
+                            showAddEditDialog = true
+                        },
+                        onScanQr = {
+                            showScanQrFlow = true
+                        }
+                    )
+                }
+            }
+        } else {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                VaultListColumn(
+                    columnModifier = Modifier
+                        .fillMaxSize()
+                        .widthIn(max = 640.dp)
+                        .padding(horizontal = 16.dp)
+                )
+            }
+        }
+    }
     }
 
     // Add / Edit Entry Dialog Sheet
@@ -983,12 +1030,18 @@ fun EncryptedVaultDashboardScreen(
         AddEditVaultEntryDialog(
             initialItem = editingItem,
             initialShowPasswordGenerator = expandGeneratorOnOpen,
+            initialCategory = scannedPrefill?.suggestedCategory ?: (if (selectedCategory != VaultFilterCategory.ALL && selectedCategory != VaultFilterCategory.TRASH && selectedCategory != VaultFilterCategory.FAVORITES) selectedCategory.categoryKey else "PASSWORD"),
+            initialTitle = scannedPrefill?.suggestedTitle ?: "",
+            initialSecret = scannedPrefill?.suggestedSecret ?: "",
+            initialUsername = scannedPrefill?.suggestedAccount ?: "",
             onDismiss = {
                 expandGeneratorOnOpen = false
                 showAddEditDialog = false
+                scannedPrefill = null
             },
             onSave = { title, secret, category, username, website, notes, isPinned, isFavorite ->
                 expandGeneratorOnOpen = false
+                scannedPrefill = null
                 val currentItem = editingItem
                 if (currentItem != null) {
                     viewModel.updateEncryptedVaultItem(
@@ -1019,6 +1072,19 @@ fun EncryptedVaultDashboardScreen(
                     Toast.makeText(context, savedToast, Toast.LENGTH_SHORT).show()
                 }
                 showAddEditDialog = false
+            }
+        )
+    }
+
+    // Live 2FA QR Scanner & Gallery Image Import Dialog
+    if (showScanQrFlow) {
+        TotpQrScannerDialog(
+            onDismiss = { showScanQrFlow = false },
+            onQrScanned = { result ->
+                showScanQrFlow = false
+                scannedPrefill = result
+                editingItem = null
+                showAddEditDialog = true
             }
         )
     }

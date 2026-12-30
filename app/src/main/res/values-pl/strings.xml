@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dd</string>
     <string name="clipboard_secret_label">Sekret PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Poprzednie)</string>
+
+    <string name="qr_scanner_header_title">Skanuj kod QR 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Skanuj QR / Importuj zrzut</string>
+    <string name="qr_scanner_no_code_found">Nie znaleziono prawidłowego kodu QR w wybranym obrazie</string>
+    <string name="qr_scanner_perm_needed_title">Wymagane uprawnienie do aparatu</string>
+    <string name="qr_scanner_perm_needed_desc">Dostęp do aparatu jest potrzebny do skanowania kodów QR. Wszystko działa w 100% offline na urządzeniu.</string>
+    <string name="qr_scanner_btn_grant_cam">Zezwól na aparat</string>
+    <string name="qr_scanner_btn_from_gallery">Importuj obraz QR z galerii</string>
+    <string name="qr_scanner_decoding_image">Dekodowanie obrazu offline…</string>
+    <string name="qr_scanner_hint_align_code">Dopasuj kod QR w ramce, aby zeskanować automatycznie</string>
+    <string name="qr_scanner_action_cd">Skanuj kod QR lub importuj obraz</string>
+    <string name="qr_scanner_dashboard_action_cd">Skanuj kod QR 2FA</string>
+    <string name="cd_close_scanner">Zamknij skaner QR</string>
+    <string name="cd_toggle_torch">Przełącz latarkę</string>
+    <string name="vault_detail_empty_title">Nie wybrano żadnego wpisu</string>
+    <string name="vault_detail_empty_desc">Wybierz wpis z listy, aby wyświetlić zaszyfrowane dane logowania, kody 2FA i historię haseł.</string>
 </resources>

@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dg</string>
     <string name="clipboard_secret_label">Segreto PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Precedente)</string>
+
+    <string name="qr_scanner_header_title">Scansiona codice QR 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Scansiona QR / Importa screenshot</string>
+    <string name="qr_scanner_no_code_found">Nessun codice QR valido trovato nell\'immagine selezionata</string>
+    <string name="qr_scanner_perm_needed_title">Autorizzazione fotocamera richiesta</string>
+    <string name="qr_scanner_perm_needed_desc">L\'accesso alla fotocamera è necessario per scansionare i codici QR dal vivo. Tutto avviene al 100% offline sul tuo dispositivo.</string>
+    <string name="qr_scanner_btn_grant_cam">Concedi autorizzazione fotocamera</string>
+    <string name="qr_scanner_btn_from_gallery">Importa immagine QR dalla galleria</string>
+    <string name="qr_scanner_decoding_image">Decodifica immagine offline in corso…</string>
+    <string name="qr_scanner_hint_align_code">Allinea il codice QR nella cornice per la scansione automatica</string>
+    <string name="qr_scanner_action_cd">Scansiona codice QR o importa immagine</string>
+    <string name="qr_scanner_dashboard_action_cd">Scansiona codice QR 2FA</string>
+    <string name="cd_close_scanner">Chiudi scanner QR</string>
+    <string name="cd_toggle_torch">Attiva/disattiva torcia fotocamera</string>
+    <string name="vault_detail_empty_title">Nessun elemento selezionato</string>
+    <string name="vault_detail_empty_desc">Seleziona un elemento dall\'elenco per visualizzare le credenziali cifrate, i codici 2FA live e la cronologia.</string>
 </resources>

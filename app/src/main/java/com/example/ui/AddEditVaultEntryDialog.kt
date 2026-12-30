@@ -7,6 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoFixHigh
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
@@ -34,6 +35,10 @@ import com.example.service.TotpAuthenticatorService
 fun AddEditVaultEntryDialog(
     initialItem: EncryptedVaultEntity?,
     initialShowPasswordGenerator: Boolean = false,
+    initialCategory: String = "PASSWORD",
+    initialTitle: String = "",
+    initialSecret: String = "",
+    initialUsername: String = "",
     onDismiss: () -> Unit,
     onSave: (
         title: String,
@@ -46,10 +51,10 @@ fun AddEditVaultEntryDialog(
         isFavorite: Boolean
     ) -> Unit
 ) {
-    var title by remember(initialItem?.id) { mutableStateOf(initialItem?.title ?: "") }
-    var secret by remember(initialItem?.id) { mutableStateOf(initialItem?.secretContent ?: "") }
-    var category by remember(initialItem?.id) { mutableStateOf(initialItem?.category ?: "PASSWORD") }
-    var username by remember(initialItem?.id) { mutableStateOf(initialItem?.username ?: "") }
+    var title by remember(initialItem?.id, initialTitle) { mutableStateOf(initialItem?.title ?: initialTitle) }
+    var secret by remember(initialItem?.id, initialSecret) { mutableStateOf(initialItem?.secretContent ?: initialSecret) }
+    var category by remember(initialItem?.id, initialCategory) { mutableStateOf(initialItem?.category ?: initialCategory) }
+    var username by remember(initialItem?.id, initialUsername) { mutableStateOf(initialItem?.username ?: initialUsername) }
     var website by remember(initialItem?.id) { mutableStateOf(initialItem?.websiteOrApp ?: "") }
     var notes by remember(initialItem?.id) { mutableStateOf(initialItem?.notes ?: "") }
     var isPinned by remember(initialItem?.id) { mutableStateOf(initialItem?.isPinned ?: false) }
@@ -57,6 +62,7 @@ fun AddEditVaultEntryDialog(
 
     var isSecretVisible by remember { mutableStateOf(false) }
     var showPasswordGenerator by remember(initialShowPasswordGenerator) { mutableStateOf(initialShowPasswordGenerator) }
+    var showQrScanner by remember { mutableStateOf(false) }
 
     val categories = listOf(
         Pair("PASSWORD", stringResource(R.string.category_password)),
@@ -170,10 +176,36 @@ fun AddEditVaultEntryDialog(
                                     )
                                 }
                             }
+                            IconButton(
+                                onClick = { showQrScanner = true },
+                                modifier = Modifier.testTag("btn_scan_qr_secret")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.QrCodeScanner,
+                                    contentDescription = stringResource(R.string.qr_scanner_action_cd),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
                         }
                     },
                     maxLines = if (category == "NOTE") 5 else 1
                 )
+
+                // Quick Scan QR Button for 2FA category
+                if (category == "CODE_2FA") {
+                    OutlinedButton(
+                        onClick = { showQrScanner = true },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("btn_quick_scan_2fa_qr")
+                    ) {
+                        Icon(Icons.Default.QrCodeScanner, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(R.string.qr_scanner_btn_scan_or_import), fontSize = 13.sp)
+                    }
+                }
 
                 // Live 2FA TOTP Preview & otpauth:// URI auto-fill feedback
                 if (category == "CODE_2FA") {
@@ -200,6 +232,27 @@ fun AddEditVaultEntryDialog(
                             isSecretVisible = true
                         },
                         onDismiss = { showPasswordGenerator = false }
+                    )
+                }
+
+                // 2FA / Secret QR Scanner & Gallery Importer Dialog
+                if (showQrScanner) {
+                    TotpQrScannerDialog(
+                        onDismiss = { showQrScanner = false },
+                        onQrScanned = { result ->
+                            showQrScanner = false
+                            secret = result.suggestedSecret
+                            if (title.isBlank() && result.suggestedTitle.isNotBlank()) {
+                                title = result.suggestedTitle
+                            }
+                            if (username.isBlank() && result.suggestedAccount.isNotBlank()) {
+                                username = result.suggestedAccount
+                            }
+                            if (result.isTotp) {
+                                category = "CODE_2FA"
+                            }
+                            isSecretVisible = true
+                        }
                     )
                 }
 

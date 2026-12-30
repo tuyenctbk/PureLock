@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dว.</string>
     <string name="clipboard_secret_label">ความลับ PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (ก่อนหน้า)</string>
+
+    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
+    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
+    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
+    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
+    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
+    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
+    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
+    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
+    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
+    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
+    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
+    <string name="cd_close_scanner">Close QR scanner</string>
+    <string name="cd_toggle_torch">Toggle camera flashlight</string>
+    <string name="vault_detail_empty_title">No Entry Selected</string>
+    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
 </resources>

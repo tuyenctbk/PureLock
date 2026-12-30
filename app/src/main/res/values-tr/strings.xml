@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dg</string>
     <string name="clipboard_secret_label">PureLock Gizlisi</string>
     <string name="pw_history_clipboard_label_format">%1$s (Önceki)</string>
+
+    <string name="qr_scanner_header_title">2FA QR Kodunu Tara</string>
+    <string name="qr_scanner_btn_scan_or_import">QR Tara / Ekran Görüntüsü İçe Aktar</string>
+    <string name="qr_scanner_no_code_found">Seçilen resimde geçerli QR kodu bulunamadı</string>
+    <string name="qr_scanner_perm_needed_title">Kamera İzni Gerekli</string>
+    <string name="qr_scanner_perm_needed_desc">QR kodlarını canlı taramak için kamera izni gerekir. Tüm işlemler cihazınızda %100 çevrimdışı yürütülür.</string>
+    <string name="qr_scanner_btn_grant_cam">Kamera İzni Ver</string>
+    <string name="qr_scanner_btn_from_gallery">Galeriden QR Resmi İçe Aktar</string>
+    <string name="qr_scanner_decoding_image">Resim çevrimdışı çözümleniyor…</string>
+    <string name="qr_scanner_hint_align_code">Otomatik tarama için QR kodunu çerçeve içine hizalayın</string>
+    <string name="qr_scanner_action_cd">QR Kodu Tara veya Resim İçe Aktar</string>
+    <string name="qr_scanner_dashboard_action_cd">2FA QR Kodunu Tara</string>
+    <string name="cd_close_scanner">QR Tarayıcıyı Kapat</string>
+    <string name="cd_toggle_torch">Flaş Işığını Değiştir</string>
+    <string name="vault_detail_empty_title">Hiçbir Öğe Seçilmedi</string>
+    <string name="vault_detail_empty_desc">Şifrelenmiş kimlik bilgilerini, canlı 2FA kodlarını ve şifre geçmişini görmek için listeden bir öğe seçin.</string>
 </resources>

@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dд</string>
     <string name="clipboard_secret_label">Секрет PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (предыдущий)</string>
+
+    <string name="qr_scanner_header_title">Сканировать QR-код 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Сканировать QR / Импорт скриншота</string>
+    <string name="qr_scanner_no_code_found">В выбранном изображении не найден QR-код</string>
+    <string name="qr_scanner_perm_needed_title">Требуется доступ к камере</string>
+    <string name="qr_scanner_perm_needed_desc">Доступ к камере необходим для сканирования QR-кодов в реальном времени. Все работает на 100% оффлайн на вашем устройстве.</string>
+    <string name="qr_scanner_btn_grant_cam">Предоставить доступ к камере</string>
+    <string name="qr_scanner_btn_from_gallery">Импортировать QR-изображение из галереи</string>
+    <string name="qr_scanner_decoding_image">Оффлайн-распознавание изображения…</string>
+    <string name="qr_scanner_hint_align_code">Поместите QR-код в рамку для автоматического сканирования</string>
+    <string name="qr_scanner_action_cd">Сканировать QR-код или импортировать изображение</string>
+    <string name="qr_scanner_dashboard_action_cd">Сканировать QR-код 2FA</string>
+    <string name="cd_close_scanner">Закрыть сканер QR</string>
+    <string name="cd_toggle_torch">Переключить фонарик камеры</string>
+    <string name="vault_detail_empty_title">Запись не выбрана</string>
+    <string name="vault_detail_empty_desc">Выберите запись из списка для просмотра зашифрованных данных, кодов 2FA и истории паролей.</string>
 </resources>

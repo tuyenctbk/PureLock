@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dn</string>
     <string name="clipboard_secret_label">Mật khẩu PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Trước đó)</string>
+
+    <string name="qr_scanner_header_title">Quét mã QR 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Quét QR / Nhập ảnh chụp màn hình</string>
+    <string name="qr_scanner_no_code_found">Không tìm thấy mã QR hợp lệ trong ảnh đã chọn</string>
+    <string name="qr_scanner_perm_needed_title">Cần quyền truy cập máy ảnh</string>
+    <string name="qr_scanner_perm_needed_desc">Cần quyền máy ảnh để quét mã QR trực tiếp. Mọi xử lý diễn ra 100% ngoại tuyến trên thiết bị của bạn.</string>
+    <string name="qr_scanner_btn_grant_cam">Cấp quyền máy ảnh</string>
+    <string name="qr_scanner_btn_from_gallery">Nhập ảnh QR từ thư viện</string>
+    <string name="qr_scanner_decoding_image">Đang giải mã ảnh ngoại tuyến…</string>
+    <string name="qr_scanner_hint_align_code">Căn chỉnh mã QR vào khung để quét tự động</string>
+    <string name="qr_scanner_action_cd">Quét mã QR hoặc nhập hình ảnh</string>
+    <string name="qr_scanner_dashboard_action_cd">Quét mã QR 2FA</string>
+    <string name="cd_close_scanner">Đóng máy quét QR</string>
+    <string name="cd_toggle_torch">Bật/tắt đèn pin máy ảnh</string>
+    <string name="vault_detail_empty_title">Chưa chọn mục nào</string>
+    <string name="vault_detail_empty_desc">Chọn một mục từ danh sách để xem thông tin đăng nhập được mã hóa, mã 2FA trực tiếp và lịch sử mật khẩu.</string>
 </resources>

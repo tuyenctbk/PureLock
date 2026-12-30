@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$d天</string>
     <string name="clipboard_secret_label">PureLock 機密</string>
     <string name="pw_history_clipboard_label_format">%1$s（先前）</string>
+
+    <string name="qr_scanner_header_title">掃描 2FA QR 碼</string>
+    <string name="qr_scanner_btn_scan_or_import">掃描 QR 碼 / 匯入螢幕截圖</string>
+    <string name="qr_scanner_no_code_found">選取的圖片中未找到有效的 QR 碼</string>
+    <string name="qr_scanner_perm_needed_title">需要相機權限</string>
+    <string name="qr_scanner_perm_needed_desc">需要相機權限以即時掃描 QR 碼。所有運算皆在裝置上 100% 離線完成。</string>
+    <string name="qr_scanner_btn_grant_cam">授予相機權限</string>
+    <string name="qr_scanner_btn_from_gallery">從相簿匯入 QR 碼圖片</string>
+    <string name="qr_scanner_decoding_image">正在離線解析圖片…</string>
+    <string name="qr_scanner_hint_align_code">將 QR 碼對準框線即可自動掃描</string>
+    <string name="qr_scanner_action_cd">掃描 QR 碼或匯入圖片</string>
+    <string name="qr_scanner_dashboard_action_cd">掃描 2FA QR 碼</string>
+    <string name="cd_close_scanner">關閉 QR 掃描器</string>
+    <string name="cd_toggle_torch">切換手電筒</string>
+    <string name="vault_detail_empty_title">未選取任何項目</string>
+    <string name="vault_detail_empty_desc">從清單選取項目以檢視加密認證、即時 2FA 驗證碼及密碼歷史。</string>
 </resources>

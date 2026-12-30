@@ -45,11 +45,13 @@ fun VaultItemCard(
     isInTrash: Boolean,
     isSelectionMode: Boolean = false,
     isSelected: Boolean = false,
+    isDetailSelected: Boolean = false,
     totpConfig: TotpConfig? = null,
     totpClockMillis: Long = 0L,
     passwordHistoryCount: Int = 0,
     onToggleSelect: () -> Unit = {},
     onEnterSelection: () -> Unit = {},
+    onClickItem: () -> Unit = {},
     onToggleReveal: () -> Unit,
     onCopySecret: () -> Unit,
     onCopyLiveTotp: (String) -> Unit = {},
@@ -92,7 +94,7 @@ fun VaultItemCard(
             .animateContentSize()
             .combinedClickable(
                 onClick = {
-                    if (isSelectionMode) onToggleSelect()
+                    if (isSelectionMode) onToggleSelect() else onClickItem()
                 },
                 onLongClick = {
                     if (isSelectionMode) onToggleSelect() else onEnterSelection()
@@ -101,16 +103,17 @@ fun VaultItemCard(
             .testTag("card_vault_item_${item.id}"),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isSelected) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-            } else {
-                MaterialTheme.colorScheme.surface
+            containerColor = when {
+                isSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                isDetailSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.22f)
+                else -> MaterialTheme.colorScheme.surface
             }
         ),
         border = BorderStroke(
-            width = if (isSelected) 2.dp else 1.dp,
+            width = if (isSelected || isDetailSelected) 2.dp else 1.dp,
             color = when {
                 isSelected -> MaterialTheme.colorScheme.primary
+                isDetailSelected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
                 item.isPinned -> MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
                 else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.12f)
             }

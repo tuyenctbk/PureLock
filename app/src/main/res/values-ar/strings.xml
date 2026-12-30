@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dي</string>
     <string name="clipboard_secret_label">سر PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (السابق)</string>
+
+    <string name="qr_scanner_header_title">مسح رمز الاستجابة السريعة 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">مسح QR / استيراد لقطة شاشة</string>
+    <string name="qr_scanner_no_code_found">لم يتم العثور على رمز QR صالح في الصورة المحددة</string>
+    <string name="qr_scanner_perm_needed_title">إذن الكاميرا مطلوب</string>
+    <string name="qr_scanner_perm_needed_desc">مطلوب إذن الكاميرا لمسح رموز QR مباشرة. تتم كل العمليات 100% بدون اتصال بالإنترنت.</string>
+    <string name="qr_scanner_btn_grant_cam">منح إذن الكاميرا</string>
+    <string name="qr_scanner_btn_from_gallery">استيراد صورة QR من المعرض</string>
+    <string name="qr_scanner_decoding_image">جارٍ فك تشفير الصورة دون اتصال…</string>
+    <string name="qr_scanner_hint_align_code">وجّه رمز QR داخل الإطار للمسح تلقائيًا</string>
+    <string name="qr_scanner_action_cd">مسح رمز QR أو استيراد صورة</string>
+    <string name="qr_scanner_dashboard_action_cd">مسح رمز QR للمصادقة الثنائية</string>
+    <string name="cd_close_scanner">إغلاق ماسح QR</string>
+    <string name="cd_toggle_torch">تبديل كشاف الكاميرا</string>
+    <string name="vault_detail_empty_title">لم يتم تحديد أي عنصر</string>
+    <string name="vault_detail_empty_desc">حدد عنصرًا من القائمة لعرض بيانات الاعتماد المشفرة ورموز 2FA وسجل كلمات المرور.</string>
 </resources>

@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dदि</string>
     <string name="clipboard_secret_label">PureLock गोपनीय</string>
     <string name="pw_history_clipboard_label_format">%1$s (पिछला)</string>
+
+    <string name="qr_scanner_header_title">2FA QR कोड स्कैन करें</string>
+    <string name="qr_scanner_btn_scan_or_import">QR स्कैन करें / स्क्रीनशॉट आयात करें</string>
+    <string name="qr_scanner_no_code_found">चयनित छवि में कोई मान्य QR कोड नहीं मिला</string>
+    <string name="qr_scanner_perm_needed_title">कैमरा अनुमति आवश्यक है</string>
+    <string name="qr_scanner_perm_needed_desc">लाइव QR कोड स्कैन करने के लिए कैमरा एक्सेस की आवश्यकता है। सब कुछ 100% ऑफलाइन होता है।</string>
+    <string name="qr_scanner_btn_grant_cam">कैमरा अनुमति दें</string>
+    <string name="qr_scanner_btn_from_gallery">गैलरी से QR छवि आयात करें</string>
+    <string name="qr_scanner_decoding_image">छवि को ऑफलाइन डिकोड किया जा रहा है…</string>
+    <string name="qr_scanner_hint_align_code">स्वचालित स्कैनिंग के लिए फ्रेम के भीतर QR कोड संरेखित करें</string>
+    <string name="qr_scanner_action_cd">QR कोड स्कैन करें या छवि आयात करें</string>
+    <string name="qr_scanner_dashboard_action_cd">2FA QR कोड स्कैन करें</string>
+    <string name="cd_close_scanner">QR स्कैनर बंद करें</string>
+    <string name="cd_toggle_torch">कैमरा टॉर्च टॉगल करें</string>
+    <string name="vault_detail_empty_title">कोई प्रविष्टि चयनित नहीं है</string>
+    <string name="vault_detail_empty_desc">एन्क्रिप्टेड क्रेडेंशियल, लाइव 2FA कोड और पासवर्ड इतिहास देखने के लिए सूची से किसी प्रविष्टि का चयन करें।</string>
 </resources>

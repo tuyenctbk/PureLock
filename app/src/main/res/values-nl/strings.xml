@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dd</string>
     <string name="clipboard_secret_label">PureLock-geheim</string>
     <string name="pw_history_clipboard_label_format">%1$s (Vorig)</string>
+
+    <string name="qr_scanner_header_title">2FA-QR-code scannen</string>
+    <string name="qr_scanner_btn_scan_or_import">QR scannen / Schermafbeelding importeren</string>
+    <string name="qr_scanner_no_code_found">Geen geldige QR-code gevonden in geselecteerde afbeelding</string>
+    <string name="qr_scanner_perm_needed_title">Cameratoestemming vereist</string>
+    <string name="qr_scanner_perm_needed_desc">Cameratoegang is nodig om QR-codes live te scannen. Alles gebeurt 100% offline op uw apparaat.</string>
+    <string name="qr_scanner_btn_grant_cam">Cameratoestemming verlenen</string>
+    <string name="qr_scanner_btn_from_gallery">QR-afbeelding uit galerij importeren</string>
+    <string name="qr_scanner_decoding_image">Afbeelding offline decoderen…</string>
+    <string name="qr_scanner_hint_align_code">Lijn de QR-code uit in het frame om automatisch te scannen</string>
+    <string name="qr_scanner_action_cd">QR-code scannen of afbeelding importeren</string>
+    <string name="qr_scanner_dashboard_action_cd">2FA-QR-code scannen</string>
+    <string name="cd_close_scanner">QR-scanner sluiten</string>
+    <string name="cd_toggle_torch">Zaklamp schakelen</string>
+    <string name="vault_detail_empty_title">Geen item geselecteerd</string>
+    <string name="vault_detail_empty_desc">Selecteer een item uit de lijst om versleutelde inloggegevens, live 2FA-codes en wachtwoordgeschiedenis te bekijken.</string>
 </resources>

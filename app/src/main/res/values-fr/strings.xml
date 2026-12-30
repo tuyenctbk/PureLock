@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dj</string>
     <string name="clipboard_secret_label">Secret PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Précédent)</string>
+
+    <string name="qr_scanner_header_title">Scanner le code QR 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Scanner QR / Importer capture</string>
+    <string name="qr_scanner_no_code_found">Aucun code QR valide trouvé dans l\'image sélectionnée</string>
+    <string name="qr_scanner_perm_needed_title">Autorisation de la caméra requise</string>
+    <string name="qr_scanner_perm_needed_desc">L\'accès à la caméra est nécessaire pour scanner les codes QR en direct. Tout se fait 100% hors ligne sur votre appareil.</string>
+    <string name="qr_scanner_btn_grant_cam">Accorder l\'autorisation</string>
+    <string name="qr_scanner_btn_from_gallery">Importer une image QR depuis la galerie</string>
+    <string name="qr_scanner_decoding_image">Décodage de l\'image hors ligne…</string>
+    <string name="qr_scanner_hint_align_code">Alignez le code QR dans le cadre pour scanner automatiquement</string>
+    <string name="qr_scanner_action_cd">Scanner un code QR ou importer une image</string>
+    <string name="qr_scanner_dashboard_action_cd">Scanner le code QR 2FA</string>
+    <string name="cd_close_scanner">Fermer le scanner QR</string>
+    <string name="cd_toggle_torch">Basculer la lampe torche</string>
+    <string name="vault_detail_empty_title">Aucune entrée sélectionnée</string>
+    <string name="vault_detail_empty_desc">Sélectionnez une entrée dans la liste pour afficher les identifiants chiffrés, les codes 2FA en direct et l\'historique.</string>
 </resources>

@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$d天</string>
     <string name="clipboard_secret_label">PureLock 机密</string>
     <string name="pw_history_clipboard_label_format">%1$s (旧密码)</string>
+
+    <string name="qr_scanner_header_title">扫描 2FA 二维码</string>
+    <string name="qr_scanner_btn_scan_or_import">扫描二维码 / 导入截图</string>
+    <string name="qr_scanner_no_code_found">在所选图片中未找到有效的二维码</string>
+    <string name="qr_scanner_perm_needed_title">需要相机权限</string>
+    <string name="qr_scanner_perm_needed_desc">需要相机权限以实时扫描二维码。所有操作均在设备上 100% 离线完成。</string>
+    <string name="qr_scanner_btn_grant_cam">授予相机权限</string>
+    <string name="qr_scanner_btn_from_gallery">从相册导入二维码图片</string>
+    <string name="qr_scanner_decoding_image">正在离线解析图片…</string>
+    <string name="qr_scanner_hint_align_code">将二维码对准取景框即可自动扫描</string>
+    <string name="qr_scanner_action_cd">扫描二维码或导入图片</string>
+    <string name="qr_scanner_dashboard_action_cd">扫描 2FA 二维码</string>
+    <string name="cd_close_scanner">关闭二维码扫描器</string>
+    <string name="cd_toggle_torch">切换手电筒</string>
+    <string name="vault_detail_empty_title">未选择任何条目</string>
+    <string name="vault_detail_empty_desc">从列表中选择条目以查看加密凭据、实时 2FA 动态码及密码历史。</string>
 </resources>

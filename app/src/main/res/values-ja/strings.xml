@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$d日</string>
     <string name="clipboard_secret_label">PureLock シークレット</string>
     <string name="pw_history_clipboard_label_format">%1$s (以前)</string>
+
+    <string name="qr_scanner_header_title">2FA QRコードをスキャン</string>
+    <string name="qr_scanner_btn_scan_or_import">QRスキャン / 画像インポート</string>
+    <string name="qr_scanner_no_code_found">選択した画像に有効なQRコードが見つかりません</string>
+    <string name="qr_scanner_perm_needed_title">カメラの権限が必要です</string>
+    <string name="qr_scanner_perm_needed_desc">QRコードを直接スキャンするにはカメラ権限が必要です。処理は端末上で100%オフラインで行われます。</string>
+    <string name="qr_scanner_btn_grant_cam">カメラの権限を許可</string>
+    <string name="qr_scanner_btn_from_gallery">ギャラリーからQR画像をインポート</string>
+    <string name="qr_scanner_decoding_image">画像をオフラインで解析中…</string>
+    <string name="qr_scanner_hint_align_code">フレーム内にQRコードを合わせて自動スキャン</string>
+    <string name="qr_scanner_action_cd">QRコードのスキャンまたは画像インポート</string>
+    <string name="qr_scanner_dashboard_action_cd">2FA QRコードをスキャン</string>
+    <string name="cd_close_scanner">QRスキャナーを閉じる</string>
+    <string name="cd_toggle_torch">フラッシュライトの切り替え</string>
+    <string name="vault_detail_empty_title">アイテムが選択されていません</string>
+    <string name="vault_detail_empty_desc">リストから項目を選択すると、暗号化された認証情報、リアルタイム2FAコード、パスワード履歴を確認できます。</string>
 </resources>

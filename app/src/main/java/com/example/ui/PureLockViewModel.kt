@@ -2,26 +2,54 @@ package com.example.ui
 
 import android.app.Application
 import android.content.Context
+import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.PureLockDatabase
 import com.example.data.PureLockPreferences
 import com.example.data.PureLockRepository
 import com.example.data.UserSettingsManager
+import com.example.data.VaultIntegrityResult
 import com.example.data.model.EncryptedVaultEntity
 import com.example.data.model.IntruderSelfieEntity
 import com.example.data.model.LockedAppEntity
 import com.example.data.model.ScheduleRuleEntity
 import com.example.data.model.SecurityLogEntity
+import com.example.service.*
+import com.example.util.ClipboardSecurityManager
+import com.example.util.DonationEngagementManager
+import com.example.util.DonationEngagementState
+import com.example.util.FirebaseManager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.nio.charset.StandardCharsets
 
+/**
+ * Main ViewModel orchestrating user settings, authentication lifecycle, donation billing,
+ * security logs, and delegating modular domains to [VaultDomainDelegate] and [ShieldDomainDelegate].
+ */
 class PureLockViewModel(application: Application) : AndroidViewModel(application) {
 
     val repository: PureLockRepository
     val userSettings: UserSettingsManager
 
-    private val donationBillingManager: com.example.service.DonationBillingManager
+    private val donationBillingManager: DonationBillingManager
+
+    // --- Centralized Clipboard Security with EXTRA_IS_SENSITIVE and Auto-Wipe ---
+    private val _activeCopiedItemId = MutableStateFlow<Long?>(null)
+    val activeCopiedItemId: StateFlow<Long?> = _activeCopiedItemId.asStateFlow()
+
+    val clipboardCountdown: StateFlow<Int> = ClipboardSecurityManager.clipboardClearCountdown
+    val isSensitiveClipActive: StateFlow<Boolean> = ClipboardSecurityManager.isSensitiveClipActive
+
+    // --- Modular Domain Delegates ---
+    val vaultDelegate: VaultDomainDelegate
+    val shieldDelegate: ShieldDomainDelegate
 
     init {
         val db = PureLockDatabase.getDatabase(application)
@@ -38,7 +66,21 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
             prefs
         )
 
-        donationBillingManager = com.example.service.DonationBillingManager(
+        vaultDelegate = VaultDomainDelegate(
+            application = application,
+            repository = repository,
+            coroutineScope = viewModelScope,
+            onRecordSuccessfulOperation = { recordSuccessfulOperation() },
+            onClearClipboard = { clearClipboardNow() },
+            getActiveCopiedItemId = { _activeCopiedItemId.value }
+        )
+
+        shieldDelegate = ShieldDomainDelegate(
+            repository = repository,
+            coroutineScope = viewModelScope
+        )
+
+        donationBillingManager = DonationBillingManager(
             context = application,
             coroutineScope = viewModelScope,
             onSupporterVerified = { tierId ->
@@ -52,15 +94,15 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
             }
         )
 
-        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+        viewModelScope.launch(Dispatchers.IO) {
             try {
                 repository.initializeDefaultAppsIfNeeded()
                 repository.clearOldLogsAndCache()
                 repository.preferences.trashPurgeDays.first().let { days ->
                     repository.purgeTrashVault(days)
                 }
-                com.example.service.DatabaseChecksumManager(application).validateChecksumAndLog()
-                com.example.service.BackupHealthService(application).checkBackupHealth()
+                DatabaseChecksumManager(application).validateChecksumAndLog()
+                BackupHealthService(application).checkBackupHealth()
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -68,7 +110,7 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
 
         // Immediately lock in-app session whenever Quick Settings Tile, Widget, or Screen-Off broadcasts lockdown
         viewModelScope.launch {
-            com.example.service.LockdownSignalBus.lockdownEvents.collect {
+            LockdownSignalBus.lockdownEvents.collect {
                 lockApp()
             }
         }
@@ -79,19 +121,10 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         super.onCleared()
     }
 
-    val encryptedVaultItems: StateFlow<List<EncryptedVaultEntity>> = repository.encryptedVaultItems
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
-        )
-
-    val trashVaultItems: StateFlow<List<EncryptedVaultEntity>> = repository.trashVaultItems
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
-        )
+    // --- Vault Domain Delegation ---
+    val encryptedVaultItems: StateFlow<List<EncryptedVaultEntity>> get() = vaultDelegate.encryptedVaultItems
+    val trashVaultItems: StateFlow<List<EncryptedVaultEntity>> get() = vaultDelegate.trashVaultItems
+    val vaultPasswordHistory: StateFlow<Map<Long, List<PasswordHistoryEntry>>> get() = vaultDelegate.vaultPasswordHistory
 
     fun saveEncryptedVaultItem(
         title: String,
@@ -102,236 +135,99 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         notes: String = "",
         isPinned: Boolean = false,
         isFavorite: Boolean = false
-    ) {
-        viewModelScope.launch {
-            repository.saveEncryptedVaultItem(
-                title = title,
-                secretContent = secretContent,
-                category = category,
-                username = username,
-                websiteOrApp = websiteOrApp,
-                notes = notes,
-                isPinned = isPinned,
-                isFavorite = isFavorite
-            )
-            recordSuccessfulOperation()
-        }
-    }
+    ) = vaultDelegate.saveEncryptedVaultItem(
+        title = title,
+        secretContent = secretContent,
+        category = category,
+        username = username,
+        websiteOrApp = websiteOrApp,
+        notes = notes,
+        isPinned = isPinned,
+        isFavorite = isFavorite
+    )
 
-    val vaultPasswordHistory: StateFlow<Map<Long, List<com.example.service.PasswordHistoryEntry>>> =
-        repository.vaultPasswordHistoryFlow.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyMap()
-        )
+    fun updateEncryptedVaultItem(item: EncryptedVaultEntity) = vaultDelegate.updateEncryptedVaultItem(item)
+    fun rollbackVaultItemSecret(item: EncryptedVaultEntity, entry: PasswordHistoryEntry) = vaultDelegate.rollbackVaultItemSecret(item, entry)
+    fun clearVaultPasswordHistory(itemId: Long) = vaultDelegate.clearVaultPasswordHistory(itemId)
+    fun toggleVaultItemPin(id: Long, isPinned: Boolean) = vaultDelegate.toggleVaultItemPin(id, isPinned)
+    fun toggleVaultItemFavorite(id: Long, isFavorite: Boolean) = vaultDelegate.toggleVaultItemFavorite(id, isFavorite)
+    fun moveVaultItemToTrash(id: Long) = vaultDelegate.moveVaultItemToTrash(id)
+    fun restoreVaultItemFromTrash(id: Long) = vaultDelegate.restoreVaultItemFromTrash(id)
+    fun emptyTrashVault() = vaultDelegate.emptyTrashVault()
+    fun deleteEncryptedVaultItem(id: Long) = vaultDelegate.deleteEncryptedVaultItem(id)
+    fun bulkSetVaultPinned(ids: Set<Long>, isPinned: Boolean) = vaultDelegate.bulkSetVaultPinned(ids, isPinned)
+    fun bulkSetVaultFavorite(ids: Set<Long>, isFavorite: Boolean) = vaultDelegate.bulkSetVaultFavorite(ids, isFavorite)
+    fun bulkMoveVaultItemsToTrash(ids: Set<Long>) = vaultDelegate.bulkMoveVaultItemsToTrash(ids)
+    fun bulkRestoreVaultItemsFromTrash(ids: Set<Long>) = vaultDelegate.bulkRestoreVaultItemsFromTrash(ids)
+    fun bulkDeleteVaultItemsPermanently(ids: Set<Long>) = vaultDelegate.bulkDeleteVaultItemsPermanently(ids)
+    suspend fun runVaultIntegrityCheck(): VaultIntegrityResult = vaultDelegate.runVaultIntegrityCheck()
 
-    fun updateEncryptedVaultItem(item: EncryptedVaultEntity) {
-        viewModelScope.launch {
-            repository.updateEncryptedVaultItem(item)
-            recordSuccessfulOperation()
-        }
-    }
+    // --- Private Photos Delegation ---
+    val privatePhotos: StateFlow<List<PrivatePhotoEntry>> get() = vaultDelegate.privatePhotos
+    val isImportingPhotos: StateFlow<Boolean> get() = vaultDelegate.isImportingPhotos
+    fun refreshPrivatePhotos() = vaultDelegate.refreshPrivatePhotos()
+    fun importPrivatePhotos(uris: List<Uri>, onComplete: (Int) -> Unit = {}) = vaultDelegate.importPrivatePhotos(uris, onComplete)
+    suspend fun loadDecryptedPhotoThumbnail(photoId: String): ByteArray? = vaultDelegate.loadDecryptedPhotoThumbnail(photoId)
+    suspend fun loadDecryptedPhotoFull(photoId: String): ByteArray? = vaultDelegate.loadDecryptedPhotoFull(photoId)
+    suspend fun exportPrivatePhotoToUri(photoId: String, destinationUri: Uri): Boolean = vaultDelegate.exportPrivatePhotoToUri(photoId, destinationUri)
+    fun deletePrivatePhoto(photoId: String, onDeleted: () -> Unit = {}) = vaultDelegate.deletePrivatePhoto(photoId, onDeleted)
+    fun clearAllPrivatePhotos() = vaultDelegate.clearAllPrivatePhotos()
 
-    fun rollbackVaultItemSecret(item: EncryptedVaultEntity, entry: com.example.service.PasswordHistoryEntry) {
-        viewModelScope.launch {
-            repository.rollbackVaultItemSecret(item, entry)
-            recordSuccessfulOperation()
-        }
-    }
+    // --- Offline Backups & Portability Delegation ---
+    suspend fun exportEncryptedBackup(passphrase: String, includePrivatePhotos: Boolean = true): String =
+        vaultDelegate.exportEncryptedBackup(passphrase, includePrivatePhotos)
 
-    fun clearVaultPasswordHistory(itemId: Long) {
-        viewModelScope.launch {
-            repository.clearVaultPasswordHistory(itemId)
-        }
-    }
+    suspend fun importEncryptedBackup(backupJson: String, passphrase: String): Boolean =
+        vaultDelegate.importEncryptedBackup(backupJson, passphrase)
 
-    fun toggleVaultItemPin(id: Long, isPinned: Boolean) {
-        viewModelScope.launch {
-            repository.toggleVaultItemPin(id, isPinned)
-        }
-    }
+    suspend fun exportEncryptedNotesJson(passphrase: String): String =
+        vaultDelegate.exportEncryptedNotesJson(passphrase)
 
-    fun toggleVaultItemFavorite(id: Long, isFavorite: Boolean) {
-        viewModelScope.launch {
-            repository.toggleVaultItemFavorite(id, isFavorite)
-        }
-    }
+    suspend fun importEncryptedNotesJson(jsonPackageStr: String, passphrase: String): Boolean =
+        vaultDelegate.importEncryptedNotesJson(jsonPackageStr, passphrase)
 
-    fun moveVaultItemToTrash(id: Long) {
-        if (_activeCopiedItemId.value == id) {
-            clearClipboardNow()
-        }
-        viewModelScope.launch {
-            repository.moveVaultItemToTrash(id)
-        }
-    }
+    suspend fun exportEncryptedNotesToFile(passphrase: String): File =
+        vaultDelegate.exportEncryptedNotesToFile(passphrase)
 
-    fun restoreVaultItemFromTrash(id: Long) {
-        viewModelScope.launch {
-            repository.restoreVaultItemFromTrash(id)
-        }
-    }
+    suspend fun importEncryptedNotesFromFile(file: File, passphrase: String): Boolean =
+        vaultDelegate.importEncryptedNotesFromFile(file, passphrase)
 
-    fun emptyTrashVault() {
-        clearClipboardNow()
-        viewModelScope.launch {
-            repository.emptyTrashVault()
-        }
-    }
+    suspend fun exportEncryptedBackupToUri(uri: Uri, passphrase: String, includePrivatePhotos: Boolean = true): Boolean =
+        vaultDelegate.exportEncryptedBackupToUri(uri, passphrase, includePrivatePhotos)
 
-    fun deleteEncryptedVaultItem(id: Long) {
-        if (_activeCopiedItemId.value == id) {
-            clearClipboardNow()
-        }
-        viewModelScope.launch {
-            repository.deleteEncryptedVaultItem(id)
-        }
-    }
+    suspend fun exportPortableVaultToUri(uri: Uri, format: VaultExportFormat): Int =
+        vaultDelegate.exportPortableVaultToUri(uri, format)
 
-    fun bulkSetVaultPinned(ids: Set<Long>, isPinned: Boolean) {
-        if (ids.isEmpty()) return
-        viewModelScope.launch {
-            repository.bulkSetVaultPinned(ids, isPinned)
-        }
-    }
+    suspend fun importEncryptedBackupFromUri(uri: Uri, passphrase: String): Boolean =
+        vaultDelegate.importEncryptedBackupFromUri(uri, passphrase)
 
-    fun bulkSetVaultFavorite(ids: Set<Long>, isFavorite: Boolean) {
-        if (ids.isEmpty()) return
-        viewModelScope.launch {
-            repository.bulkSetVaultFavorite(ids, isFavorite)
-        }
-    }
+    suspend fun verifyEncryptedBackupFromUri(uri: Uri, passphrase: String): BackupVerificationResult =
+        vaultDelegate.verifyEncryptedBackupFromUri(uri, passphrase)
 
-    fun bulkMoveVaultItemsToTrash(ids: Set<Long>) {
-        if (ids.isEmpty()) return
-        if (_activeCopiedItemId.value in ids) {
-            clearClipboardNow()
-        }
-        viewModelScope.launch {
-            repository.bulkMoveVaultItemsToTrash(ids)
-        }
-    }
+    suspend fun previewCsvImport(uri: Uri): CsvImportPreview? = vaultDelegate.previewCsvImport(uri)
+    suspend fun commitCsvImport(preview: CsvImportPreview): Int = vaultDelegate.commitCsvImport(preview)
+    fun getBackupDirectory(): File = vaultDelegate.getBackupDirectory()
 
-    fun bulkRestoreVaultItemsFromTrash(ids: Set<Long>) {
-        if (ids.isEmpty()) return
-        viewModelScope.launch {
-            repository.bulkRestoreVaultItemsFromTrash(ids)
-        }
-    }
+    // --- Shield Domain Delegation ---
+    val allApps: StateFlow<List<LockedAppEntity>> get() = shieldDelegate.allApps
+    val activeLockedAppsCount: StateFlow<Int> get() = shieldDelegate.activeLockedAppsCount
+    val scheduleRules: StateFlow<List<ScheduleRuleEntity>> get() = shieldDelegate.scheduleRules
+    val isSyncingApps: StateFlow<Boolean> get() = shieldDelegate.isSyncingApps
 
-    fun bulkDeleteVaultItemsPermanently(ids: Set<Long>) {
-        if (ids.isEmpty()) return
-        if (_activeCopiedItemId.value in ids) {
-            clearClipboardNow()
-        }
-        viewModelScope.launch {
-            repository.bulkDeleteVaultItemsPermanently(ids)
-        }
-    }
+    fun syncInstalledApps(onComplete: (Int) -> Unit = {}) = shieldDelegate.syncInstalledApps(onComplete)
+    fun toggleAppLock(packageName: String, currentIsLocked: Boolean) = shieldDelegate.toggleAppLock(packageName, currentIsLocked)
+    fun toggleLockState(packageName: String, currentIsLocked: Boolean) = toggleAppLock(packageName, currentIsLocked)
+    fun setAllAppsLockState(isLocked: Boolean) = shieldDelegate.setAllAppsLockState(isLocked)
+    fun applyAppLockProfile(profile: AppLockProfile, onApplied: (AppLockProfilePlan, Map<String, Boolean>) -> Unit = { _, _ -> }) =
+        shieldDelegate.applyAppLockProfile(profile, onApplied)
+    fun restoreAppLockSnapshot(snapshot: Map<String, Boolean>) = shieldDelegate.restoreAppLockSnapshot(snapshot)
+    fun triggerImmediateLockAll() = shieldDelegate.triggerImmediateLockAll()
+    fun addScheduleRule(rule: ScheduleRuleEntity) = shieldDelegate.addScheduleRule(rule)
+    fun deleteScheduleRule(id: Long) = shieldDelegate.deleteScheduleRule(id)
+    fun toggleScheduleRule(id: Long, isEnabled: Boolean) = shieldDelegate.toggleScheduleRule(id, isEnabled)
+    fun resetUnlockStats() = shieldDelegate.resetUnlockStats()
 
-    // --- Zero-Permission AES-256-GCM Private Photo Vault ---
-    private val photoVaultManager by lazy { com.example.service.EncryptedPhotoVaultManager(getApplication()) }
-
-    private val _privatePhotos = MutableStateFlow<List<com.example.service.PrivatePhotoEntry>>(emptyList())
-    val privatePhotos: StateFlow<List<com.example.service.PrivatePhotoEntry>> = _privatePhotos.asStateFlow()
-
-    private val _isImportingPhotos = MutableStateFlow(false)
-    val isImportingPhotos: StateFlow<Boolean> = _isImportingPhotos.asStateFlow()
-
-    fun refreshPrivatePhotos() {
-        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            _privatePhotos.value = photoVaultManager.listPhotos()
-        }
-    }
-
-    fun importPrivatePhotos(uris: List<android.net.Uri>, onComplete: (Int) -> Unit = {}) {
-        if (uris.isEmpty()) return
-        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            _isImportingPhotos.value = true
-            var importedCount = 0
-            try {
-                for (uri in uris) {
-                    if (photoVaultManager.importFromUri(getApplication(), uri) != null) {
-                        importedCount++
-                    }
-                }
-                _privatePhotos.value = photoVaultManager.listPhotos()
-                if (importedCount > 0) {
-                    repository.logSecurityEvent(
-                        "PRIVATE_PHOTO_IMPORTED",
-                        "Encrypted and stored $importedCount private photo(s) with AES-256-GCM."
-                    )
-                    recordSuccessfulOperation()
-                }
-            } finally {
-                _isImportingPhotos.value = false
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                    onComplete(importedCount)
-                }
-            }
-        }
-    }
-
-    suspend fun loadDecryptedPhotoThumbnail(photoId: String): ByteArray? =
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            photoVaultManager.decryptThumbnailBytes(photoId)
-        }
-
-    suspend fun loadDecryptedPhotoFull(photoId: String): ByteArray? =
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            photoVaultManager.decryptFullImageBytes(photoId)
-        }
-
-    suspend fun exportPrivatePhotoToUri(photoId: String, destinationUri: android.net.Uri): Boolean =
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            val ok = photoVaultManager.exportPhotoToUri(getApplication(), photoId, destinationUri)
-            if (ok) {
-                repository.logSecurityEvent("PRIVATE_PHOTO_EXPORTED", "Decrypted copy of a private photo exported via Storage Access Framework.")
-            }
-            ok
-        }
-
-    fun deletePrivatePhoto(photoId: String, onDeleted: () -> Unit = {}) {
-        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            photoVaultManager.deletePhoto(photoId)
-            _privatePhotos.value = photoVaultManager.listPhotos()
-            repository.logSecurityEvent("PRIVATE_PHOTO_DELETED", "Encrypted private photo permanently deleted.")
-            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                onDeleted()
-            }
-        }
-    }
-
-    fun clearAllPrivatePhotos() {
-        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            photoVaultManager.clearAllPhotos()
-            _privatePhotos.value = emptyList()
-            repository.logSecurityEvent("PRIVATE_PHOTOS_CLEARED", "All encrypted private photos permanently erased.")
-        }
-    }
-
-    private val _isSyncingApps = MutableStateFlow(false)
-    val isSyncingApps: StateFlow<Boolean> = _isSyncingApps.asStateFlow()
-
-    fun syncInstalledApps(onComplete: (Int) -> Unit = {}) {
-        viewModelScope.launch {
-            _isSyncingApps.value = true
-            try {
-                val removed = repository.syncInstalledAppsWithDevice()
-                onComplete(removed)
-            } finally {
-                _isSyncingApps.value = false
-            }
-        }
-    }
-
-    // --- Centralized Clipboard Security with EXTRA_IS_SENSITIVE and Auto-Wipe ---
-    private val _activeCopiedItemId = MutableStateFlow<Long?>(null)
-    val activeCopiedItemId: StateFlow<Long?> = _activeCopiedItemId.asStateFlow()
-
-    val clipboardCountdown: StateFlow<Int> = com.example.util.ClipboardSecurityManager.clipboardClearCountdown
-    val isSensitiveClipActive: StateFlow<Boolean> = com.example.util.ClipboardSecurityManager.isSensitiveClipActive
-
+    // --- Clipboard Security Helpers ---
     fun copyVaultItemToClipboard(item: EncryptedVaultEntity) {
         copySensitiveTextToClipboard(
             itemId = item.id,
@@ -343,7 +239,7 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
     fun copySensitiveTextToClipboard(itemId: Long, label: String, sensitiveText: String) {
         val duration = clipboardAutoClearSec.value
         _activeCopiedItemId.value = itemId
-        com.example.util.ClipboardSecurityManager.copySensitive(
+        ClipboardSecurityManager.copySensitive(
             context = getApplication(),
             label = label,
             sensitiveText = sensitiveText,
@@ -353,11 +249,10 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
 
     fun clearClipboardNow() {
         _activeCopiedItemId.value = null
-        com.example.util.ClipboardSecurityManager.clearClipboard(getApplication(), showNotification = false)
+        ClipboardSecurityManager.clearClipboard(getApplication(), showNotification = false)
     }
 
     fun clearSensitiveState() {
-        // Only purge system clipboard when PureLock holds an active sensitive clip
         if (isSensitiveClipActive.value) {
             clearClipboardNow()
             viewModelScope.launch {
@@ -372,28 +267,7 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    val scheduleRules = repository.scheduleRules
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
-        )
-
-    val allApps: StateFlow<List<LockedAppEntity>> = repository.allLockedApps
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = emptyList()
-        )
-
-    val activeLockedAppsCount: StateFlow<Int> = repository.activeLockedApps
-        .map { it.size }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = 0
-        )
-
+    // --- Security Logs & Intruder Selfies ---
     val intruderSelfies: StateFlow<List<IntruderSelfieEntity>> = repository.intruderSelfies
         .stateIn(
             scope = viewModelScope,
@@ -408,6 +282,53 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
             initialValue = emptyList()
         )
 
+    fun deleteIntruderSelfie(id: Long) {
+        viewModelScope.launch {
+            repository.deleteIntruderSelfie(id)
+        }
+    }
+
+    fun clearAllIntruders() {
+        viewModelScope.launch {
+            repository.clearAllIntruders()
+        }
+    }
+
+    fun logSecurityEvent(action: String, details: String) {
+        viewModelScope.launch {
+            repository.logSecurityEvent(action, details)
+        }
+    }
+
+    fun clearAllSecurityLogs() {
+        viewModelScope.launch {
+            repository.clearSecurityLogs()
+        }
+    }
+
+    suspend fun exportSecurityLogsCsvToUri(
+        uri: Uri,
+        logs: List<SecurityLogEntity>
+    ): Int = withContext(Dispatchers.IO) {
+        try {
+            val csv = SecurityLogCsvExporter.exportLogs(logs)
+            val context = getApplication<Application>()
+            context.contentResolver.openOutputStream(uri)?.use { out ->
+                out.write(csv.toByteArray(StandardCharsets.UTF_8))
+                out.flush()
+            } ?: return@withContext -1
+            repository.logSecurityEvent(
+                "SECURITY_LOG_EXPORTED",
+                "Exported ${logs.size} security audit log event(s) to CSV offline."
+            )
+            recordSuccessfulOperation()
+            logs.size
+        } catch (_: Exception) {
+            -1
+        }
+    }
+
+    // --- App Preferences & Settings Flow ---
     val isOnboardingCompleted: StateFlow<Boolean?> = repository.preferences.isOnboardingCompleted
         .map { it as Boolean? }
         .stateIn(
@@ -445,7 +366,7 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
             }
             repository.preferences.setSecurityType(securityType)
             repository.preferences.setOnboardingCompleted(true)
-            com.example.util.FirebaseManager.logEvent("onboarding_complete", mapOf("security_type" to securityType))
+            FirebaseManager.logEvent("onboarding_complete", mapOf("security_type" to securityType))
         }
     }
 
@@ -464,7 +385,7 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
     fun recordVaultUnlock() {
         viewModelScope.launch {
             val count = repository.preferences.incrementVaultUnlocks()
-            com.example.util.FirebaseManager.logEvent("vault_unlocked", mapOf("total_unlocks" to count.toString()))
+            FirebaseManager.logEvent("vault_unlocked", mapOf("total_unlocks" to count.toString()))
         }
     }
 
@@ -472,19 +393,19 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
     private var launchRecordedThisProcess = false
     private var postOpPromptShownThisSession = false
 
-    val donationEngagementState: StateFlow<com.example.util.DonationEngagementState> =
+    val donationEngagementState: StateFlow<DonationEngagementState> =
         userSettings.donationEngagementState
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(5000),
-                initialValue = com.example.util.DonationEngagementState()
+                initialValue = DonationEngagementState()
             )
 
     val shouldShowHomeDonationBanner: StateFlow<Boolean> = donationEngagementState
-        .map { com.example.util.DonationEngagementManager.shouldShowHomeBanner(it) }
+        .map { DonationEngagementManager.shouldShowHomeBanner(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
-    val donationBillingState: StateFlow<com.example.service.DonationBillingUiState>
+    val donationBillingState: StateFlow<DonationBillingUiState>
         get() = donationBillingManager.uiState
 
     private val _pendingPostOpSupportMilestone = MutableStateFlow<Int?>(null)
@@ -501,12 +422,12 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
     fun recordSuccessfulOperation() {
         viewModelScope.launch {
             val (prevCount, updatedState) = userSettings.recordSuccessfulOperation()
-            if (com.example.util.DonationEngagementManager.shouldShowPostOperationPrompt(
+            if (DonationEngagementManager.shouldShowPostOperationPrompt(
                     state = updatedState,
                     sessionAlreadyPrompted = postOpPromptShownThisSession
                 )
             ) {
-                val milestone = com.example.util.DonationEngagementManager.getMilestoneReached(
+                val milestone = DonationEngagementManager.getMilestoneReached(
                     previousCount = prevCount,
                     newCount = updatedState.successfulOperationsCount
                 ) ?: updatedState.successfulOperationsCount
@@ -535,11 +456,11 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         donationBillingManager.bindFragmentSession(fragment)
     }
 
-    fun launchGooglePlayDonation(tier: com.example.service.DonationTier) {
+    fun launchGooglePlayDonation(tier: DonationTier) {
         donationBillingManager.launchDonationFlow(tier)
     }
 
-    fun launchGooglePlayDonation(context: Context, tier: com.example.service.DonationTier) {
+    fun launchGooglePlayDonation(context: Context, tier: DonationTier) {
         donationBillingManager.launchDonationFlow(context, tier)
     }
 
@@ -688,7 +609,7 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
     fun toggleShakeToLock(enabled: Boolean) = setShakeToLock(enabled)
 
     fun setShakeSensitivity(level: String) {
-        val normalized = com.example.service.ShakeSensitivity.fromKey(level).key
+        val normalized = ShakeSensitivity.fromKey(level).key
         viewModelScope.launch {
             userSettings.setShakeSensitivity(normalized)
             repository.logSecurityEvent("SETTINGS_CHANGED", "Shake to Lock sensitivity set to $normalized.")
@@ -728,50 +649,6 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
             } else {
                 repository.logSecurityEvent("STEALTH_MODE_DISABLED", "Stealth Mode deactivated.")
             }
-        }
-    }
-
-    fun toggleAppLock(packageName: String, currentIsLocked: Boolean) {
-        viewModelScope.launch {
-            repository.toggleLockState(packageName, currentIsLocked)
-        }
-    }
-
-    fun toggleLockState(packageName: String, currentIsLocked: Boolean) {
-        toggleAppLock(packageName, currentIsLocked)
-    }
-
-    fun setAllAppsLockState(isLocked: Boolean) {
-        viewModelScope.launch {
-            repository.setAllAppsLockState(isLocked)
-        }
-    }
-
-    fun applyAppLockProfile(
-        profile: com.example.service.AppLockProfile,
-        onApplied: (com.example.service.AppLockProfilePlan, Map<String, Boolean>) -> Unit = { _, _ -> }
-    ) {
-        val currentApps = allApps.value
-        val previousSnapshot = com.example.service.AppLockProfileEngine.captureLockSnapshot(currentApps)
-        val plan = com.example.service.AppLockProfileEngine.computeProfilePlan(profile, currentApps)
-        viewModelScope.launch {
-            repository.applyAppLockStates(
-                targetLockMap = plan.targetLockMap,
-                auditAction = "APP_LOCK_PROFILE_${profile.name}",
-                auditDetails = "Applied ${profile.name} profile (${plan.totalLockedAfter} apps locked, +${plan.newlyLockedCount}/-${plan.newlyUnlockedCount})."
-            )
-            onApplied(plan, previousSnapshot)
-        }
-    }
-
-    fun restoreAppLockSnapshot(snapshot: Map<String, Boolean>) {
-        if (snapshot.isEmpty()) return
-        viewModelScope.launch {
-            repository.applyAppLockStates(
-                targetLockMap = snapshot,
-                auditAction = "APP_LOCK_PROFILE_UNDO",
-                auditDetails = "Restored previous app lock selection (${snapshot.count { it.value }} apps locked)."
-            )
         }
     }
 
@@ -855,38 +732,7 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun deleteIntruderSelfie(id: Long) {
-        viewModelScope.launch {
-            repository.deleteIntruderSelfie(id)
-        }
-    }
-
-    fun clearAllIntruders() {
-        viewModelScope.launch {
-            repository.clearAllIntruders()
-        }
-    }
-
-    fun logSecurityEvent(action: String, details: String) {
-        viewModelScope.launch {
-            repository.logSecurityEvent(action, details)
-        }
-    }
-
-    fun clearAllSecurityLogs() {
-        viewModelScope.launch {
-            repository.clearSecurityLogs()
-        }
-    }
-
-    suspend fun runVaultIntegrityCheck(): com.example.data.VaultIntegrityResult {
-        val result = repository.runVaultIntegrityCheck()
-        if (result.isIntact) {
-            recordSuccessfulOperation()
-        }
-        return result
-    }
-
+    // --- CSV Config Export & Import ---
     private fun csvEscape(raw: String): String {
         val safe = if (raw.isNotEmpty() && raw[0] in charArrayOf('=', '+', '-', '@', '\t', '\r')) {
             "'$raw"
@@ -969,10 +815,9 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         return try {
             val lines = csvData.lines().filter { it.isNotBlank() }
             if (lines.size <= 1) return false
-            viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            viewModelScope.launch(Dispatchers.IO) {
                 val header = lines.first()
                 if (header.startsWith("RecordType")) {
-                    // Full Human-Readable CSV format
                     lines.drop(1).forEach { line ->
                         val parts = parseCsvRow(line)
                         if (parts.size >= 5 && parts[0] == "APP") {
@@ -983,7 +828,6 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
                         }
                     }
                 } else {
-                    // Standard config CSV format
                     lines.drop(1).forEach { line ->
                         val parts = parseCsvRow(line)
                         if (parts.size >= 4) {
@@ -995,189 +839,9 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
                 }
             }
             true
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             false
         }
-    }
-
-    fun triggerImmediateLockAll() {
-        viewModelScope.launch {
-            repository.setAllAppsLockState(true)
-            repository.logSecurityEvent("IMMEDIATE_LOCK_TRIGGERED", "Immediate Lock executed for all apps")
-        }
-    }
-
-    fun addScheduleRule(rule: com.example.data.model.ScheduleRuleEntity) {
-        viewModelScope.launch {
-            repository.addScheduleRule(rule)
-        }
-    }
-
-    fun deleteScheduleRule(id: Long) {
-        viewModelScope.launch {
-            repository.deleteScheduleRule(id)
-        }
-    }
-
-    fun toggleScheduleRule(id: Long, isEnabled: Boolean) {
-        viewModelScope.launch {
-            repository.toggleScheduleRule(id, isEnabled)
-        }
-    }
-
-    fun resetUnlockStats() {
-        viewModelScope.launch {
-            repository.resetUnlockCounts()
-        }
-    }
-
-    private val backupManager by lazy { com.example.service.OfflineBackupManager(getApplication()) }
-
-    suspend fun exportEncryptedBackup(passphrase: String, includePrivatePhotos: Boolean = true): String {
-        val result = backupManager.exportEncryptedBackup(passphrase, includePrivatePhotos)
-        recordSuccessfulOperation()
-        return result
-    }
-
-    suspend fun importEncryptedBackup(backupJson: String, passphrase: String): Boolean {
-        val ok = backupManager.importEncryptedBackup(backupJson, passphrase)
-        if (ok) {
-            refreshPrivatePhotos()
-        }
-        return ok
-    }
-
-    suspend fun exportEncryptedNotesJson(passphrase: String): String {
-        val result = backupManager.exportEncryptedNotesJson(passphrase)
-        recordSuccessfulOperation()
-        return result
-    }
-
-    suspend fun importEncryptedNotesJson(jsonPackageStr: String, passphrase: String): Boolean {
-        return backupManager.importEncryptedNotesJson(jsonPackageStr, passphrase)
-    }
-
-    suspend fun exportEncryptedNotesToFile(passphrase: String): java.io.File {
-        val file = backupManager.exportEncryptedNotesToFile(passphrase)
-        recordSuccessfulOperation()
-        return file
-    }
-
-    suspend fun importEncryptedNotesFromFile(file: java.io.File, passphrase: String): Boolean {
-        return backupManager.importEncryptedNotesFromFile(file, passphrase)
-    }
-
-    suspend fun exportEncryptedBackupToUri(
-        uri: android.net.Uri,
-        passphrase: String,
-        includePrivatePhotos: Boolean = true
-    ): Boolean {
-        val ok = backupManager.exportEncryptedBackupToUri(uri, passphrase, includePrivatePhotos)
-        if (ok) {
-            val detail = if (includePrivatePhotos) {
-                "AES-256-GCM encrypted .plk vault + private photos backup exported."
-            } else {
-                "AES-256-GCM encrypted .plk vault backup exported."
-            }
-            repository.logSecurityEvent("ENCRYPTED_BACKUP_EXPORTED", detail)
-            recordSuccessfulOperation()
-        }
-        return ok
-    }
-
-    suspend fun exportPortableVaultToUri(
-        uri: android.net.Uri,
-        format: com.example.service.VaultExportFormat
-    ): Int = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        try {
-            val result = com.example.service.VaultPortableExporter.exportVault(
-                items = encryptedVaultItems.value,
-                format = format
-            )
-            val context = getApplication<android.app.Application>()
-            context.contentResolver.openOutputStream(uri)?.use { out ->
-                out.write(result.content.toByteArray(java.nio.charset.StandardCharsets.UTF_8))
-                out.flush()
-            } ?: return@withContext -1
-            repository.logSecurityEvent(
-                "VAULT_PORTABLE_EXPORTED",
-                "Exported ${result.exportedCount} vault item(s) as ${format.name}."
-            )
-            recordSuccessfulOperation()
-            result.exportedCount
-        } catch (_: Exception) {
-            -1
-        }
-    }
-
-    suspend fun exportSecurityLogsCsvToUri(
-        uri: android.net.Uri,
-        logs: List<com.example.data.model.SecurityLogEntity>
-    ): Int = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        try {
-            val csv = com.example.service.SecurityLogCsvExporter.exportLogs(logs)
-            val context = getApplication<android.app.Application>()
-            context.contentResolver.openOutputStream(uri)?.use { out ->
-                out.write(csv.toByteArray(java.nio.charset.StandardCharsets.UTF_8))
-                out.flush()
-            } ?: return@withContext -1
-            repository.logSecurityEvent(
-                "SECURITY_LOG_EXPORTED",
-                "Exported ${logs.size} security audit log event(s) to CSV offline."
-            )
-            recordSuccessfulOperation()
-            logs.size
-        } catch (_: Exception) {
-            -1
-        }
-    }
-
-    suspend fun importEncryptedBackupFromUri(uri: android.net.Uri, passphrase: String): Boolean {
-        val ok = backupManager.importEncryptedBackupFromUri(uri, passphrase)
-        if (ok) {
-            refreshPrivatePhotos()
-            repository.logSecurityEvent("ENCRYPTED_BACKUP_RESTORED", "AES-256-GCM encrypted .plk vault backup restored.")
-            recordSuccessfulOperation()
-        }
-        return ok
-    }
-
-    suspend fun verifyEncryptedBackupFromUri(
-        uri: android.net.Uri,
-        passphrase: String
-    ): com.example.service.BackupVerificationResult {
-        val result = backupManager.verifyEncryptedBackupFromUri(uri, passphrase)
-        repository.logSecurityEvent(
-            "BACKUP_DRY_RUN_VERIFIED",
-            "Dry-run .plk backup check completed: ${result.status.name}."
-        )
-        return result
-    }
-
-    suspend fun previewCsvImport(uri: android.net.Uri): com.example.service.CsvImportPreview? =
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            val csvText = com.example.service.CsvVaultImporter.readCsvFromUri(getApplication(), uri)
-                ?: return@withContext null
-            com.example.service.CsvVaultImporter.parseAndPreview(
-                csvText = csvText,
-                existingItems = encryptedVaultItems.value
-            )
-        }
-
-    suspend fun commitCsvImport(preview: com.example.service.CsvImportPreview): Int =
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            val imported = repository.batchInsertVaultItems(
-                items = preview.allNewEntities,
-                sourceLabel = preview.sourceFormat.name
-            )
-            if (imported > 0) {
-                recordSuccessfulOperation()
-            }
-            imported
-        }
-
-    fun getBackupDirectory(): java.io.File {
-        return backupManager.getBackupDirectory()
     }
 
     fun setThemeMode(mode: String) {
@@ -1188,14 +852,14 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // ViewModel-scoped session & Auto-Lock state (survives configuration changes like rotation & theme switch)
+    // --- Inactivity Auto-Lock & Session Lifecycle ---
     private val _hasSplashFinished = MutableStateFlow(false)
     val hasSplashFinished: StateFlow<Boolean> = _hasSplashFinished.asStateFlow()
 
     private val _isAuthenticated = MutableStateFlow(false)
     val isAuthenticated: StateFlow<Boolean> = _isAuthenticated.asStateFlow()
 
-    private var autoLockJob: kotlinx.coroutines.Job? = null
+    private var autoLockJob: Job? = null
     private var lastActivityResetMs: Long = 0L
     private val _isAppAutoLocked = MutableStateFlow(false)
     val isAppAutoLocked: StateFlow<Boolean> get() = _isAppAutoLocked
@@ -1218,7 +882,7 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         if (sec > 0 && _isAuthenticated.value) {
             lastActivityResetMs = System.currentTimeMillis()
             autoLockJob = viewModelScope.launch {
-                kotlinx.coroutines.delay(sec * 1000L)
+                delay(sec * 1000L)
                 _isAuthenticated.value = false
                 _isAppAutoLocked.value = true
                 clearSensitiveState()

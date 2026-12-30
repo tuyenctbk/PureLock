@@ -789,4 +789,20 @@
     <string name="duration_days_short">%1$dT</string>
     <string name="clipboard_secret_label">PureLock-Geheimnis</string>
     <string name="pw_history_clipboard_label_format">%1$s (Vorherig)</string>
+
+    <string name="qr_scanner_header_title">2FA-QR-Code scannen</string>
+    <string name="qr_scanner_btn_scan_or_import">QR scannen / Screenshot importieren</string>
+    <string name="qr_scanner_no_code_found">Kein gültiger QR-Code im ausgewählten Bild gefunden</string>
+    <string name="qr_scanner_perm_needed_title">Kameraberechtigung erforderlich</string>
+    <string name="qr_scanner_perm_needed_desc">Kamerazugriff wird benötigt, um QR-Codes live zu scannen. Alles geschieht zu 100% offline auf Ihrem Gerät.</string>
+    <string name="qr_scanner_btn_grant_cam">Kamerazugriff gewähren</string>
+    <string name="qr_scanner_btn_from_gallery">QR-Bild aus Galerie importieren</string>
+    <string name="qr_scanner_decoding_image">Bild wird offline decodiert…</string>
+    <string name="qr_scanner_hint_align_code">QR-Code im Rahmen ausrichten, um ihn automatisch zu erfassen</string>
+    <string name="qr_scanner_action_cd">QR-Code scannen oder Bild importieren</string>
+    <string name="qr_scanner_dashboard_action_cd">2FA-QR-Code scannen</string>
+    <string name="cd_close_scanner">QR-Scanner schließen</string>
+    <string name="cd_toggle_torch">Taschenlampe umschalten</string>
+    <string name="vault_detail_empty_title">Kein Eintrag ausgewählt</string>
+    <string name="vault_detail_empty_desc">Wählen Sie einen Eintrag aus der Liste aus, um verschlüsselte Zugangsdaten, 2FA-Codes und den Passwortverlauf anzuzeigen.</string>
 </resources>
