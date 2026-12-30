@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureLock — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #070d18;
+      --surface: #0f1a2b;
+      --surface-alt: #142238;
+      --border: #1e3352;
+      --text: #e6eef8;
+      --muted: #9eb3cc;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #0c1729 0%, #10253f 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.98rem;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.22rem;
+      color: #ffffff;
+    }
+    h3 {
+      margin: 1rem 0 0.4rem;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+    p { margin: 0 0 0.85rem; }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 0.4rem 0 0.85rem 1.25rem;
+      padding: 0;
+    }
+    li { margin-bottom: 0.45rem; }
+    code {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.88em;
+      color: var(--accent);
+    }
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    .pill-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+    .pill-card strong {
+      display: block;
+      color: var(--ok);
+      font-size: 0.92rem;
+      margin-bottom: 0.25rem;
+    }
+    .pill-card span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">OFFLINE-FIRST • NO ADS • ZERO TELEMETRY</span>
+      <h1>PureLock Privacy Policy</h1>
+      <p class="subtitle">
+        Package ID: <code>com.soloprono.purelock</code> &nbsp;•&nbsp; Effective Date: December 30, 2026
+      </p>
+      <div class="highlight-grid">
+        <div class="pill-card">
+          <strong>Zero Cloud Accounts</strong>
+          <span>No servers, sign-ups, or background cloud sync.</span>
+        </div>
+        <div class="pill-card">
+          <strong>No Ads or Trackers</strong>
+          <span>Zero ad SDKs, zero analytics, zero Advertising ID.</span>
+        </div>
+        <div class="pill-card">
+          <strong>AES-256 Encryption</strong>
+          <span>SQLCipher DB + Android Keystore hardware-backed keys.</span>
+        </div>
+        <div class="pill-card">
+          <strong>User-Controlled Backups</strong>
+          <span>Android Auto Backup is disabled (<code>allowBackup="false"</code>).</span>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Overview &amp; Zero-Data-Collection Architecture</h2>
+      <p>
+        PureLock is built on a local, offline-first security architecture. The developer does not operate backend servers to store your vault entries, passwords, 2FA secrets, locked app lists, private photos, intruder snapshots, or security audit logs.
+      </p>
+      <ul>
+        <li><strong>No Advertising or Behavioral Tracking:</strong> PureLock contains zero third-party advertising SDKs, zero analytics or crash-reporting trackers, and does not access the Google Advertising ID.</li>
+        <li><strong>No Cloud Backup Leakage:</strong> Automatic OS cloud backup is explicitly disabled (<code>android:allowBackup="false"</code>) so sensitive vault databases and Keystore-wrapped credentials never upload to cloud storage automatically.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. How Your Data Is Protected On-Device</h2>
+      <ul>
+        <li><strong>Encrypted Vault Database:</strong> Passwords, secure notes, payment cards, 2FA TOTP secrets, PINs, and history records are stored inside a SQLCipher AES-256 encrypted database whose passphrase is protected via Android Keystore hardware-backed cryptography (TEE / StrongBox when available).</li>
+        <li><strong>Master Credentials &amp; Biometrics:</strong> Your Master PIN, Pattern, Knock Code, Duress PIN, and configuration secrets are protected with AES-256-GCM. Biometric unlock uses the official Android <code>BiometricPrompt</code> API; PureLock never accesses or stores raw fingerprint or facial templates.</li>
+        <li><strong>Private Photo Vault:</strong> Photos imported via the zero-permission Android Photo Picker are encrypted individually with Android Keystore AES-256-GCM in private app storage containing a <code>.nomedia</code> marker so they stay hidden from media scanners and gallery apps.</li>
+        <li><strong>Password History &amp; Integrity Audit:</strong> Manual edits and Android Autofill updates may store previous encrypted secret snapshots inside the vault so you can roll back changes. Vault integrity verification computes SHA-256 digests and security audit logs strictly on your device.</li>
+        <li><strong>Clipboard Safety:</strong> Copied secrets can be cleared automatically from the device clipboard after your configured timeout.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Exports &amp; Encrypted Offline Backups</h2>
+      <ul>
+        <li><strong>Encrypted <code>.plk</code> Backups:</strong> Encrypted offline using AES-256-GCM with keys derived from your chosen backup passphrase via PBKDF2-HMAC-SHA256. You control where the exported file is saved via Android's Storage Access Framework (SAF).</li>
+        <li><strong>Plaintext Portability Exports (CSV / JSON):</strong> Exporting vault data in Chrome CSV, Bitwarden CSV, or portable JSON requires confirming your Master PIN and produces an unencrypted file strictly at a location you choose. We recommend deleting plaintext migration files immediately after importing them into your target tool.</li>
+        <li><strong>Security Audit CSV Export:</strong> Local security event logs may be exported to a user-selected file location only when explicitly initiated by you.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Permissions &amp; Sensitive APIs Explained</h2>
+      <h3>AccessibilityService API (Optional — App Shield)</h3>
+      <p>
+        PureLock uses Android's <code>AccessibilityService</code> API solely to provide its core App Lock (App Shield) functionality:
+      </p>
+      <ul>
+        <li><strong>Purpose:</strong> Listens only for window state changes (<code>TYPE_WINDOW_STATE_CHANGED</code>) to detect when an application you chose to lock enters the foreground, immediately displaying PureLock's PIN, Pattern, Knock Code, or Biometric lock screen.</li>
+        <li><strong>Strict Privacy Boundary:</strong> Window content retrieval is disabled (<code>canRetrieveWindowContent="false"</code>). PureLock never reads screen text, keystrokes, typed passwords, notifications, or messages.</li>
+        <li><strong>Optional Control:</strong> This permission is optional, never enabled without your explicit action, and can be revoked anytime in Android Accessibility Settings.</li>
+      </ul>
+
+      <h3>Other Permissions Used Only for Explicit Features</h3>
+      <ul>
+        <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Presents the security lock overlay when opening a protected app.</li>
+        <li><strong>Package Queries (<code>&lt;queries&gt;</code>) &amp; Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Lists user-launchable installed apps for App Shield selection and supports foreground fallback detection without requesting the restricted <code>QUERY_ALL_PACKAGES</code> permission.</li>
+        <li><strong>Camera (<code>CAMERA</code> — Optional):</strong> Captures a local intruder snapshot only after repeated failed unlock attempts when Intruder Selfie is enabled. Photos never leave the device.</li>
+        <li><strong>Android Autofill Service:</strong> Reads and optionally saves or updates logins in your encrypted vault only after your explicit confirmation and Master authentication.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code> — Optional):</strong> Displays local reminders such as offline backup health alerts or persistent shield status notifications.</li>
+        <li><strong>Biometric Hardware (<code>USE_BIOMETRIC</code>) &amp; Accelerometer / Vibration:</strong> Used locally for fingerprint/face unlock, shake-to-lock gesture detection, and haptic keypad feedback.</li>
+        <li><strong>Android Photo Picker:</strong> Imports private photos with zero broad media/storage permissions (no <code>READ_MEDIA_IMAGES</code> or <code>READ_EXTERNAL_STORAGE</code>).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Optional Supporter Purchases (Google Play Billing)</h2>
+      <p>
+        PureLock includes no advertisements and locks no security features behind paywalls. If you optionally choose to support development via Google Play Billing (<code>com.android.vending.BILLING</code>), payment processing, receipts, and purchase validation are handled directly by Google Play under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. PureLock never collects or stores credit card details or billing identities.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Data Retention &amp; Deletion</h2>
+      <p>
+        You retain complete control over all data stored on your device:
+      </p>
+      <ul>
+        <li>Vault entries moved to Trash can be restored or permanently purged automatically according to your configured retention schedule (7–90 days), or deleted immediately one-by-one or in bulk.</li>
+        <li>Private photos, password history entries, intruder snapshots, and audit logs can be erased anytime inside the app.</li>
+        <li>Uninstalling PureLock permanently deletes all internal encrypted databases, private photos, and keys on the device.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Children's Privacy</h2>
+      <p>
+        PureLock is a general-audience privacy utility and does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction). Because no data is transmitted to the developer, no children's personal data is collected or stored by us.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Changes to This Policy &amp; Contact</h2>
+      <p>
+        We may update this Privacy Policy alongside app releases to reflect new offline features or regulatory requirements. The effective date at the top of this page indicates the latest revision.
+      </p>
+      <p>
+        If you have privacy questions, security inquiries, or Google Play compliance requests, contact the developer at: <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 PureLock &nbsp;•&nbsp; Local-First Privacy Suite
+    </footer>
+  </main>
+</body>
+</html>

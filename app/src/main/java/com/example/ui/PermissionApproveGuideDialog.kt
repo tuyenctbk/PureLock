@@ -40,6 +40,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.example.R
+import com.example.ui.theme.StatusSuccess
 import com.example.util.PermissionGuideItem
 import com.example.util.PermissionManager
 import com.example.util.PermissionPriority
@@ -453,13 +454,13 @@ private fun PermissionCard(
                             Icon(
                                 Icons.Default.Check,
                                 contentDescription = null,
-                                tint = Color(0xFF10B981),
+                                tint = StatusSuccess,
                                 modifier = Modifier.size(14.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = stringResource(R.string.perm_guide_status_granted),
-                                color = Color(0xFF10B981),
+                                color = StatusSuccess,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 11.sp
                             )
@@ -468,9 +469,8 @@ private fun PermissionCard(
                 } else {
                     Button(
                         onClick = onActionClicked,
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         modifier = Modifier
-                            .height(32.dp)
                             .testTag("btn_setup_${item.id}"),
                         shape = RoundedCornerShape(8.dp)
                     ) {
@@ -592,9 +592,8 @@ fun ShieldInactiveWarningBanner(
                         containerColor = MaterialTheme.colorScheme.error,
                         contentColor = MaterialTheme.colorScheme.onError
                     ),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.height(32.dp)
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                    shape = RoundedCornerShape(8.dp)
                 ) {
                     Text(stringResource(R.string.perm_banner_action), fontSize = 11.sp)
                 }

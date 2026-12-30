@@ -11,15 +11,15 @@ import android.service.autofill.FillCallback
 import android.service.autofill.FillRequest
 import android.service.autofill.FillResponse
 import android.service.autofill.SaveCallback
+import android.service.autofill.SaveInfo
 import android.service.autofill.SaveRequest
+import android.text.InputType
 import android.view.autofill.AutofillId
 import android.view.autofill.AutofillValue
 import android.widget.RemoteViews
 import androidx.annotation.RequiresApi
 import com.example.R
 import com.example.data.PureLockDatabase
-import com.example.data.PureLockPreferences
-import com.example.data.PureLockRepository
 import com.example.data.model.EncryptedVaultEntity
 import com.example.ui.LockOverlayActivity
 import kotlinx.coroutines.CoroutineScope
@@ -36,6 +36,24 @@ class PureLockAutofillService : AutofillService() {
     companion object {
         private val CREDENTIAL_CATEGORIES = setOf("PASSWORD", "PIN", "BANK_PIN", "CODE_2FA", "CREDENTIAL")
         private val authRequestCodeCounter = AtomicInteger(10_000)
+
+        /**
+         * Builds SaveInfo prompting the user to save new passwords or update existing ones.
+         */
+        @RequiresApi(Build.VERSION_CODES.O)
+        internal fun buildSaveInfo(
+            usernameIds: List<AutofillId>,
+            passwordIds: List<AutofillId>
+        ): SaveInfo? {
+            if (passwordIds.isEmpty()) return null
+            val requiredIds = passwordIds.distinct().toTypedArray()
+            val builder = SaveInfo.Builder(SaveInfo.SAVE_DATA_TYPE_PASSWORD, requiredIds)
+            val optionalIds = usernameIds.distinct().filter { it !in passwordIds }
+            if (optionalIds.isNotEmpty()) {
+                builder.setOptionalIds(optionalIds.toTypedArray())
+            }
+            return builder.build()
+        }
 
         /**
          * Ranks vault items for the target web domain / package name.
@@ -56,7 +74,7 @@ class PureLockAutofillService : AutofillService() {
                 val itemTitle = item.title.lowercase()
                 val catUpper = item.category.uppercase()
                 var matchScore = 0
-                if (normalizedDomains.any { d -> itemSite.contains(d) || itemTitle.contains(d) }) {
+                if (normalizedDomains.any { d -> AutofillSavePlanner.sitesMatch(itemSite, d, normalizedPkg) || itemTitle.contains(d) }) {
                     matchScore += 100
                 }
                 if (normalizedPkg.isNotBlank()) {
@@ -148,6 +166,9 @@ class PureLockAutofillService : AutofillService() {
 
                 fillResponseBuilder.addDataset(datasetBuilder.build())
             }
+            buildSaveInfo(usernameIds, passwordIds)?.let { saveInfo ->
+                fillResponseBuilder.setSaveInfo(saveInfo)
+            }
             return fillResponseBuilder.build()
         }
     }
@@ -174,7 +195,7 @@ class PureLockAutofillService : AutofillService() {
 
         val targetPackage = structure.activityComponent?.packageName?.lowercase() ?: ""
         // Never offer autofill inside PureLock's own lock/vault UI
-        if (targetPackage == applicationContext.packageName.lowercase()) {
+        if (!AutofillSavePlanner.shouldPromptSave(passwordFieldCount = 1, targetPackage = targetPackage, ownPackage = applicationContext.packageName)) {
             callback.onSuccess(null)
             return
         }
@@ -186,12 +207,18 @@ class PureLockAutofillService : AutofillService() {
         // Inspect every window node in the AssistStructure (handles dialogs, popups, and WebViews)
         for (i in 0 until structure.windowNodeCount) {
             val rootNode = structure.getWindowNodeAt(i)?.rootViewNode ?: continue
-            findAutofillNodes(rootNode, usernameIds, passwordIds, webDomains)
+            findAutofillNodes(rootNode, usernameIds, passwordIds, webDomains, capturedUsernames = null, capturedPasswords = null)
         }
 
         if (usernameIds.isEmpty() && passwordIds.isEmpty()) {
             callback.onSuccess(null)
             return
+        }
+
+        val saveInfo = if (AutofillSavePlanner.shouldPromptSave(passwordIds.size, targetPackage, applicationContext.packageName)) {
+            buildSaveInfo(usernameIds, passwordIds)
+        } else {
+            null
         }
 
         val job = serviceScope.launch {
@@ -204,8 +231,12 @@ class PureLockAutofillService : AutofillService() {
                     webDomains = webDomains,
                     targetPackage = targetPackage
                 ).isNotEmpty()
-                if (cancellationSignal.isCanceled || !hasCandidates) {
-                    if (!cancellationSignal.isCanceled) callback.onSuccess(null)
+                if (cancellationSignal.isCanceled) return@launch
+
+                if (!hasCandidates) {
+                    // No saved credentials yet: still return SaveInfo so Android offers to save new logins
+                    val saveOnlyResponse = saveInfo?.let { FillResponse.Builder().setSaveInfo(it).build() }
+                    callback.onSuccess(saveOnlyResponse)
                     return@launch
                 }
 
@@ -236,12 +267,14 @@ class PureLockAutofillService : AutofillService() {
                 }
 
                 @Suppress("DEPRECATION")
-                val lockedResponse = FillResponse.Builder()
+                val lockedResponseBuilder = FillResponse.Builder()
                     .setAuthentication(allAutofillIds, authSender, authPresentation)
-                    .build()
+                if (saveInfo != null) {
+                    lockedResponseBuilder.setSaveInfo(saveInfo)
+                }
 
                 if (!cancellationSignal.isCanceled) {
-                    callback.onSuccess(lockedResponse)
+                    callback.onSuccess(lockedResponseBuilder.build())
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -257,7 +290,90 @@ class PureLockAutofillService : AutofillService() {
     }
 
     override fun onSaveRequest(request: SaveRequest, callback: SaveCallback) {
-        callback.onSuccess()
+        val lastContext = request.fillContexts.lastOrNull()
+        val structure = lastContext?.structure
+        if (structure == null || structure.windowNodeCount == 0) {
+            callback.onSuccess()
+            return
+        }
+
+        val targetPackage = structure.activityComponent?.packageName?.lowercase() ?: ""
+        if (targetPackage == applicationContext.packageName.lowercase()) {
+            callback.onSuccess()
+            return
+        }
+
+        val webDomains = mutableSetOf<String>()
+        val usernameIds = mutableListOf<AutofillId>()
+        val passwordIds = mutableListOf<AutofillId>()
+        val capturedUsernames = mutableListOf<String>()
+        val capturedPasswords = mutableListOf<String>()
+
+        for (i in 0 until structure.windowNodeCount) {
+            val rootNode = structure.getWindowNodeAt(i)?.rootViewNode ?: continue
+            findAutofillNodes(rootNode, usernameIds, passwordIds, webDomains, capturedUsernames, capturedPasswords)
+        }
+
+        val username = capturedUsernames.lastOrNull { it.isNotBlank() } ?: ""
+        val password = capturedPasswords.lastOrNull { it.isNotBlank() } ?: ""
+        if (password.isBlank()) {
+            callback.onSuccess()
+            return
+        }
+
+        serviceScope.launch {
+            try {
+                val db = PureLockDatabase.getDatabase(applicationContext)
+                val vaultDao = db.encryptedVaultDao()
+                val activeItems = vaultDao.getActiveVaultItems().first()
+                when (
+                    val action = AutofillSavePlanner.planSave(
+                        existingItems = activeItems,
+                        username = username,
+                        password = password,
+                        webDomains = webDomains,
+                        targetPackage = targetPackage
+                    )
+                ) {
+                    is AutofillSaveAction.Insert -> {
+                        vaultDao.insertVaultItem(action.entity)
+                        db.logDao().insertLog(
+                            com.example.data.model.SecurityLogEntity(
+                                action = "AUTOFILL_SAVED",
+                                details = "Saved login via Autofill for ${action.entity.websiteOrApp}"
+                            )
+                        )
+                        VaultWidgetProvider.requestUpdate(applicationContext)
+                    }
+                    is AutofillSaveAction.Update -> {
+                        val previous = activeItems.firstOrNull { it.id == action.entity.id }
+                        if (previous != null && previous.secretContent != action.entity.secretContent) {
+                            VaultPasswordHistoryStore.recordSecretTransition(
+                                userSettingDao = db.userSettingDao(),
+                                itemId = previous.id,
+                                oldSecret = previous.secretContent,
+                                newSecret = action.entity.secretContent,
+                                source = PasswordChangeSource.AUTOFILL_UPDATE
+                            )
+                        }
+                        vaultDao.updateVaultItem(action.entity)
+                        db.logDao().insertLog(
+                            com.example.data.model.SecurityLogEntity(
+                                action = "AUTOFILL_UPDATED",
+                                details = "Updated login via Autofill for ${action.entity.websiteOrApp}"
+                            )
+                        )
+                        VaultWidgetProvider.requestUpdate(applicationContext)
+                    }
+                    is AutofillSaveAction.SkipDuplicate,
+                    is AutofillSaveAction.Ignore -> Unit
+                }
+                callback.onSuccess()
+            } catch (e: Exception) {
+                e.printStackTrace()
+                callback.onFailure(getString(R.string.autofill_save_error))
+            }
+        }
     }
 
     override fun onDestroy() {
@@ -265,11 +381,21 @@ class PureLockAutofillService : AutofillService() {
         super.onDestroy()
     }
 
+    private fun isPasswordInputType(inputType: Int): Boolean {
+        val variation = inputType and InputType.TYPE_MASK_VARIATION
+        return variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
+            variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD ||
+            variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD ||
+            variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD
+    }
+
     private fun findAutofillNodes(
         node: android.app.assist.AssistStructure.ViewNode,
         usernameIds: MutableList<AutofillId>,
         passwordIds: MutableList<AutofillId>,
-        webDomains: MutableSet<String>
+        webDomains: MutableSet<String>,
+        capturedUsernames: MutableList<String>?,
+        capturedPasswords: MutableList<String>?
     ) {
         node.webDomain?.lowercase()?.takeIf { it.isNotBlank() }?.let { webDomains.add(it) }
 
@@ -278,25 +404,41 @@ class PureLockAutofillService : AutofillService() {
         val idEntry = node.idEntry?.lowercase() ?: ""
 
         val isPassword = (autofillHints?.contains(android.view.View.AUTOFILL_HINT_PASSWORD) == true) ||
-                hint.contains("pass") || idEntry.contains("pass")
+            isPasswordInputType(node.inputType) ||
+            hint.contains("pass") || idEntry.contains("pass")
 
         val isUsername = !isPassword && (
-                (autofillHints?.contains(android.view.View.AUTOFILL_HINT_USERNAME) == true) ||
-                        (autofillHints?.contains(android.view.View.AUTOFILL_HINT_EMAIL_ADDRESS) == true) ||
-                        hint.contains("user") || hint.contains("email") || idEntry.contains("user") || idEntry.contains("email")
-                )
+            (autofillHints?.contains(android.view.View.AUTOFILL_HINT_USERNAME) == true) ||
+                (autofillHints?.contains(android.view.View.AUTOFILL_HINT_EMAIL_ADDRESS) == true) ||
+                hint.contains("user") || hint.contains("email") || idEntry.contains("user") || idEntry.contains("email")
+            )
 
         val autofillId = node.autofillId
         if (autofillId != null) {
             if (isPassword) {
                 passwordIds.add(autofillId)
+                val valueText = node.autofillValue?.takeIf { it.isText }?.textValue?.toString()
+                if (!valueText.isNullOrBlank()) {
+                    capturedPasswords?.add(valueText)
+                }
             } else if (isUsername) {
                 usernameIds.add(autofillId)
+                val valueText = node.autofillValue?.takeIf { it.isText }?.textValue?.toString()
+                if (!valueText.isNullOrBlank()) {
+                    capturedUsernames?.add(valueText)
+                }
             }
         }
 
         for (i in 0 until node.childCount) {
-            findAutofillNodes(node.getChildAt(i), usernameIds, passwordIds, webDomains)
+            findAutofillNodes(
+                node.getChildAt(i),
+                usernameIds,
+                passwordIds,
+                webDomains,
+                capturedUsernames,
+                capturedPasswords
+            )
         }
     }
 }

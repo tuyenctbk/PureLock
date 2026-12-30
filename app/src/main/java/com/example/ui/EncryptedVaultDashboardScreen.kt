@@ -1,10 +1,13 @@
 package com.example.ui
 
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -36,6 +39,9 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.model.EncryptedVaultEntity
 import com.example.service.PasswordGeneratorService
+import com.example.service.TotpAuthenticatorService
+import com.example.service.TotpConfig
+import com.example.service.VaultHealthAnalyzer
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -74,7 +80,16 @@ fun EncryptedVaultDashboardScreen(
 
     var searchQuery by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf(VaultFilterCategory.ALL) }
+    var sortOption by remember { mutableStateOf(VaultSortOption.PINNED_RECENT) }
+    var isSelectionMode by remember { mutableStateOf(false) }
+    var selectedItemIds by remember { mutableStateOf(setOf<Long>()) }
+    var showBulkDeleteDialog by remember { mutableStateOf(false) }
     var revealedItemIds by remember { mutableStateOf(setOf<Long>()) }
+
+    BackHandler(enabled = isSelectionMode) {
+        isSelectionMode = false
+        selectedItemIds = emptySet()
+    }
 
     // Automatically re-mask revealed secrets whenever app transitions to background
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
@@ -91,12 +106,12 @@ fun EncryptedVaultDashboardScreen(
     var showAddEditDialog by remember { mutableStateOf(false) }
     var expandGeneratorOnOpen by remember { mutableStateOf(false) }
     var editingItem by remember { mutableStateOf<EncryptedVaultEntity?>(null) }
+    var showGeneratorStudioDialog by remember { mutableStateOf(false) }
+    val clipboardAutoClearSec by viewModel.clipboardAutoClearSec.collectAsState()
 
     LaunchedEffect(openGeneratorOnLaunch) {
         if (openGeneratorOnLaunch) {
-            editingItem = null
-            expandGeneratorOnOpen = true
-            showAddEditDialog = true
+            showGeneratorStudioDialog = true
             onGeneratorLaunchConsumed()
         }
     }
@@ -104,15 +119,38 @@ fun EncryptedVaultDashboardScreen(
     var showEmptyTrashDialog by remember { mutableStateOf(false) }
     var showInsightsDialog by remember { mutableStateOf(false) }
     var showSupportDialog by remember { mutableStateOf(false) }
+    var totpQrEntry by remember { mutableStateOf<Pair<EncryptedVaultEntity, TotpConfig>?>(null) }
+    var historyTargetItem by remember { mutableStateOf<EncryptedVaultEntity?>(null) }
+    val passwordHistoryMap by viewModel.vaultPasswordHistory.collectAsState()
 
-    // Filter items based on category and search query
+    val vaultHealthReport = remember(encryptedVaultItems) {
+        VaultHealthAnalyzer.analyze(encryptedVaultItems)
+    }
+
+    // Pre-parse any CODE_2FA entries into TotpConfigs so the live ticker runs ONLY when needed
+    val parsedTotpConfigs = remember(encryptedVaultItems) {
+        encryptedVaultItems
+            .asSequence()
+            .filter { it.category.equals("CODE_2FA", ignoreCase = true) }
+            .mapNotNull { item ->
+                TotpAuthenticatorService.parse(item.secretContent)?.let { item.id to it }
+            }
+            .toMap()
+    }
+    val hasVisibleTotp = selectedCategory != VaultFilterCategory.TRASH && parsedTotpConfigs.isNotEmpty()
+    val totpClockMillis = rememberTotpClockMillis(enabled = hasVisibleTotp)
+
+    // Filter and sort items based on category, search query, and selected sort order
     val displayedItems = remember(
         encryptedVaultItems,
         trashVaultItems,
         selectedCategory,
-        searchQuery
+        searchQuery,
+        sortOption,
+        vaultHealthReport
     ) {
-        val baseList = if (selectedCategory == VaultFilterCategory.TRASH) {
+        val isInTrash = selectedCategory == VaultFilterCategory.TRASH
+        val baseList = if (isInTrash) {
             trashVaultItems
         } else {
             when (selectedCategory) {
@@ -122,15 +160,40 @@ fun EncryptedVaultDashboardScreen(
             }
         }
 
-        if (searchQuery.isBlank()) {
+        val filteredList = if (searchQuery.isBlank()) {
             baseList
         } else {
             baseList.filter { item ->
                 item.title.contains(searchQuery, ignoreCase = true) ||
-                        item.username.contains(searchQuery, ignoreCase = true) ||
-                        item.websiteOrApp.contains(searchQuery, ignoreCase = true) ||
-                        item.notes.contains(searchQuery, ignoreCase = true)
+                    item.username.contains(searchQuery, ignoreCase = true) ||
+                    item.websiteOrApp.contains(searchQuery, ignoreCase = true) ||
+                    item.notes.contains(searchQuery, ignoreCase = true)
             }
+        }
+
+        sortVaultItems(
+            items = filteredList,
+            sortOption = sortOption,
+            isInTrash = isInTrash,
+            healthReport = vaultHealthReport
+        )
+    }
+
+    // Keep selection strictly scoped to currently visible items
+    val validSelectedItems = remember(displayedItems, selectedItemIds) {
+        displayedItems.filter { it.id in selectedItemIds }
+    }
+    val validSelectedIds = remember(validSelectedItems) {
+        validSelectedItems.map { it.id }.toSet()
+    }
+
+    LaunchedEffect(selectedCategory) {
+        if (isSelectionMode) {
+            isSelectionMode = false
+            selectedItemIds = emptySet()
+        }
+        if (selectedCategory == VaultFilterCategory.TRASH && sortOption == VaultSortOption.HEALTH_ISSUES) {
+            sortOption = VaultSortOption.PINNED_RECENT
         }
     }
 
@@ -138,7 +201,7 @@ fun EncryptedVaultDashboardScreen(
         modifier = Modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         floatingActionButton = {
-            if (selectedCategory != VaultFilterCategory.TRASH) {
+            if (selectedCategory != VaultFilterCategory.TRASH && !isSelectionMode) {
                 FloatingActionButton(
                     onClick = {
                         editingItem = null
@@ -154,23 +217,97 @@ fun EncryptedVaultDashboardScreen(
             }
         }
     ) { innerPadding ->
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
                 .padding(innerPadding)
         ) {
+            val useTwoColumnLayout = maxWidth >= 720.dp
+            val maxContentWidth = if (useTwoColumnLayout) 960.dp else 640.dp
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .widthIn(max = 640.dp)
+                    .widthIn(max = maxContentWidth)
                     .align(Alignment.TopCenter)
                     .padding(horizontal = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Header Bar
+                // Header Bar OR Contextual Bulk Action Bar
                 item {
                     Spacer(modifier = Modifier.height(6.dp))
+                    if (isSelectionMode) {
+                        val targetPin = computeBulkTargetPinState(validSelectedItems)
+                        val targetFav = computeBulkTargetFavoriteState(validSelectedItems)
+                        VaultBulkActionBar(
+                            selectedCount = validSelectedIds.size,
+                            allSelected = displayedItems.isNotEmpty() && validSelectedIds.size == displayedItems.size,
+                            isInTrash = selectedCategory == VaultFilterCategory.TRASH,
+                            targetPinState = targetPin,
+                            targetFavoriteState = targetFav,
+                            onCloseSelection = {
+                                isSelectionMode = false
+                                selectedItemIds = emptySet()
+                            },
+                            onToggleSelectAll = {
+                                selectedItemIds = if (validSelectedIds.size == displayedItems.size) {
+                                    emptySet()
+                                } else {
+                                    displayedItems.map { it.id }.toSet()
+                                }
+                            },
+                            onBulkPin = {
+                                viewModel.bulkSetVaultPinned(validSelectedIds, targetPin)
+                                Toast.makeText(
+                                    context,
+                                    context.getString(
+                                        if (targetPin) R.string.vault_bulk_pinned_toast else R.string.vault_bulk_unpinned_toast,
+                                        validSelectedIds.size
+                                    ),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                isSelectionMode = false
+                                selectedItemIds = emptySet()
+                            },
+                            onBulkFavorite = {
+                                viewModel.bulkSetVaultFavorite(validSelectedIds, targetFav)
+                                Toast.makeText(
+                                    context,
+                                    context.getString(
+                                        if (targetFav) R.string.vault_bulk_favorited_toast else R.string.vault_bulk_unfavorited_toast,
+                                        validSelectedIds.size
+                                    ),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                isSelectionMode = false
+                                selectedItemIds = emptySet()
+                            },
+                            onBulkTrash = {
+                                revealedItemIds = revealedItemIds - validSelectedIds
+                                viewModel.bulkMoveVaultItemsToTrash(validSelectedIds)
+                                Toast.makeText(
+                                    context,
+                                    context.getString(R.string.vault_bulk_trashed_toast, validSelectedIds.size),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                isSelectionMode = false
+                                selectedItemIds = emptySet()
+                            },
+                            onBulkRestore = {
+                                viewModel.bulkRestoreVaultItemsFromTrash(validSelectedIds)
+                                Toast.makeText(
+                                    context,
+                                    context.getString(R.string.vault_bulk_restored_toast, validSelectedIds.size),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                isSelectionMode = false
+                                selectedItemIds = emptySet()
+                            },
+                            onBulkPermanentDelete = {
+                                showBulkDeleteDialog = true
+                            }
+                        )
+                    } else {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -267,6 +404,26 @@ fun EncryptedVaultDashboardScreen(
                                 }
 
                                 IconButton(
+                                    onClick = { showGeneratorStudioDialog = true },
+                                    modifier = Modifier.testTag("btn_vault_generator")
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(38.dp)
+                                            .clip(CircleShape)
+                                            .background(MaterialTheme.colorScheme.surfaceVariant),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.AutoFixHigh,
+                                            contentDescription = stringResource(R.string.gen_studio_cd),
+                                            tint = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                }
+
+                                IconButton(
                                     onClick = { showInsightsDialog = true },
                                     modifier = Modifier.testTag("btn_vault_insights")
                                 ) {
@@ -287,6 +444,7 @@ fun EncryptedVaultDashboardScreen(
                                 }
                             }
                         }
+                    }
                     }
                 }
 
@@ -354,7 +512,7 @@ fun EncryptedVaultDashboardScreen(
                                         Toast.makeText(context, wipedToastMsg, Toast.LENGTH_SHORT).show()
                                     },
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                                    modifier = Modifier.height(34.dp).testTag("btn_clear_clipboard_now")
+                                    modifier = Modifier.testTag("btn_clear_clipboard_now")
                                 ) {
                                     Icon(Icons.Default.CleaningServices, contentDescription = null, modifier = Modifier.size(14.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
@@ -436,6 +594,24 @@ fun EncryptedVaultDashboardScreen(
                     }
                 }
 
+                // Glanceable Vault Quick Summary Strip (Items • Live 2FA • Password Health)
+                if (selectedCategory != VaultFilterCategory.TRASH && encryptedVaultItems.isNotEmpty()) {
+                    item {
+                        VaultQuickSummaryStrip(
+                            totalItems = encryptedVaultItems.size,
+                            healthReport = vaultHealthReport,
+                            onOpenTotpFilter = {
+                                selectedCategory = VaultFilterCategory.CODE_2FA
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            },
+                            onOpenHealthAudit = {
+                                showInsightsDialog = true
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
+                        )
+                    }
+                }
+
                 // Search Bar
                 item {
                     OutlinedTextField(
@@ -509,6 +685,26 @@ fun EncryptedVaultDashboardScreen(
                     }
                 }
 
+                // Sort Order & Multi-Select Mode Controls
+                if (!isSelectionMode && (displayedItems.isNotEmpty() || encryptedVaultItems.isNotEmpty())) {
+                    item {
+                        VaultSortAndSelectBar(
+                            sortOption = sortOption,
+                            isInTrash = selectedCategory == VaultFilterCategory.TRASH,
+                            itemCount = displayedItems.size,
+                            onSortChange = { chosen ->
+                                sortOption = chosen
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            },
+                            onEnterSelectionMode = {
+                                isSelectionMode = true
+                                selectedItemIds = emptySet()
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            }
+                        )
+                    }
+                }
+
                 // Rich Animated Empty States
                 if (displayedItems.isEmpty()) {
                     item {
@@ -573,11 +769,118 @@ fun EncryptedVaultDashboardScreen(
                             }
                         }
                     }
+                } else if (useTwoColumnLayout) {
+                    // Responsive 2-column grid for tablets, unfolded foldables, and wide screens
+                    val itemRows = displayedItems.chunked(2)
+                    items(itemRows, key = { row -> row.joinToString("_") { it.id.toString() } }) { rowItems ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .animateItem(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            rowItems.forEach { item ->
+                                val isRevealed = revealedItemIds.contains(item.id)
+                                val isRecentlyCopied = activeCopiedItemId == item.id
+                                val totpConfig = if (selectedCategory != VaultFilterCategory.TRASH) parsedTotpConfigs[item.id] else null
+
+                                Box(modifier = Modifier.weight(1f)) {
+                                    VaultItemCard(
+                                        item = item,
+                                        isRevealed = isRevealed,
+                                        isRecentlyCopied = isRecentlyCopied,
+                                        isInTrash = selectedCategory == VaultFilterCategory.TRASH,
+                                        isSelectionMode = isSelectionMode,
+                                        isSelected = item.id in validSelectedIds,
+                                        totpConfig = totpConfig,
+                                        totpClockMillis = totpClockMillis,
+                                        onToggleSelect = {
+                                            selectedItemIds = if (item.id in selectedItemIds) {
+                                                selectedItemIds - item.id
+                                            } else {
+                                                selectedItemIds + item.id
+                                            }
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        },
+                                        onEnterSelection = {
+                                            isSelectionMode = true
+                                            selectedItemIds = selectedItemIds + item.id
+                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        },
+                                        onToggleReveal = {
+                                            revealedItemIds = if (isRevealed) {
+                                                revealedItemIds - item.id
+                                            } else {
+                                                revealedItemIds + item.id
+                                            }
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        },
+                                        onCopySecret = {
+                                            viewModel.copyVaultItemToClipboard(item)
+                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        },
+                                        onCopyLiveTotp = { liveCode ->
+                                            viewModel.copySensitiveTextToClipboard(
+                                                itemId = item.id,
+                                                label = item.title,
+                                                sensitiveText = liveCode
+                                            )
+                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            Toast.makeText(
+                                                context,
+                                                context.getString(R.string.totp_code_copied_toast, TotpAuthenticatorService.formatCode(liveCode)),
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        },
+                                        onShowTotpQr = {
+                                            if (totpConfig != null) {
+                                                totpQrEntry = item to totpConfig
+                                            }
+                                        },
+                                        passwordHistoryCount = passwordHistoryMap[item.id]?.size ?: 0,
+                                        onShowPasswordHistory = {
+                                            historyTargetItem = item
+                                        },
+                                        onToggleFavorite = {
+                                            viewModel.toggleVaultItemFavorite(item.id, !item.isFavorite)
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        },
+                                        onTogglePin = {
+                                            viewModel.toggleVaultItemPin(item.id, !item.isPinned)
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        },
+                                        onEdit = {
+                                            editingItem = item
+                                            showAddEditDialog = true
+                                        },
+                                        onMoveToTrash = {
+                                            revealedItemIds = revealedItemIds - item.id
+                                            if (editingItem?.id == item.id) editingItem = null
+                                            viewModel.moveVaultItemToTrash(item.id)
+                                            Toast.makeText(context, context.getString(R.string.vault_item_moved_to_trash, item.title), Toast.LENGTH_SHORT).show()
+                                        },
+                                        onRestore = {
+                                            viewModel.restoreVaultItemFromTrash(item.id)
+                                            Toast.makeText(context, context.getString(R.string.vault_item_restored, item.title), Toast.LENGTH_SHORT).show()
+                                        },
+                                        onPermanentDelete = {
+                                            itemToDelete = item
+                                        }
+                                    )
+                                }
+                            }
+                            if (rowItems.size == 1) {
+                                Spacer(modifier = Modifier.weight(1f))
+                            }
+                        }
+                    }
                 } else {
                     // Encrypted Entries List with smooth placement animation
                     items(displayedItems, key = { it.id }) { item ->
                         val isRevealed = revealedItemIds.contains(item.id)
                         val isRecentlyCopied = activeCopiedItemId == item.id
+                        val totpConfig = if (selectedCategory != VaultFilterCategory.TRASH) parsedTotpConfigs[item.id] else null
 
                         Box(modifier = Modifier.animateItem()) {
                             VaultItemCard(
@@ -585,6 +888,23 @@ fun EncryptedVaultDashboardScreen(
                                 isRevealed = isRevealed,
                                 isRecentlyCopied = isRecentlyCopied,
                                 isInTrash = selectedCategory == VaultFilterCategory.TRASH,
+                                isSelectionMode = isSelectionMode,
+                                isSelected = item.id in validSelectedIds,
+                                totpConfig = totpConfig,
+                                totpClockMillis = totpClockMillis,
+                                onToggleSelect = {
+                                    selectedItemIds = if (item.id in selectedItemIds) {
+                                        selectedItemIds - item.id
+                                    } else {
+                                        selectedItemIds + item.id
+                                    }
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                },
+                                onEnterSelection = {
+                                    isSelectionMode = true
+                                    selectedItemIds = selectedItemIds + item.id
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                },
                                 onToggleReveal = {
                                     revealedItemIds = if (isRevealed) {
                                         revealedItemIds - item.id
@@ -596,6 +916,28 @@ fun EncryptedVaultDashboardScreen(
                                 onCopySecret = {
                                     viewModel.copyVaultItemToClipboard(item)
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                },
+                                onCopyLiveTotp = { liveCode ->
+                                    viewModel.copySensitiveTextToClipboard(
+                                        itemId = item.id,
+                                        label = item.title,
+                                        sensitiveText = liveCode
+                                    )
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    Toast.makeText(
+                                        context,
+                                        context.getString(R.string.totp_code_copied_toast, TotpAuthenticatorService.formatCode(liveCode)),
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                },
+                                onShowTotpQr = {
+                                    if (totpConfig != null) {
+                                        totpQrEntry = item to totpConfig
+                                    }
+                                },
+                                passwordHistoryCount = passwordHistoryMap[item.id]?.size ?: 0,
+                                onShowPasswordHistory = {
+                                    historyTargetItem = item
                                 },
                                 onToggleFavorite = {
                                     viewModel.toggleVaultItemFavorite(item.id, !item.isFavorite)
@@ -681,6 +1023,14 @@ fun EncryptedVaultDashboardScreen(
         )
     }
 
+    if (showGeneratorStudioDialog) {
+        PasswordGeneratorDialog(
+            initialMode = com.example.service.GeneratorMode.PASSWORD,
+            autoClearDurationSec = clipboardAutoClearSec,
+            onDismiss = { showGeneratorStudioDialog = false }
+        )
+    }
+
     // Permanent Delete Confirmation Dialog
     if (itemToDelete != null) {
         val deleteToast = stringResource(R.string.vault_item_deleted_permanently)
@@ -753,11 +1103,57 @@ fun EncryptedVaultDashboardScreen(
         )
     }
 
-    // Vault Cryptographic Insights Dialog
+    // Bulk Permanent Delete Confirmation Dialog (Trash multi-select)
+    if (showBulkDeleteDialog && validSelectedIds.isNotEmpty()) {
+        AlertDialog(
+            onDismissRequest = { showBulkDeleteDialog = false },
+            icon = { Icon(Icons.Default.DeleteForever, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+            title = { Text(stringResource(R.string.vault_bulk_delete_dialog_title, validSelectedIds.size)) },
+            text = {
+                Text(
+                    stringResource(R.string.vault_bulk_delete_dialog_message, validSelectedIds.size),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val idsToDelete = validSelectedIds
+                        revealedItemIds = revealedItemIds - idsToDelete
+                        viewModel.bulkDeleteVaultItemsPermanently(idsToDelete)
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.vault_bulk_deleted_toast, idsToDelete.size),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        showBulkDeleteDialog = false
+                        isSelectionMode = false
+                        selectedItemIds = emptySet()
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                ) {
+                    Text(stringResource(R.string.vault_delete_dialog_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showBulkDeleteDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
+
+    // Vault Cryptographic Insights & Password Health Audit Dialog
     if (showInsightsDialog) {
         VaultInsightsDialog(
             vaultItems = encryptedVaultItems,
-            onDismiss = { showInsightsDialog = false }
+            onDismiss = { showInsightsDialog = false },
+            onFixItem = { itemToFix ->
+                showInsightsDialog = false
+                editingItem = itemToFix
+                expandGeneratorOnOpen = true
+                showAddEditDialog = true
+            }
         )
     }
 
@@ -774,6 +1170,47 @@ fun EncryptedVaultDashboardScreen(
         )
     }
 
+    // Offline otpauth:// QR Code Viewer for 2FA entries
+    val qrTarget = totpQrEntry
+    if (qrTarget != null) {
+        TotpQrExportDialog(
+            item = qrTarget.first,
+            totpConfig = qrTarget.second,
+            autoClearDurationSec = clipboardAutoClearSec,
+            onDismiss = { totpQrEntry = null }
+        )
+    }
+
+    // Per-entry Password History & Rollback Dialog
+    val histTarget = historyTargetItem
+    if (histTarget != null) {
+        val currentHistEntries = passwordHistoryMap[histTarget.id].orEmpty()
+        PasswordHistoryDialog(
+            item = histTarget,
+            entries = currentHistEntries,
+            autoClearDurationSec = clipboardAutoClearSec,
+            onRollback = { entry ->
+                viewModel.rollbackVaultItemSecret(histTarget, entry)
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.pw_history_restored_toast, histTarget.title),
+                    Toast.LENGTH_SHORT
+                ).show()
+                historyTargetItem = null
+            },
+            onClearHistory = {
+                viewModel.clearVaultPasswordHistory(histTarget.id)
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.pw_history_cleared_toast),
+                    Toast.LENGTH_SHORT
+                ).show()
+                historyTargetItem = null
+            },
+            onDismiss = { historyTargetItem = null }
+        )
+    }
+
     // Multi-Channel Support Dialog
     if (showSupportDialog) {
         SupportDevelopmentDialog(
@@ -786,519 +1223,4 @@ fun EncryptedVaultDashboardScreen(
             onDismiss = { showSupportDialog = false }
         )
     }
-}
-
-/**
- * Minimalist Encrypted Vault Item Card with Default Masking
- */
-@Composable
-fun VaultItemCard(
-    item: EncryptedVaultEntity,
-    isRevealed: Boolean,
-    isRecentlyCopied: Boolean,
-    isInTrash: Boolean,
-    onToggleReveal: () -> Unit,
-    onCopySecret: () -> Unit,
-    onToggleFavorite: () -> Unit,
-    onTogglePin: () -> Unit,
-    onEdit: () -> Unit,
-    onMoveToTrash: () -> Unit,
-    onRestore: () -> Unit,
-    onPermanentDelete: () -> Unit
-) {
-    val categoryIcon = when (item.category.uppercase()) {
-        "PASSWORD" -> Icons.Default.Key
-        "NOTE" -> Icons.Default.Description
-        "CARD" -> Icons.Default.CreditCard
-        "CODE_2FA" -> Icons.Default.QrCode
-        "PIN" -> Icons.Default.Pin
-        else -> Icons.Default.Lock
-    }
-
-    val categoryColor = when (item.category.uppercase()) {
-        "PASSWORD" -> MaterialTheme.colorScheme.primary
-        "NOTE" -> MaterialTheme.colorScheme.secondary
-        "CARD" -> Color(0xFF10B981) // Emerald green
-        "CODE_2FA" -> Color(0xFF8B5CF6) // Purple
-        "PIN" -> Color(0xFFF59E0B) // Amber
-        else -> MaterialTheme.colorScheme.tertiary
-    }
-
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .animateContentSize()
-            .testTag("card_vault_item_${item.id}"),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        border = BorderStroke(
-            1.dp,
-            if (item.isPinned) MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
-            else MaterialTheme.colorScheme.outline.copy(alpha = 0.12f)
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            // Header Row (Icon, Title, Category Badge, Action Menu)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(categoryColor.copy(alpha = 0.15f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = categoryIcon,
-                            contentDescription = null,
-                            tint = categoryColor,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-
-                    Column(modifier = Modifier.weight(1f)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Text(
-                                text = item.title,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            if (item.isPinned) {
-                                Icon(
-                                    Icons.Default.PushPin,
-                                    contentDescription = stringResource(R.string.cd_pinned),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(14.dp)
-                                )
-                            }
-                        }
-
-                        if (item.username.isNotBlank()) {
-                            Text(
-                                text = item.username,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.outline,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        } else if (item.websiteOrApp.isNotBlank()) {
-                            Text(
-                                text = item.websiteOrApp,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.outline,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-                }
-
-                // Top Actions (Pin, Favorite, Edit, Trash)
-                if (!isInTrash) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        IconButton(
-                            onClick = onTogglePin,
-                            modifier = Modifier.size(32.dp).testTag("btn_pin_${item.id}")
-                        ) {
-                            Icon(
-                                imageVector = if (item.isPinned) Icons.Default.PushPin else Icons.Outlined.PushPin,
-                                contentDescription = stringResource(R.string.cd_pinned),
-                                tint = if (item.isPinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-
-                        IconButton(
-                            onClick = onToggleFavorite,
-                            modifier = Modifier.size(32.dp).testTag("btn_fav_${item.id}")
-                        ) {
-                            Icon(
-                                imageVector = if (item.isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
-                                contentDescription = stringResource(R.string.cd_favorite),
-                                tint = if (item.isFavorite) Color(0xFFF59E0B) else MaterialTheme.colorScheme.outline,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-
-                        IconButton(
-                            onClick = onEdit,
-                            modifier = Modifier.size(32.dp).testTag("btn_edit_${item.id}")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Edit,
-                                contentDescription = stringResource(R.string.cd_edit),
-                                tint = MaterialTheme.colorScheme.outline,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-
-                        IconButton(
-                            onClick = onMoveToTrash,
-                            modifier = Modifier.size(32.dp).testTag("btn_trash_${item.id}")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.DeleteOutline,
-                                contentDescription = stringResource(R.string.cd_trash),
-                                tint = MaterialTheme.colorScheme.outline,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-                } else {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        IconButton(
-                            onClick = onRestore,
-                            modifier = Modifier.size(32.dp).testTag("btn_restore_${item.id}")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.RestoreFromTrash,
-                                contentDescription = stringResource(R.string.cd_restore),
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                        IconButton(
-                            onClick = onPermanentDelete,
-                            modifier = Modifier.size(32.dp).testTag("btn_perm_del_${item.id}")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.DeleteForever,
-                                contentDescription = stringResource(R.string.cd_delete_permanently),
-                                tint = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Sensitive Secret Field (Masked by default)
-            Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.08f)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = if (isRevealed) item.secretContent else "••••••••••••••••",
-                            fontFamily = com.example.ui.theme.MonoFontFamily,
-                            fontWeight = if (isRevealed) FontWeight.Medium else FontWeight.Bold,
-                            fontSize = if (isRevealed) 13.sp else 15.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            letterSpacing = if (isRevealed) 0.sp else 2.sp,
-                            maxLines = if (isRevealed) 4 else 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(2.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        // Reveal / Mask toggle button
-                        IconButton(
-                            onClick = onToggleReveal,
-                            modifier = Modifier.size(40.dp).testTag("btn_reveal_${item.id}")
-                        ) {
-                            Icon(
-                                imageVector = if (isRevealed) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = stringResource(if (isRevealed) R.string.cd_mask_secret else R.string.cd_reveal_secret),
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-
-                        // Copy Button
-                        IconButton(
-                            onClick = onCopySecret,
-                            modifier = Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(if (isRecentlyCopied) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
-                                .testTag("btn_copy_${item.id}")
-                        ) {
-                            Icon(
-                                imageVector = if (isRecentlyCopied) Icons.Default.Check else Icons.Default.ContentCopy,
-                                contentDescription = stringResource(R.string.cd_copy_to_clipboard),
-                                tint = if (isRecentlyCopied) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(17.dp)
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Notes metadata snippet if present
-            if (item.notes.isNotBlank() && isRevealed) {
-                Text(
-                    text = item.notes,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                )
-            }
-        }
-    }
-}
-
-/**
- * Dialog for Adding or Editing an Encrypted Vault Entry
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun AddEditVaultEntryDialog(
-    initialItem: EncryptedVaultEntity?,
-    initialShowPasswordGenerator: Boolean = false,
-    onDismiss: () -> Unit,
-    onSave: (
-        title: String,
-        secret: String,
-        category: String,
-        username: String,
-        website: String,
-        notes: String,
-        isPinned: Boolean,
-        isFavorite: Boolean
-    ) -> Unit
-) {
-    var title by remember(initialItem?.id) { mutableStateOf(initialItem?.title ?: "") }
-    var secret by remember(initialItem?.id) { mutableStateOf(initialItem?.secretContent ?: "") }
-    var category by remember(initialItem?.id) { mutableStateOf(initialItem?.category ?: "PASSWORD") }
-    var username by remember(initialItem?.id) { mutableStateOf(initialItem?.username ?: "") }
-    var website by remember(initialItem?.id) { mutableStateOf(initialItem?.websiteOrApp ?: "") }
-    var notes by remember(initialItem?.id) { mutableStateOf(initialItem?.notes ?: "") }
-    var isPinned by remember(initialItem?.id) { mutableStateOf(initialItem?.isPinned ?: false) }
-    var isFavorite by remember(initialItem?.id) { mutableStateOf(initialItem?.isFavorite ?: false) }
-
-    var isSecretVisible by remember { mutableStateOf(false) }
-    var showPasswordGenerator by remember(initialShowPasswordGenerator) { mutableStateOf(initialShowPasswordGenerator) }
-
-    val categories = listOf(
-        Pair("PASSWORD", stringResource(R.string.category_password)),
-        Pair("NOTE", stringResource(R.string.category_note)),
-        Pair("CARD", stringResource(R.string.vault_filter_cards)),
-        Pair("CODE_2FA", stringResource(R.string.vault_filter_2fa)),
-        Pair("PIN", stringResource(R.string.category_pin))
-    )
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = if (initialItem != null) stringResource(R.string.vault_edit_title) else stringResource(R.string.vault_add_new_title),
-                fontWeight = FontWeight.Bold
-            )
-        },
-        text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                // Category Selector
-                Text(stringResource(R.string.vault_field_category), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.outline)
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    items(categories) { (key, label) ->
-                        FilterChip(
-                            selected = category == key,
-                            onClick = { category = key },
-                            label = { Text(label, fontSize = 11.sp) }
-                        )
-                    }
-                }
-
-                // Title
-                OutlinedTextField(
-                    value = title,
-                    onValueChange = { title = it },
-                    label = { Text(stringResource(R.string.vault_field_title_label)) },
-                    placeholder = { Text(stringResource(R.string.vault_field_title_placeholder)) },
-                    modifier = Modifier.fillMaxWidth().testTag("input_vault_title"),
-                    singleLine = true
-                )
-
-                // Secret / Password Field
-                OutlinedTextField(
-                    value = secret,
-                    onValueChange = { secret = it },
-                    label = { Text(if (category == "NOTE") stringResource(R.string.vault_field_note_content_label) else stringResource(R.string.vault_field_secret_label)) },
-                    modifier = Modifier.fillMaxWidth().testTag("input_vault_secret"),
-                    visualTransformation = if (isSecretVisible || category == "NOTE") {
-                        androidx.compose.ui.text.input.VisualTransformation.None
-                    } else {
-                        androidx.compose.ui.text.input.PasswordVisualTransformation()
-                    },
-                    trailingIcon = {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = { isSecretVisible = !isSecretVisible }) {
-                                Icon(
-                                    imageVector = if (isSecretVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                    contentDescription = stringResource(R.string.cd_toggle_visibility),
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                            if (category == "PASSWORD") {
-                                IconButton(onClick = { showPasswordGenerator = !showPasswordGenerator }) {
-                                    Icon(
-                                        imageVector = Icons.Default.AutoFixHigh,
-                                        contentDescription = stringResource(R.string.cd_generate_password),
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                        }
-                    },
-                    maxLines = if (category == "NOTE") 5 else 1
-                )
-
-                // Password Generator Quick Generator Strip
-                if (showPasswordGenerator) {
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(8.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(stringResource(R.string.vault_generator_helper), fontSize = 11.sp, modifier = Modifier.weight(1f))
-                            Button(
-                                onClick = {
-                                    secret = PasswordGeneratorService.generateSecurePassword(
-                                        length = 20,
-                                        includeUppercase = true,
-                                        includeLowercase = true,
-                                        includeDigits = true,
-                                        includeSymbols = true
-                                    )
-                                    isSecretVisible = true
-                                },
-                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                                modifier = Modifier.height(30.dp)
-                            ) {
-                                Text(stringResource(R.string.vault_btn_generate), fontSize = 11.sp)
-                            }
-                        }
-                    }
-                }
-
-                // Username / Account
-                if (category == "PASSWORD" || category == "CODE_2FA") {
-                    OutlinedTextField(
-                        value = username,
-                        onValueChange = { username = it },
-                        label = { Text(stringResource(R.string.vault_field_username_label)) },
-                        placeholder = { Text(stringResource(R.string.vault_field_username_placeholder)) },
-                        modifier = Modifier.fillMaxWidth().testTag("input_vault_username"),
-                        singleLine = true
-                    )
-                }
-
-                // Website / App URL
-                if (category == "PASSWORD") {
-                    OutlinedTextField(
-                        value = website,
-                        onValueChange = { website = it },
-                        label = { Text(stringResource(R.string.vault_field_website_label)) },
-                        placeholder = { Text(stringResource(R.string.vault_field_website_placeholder)) },
-                        modifier = Modifier.fillMaxWidth().testTag("input_vault_website"),
-                        singleLine = true
-                    )
-                }
-
-                // Additional Notes
-                OutlinedTextField(
-                    value = notes,
-                    onValueChange = { notes = it },
-                    label = { Text(stringResource(R.string.vault_field_notes_label)) },
-                    modifier = Modifier.fillMaxWidth().testTag("input_vault_notes"),
-                    maxLines = 3
-                )
-
-                // Pin / Favorite toggles
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Checkbox(checked = isPinned, onCheckedChange = { isPinned = it })
-                        Text(stringResource(R.string.vault_field_pin_top), fontSize = 12.sp)
-                    }
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Checkbox(checked = isFavorite, onCheckedChange = { isFavorite = it })
-                        Text(stringResource(R.string.vault_field_favorite), fontSize = 12.sp)
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    if (title.isNotBlank() && secret.isNotBlank()) {
-                        onSave(title.trim(), secret.trim(), category, username.trim(), website.trim(), notes.trim(), isPinned, isFavorite)
-                    }
-                },
-                enabled = title.isNotBlank() && secret.isNotBlank(),
-                modifier = Modifier.testTag("btn_save_vault_item")
-            ) {
-                Text(stringResource(R.string.vault_btn_save))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
-            }
-        }
-    )
 }

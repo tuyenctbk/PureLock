@@ -4,6 +4,11 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -35,6 +40,11 @@ import com.example.data.DatabaseEncryptionStatus
 import com.example.data.PureLockDatabase
 import com.example.data.VaultIntegrityResult
 import com.example.data.model.SecurityLogEntity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import com.example.service.PostureFixTarget
+import com.example.service.SecurityLogCsvExporter
+import com.example.service.SecurityPostureAnalyzer
 import com.example.util.DonationEngagementManager
 import com.example.util.PermissionUtils
 import kotlinx.coroutines.Dispatchers
@@ -46,12 +56,19 @@ import java.util.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PrivacyShieldScreen(
-    viewModel: PureLockViewModel
+    viewModel: PureLockViewModel,
+    onNavigateToVault: () -> Unit = {},
+    onNavigateToSettings: (SettingsSectionFocus) -> Unit = {}
 ) {
     val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
     val securityLogs by viewModel.securityLogs.collectAsState()
     val allApps by viewModel.allApps.collectAsState()
+    val encryptedVaultItems by viewModel.encryptedVaultItems.collectAsState()
+    val duressPin by viewModel.duressPin.collectAsState()
+    val decoyType by viewModel.decoyType.collectAsState()
+    val stealthDecoy by viewModel.stealthDecoy.collectAsState()
+    val lastBackupTimestamp by viewModel.lastBackupTimestamp.collectAsState()
     val inactivityTimeoutSec by viewModel.inactivityTimeoutSec.collectAsState()
     val donationEngagementState by viewModel.donationEngagementState.collectAsState()
     val donationBillingState by viewModel.donationBillingState.collectAsState()
@@ -59,7 +76,26 @@ fun PrivacyShieldScreen(
     val coroutineScope = rememberCoroutineScope()
 
     var showExportDialog by remember { mutableStateOf(false) }
+    var logsToExport by remember { mutableStateOf<List<SecurityLogEntity>>(emptyList()) }
     var showInfoDialog by remember { mutableStateOf(false) }
+
+    val exportLogsCsvLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            val snapshot = logsToExport.ifEmpty { securityLogs }
+            coroutineScope.launch {
+                val count = viewModel.exportSecurityLogsCsvToUri(uri, snapshot)
+                val msg = if (count >= 0) {
+                    context.getString(R.string.audit_export_success_toast, count)
+                } else {
+                    context.getString(R.string.audit_export_error_toast)
+                }
+                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                showExportDialog = false
+            }
+        }
+    }
     var showAccessibilityDisclosure by remember { mutableStateOf(false) }
     var showRestrictedSettingsHelp by remember { mutableStateOf(false) }
     var showSupportDialog by remember { mutableStateOf(false) }
@@ -85,6 +121,27 @@ fun PrivacyShieldScreen(
 
     val lockedAppsCount = remember(allApps) { allApps.count { it.isLocked } }
     val protectionScore = if (allApps.isNotEmpty()) (lockedAppsCount * 100) / allApps.size else 100
+    val postureReport = remember(
+        isAccessibilityGranted,
+        isOverlayGranted,
+        encryptedVaultItems,
+        duressPin,
+        decoyType,
+        stealthDecoy,
+        lastBackupTimestamp,
+        inactivityTimeoutSec
+    ) {
+        SecurityPostureAnalyzer.evaluate(
+            isAccessibilityGranted = isAccessibilityGranted,
+            isOverlayGranted = isOverlayGranted,
+            vaultItems = encryptedVaultItems,
+            duressPinSet = duressPin.isNotBlank(),
+            decoyType = decoyType,
+            stealthDecoy = stealthDecoy,
+            lastBackupTimestamp = lastBackupTimestamp,
+            inactivityTimeoutSec = inactivityTimeoutSec
+        )
+    }
 
     Box(
         modifier = Modifier
@@ -138,21 +195,41 @@ fun PrivacyShieldScreen(
                 ) {
                     IconButton(
                         onClick = { showInfoDialog = true },
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .testTag("btn_audit_info")
+                        modifier = Modifier.testTag("btn_audit_info")
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Info,
-                            contentDescription = stringResource(R.string.shield_details_title),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp)
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surfaceVariant),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Info,
+                                contentDescription = stringResource(R.string.shield_details_title),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                     }
                 }
             }
+
+            // Interactive Security Posture Checklist with 1-Tap Quick Fixes
+            SecurityPostureChecklistCard(
+                report = postureReport,
+                onQuickFix = { target ->
+                    when (target) {
+                        PostureFixTarget.ACCESSIBILITY_PERMISSION -> showAccessibilityDisclosure = true
+                        PostureFixTarget.OVERLAY_PERMISSION -> PermissionUtils.openOverlaySettings(context)
+                        PostureFixTarget.VAULT_HEALTH,
+                        PostureFixTarget.VAULT_ADD_2FA -> onNavigateToVault()
+                        PostureFixTarget.SETTINGS_STEALTH -> onNavigateToSettings(SettingsSectionFocus.STEALTH)
+                        PostureFixTarget.SETTINGS_BACKUP -> onNavigateToSettings(SettingsSectionFocus.BACKUP)
+                        PostureFixTarget.SETTINGS_AUTOLOCK -> onNavigateToSettings(SettingsSectionFocus.AUTOLOCK)
+                    }
+                }
+            )
 
             // Service Privileges Status Strip
             Surface(
@@ -212,8 +289,8 @@ fun PrivacyShieldScreen(
                         if (!isAccessibilityGranted) {
                             OutlinedButton(
                                 onClick = { showAccessibilityDisclosure = true },
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                                modifier = Modifier.height(34.dp).testTag("btn_grant_accessibility")
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                modifier = Modifier.testTag("btn_grant_accessibility")
                             ) {
                                 Text(stringResource(R.string.perm_action_grant), fontSize = 12.sp)
                             }
@@ -223,8 +300,8 @@ fun PrivacyShieldScreen(
                     if (!isAccessibilityGranted) {
                         TextButton(
                             onClick = { showRestrictedSettingsHelp = true },
-                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
-                            modifier = Modifier.height(28.dp).align(Alignment.Start)
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
+                            modifier = Modifier.align(Alignment.Start)
                         ) {
                             Text(
                                 text = stringResource(R.string.restricted_settings_help_btn),
@@ -281,8 +358,8 @@ fun PrivacyShieldScreen(
                         if (!isOverlayGranted) {
                             OutlinedButton(
                                 onClick = { PermissionUtils.openOverlaySettings(context) },
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                                modifier = Modifier.height(34.dp).testTag("btn_grant_overlay")
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                modifier = Modifier.testTag("btn_grant_overlay")
                             ) {
                                 Text(stringResource(R.string.perm_action_grant), fontSize = 12.sp)
                             }
@@ -343,65 +420,73 @@ fun PrivacyShieldScreen(
                     }
 
                     val auditResult = latestIntegrityResult
-                    if (auditResult != null) {
-                        Surface(
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.audit_integrity_passed_format, auditResult.totalItemsChecked),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                                )
-                                Text(
-                                    text = auditResult.hashDigest,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontFamily = com.example.ui.theme.MonoFontFamily,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
-                                )
-                            }
-                        }
-
-                        if (DonationEngagementManager.shouldShowHomeBanner(donationEngagementState)) {
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .clickable { showSupportDialog = true }
-                                    .testTag("strip_post_audit_support")
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    AnimatedVisibility(
+                        visible = auditResult != null,
+                        enter = fadeIn() + expandVertically(),
+                        exit = fadeOut() + shrinkVertically()
+                    ) {
+                        if (auditResult != null) {
+                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
+                                    shape = RoundedCornerShape(10.dp),
+                                    modifier = Modifier.fillMaxWidth()
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.Default.LocalCafe,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.audit_integrity_support_strip),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        fontWeight = FontWeight.Medium,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    Icon(
-                                        imageVector = Icons.Default.ChevronRight,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(16.dp)
-                                    )
+                                    Column(
+                                        modifier = Modifier.padding(10.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.audit_integrity_passed_format, auditResult.totalItemsChecked),
+                                            style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        )
+                                        Text(
+                                            text = auditResult.hashDigest,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontFamily = com.example.ui.theme.MonoFontFamily,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                                        )
+                                    }
+                                }
+
+                                if (DonationEngagementManager.shouldShowHomeBanner(donationEngagementState)) {
+                                    Surface(
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .clickable { showSupportDialog = true }
+                                            .testTag("strip_post_audit_support")
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.LocalCafe,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                            Text(
+                                                text = stringResource(R.string.audit_integrity_support_strip),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.primary,
+                                                fontWeight = FontWeight.Medium,
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                            Icon(
+                                                imageVector = Icons.Default.ChevronRight,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -447,7 +532,10 @@ fun PrivacyShieldScreen(
                 isSqlCipherActive = dbEncryptionStatus.isSqlCipherLoaded || dbEncryptionStatus.isEncryptedOnDisk,
                 backgroundTimeoutSec = inactivityTimeoutSec,
                 onClearLogs = { viewModel.clearAllSecurityLogs() },
-                onExportLogs = { showExportDialog = true }
+                onExportLogs = { filtered ->
+                    logsToExport = filtered
+                    showExportDialog = true
+                }
             )
         }
     }
@@ -554,55 +642,57 @@ fun PrivacyShieldScreen(
         )
     }
 
-    // Export Logs Dialog
+    // Export Logs Dialog (Offline CSV file via SAF or Copy)
     if (showExportDialog) {
-        val exportText = remember(securityLogs) {
-            fun escapeCsvCell(raw: String): String {
-                val safe = if (raw.isNotEmpty() && raw[0] in charArrayOf('=', '+', '-', '@', '\t', '\r')) {
-                    "'$raw"
-                } else {
-                    raw
-                }
-                return "\"${safe.replace("\"", "\"\"").replace("\r", " ").replace("\n", " ")}\""
-            }
-            val sb = StringBuilder()
-            sb.append("Timestamp,Action,Details\n")
-            val fmt = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
-            securityLogs.forEach { log ->
-                sb.append("${fmt.format(Date(log.timestamp))},${escapeCsvCell(log.action)},${escapeCsvCell(log.details)}\n")
-            }
-            sb.toString()
+        val activeExportLogs = logsToExport.ifEmpty { securityLogs }
+        val exportText = remember(activeExportLogs) {
+            SecurityLogCsvExporter.exportLogs(activeExportLogs)
         }
 
         AlertDialog(
             onDismissRequest = { showExportDialog = false },
             icon = { Icon(Icons.Default.FileDownload, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-            title = { Text(stringResource(R.string.suite_export_backup_title), fontWeight = FontWeight.Bold) },
+            title = { Text(stringResource(R.string.audit_export_dialog_title), fontWeight = FontWeight.Bold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.privacy_export_csv_header, securityLogs.size), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.privacy_export_csv_header, activeExportLogs.size), style = MaterialTheme.typography.bodySmall)
                     OutlinedTextField(
-                        value = exportText.take(300) + if (exportText.length > 300) "..." else "",
+                        value = exportText.take(360) + if (exportText.length > 360) "..." else "",
                         onValueChange = {},
                         readOnly = true,
                         modifier = Modifier.fillMaxWidth(),
-                        maxLines = 4
+                        maxLines = 5
                     )
                 }
             },
             confirmButton = {
                 Button(
                     onClick = {
-                        clipboardManager.setText(AnnotatedString(exportText))
-                        Toast.makeText(context, context.getString(R.string.privacy_export_copied_toast), Toast.LENGTH_SHORT).show()
-                        showExportDialog = false
-                    }
+                        exportLogsCsvLauncher.launch(SecurityLogCsvExporter.defaultFileName())
+                    },
+                    modifier = Modifier.testTag("btn_save_audit_csv")
                 ) {
-                    Text(stringResource(R.string.generator_btn_copy))
+                    Icon(Icons.Default.SaveAlt, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.audit_export_save_csv_btn))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showExportDialog = false }) { Text(stringResource(R.string.cancel)) }
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    TextButton(
+                        onClick = {
+                            clipboardManager.setText(AnnotatedString(exportText))
+                            Toast.makeText(context, context.getString(R.string.privacy_export_copied_toast), Toast.LENGTH_SHORT).show()
+                            showExportDialog = false
+                        },
+                        modifier = Modifier.testTag("btn_copy_audit_csv")
+                    ) {
+                        Text(stringResource(R.string.generator_btn_copy))
+                    }
+                    TextButton(onClick = { showExportDialog = false }) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                }
             }
         )
     }

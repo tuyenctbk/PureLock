@@ -3,13 +3,15 @@ package com.example.ui
 import android.graphics.BitmapFactory
 import android.util.Base64
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -28,16 +30,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
-import com.example.data.model.EncryptedVaultEntity
 import com.example.data.model.IntruderSelfieEntity
+import com.example.service.PrivatePhotoEntry
+import com.example.util.LocaleDateFormatter
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
-import java.util.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,408 +46,347 @@ fun IntruderVaultScreen(
     viewModel: PureLockViewModel
 ) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
     val intruderSelfies by viewModel.intruderSelfies.collectAsState()
-    val encryptedVaultItems by viewModel.encryptedVaultItems.collectAsState()
-    val activeCopiedItemId by viewModel.activeCopiedItemId.collectAsState()
+    val privatePhotos by viewModel.privatePhotos.collectAsState()
+    val isImportingPhotos by viewModel.isImportingPhotos.collectAsState()
 
-    var selectedTab by remember { mutableIntStateOf(0) } // 0: Intruder Photos, 1: Secret Notes
+    var selectedTab by remember { mutableIntStateOf(0) } // 0: Intruder Photos, 1: Private Photos
     var showVaultInfoDialog by remember { mutableStateOf(false) }
     var selectedSelfie by remember { mutableStateOf<IntruderSelfieEntity?>(null) }
-    var showAddVaultDialog by remember { mutableStateOf(false) }
-    var editingVaultItem by remember { mutableStateOf<EncryptedVaultEntity?>(null) }
-    var itemToDelete by remember { mutableStateOf<EncryptedVaultEntity?>(null) }
-    var vaultSearchQuery by remember { mutableStateOf("") }
+    var selectedPrivatePhoto by remember { mutableStateOf<PrivatePhotoEntry?>(null) }
+    var pendingExportPhoto by remember { mutableStateOf<PrivatePhotoEntry?>(null) }
     var showClearAllSelfiesConfirm by remember { mutableStateOf(false) }
+    var showClearAllPhotosConfirm by remember { mutableStateOf(false) }
 
-    val dateFormat = remember { SimpleDateFormat("MMM dd • HH:mm", Locale.getDefault()) }
+    LaunchedEffect(Unit) {
+        viewModel.refreshPrivatePhotos()
+    }
 
-    val filteredNotes = remember(encryptedVaultItems, vaultSearchQuery) {
-        encryptedVaultItems.filter { item ->
-            vaultSearchQuery.isBlank() ||
-                    item.title.contains(vaultSearchQuery, ignoreCase = true) ||
-                    item.username.contains(vaultSearchQuery, ignoreCase = true) ||
-                    item.websiteOrApp.contains(vaultSearchQuery, ignoreCase = true) ||
-                    item.notes.contains(vaultSearchQuery, ignoreCase = true)
+    // Zero-permission Android Photo Picker launcher (Google Play policy compliant)
+    val photoPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickMultipleVisualMedia(maxItems = 10)
+    ) { uris ->
+        if (uris.isNotEmpty()) {
+            viewModel.importPrivatePhotos(uris) { importedCount ->
+                val msg = if (importedCount > 0) {
+                    context.getString(R.string.private_photos_imported_toast, importedCount)
+                } else {
+                    context.getString(R.string.private_photos_import_failed_toast)
+                }
+                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-    ) {
-        Column(
+    // Zero-permission Storage Access Framework launcher for exporting a decrypted copy on demand
+    val exportPhotoLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("image/jpeg")
+    ) { destinationUri ->
+        val target = pendingExportPhoto
+        pendingExportPhoto = null
+        if (destinationUri != null && target != null) {
+            coroutineScope.launch {
+                val ok = viewModel.exportPrivatePhotoToUri(target.id, destinationUri)
+                val msg = context.getString(
+                    if (ok) R.string.private_photos_exported_toast else R.string.private_photos_export_failed_toast
+                )
+                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    val launchPhotoPicker: () -> Unit = {
+        photoPickerLauncher.launch(
+            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+        )
+    }
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        floatingActionButton = {
+            if (selectedTab == 1 && privatePhotos.isNotEmpty()) {
+                FloatingActionButton(
+                    onClick = launchPhotoPicker,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.testTag("fab_import_private_photos")
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.AddPhotoAlternate,
+                        contentDescription = stringResource(R.string.cd_import_private_photos)
+                    )
+                }
+            }
+        }
+    ) { innerPadding ->
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = 640.dp)
-                .align(Alignment.TopCenter)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .background(MaterialTheme.colorScheme.background)
+                .padding(innerPadding)
         ) {
-            // Header Bar
-            Row(
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 4.dp, bottom = 4.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                    .fillMaxSize()
+                    .widthIn(max = 840.dp)
+                    .align(Alignment.TopCenter)
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                // Header Bar with compliant 48.dp touch targets
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    PureLockLogoEmblem(
-                        size = 38.dp,
-                        showGlowRing = false,
-                        badgeBackground = MaterialTheme.colorScheme.primaryContainer
-                    )
-                    Column {
-                        Text(
-                            text = if (selectedTab == 0) stringResource(R.string.intruder_title) else stringResource(R.string.vault_dashboard_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = if (selectedTab == 0) stringResource(R.string.tab_intruder_photos, intruderSelfies.size) else stringResource(R.string.tab_secret_vault, encryptedVaultItems.size),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.outline
-                        )
-                    }
-                }
-
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp, bottom = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    if (selectedTab == 0 && intruderSelfies.isNotEmpty()) {
-                        IconButton(
-                            onClick = { showClearAllSelfiesConfirm = true },
-                            modifier = Modifier
-                                .size(38.dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.errorContainer)
-                                .testTag("btn_clear_all_selfies")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.DeleteSweep,
-                                contentDescription = stringResource(R.string.cd_clear_all),
-                                tint = MaterialTheme.colorScheme.onErrorContainer,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-
-                    if (selectedTab == 1) {
-                        IconButton(
-                            onClick = { showAddVaultDialog = true },
-                            modifier = Modifier
-                                .size(38.dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.primaryContainer)
-                                .testTag("btn_add_secret")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Add,
-                                contentDescription = stringResource(R.string.cd_add_secret),
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
-
-                    IconButton(
-                        onClick = { showVaultInfoDialog = true },
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .testTag("btn_vault_info")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Info,
-                            contentDescription = stringResource(R.string.cd_vault_info),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-            }
-
-            // Compact Tab Switcher (Photos vs Notes)
-            SecondaryTabRow(
-                selectedTabIndex = selectedTab,
-                containerColor = MaterialTheme.colorScheme.surface,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-            ) {
-                Tab(
-                    selected = selectedTab == 0,
-                    onClick = { selectedTab = 0 },
-                    text = { Text(stringResource(R.string.tab_intruder_photos, intruderSelfies.size), fontWeight = FontWeight.SemiBold, fontSize = 13.sp) },
-                    icon = { Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                    modifier = Modifier.testTag("tab_intruder_photos")
-                )
-                Tab(
-                    selected = selectedTab == 1,
-                    onClick = { selectedTab = 1 },
-                    text = { Text(stringResource(R.string.tab_secret_vault, encryptedVaultItems.size), fontWeight = FontWeight.SemiBold, fontSize = 13.sp) },
-                    icon = { Icon(Icons.Default.Key, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                    modifier = Modifier.testTag("tab_secret_notes")
-                )
-            }
-
-            // Content Area with smooth animated tab transition
-            AnimatedContent(
-                targetState = selectedTab,
-                transitionSpec = {
-                    fadeIn() togetherWith fadeOut()
-                },
-                label = "IntruderTabTransition",
-                modifier = Modifier.weight(1f)
-            ) { tabIndex ->
-                if (tabIndex == 0) {
-                    // Intruder Photos Tab
-                    if (intruderSelfies.isEmpty()) {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            EmptyIntruderIllustration()
-                        }
-                    } else {
-                    LazyVerticalGrid(
-                        columns = GridCells.Adaptive(minSize = 140.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.weight(1f)
                     ) {
-                        items(intruderSelfies, key = { it.id }) { selfie ->
-                            val bitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
-                                initialValue = null,
-                                key1 = selfie.photoData
-                            ) {
-                                value = withContext(Dispatchers.IO) {
-                                    decodeSampledBase64Bitmap(selfie.photoData, maxDimPx = 480)
-                                }
-                            }
-
-                            Surface(
-                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                                shape = RoundedCornerShape(14.dp),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { selectedSelfie = selfie }
-                                    .testTag("card_selfie_${selfie.id}")
-                            ) {
-                                Column {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(130.dp)
-                                            .background(MaterialTheme.colorScheme.surface)
-                                    ) {
-                                        val currentBitmap = bitmap
-                                        if (currentBitmap != null) {
-                                            Image(
-                                                bitmap = currentBitmap,
-                                                contentDescription = stringResource(R.string.snapshots),
-                                                modifier = Modifier.fillMaxSize(),
-                                                contentScale = ContentScale.Crop
-                                            )
-                                        } else {
-                                            Icon(
-                                                imageVector = Icons.Default.BrokenImage,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.outline,
-                                                modifier = Modifier.align(Alignment.Center)
-                                            )
-                                        }
-                                    }
-
-                                    Column(modifier = Modifier.padding(8.dp)) {
-                                        Text(
-                                            text = selfie.attemptedAppName.ifEmpty { stringResource(R.string.app_name) },
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            maxLines = 1
-                                        )
-                                        Text(
-                                            text = dateFormat.format(Date(selfie.timestamp)),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.outline,
-                                            fontSize = 10.sp
-                                        )
-                                    }
-                                }
-                            }
+                        PureLockLogoEmblem(
+                            size = 38.dp,
+                            showGlowRing = false,
+                            badgeBackground = MaterialTheme.colorScheme.primaryContainer
+                        )
+                        Column {
+                            Text(
+                                text = if (selectedTab == 0) {
+                                    stringResource(R.string.intruder_title)
+                                } else {
+                                    stringResource(R.string.private_photos_title)
+                                },
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = if (selectedTab == 0) {
+                                    stringResource(R.string.tab_intruder_photos, intruderSelfies.size)
+                                } else {
+                                    stringResource(R.string.private_photos_subtitle)
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.outline
+                            )
                         }
                     }
-                }
-                } else {
-                    // Secret Notes Tab
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        OutlinedTextField(
-                            value = vaultSearchQuery,
-                            onValueChange = { vaultSearchQuery = it },
-                            modifier = Modifier.fillMaxWidth().testTag("input_vault_search"),
-                            placeholder = { Text(stringResource(R.string.search_vault_placeholder), style = MaterialTheme.typography.bodyMedium) },
-                            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp)) },
-                            trailingIcon = {
-                                if (vaultSearchQuery.isNotEmpty()) {
-                                    IconButton(onClick = { vaultSearchQuery = "" }) {
-                                        Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.clear), tint = MaterialTheme.colorScheme.outline, modifier = Modifier.size(18.dp))
-                                    }
-                                }
-                            },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp)
-                        )
 
-                        if (filteredNotes.isEmpty()) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f),
-                                contentAlignment = Alignment.Center
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (selectedTab == 0 && intruderSelfies.isNotEmpty()) {
+                            IconButton(
+                                onClick = { showClearAllSelfiesConfirm = true },
+                                modifier = Modifier.testTag("btn_clear_all_selfies")
                             ) {
-                                if (vaultSearchQuery.isNotEmpty()) {
-                                    Column(
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                                        modifier = Modifier.padding(24.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.SearchOff,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.outline,
-                                            modifier = Modifier.size(44.dp)
-                                        )
-                                        Text(
-                                            text = stringResource(R.string.no_matching_secrets),
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                        Text(
-                                            text = stringResource(R.string.no_secrets_match_query, vaultSearchQuery),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.outline,
-                                            textAlign = TextAlign.Center
-                                        )
-                                    }
-                                } else {
-                                    EmptyVaultIllustration(
-                                        onAddFirstSecret = { showAddVaultDialog = true }
+                                Box(
+                                    modifier = Modifier
+                                        .size(38.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.errorContainer),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.DeleteSweep,
+                                        contentDescription = stringResource(R.string.cd_clear_all),
+                                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                                        modifier = Modifier.size(18.dp)
                                     )
                                 }
                             }
-                        } else {
-                            LazyColumn(
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
-                                modifier = Modifier.weight(1f)
-                            ) {
-                        items(filteredNotes, key = { it.id }) { item ->
-                            Surface(
-                                color = MaterialTheme.colorScheme.surface,
-                                shape = RoundedCornerShape(12.dp),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { editingVaultItem = item }
-                                    .testTag("item_vault_${item.id}")
-                            ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                        modifier = Modifier.weight(1f)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(36.dp)
-                                                .clip(CircleShape)
-                                                .background(MaterialTheme.colorScheme.primaryContainer),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Default.Key,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.primary,
-                                                modifier = Modifier.size(18.dp)
-                                            )
-                                        }
+                        }
 
-                                        Column {
-                                            Text(
-                                                text = item.title,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.onSurface,
-                                                maxLines = 1
-                                            )
-                                            Text(
-                                                text = "••••••••••••",
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.outline
-                                            )
+                        if (selectedTab == 1 && privatePhotos.isNotEmpty()) {
+                            IconButton(
+                                onClick = { showClearAllPhotosConfirm = true },
+                                modifier = Modifier.testTag("btn_clear_all_private_photos")
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(38.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.errorContainer),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.DeleteSweep,
+                                        contentDescription = stringResource(R.string.cd_clear_all),
+                                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
+                        }
+
+                        IconButton(
+                            onClick = { showVaultInfoDialog = true },
+                            modifier = Modifier.testTag("btn_vault_info")
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(38.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Info,
+                                    contentDescription = stringResource(R.string.cd_vault_info),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Media Vault Tab Switcher (Intruder Photos vs Encrypted Private Photos)
+                SecondaryTabRow(
+                    selectedTabIndex = selectedTab,
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                ) {
+                    Tab(
+                        selected = selectedTab == 0,
+                        onClick = { selectedTab = 0 },
+                        text = {
+                            Text(
+                                stringResource(R.string.tab_intruder_photos, intruderSelfies.size),
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 13.sp
+                            )
+                        },
+                        icon = { Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                        modifier = Modifier.testTag("tab_intruder_photos")
+                    )
+                    Tab(
+                        selected = selectedTab == 1,
+                        onClick = { selectedTab = 1 },
+                        text = {
+                            Text(
+                                stringResource(R.string.tab_private_photos, privatePhotos.size),
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 13.sp
+                            )
+                        },
+                        icon = { Icon(Icons.Default.PhotoLibrary, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                        modifier = Modifier.testTag("tab_private_photos")
+                    )
+                }
+
+                // Animated Tab Content
+                AnimatedContent(
+                    targetState = selectedTab,
+                    transitionSpec = { fadeIn() togetherWith fadeOut() },
+                    label = "IntruderTabTransition",
+                    modifier = Modifier.weight(1f)
+                ) { tabIndex ->
+                    if (tabIndex == 0) {
+                        // Intruder Selfies Grid
+                        if (intruderSelfies.isEmpty()) {
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                EmptyIntruderIllustration()
+                            }
+                        } else {
+                            LazyVerticalGrid(
+                                columns = GridCells.Adaptive(minSize = 140.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.fillMaxSize()
+                            ) {
+                                items(intruderSelfies, key = { it.id }) { selfie ->
+                                    val bitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(
+                                        initialValue = null,
+                                        key1 = selfie.photoData
+                                    ) {
+                                        value = withContext(Dispatchers.IO) {
+                                            decodeSampledBase64Bitmap(selfie.photoData, maxDimPx = 480)
                                         }
                                     }
 
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    Surface(
+                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                                        shape = RoundedCornerShape(14.dp),
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .clickable { selectedSelfie = selfie }
+                                            .testTag("card_selfie_${selfie.id}")
                                     ) {
-                                        IconButton(
-                                            onClick = {
-                                                viewModel.copyVaultItemToClipboard(item)
-                                            },
-                                            modifier = Modifier.size(36.dp)
-                                        ) {
-                                            Icon(
-                                                imageVector = if (activeCopiedItemId == item.id) Icons.Default.Check else Icons.Default.ContentCopy,
-                                                contentDescription = stringResource(R.string.cd_copy_secret),
-                                                tint = if (activeCopiedItemId == item.id) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(18.dp)
-                                            )
-                                        }
+                                        Column {
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .height(130.dp)
+                                                    .background(MaterialTheme.colorScheme.surface)
+                                            ) {
+                                                val currentBitmap = bitmap
+                                                if (currentBitmap != null) {
+                                                    Image(
+                                                        bitmap = currentBitmap,
+                                                        contentDescription = stringResource(R.string.snapshots),
+                                                        modifier = Modifier.fillMaxSize(),
+                                                        contentScale = ContentScale.Crop
+                                                    )
+                                                } else {
+                                                    Icon(
+                                                        imageVector = Icons.Default.BrokenImage,
+                                                        contentDescription = null,
+                                                        tint = MaterialTheme.colorScheme.outline,
+                                                        modifier = Modifier.align(Alignment.Center)
+                                                    )
+                                                }
+                                            }
 
-                                        IconButton(
-                                            onClick = { itemToDelete = item },
-                                            modifier = Modifier.size(36.dp)
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Default.DeleteOutline,
-                                                contentDescription = stringResource(R.string.cd_delete),
-                                                tint = MaterialTheme.colorScheme.error,
-                                                modifier = Modifier.size(18.dp)
-                                            )
+                                            Column(modifier = Modifier.padding(8.dp)) {
+                                                Text(
+                                                    text = selfie.attemptedAppName.ifEmpty { stringResource(R.string.app_name) },
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    maxLines = 1
+                                                )
+                                                Text(
+                                                    text = remember(selfie.timestamp) {
+                                                        LocaleDateFormatter.formatShortDateTime(selfie.timestamp)
+                                                    },
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.outline,
+                                                    fontSize = 10.sp
+                                                )
+                                            }
                                         }
                                     }
                                 }
                             }
                         }
+                    } else {
+                        // Encrypted Private Photos Gallery Tab
+                        PrivatePhotoVaultTab(
+                            photos = privatePhotos,
+                            isImporting = isImportingPhotos,
+                            loadThumbnailBytes = { photoId -> viewModel.loadDecryptedPhotoThumbnail(photoId) },
+                            onImportPhotosClick = launchPhotoPicker,
+                            onSelectPhoto = { photo -> selectedPrivatePhoto = photo }
+                        )
                     }
                 }
             }
         }
     }
-    }
-    }
 
-    // Vault Info Dialog
+    // Vault Security Details Dialog
     if (showVaultInfoDialog) {
         AlertDialog(
             onDismissRequest = { showVaultInfoDialog = false },
@@ -455,8 +395,8 @@ fun IntruderVaultScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.vault_security_details_bullet1), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.private_photos_security_bullet), style = MaterialTheme.typography.bodySmall)
                     Text(stringResource(R.string.vault_security_details_bullet2), style = MaterialTheme.typography.bodySmall)
-                    Text(stringResource(R.string.vault_security_details_bullet3), style = MaterialTheme.typography.bodySmall)
                 }
             },
             confirmButton = {
@@ -465,7 +405,7 @@ fun IntruderVaultScreen(
         )
     }
 
-    // Inspect Selfie Dialog
+    // Inspect Intruder Selfie Dialog
     selectedSelfie?.let { selfie ->
         AlertDialog(
             onDismissRequest = { selectedSelfie = null },
@@ -504,7 +444,10 @@ fun IntruderVaultScreen(
                     }
 
                     Text(
-                        text = stringResource(R.string.intruder_attempt_at, dateFormat.format(Date(selfie.timestamp))),
+                        text = stringResource(
+                            R.string.intruder_attempt_at,
+                            remember(selfie.timestamp) { LocaleDateFormatter.formatShortDateTime(selfie.timestamp) }
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.outline
                     )
@@ -523,6 +466,36 @@ fun IntruderVaultScreen(
                     Text(stringResource(R.string.btn_delete_snapshot), color = MaterialTheme.colorScheme.error)
                 }
             }
+        )
+    }
+
+    // Full-Screen Pinch-to-Zoom & Swipe Encrypted Private Photo Lightbox
+    selectedPrivatePhoto?.let { initialPhoto ->
+        PrivatePhotoLightboxDialog(
+            photos = privatePhotos,
+            initialPhotoId = initialPhoto.id,
+            loadFullBytes = { photoId -> viewModel.loadDecryptedPhotoFull(photoId) },
+            onExportPhoto = { activePhoto ->
+                pendingExportPhoto = activePhoto
+                val suggestedName = if (activePhoto.displayName.endsWith(".jpg", ignoreCase = true) ||
+                    activePhoto.displayName.endsWith(".jpeg", ignoreCase = true)
+                ) {
+                    activePhoto.displayName
+                } else {
+                    "${activePhoto.displayName}.jpg"
+                }
+                exportPhotoLauncher.launch(suggestedName)
+            },
+            onDeletePhoto = { activePhoto ->
+                evictPrivatePhotoThumbnail(activePhoto.id)
+                viewModel.deletePrivatePhoto(activePhoto.id) {
+                    Toast.makeText(context, context.getString(R.string.private_photos_deleted_toast), Toast.LENGTH_SHORT).show()
+                }
+                if (privatePhotos.size <= 1) {
+                    selectedPrivatePhoto = null
+                }
+            },
+            onDismiss = { selectedPrivatePhoto = null }
         )
     }
 
@@ -550,108 +523,27 @@ fun IntruderVaultScreen(
         )
     }
 
-    // Add / Edit Secret Note Dialog
-    if (showAddVaultDialog || editingVaultItem != null) {
-        val isEditing = editingVaultItem != null
-        var title by remember(editingVaultItem?.id) { mutableStateOf(editingVaultItem?.title ?: "") }
-        var secretContent by remember(editingVaultItem?.id) { mutableStateOf(editingVaultItem?.secretContent ?: "") }
-        var isPasswordVisible by remember(editingVaultItem?.id) { mutableStateOf(false) }
-
+    // Clear All Private Photos Confirmation
+    if (showClearAllPhotosConfirm) {
         AlertDialog(
-            onDismissRequest = {
-                showAddVaultDialog = false
-                editingVaultItem = null
-            },
-            title = { Text(if (isEditing) stringResource(R.string.dialog_edit_secret) else stringResource(R.string.dialog_new_secret), fontWeight = FontWeight.Bold) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlinedTextField(
-                        value = title,
-                        onValueChange = { title = it },
-                        label = { Text(stringResource(R.string.field_title)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    OutlinedTextField(
-                        value = secretContent,
-                        onValueChange = { secretContent = it },
-                        label = { Text(stringResource(R.string.field_secret_content)) },
-                        trailingIcon = {
-                            IconButton(onClick = { isPasswordVisible = !isPasswordVisible }) {
-                                Icon(
-                                    imageVector = if (isPasswordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                    contentDescription = stringResource(R.string.cd_toggle_visibility)
-                                )
-                            }
-                        },
-                        visualTransformation = if (isPasswordVisible) androidx.compose.ui.text.input.VisualTransformation.None else androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                        modifier = Modifier.fillMaxWidth(),
-                        minLines = 2
-                    )
-                }
-            },
+            onDismissRequest = { showClearAllPhotosConfirm = false },
+            icon = { Icon(Icons.Default.DeleteForever, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+            title = { Text(stringResource(R.string.private_photos_clear_all_title)) },
+            text = { Text(stringResource(R.string.private_photos_clear_all_desc, privatePhotos.size)) },
             confirmButton = {
                 Button(
-                    enabled = title.isNotBlank() && secretContent.isNotBlank(),
                     onClick = {
-                        val trimmedTitle = title.trim()
-                        val trimmedSecret = secretContent.trim()
-                        if (trimmedTitle.isNotEmpty() && trimmedSecret.isNotEmpty()) {
-                            val currentItem = editingVaultItem
-                            if (isEditing && currentItem != null) {
-                                viewModel.updateEncryptedVaultItem(
-                                    currentItem.copy(
-                                        title = trimmedTitle,
-                                        secretContent = trimmedSecret
-                                    )
-                                )
-                            } else {
-                                viewModel.saveEncryptedVaultItem(
-                                    title = trimmedTitle,
-                                    secretContent = trimmedSecret,
-                                    category = "NOTE"
-                                )
-                            }
-                            showAddVaultDialog = false
-                            editingVaultItem = null
-                        }
-                    }
-                ) {
-                    Text(stringResource(R.string.save))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    showAddVaultDialog = false
-                    editingVaultItem = null
-                }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
-        )
-    }
-
-    // Delete Vault Item Confirmation
-    itemToDelete?.let { item ->
-        AlertDialog(
-            onDismissRequest = { itemToDelete = null },
-            icon = { Icon(Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
-            title = { Text(stringResource(R.string.delete_secret_dialog_title)) },
-            text = { Text(stringResource(R.string.delete_secret_dialog_message, item.title)) },
-                    confirmButton = {
-                Button(
-                    onClick = {
-                        viewModel.moveVaultItemToTrash(item.id)
-                        itemToDelete = null
+                        clearPrivatePhotoThumbnails()
+                        viewModel.clearAllPrivatePhotos()
+                        showClearAllPhotosConfirm = false
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text(stringResource(R.string.delete_confirm))
+                    Text(stringResource(R.string.clear))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { itemToDelete = null }) { Text(stringResource(R.string.cancel)) }
+                TextButton(onClick = { showClearAllPhotosConfirm = false }) { Text(stringResource(R.string.cancel)) }
             }
         )
     }

@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.model.LockedAppEntity
 import com.example.data.model.ScheduleRuleEntity
+import com.example.service.AppLockProfile
+import com.example.service.AppLockProfileEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
@@ -70,7 +72,13 @@ fun AppShieldScreen(
     var showInfoDialog by remember { mutableStateOf(false) }
     var showPermGuideDialog by remember { mutableStateOf(false) }
     var showSchedulesDialog by remember { mutableStateOf(false) }
+    var showHeaderOverflowMenu by remember { mutableStateOf(false) }
 
+    var lastAppliedProfile by remember { mutableStateOf<AppLockProfile?>(null) }
+    var lastAppliedCount by remember { mutableStateOf(0) }
+    var undoSnapshot by remember { mutableStateOf<Map<String, Boolean>?>(null) }
+
+    val activeProfile = remember(allApps) { AppLockProfileEngine.detectActiveProfile(allApps) }
     val categories = listOf("ALL", "FINANCIAL", "SOCIAL", "SYSTEM", "MEDIA", "GAMES", "OTHER")
 
     val filteredApps = remember(allApps, searchQuery, selectedCategory, selectedStatusFilter) {
@@ -146,139 +154,134 @@ fun AppShieldScreen(
                 }
 
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // Sync / Refresh Apps with device (clears uninstalled and detects newly installed)
+                    // Primary action 1: Custom Lock Schedules (compliant 48dp touch target)
                     IconButton(
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            viewModel.syncInstalledApps { removed ->
-                                val msg = if (removed > 0) context.getString(R.string.shield_synced_removed_toast, removed) else context.getString(R.string.shield_synced_toast)
-                                android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
-                            }
-                        },
-                        enabled = !isSyncingApps,
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .testTag("btn_sync_apps")
+                        onClick = { showSchedulesDialog = true },
+                        modifier = Modifier.testTag("btn_shield_schedules")
                     ) {
-                        if (isSyncingApps) {
-                            CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
-                        } else {
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (scheduleRules.any { it.isEnabled }) MaterialTheme.colorScheme.primaryContainer
+                                    else MaterialTheme.colorScheme.surfaceVariant
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
                             Icon(
-                                imageVector = Icons.Default.Sync,
-                                contentDescription = stringResource(R.string.shield_sync_apps),
+                                imageVector = Icons.Default.Schedule,
+                                contentDescription = stringResource(R.string.shield_custom_schedule_title),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                         }
                     }
 
-                    // Lock All quick action
-                    IconButton(
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            viewModel.setAllAppsLockState(true)
-                            android.widget.Toast.makeText(
-                                context,
-                                context.getString(R.string.shield_all_apps_locked_toast, allApps.size),
-                                android.widget.Toast.LENGTH_SHORT
-                            ).show()
-                        },
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .testTag("btn_lock_all")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Lock,
-                            contentDescription = stringResource(R.string.shield_lock_all),
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
+                    // Primary action 2: Overflow menu consolidating secondary actions cleanly
+                    Box {
+                        IconButton(
+                            onClick = { showHeaderOverflowMenu = true },
+                            modifier = Modifier.testTag("btn_shield_more_menu")
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(38.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (isSyncingApps) {
+                                    CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                                } else {
+                                    Icon(
+                                        imageVector = Icons.Default.MoreVert,
+                                        contentDescription = stringResource(R.string.shield_menu_more_actions),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
+                        }
 
-                    // Unlock All quick action
-                    IconButton(
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            viewModel.setAllAppsLockState(false)
-                            android.widget.Toast.makeText(
-                                context,
-                                context.getString(R.string.shield_all_apps_unlocked_toast),
-                                android.widget.Toast.LENGTH_SHORT
-                            ).show()
-                        },
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .testTag("btn_unlock_all")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.LockOpen,
-                            contentDescription = stringResource(R.string.shield_unlock_all),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-
-                    // Custom Lock Schedules quick action
-                    IconButton(
-                        onClick = { showSchedulesDialog = true },
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (scheduleRules.any { it.isEnabled }) MaterialTheme.colorScheme.primaryContainer
-                                else MaterialTheme.colorScheme.surfaceVariant
+                        DropdownMenu(
+                            expanded = showHeaderOverflowMenu,
+                            onDismissRequest = { showHeaderOverflowMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.shield_sync_apps)) },
+                                leadingIcon = { Icon(Icons.Default.Sync, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                                enabled = !isSyncingApps,
+                                onClick = {
+                                    showHeaderOverflowMenu = false
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    viewModel.syncInstalledApps { removed ->
+                                        val msg = if (removed > 0) context.getString(R.string.shield_synced_removed_toast, removed) else context.getString(R.string.shield_synced_toast)
+                                        android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
+                                    }
+                                },
+                                modifier = Modifier.testTag("btn_sync_apps")
                             )
-                            .testTag("btn_shield_schedules")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Schedule,
-                            contentDescription = stringResource(R.string.shield_custom_schedule_title),
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-
-                    // Permission Approval Guide quick action
-                    IconButton(
-                        onClick = { showPermGuideDialog = true },
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .testTag("btn_shield_perm_guide")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Security,
-                            contentDescription = stringResource(R.string.perm_guide_title),
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-
-                    // Info / Hint button to hide complexity
-                    IconButton(
-                        onClick = { showInfoDialog = true },
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .testTag("btn_shield_info")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Info,
-                            contentDescription = stringResource(R.string.shield_details_title),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(18.dp)
-                        )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.shield_lock_all)) },
+                                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                                onClick = {
+                                    showHeaderOverflowMenu = false
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    val prev = AppLockProfileEngine.captureLockSnapshot(allApps)
+                                    viewModel.setAllAppsLockState(true)
+                                    undoSnapshot = prev
+                                    lastAppliedProfile = AppLockProfile.LOCKDOWN
+                                    lastAppliedCount = allApps.size
+                                    android.widget.Toast.makeText(
+                                        context,
+                                        context.getString(R.string.shield_all_apps_locked_toast, allApps.size),
+                                        android.widget.Toast.LENGTH_SHORT
+                                    ).show()
+                                },
+                                modifier = Modifier.testTag("btn_lock_all")
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.shield_unlock_all)) },
+                                leadingIcon = { Icon(Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                                onClick = {
+                                    showHeaderOverflowMenu = false
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    val prev = AppLockProfileEngine.captureLockSnapshot(allApps)
+                                    viewModel.setAllAppsLockState(false)
+                                    undoSnapshot = prev
+                                    lastAppliedProfile = null
+                                    android.widget.Toast.makeText(
+                                        context,
+                                        context.getString(R.string.shield_all_apps_unlocked_toast),
+                                        android.widget.Toast.LENGTH_SHORT
+                                    ).show()
+                                },
+                                modifier = Modifier.testTag("btn_unlock_all")
+                            )
+                            HorizontalDivider()
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.perm_guide_title)) },
+                                leadingIcon = { Icon(Icons.Default.Security, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                                onClick = {
+                                    showHeaderOverflowMenu = false
+                                    showPermGuideDialog = true
+                                },
+                                modifier = Modifier.testTag("btn_shield_perm_guide")
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.shield_details_title)) },
+                                leadingIcon = { Icon(Icons.Default.Info, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                                onClick = {
+                                    showHeaderOverflowMenu = false
+                                    showInfoDialog = true
+                                },
+                                modifier = Modifier.testTag("btn_shield_info")
+                            )
+                        }
                     }
                 }
             }
@@ -299,6 +302,117 @@ fun AppShieldScreen(
                     color = MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant
                 )
+            }
+
+            // One-Tap App Lock Profiles Strip (Banking, Social + Bank, Guest Mode, Lockdown)
+            if (allApps.isNotEmpty()) {
+                val profileConfigs = remember(allApps) {
+                    listOf(
+                        Triple(AppLockProfile.BANKING, R.string.profile_banking_title, Icons.Default.AccountBalance),
+                        Triple(AppLockProfile.SOCIAL, R.string.profile_social_title, Icons.AutoMirrored.Filled.Chat),
+                        Triple(AppLockProfile.GUEST_MODE, R.string.profile_guest_title, Icons.Default.People),
+                        Triple(AppLockProfile.LOCKDOWN, R.string.profile_lockdown_title, Icons.Default.GppGood)
+                    ).map { (profile, titleRes, icon) ->
+                        val count = AppLockProfileEngine.computeProfilePlan(profile, allApps).totalLockedAfter
+                        Pair(Triple(profile, titleRes, icon), count)
+                    }
+                }
+
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("strip_app_lock_profiles")
+                ) {
+                    items(profileConfigs) { (triple, targetCount) ->
+                        val (profile, titleRes, icon) = triple
+                        val isSelected = activeProfile == profile
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                viewModel.applyAppLockProfile(profile) { plan, previousSnapshot ->
+                                    if (plan.newlyLockedCount > 0 || plan.newlyUnlockedCount > 0) {
+                                        undoSnapshot = previousSnapshot
+                                        lastAppliedProfile = profile
+                                        lastAppliedCount = plan.totalLockedAfter
+                                    }
+                                }
+                            },
+                            label = {
+                                Text(
+                                    text = "${stringResource(titleRes)} ($targetCount)",
+                                    fontSize = 12.sp,
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                            },
+                            modifier = Modifier.testTag("chip_profile_${profile.name.lowercase()}")
+                        )
+                    }
+                }
+            }
+
+            // 1-Tap Undo Banner after applying a Lock Profile
+            val currentUndo = undoSnapshot
+            AnimatedVisibility(
+                visible = currentUndo != null && lastAppliedProfile != null,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                if (currentUndo != null && lastAppliedProfile != null) {
+                    val profileTitle = when (lastAppliedProfile) {
+                        AppLockProfile.BANKING -> stringResource(R.string.profile_banking_title)
+                        AppLockProfile.SOCIAL -> stringResource(R.string.profile_social_title)
+                        AppLockProfile.GUEST_MODE -> stringResource(R.string.profile_guest_title)
+                        AppLockProfile.LOCKDOWN -> stringResource(R.string.profile_lockdown_title)
+                        null -> ""
+                    }
+                    Surface(
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("banner_profile_undo")
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 6.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.profile_applied_banner_format, profileTitle, lastAppliedCount),
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(
+                                onClick = {
+                                    viewModel.restoreAppLockSnapshot(currentUndo)
+                                    undoSnapshot = null
+                                    lastAppliedProfile = null
+                                    android.widget.Toast.makeText(
+                                        context,
+                                        context.getString(R.string.profile_restored_toast),
+                                        android.widget.Toast.LENGTH_SHORT
+                                    ).show()
+                                },
+                                modifier = Modifier.testTag("btn_undo_profile")
+                            ) {
+                                Text(stringResource(R.string.profile_undo_btn), fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
             }
 
             // Core Privileges Inactive Warning Banner
@@ -712,6 +826,7 @@ fun AnimatedLockToggleIcon(
 
     Box(
         modifier = modifier
+            .then(if (onToggle != null) Modifier.minimumInteractiveComponentSize() else Modifier)
             .size(34.dp)
             .clip(CircleShape)
             .background(containerColor)
@@ -831,11 +946,11 @@ private fun CustomScheduleRulesDialog(
                                 Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(stringResource(R.string.shield_start_time), style = MaterialTheme.typography.labelSmall)
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        IconButton(onClick = { startHour = (startHour + 23) % 24 }, modifier = Modifier.size(30.dp)) {
+                                        IconButton(onClick = { startHour = (startHour + 23) % 24 }) {
                                             Icon(Icons.Default.Remove, contentDescription = null, modifier = Modifier.size(16.dp))
                                         }
                                         Text(String.format(Locale.US, "%02d:00", startHour), fontWeight = FontWeight.Bold)
-                                        IconButton(onClick = { startHour = (startHour + 1) % 24 }, modifier = Modifier.size(30.dp)) {
+                                        IconButton(onClick = { startHour = (startHour + 1) % 24 }) {
                                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                                         }
                                     }
@@ -843,11 +958,11 @@ private fun CustomScheduleRulesDialog(
                                 Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(stringResource(R.string.shield_end_time), style = MaterialTheme.typography.labelSmall)
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        IconButton(onClick = { endHour = (endHour + 23) % 24 }, modifier = Modifier.size(30.dp)) {
+                                        IconButton(onClick = { endHour = (endHour + 23) % 24 }) {
                                             Icon(Icons.Default.Remove, contentDescription = null, modifier = Modifier.size(16.dp))
                                         }
                                         Text(String.format(Locale.US, "%02d:00", endHour), fontWeight = FontWeight.Bold)
-                                        IconButton(onClick = { endHour = (endHour + 1) % 24 }, modifier = Modifier.size(30.dp)) {
+                                        IconButton(onClick = { endHour = (endHour + 1) % 24 }) {
                                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                                         }
                                     }
@@ -946,8 +1061,7 @@ private fun CustomScheduleRulesDialog(
                                     onCheckedChange = { onToggleRule(rule.id, it) }
                                 )
                                 IconButton(
-                                    onClick = { onDeleteRule(rule.id) },
-                                    modifier = Modifier.size(32.dp)
+                                    onClick = { onDeleteRule(rule.id) }
                                 ) {
                                     Icon(
                                         Icons.Default.DeleteOutline,

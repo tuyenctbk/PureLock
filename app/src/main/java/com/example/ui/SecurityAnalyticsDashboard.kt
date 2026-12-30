@@ -36,7 +36,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.model.SecurityLogEntity
-import java.text.SimpleDateFormat
+import com.example.ui.theme.StatusInfo
+import com.example.ui.theme.StatusSuccess
+import com.example.ui.theme.StatusWarning
+import com.example.util.LocaleDateFormatter
 import java.util.*
 
 enum class TimeRangeFilter(@param:androidx.annotation.StringRes val labelRes: Int, val durationMs: Long) {
@@ -62,7 +65,7 @@ fun SecurityAnalyticsDashboard(
     isSqlCipherActive: Boolean = true,
     backgroundTimeoutSec: Int = 30,
     onClearLogs: () -> Unit,
-    onExportLogs: () -> Unit,
+    onExportLogs: (List<SecurityLogEntity>) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var selectedTimeRange by remember { mutableStateOf(TimeRangeFilter.DAYS_7) }
@@ -182,36 +185,48 @@ fun SecurityAnalyticsDashboard(
             )
 
             IconButton(
-                onClick = onExportLogs,
+                onClick = { onExportLogs(displayedLogs) },
                 modifier = Modifier
-                    .size(42.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .size(48.dp)
                     .testTag("btn_export_analytics_logs")
             ) {
-                Icon(
-                    imageVector = Icons.Default.FileDownload,
-                    contentDescription = stringResource(R.string.export),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.size(18.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.FileDownload,
+                        contentDescription = stringResource(R.string.export),
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
             }
 
             if (displayedLogs.isNotEmpty()) {
                 IconButton(
                     onClick = onClearLogs,
                     modifier = Modifier
-                        .size(42.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.errorContainer)
+                        .size(48.dp)
                         .testTag("btn_clear_analytics_logs")
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.DeleteOutline,
-                        contentDescription = stringResource(R.string.clear),
-                        tint = MaterialTheme.colorScheme.onErrorContainer,
-                        modifier = Modifier.size(18.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.errorContainer),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.DeleteOutline,
+                            contentDescription = stringResource(R.string.clear),
+                            tint = MaterialTheme.colorScheme.onErrorContainer,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
                 }
             }
         }
@@ -296,8 +311,8 @@ fun ThreatLevelGaugeCard(
     val isThreatActive = threatCount > 0
     val statusColor = when {
         isThreatActive -> MaterialTheme.colorScheme.error
-        protectionScore >= 70 -> Color(0xFF10B981)
-        else -> Color(0xFFF59E0B)
+        protectionScore >= 70 -> StatusSuccess
+        else -> StatusWarning
     }
 
     val animatedScore = remember { Animatable(0f) }
@@ -367,8 +382,7 @@ fun ThreatLevelGaugeCard(
                         color = statusColor
                     )
                     IconButton(
-                        onClick = onInfoClick,
-                        modifier = Modifier.size(28.dp)
+                        onClick = onInfoClick
                     ) {
                         Icon(
                             imageVector = Icons.Default.Info,
@@ -456,13 +470,12 @@ fun SecurityLogItemCard(
 
     val iconTint = when {
         isThreat -> MaterialTheme.colorScheme.error
-        isUnlock -> Color(0xFF0284C7)
-        isTimeout -> Color(0xFFF59E0B)
-        else -> Color(0xFF10B981)
+        isUnlock -> StatusInfo
+        isTimeout -> StatusWarning
+        else -> StatusSuccess
     }
 
-    val timeFormat = remember { SimpleDateFormat("HH:mm • MMM dd", Locale.getDefault()) }
-    val formattedTime = remember(log.timestamp) { timeFormat.format(Date(log.timestamp)) }
+    val formattedTime = remember(log.timestamp) { LocaleDateFormatter.formatCompactTimeDate(log.timestamp) }
 
     Surface(
         color = MaterialTheme.colorScheme.surface,
@@ -537,8 +550,7 @@ fun SecurityLogDetailDialog(
     onDismiss: () -> Unit
 ) {
     val clipboardManager = LocalClipboardManager.current
-    val timeFormat = remember { SimpleDateFormat("EEEE, MMM dd, yyyy • HH:mm:ss", Locale.getDefault()) }
-    val formattedTime = remember(log.timestamp) { timeFormat.format(Date(log.timestamp)) }
+    val formattedTime = remember(log.timestamp) { LocaleDateFormatter.formatFullDateTime(log.timestamp) }
 
     AlertDialog(
         onDismissRequest = onDismiss,

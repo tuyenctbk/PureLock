@@ -118,10 +118,30 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    val vaultPasswordHistory: StateFlow<Map<Long, List<com.example.service.PasswordHistoryEntry>>> =
+        repository.vaultPasswordHistoryFlow.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyMap()
+        )
+
     fun updateEncryptedVaultItem(item: EncryptedVaultEntity) {
         viewModelScope.launch {
             repository.updateEncryptedVaultItem(item)
             recordSuccessfulOperation()
+        }
+    }
+
+    fun rollbackVaultItemSecret(item: EncryptedVaultEntity, entry: com.example.service.PasswordHistoryEntry) {
+        viewModelScope.launch {
+            repository.rollbackVaultItemSecret(item, entry)
+            recordSuccessfulOperation()
+        }
+    }
+
+    fun clearVaultPasswordHistory(itemId: Long) {
+        viewModelScope.launch {
+            repository.clearVaultPasswordHistory(itemId)
         }
     }
 
@@ -168,6 +188,128 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun bulkSetVaultPinned(ids: Set<Long>, isPinned: Boolean) {
+        if (ids.isEmpty()) return
+        viewModelScope.launch {
+            repository.bulkSetVaultPinned(ids, isPinned)
+        }
+    }
+
+    fun bulkSetVaultFavorite(ids: Set<Long>, isFavorite: Boolean) {
+        if (ids.isEmpty()) return
+        viewModelScope.launch {
+            repository.bulkSetVaultFavorite(ids, isFavorite)
+        }
+    }
+
+    fun bulkMoveVaultItemsToTrash(ids: Set<Long>) {
+        if (ids.isEmpty()) return
+        if (_activeCopiedItemId.value in ids) {
+            clearClipboardNow()
+        }
+        viewModelScope.launch {
+            repository.bulkMoveVaultItemsToTrash(ids)
+        }
+    }
+
+    fun bulkRestoreVaultItemsFromTrash(ids: Set<Long>) {
+        if (ids.isEmpty()) return
+        viewModelScope.launch {
+            repository.bulkRestoreVaultItemsFromTrash(ids)
+        }
+    }
+
+    fun bulkDeleteVaultItemsPermanently(ids: Set<Long>) {
+        if (ids.isEmpty()) return
+        if (_activeCopiedItemId.value in ids) {
+            clearClipboardNow()
+        }
+        viewModelScope.launch {
+            repository.bulkDeleteVaultItemsPermanently(ids)
+        }
+    }
+
+    // --- Zero-Permission AES-256-GCM Private Photo Vault ---
+    private val photoVaultManager by lazy { com.example.service.EncryptedPhotoVaultManager(getApplication()) }
+
+    private val _privatePhotos = MutableStateFlow<List<com.example.service.PrivatePhotoEntry>>(emptyList())
+    val privatePhotos: StateFlow<List<com.example.service.PrivatePhotoEntry>> = _privatePhotos.asStateFlow()
+
+    private val _isImportingPhotos = MutableStateFlow(false)
+    val isImportingPhotos: StateFlow<Boolean> = _isImportingPhotos.asStateFlow()
+
+    fun refreshPrivatePhotos() {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            _privatePhotos.value = photoVaultManager.listPhotos()
+        }
+    }
+
+    fun importPrivatePhotos(uris: List<android.net.Uri>, onComplete: (Int) -> Unit = {}) {
+        if (uris.isEmpty()) return
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            _isImportingPhotos.value = true
+            var importedCount = 0
+            try {
+                for (uri in uris) {
+                    if (photoVaultManager.importFromUri(getApplication(), uri) != null) {
+                        importedCount++
+                    }
+                }
+                _privatePhotos.value = photoVaultManager.listPhotos()
+                if (importedCount > 0) {
+                    repository.logSecurityEvent(
+                        "PRIVATE_PHOTO_IMPORTED",
+                        "Encrypted and stored $importedCount private photo(s) with AES-256-GCM."
+                    )
+                    recordSuccessfulOperation()
+                }
+            } finally {
+                _isImportingPhotos.value = false
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    onComplete(importedCount)
+                }
+            }
+        }
+    }
+
+    suspend fun loadDecryptedPhotoThumbnail(photoId: String): ByteArray? =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            photoVaultManager.decryptThumbnailBytes(photoId)
+        }
+
+    suspend fun loadDecryptedPhotoFull(photoId: String): ByteArray? =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            photoVaultManager.decryptFullImageBytes(photoId)
+        }
+
+    suspend fun exportPrivatePhotoToUri(photoId: String, destinationUri: android.net.Uri): Boolean =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val ok = photoVaultManager.exportPhotoToUri(getApplication(), photoId, destinationUri)
+            if (ok) {
+                repository.logSecurityEvent("PRIVATE_PHOTO_EXPORTED", "Decrypted copy of a private photo exported via Storage Access Framework.")
+            }
+            ok
+        }
+
+    fun deletePrivatePhoto(photoId: String, onDeleted: () -> Unit = {}) {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            photoVaultManager.deletePhoto(photoId)
+            _privatePhotos.value = photoVaultManager.listPhotos()
+            repository.logSecurityEvent("PRIVATE_PHOTO_DELETED", "Encrypted private photo permanently deleted.")
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                onDeleted()
+            }
+        }
+    }
+
+    fun clearAllPrivatePhotos() {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            photoVaultManager.clearAllPhotos()
+            _privatePhotos.value = emptyList()
+            repository.logSecurityEvent("PRIVATE_PHOTOS_CLEARED", "All encrypted private photos permanently erased.")
+        }
+    }
+
     private val _isSyncingApps = MutableStateFlow(false)
     val isSyncingApps: StateFlow<Boolean> = _isSyncingApps.asStateFlow()
 
@@ -191,12 +333,20 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
     val isSensitiveClipActive: StateFlow<Boolean> = com.example.util.ClipboardSecurityManager.isSensitiveClipActive
 
     fun copyVaultItemToClipboard(item: EncryptedVaultEntity) {
+        copySensitiveTextToClipboard(
+            itemId = item.id,
+            label = item.title,
+            sensitiveText = item.secretContent
+        )
+    }
+
+    fun copySensitiveTextToClipboard(itemId: Long, label: String, sensitiveText: String) {
         val duration = clipboardAutoClearSec.value
-        _activeCopiedItemId.value = item.id
+        _activeCopiedItemId.value = itemId
         com.example.util.ClipboardSecurityManager.copySensitive(
             context = getApplication(),
-            label = item.title,
-            sensitiveText = item.secretContent,
+            label = label,
+            sensitiveText = sensitiveText,
             autoClearDurationSec = duration
         )
     }
@@ -597,6 +747,34 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun applyAppLockProfile(
+        profile: com.example.service.AppLockProfile,
+        onApplied: (com.example.service.AppLockProfilePlan, Map<String, Boolean>) -> Unit = { _, _ -> }
+    ) {
+        val currentApps = allApps.value
+        val previousSnapshot = com.example.service.AppLockProfileEngine.captureLockSnapshot(currentApps)
+        val plan = com.example.service.AppLockProfileEngine.computeProfilePlan(profile, currentApps)
+        viewModelScope.launch {
+            repository.applyAppLockStates(
+                targetLockMap = plan.targetLockMap,
+                auditAction = "APP_LOCK_PROFILE_${profile.name}",
+                auditDetails = "Applied ${profile.name} profile (${plan.totalLockedAfter} apps locked, +${plan.newlyLockedCount}/-${plan.newlyUnlockedCount})."
+            )
+            onApplied(plan, previousSnapshot)
+        }
+    }
+
+    fun restoreAppLockSnapshot(snapshot: Map<String, Boolean>) {
+        if (snapshot.isEmpty()) return
+        viewModelScope.launch {
+            repository.applyAppLockStates(
+                targetLockMap = snapshot,
+                auditAction = "APP_LOCK_PROFILE_UNDO",
+                auditDetails = "Restored previous app lock selection (${snapshot.count { it.value }} apps locked)."
+            )
+        }
+    }
+
     fun updateMasterPin(newPin: String) {
         viewModelScope.launch {
             userSettings.setMasterPin(newPin)
@@ -855,14 +1033,18 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
 
     private val backupManager by lazy { com.example.service.OfflineBackupManager(getApplication()) }
 
-    suspend fun exportEncryptedBackup(passphrase: String): String {
-        val result = backupManager.exportEncryptedBackup(passphrase)
+    suspend fun exportEncryptedBackup(passphrase: String, includePrivatePhotos: Boolean = true): String {
+        val result = backupManager.exportEncryptedBackup(passphrase, includePrivatePhotos)
         recordSuccessfulOperation()
         return result
     }
 
     suspend fun importEncryptedBackup(backupJson: String, passphrase: String): Boolean {
-        return backupManager.importEncryptedBackup(backupJson, passphrase)
+        val ok = backupManager.importEncryptedBackup(backupJson, passphrase)
+        if (ok) {
+            refreshPrivatePhotos()
+        }
+        return ok
     }
 
     suspend fun exportEncryptedNotesJson(passphrase: String): String {
@@ -885,23 +1067,114 @@ class PureLockViewModel(application: Application) : AndroidViewModel(application
         return backupManager.importEncryptedNotesFromFile(file, passphrase)
     }
 
-    suspend fun exportEncryptedBackupToUri(uri: android.net.Uri, passphrase: String): Boolean {
-        val ok = backupManager.exportEncryptedBackupToUri(uri, passphrase)
+    suspend fun exportEncryptedBackupToUri(
+        uri: android.net.Uri,
+        passphrase: String,
+        includePrivatePhotos: Boolean = true
+    ): Boolean {
+        val ok = backupManager.exportEncryptedBackupToUri(uri, passphrase, includePrivatePhotos)
         if (ok) {
-            repository.logSecurityEvent("ENCRYPTED_BACKUP_EXPORTED", "AES-256-GCM encrypted .plk vault backup exported.")
+            val detail = if (includePrivatePhotos) {
+                "AES-256-GCM encrypted .plk vault + private photos backup exported."
+            } else {
+                "AES-256-GCM encrypted .plk vault backup exported."
+            }
+            repository.logSecurityEvent("ENCRYPTED_BACKUP_EXPORTED", detail)
             recordSuccessfulOperation()
         }
         return ok
     }
 
+    suspend fun exportPortableVaultToUri(
+        uri: android.net.Uri,
+        format: com.example.service.VaultExportFormat
+    ): Int = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        try {
+            val result = com.example.service.VaultPortableExporter.exportVault(
+                items = encryptedVaultItems.value,
+                format = format
+            )
+            val context = getApplication<android.app.Application>()
+            context.contentResolver.openOutputStream(uri)?.use { out ->
+                out.write(result.content.toByteArray(java.nio.charset.StandardCharsets.UTF_8))
+                out.flush()
+            } ?: return@withContext -1
+            repository.logSecurityEvent(
+                "VAULT_PORTABLE_EXPORTED",
+                "Exported ${result.exportedCount} vault item(s) as ${format.name}."
+            )
+            recordSuccessfulOperation()
+            result.exportedCount
+        } catch (_: Exception) {
+            -1
+        }
+    }
+
+    suspend fun exportSecurityLogsCsvToUri(
+        uri: android.net.Uri,
+        logs: List<com.example.data.model.SecurityLogEntity>
+    ): Int = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        try {
+            val csv = com.example.service.SecurityLogCsvExporter.exportLogs(logs)
+            val context = getApplication<android.app.Application>()
+            context.contentResolver.openOutputStream(uri)?.use { out ->
+                out.write(csv.toByteArray(java.nio.charset.StandardCharsets.UTF_8))
+                out.flush()
+            } ?: return@withContext -1
+            repository.logSecurityEvent(
+                "SECURITY_LOG_EXPORTED",
+                "Exported ${logs.size} security audit log event(s) to CSV offline."
+            )
+            recordSuccessfulOperation()
+            logs.size
+        } catch (_: Exception) {
+            -1
+        }
+    }
+
     suspend fun importEncryptedBackupFromUri(uri: android.net.Uri, passphrase: String): Boolean {
         val ok = backupManager.importEncryptedBackupFromUri(uri, passphrase)
         if (ok) {
+            refreshPrivatePhotos()
             repository.logSecurityEvent("ENCRYPTED_BACKUP_RESTORED", "AES-256-GCM encrypted .plk vault backup restored.")
             recordSuccessfulOperation()
         }
         return ok
     }
+
+    suspend fun verifyEncryptedBackupFromUri(
+        uri: android.net.Uri,
+        passphrase: String
+    ): com.example.service.BackupVerificationResult {
+        val result = backupManager.verifyEncryptedBackupFromUri(uri, passphrase)
+        repository.logSecurityEvent(
+            "BACKUP_DRY_RUN_VERIFIED",
+            "Dry-run .plk backup check completed: ${result.status.name}."
+        )
+        return result
+    }
+
+    suspend fun previewCsvImport(uri: android.net.Uri): com.example.service.CsvImportPreview? =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val csvText = com.example.service.CsvVaultImporter.readCsvFromUri(getApplication(), uri)
+                ?: return@withContext null
+            com.example.service.CsvVaultImporter.parseAndPreview(
+                csvText = csvText,
+                existingItems = encryptedVaultItems.value
+            )
+        }
+
+    suspend fun commitCsvImport(preview: com.example.service.CsvImportPreview): Int =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val imported = repository.batchInsertVaultItems(
+                items = preview.allNewEntities,
+                sourceLabel = preview.sourceFormat.name
+            )
+            if (imported > 0) {
+                recordSuccessfulOperation()
+            }
+            imported
+        }
 
     fun getBackupDirectory(): java.io.File {
         return backupManager.getBackupDirectory()

@@ -1,17 +1,16 @@
 ﻿Language / Locale,Language Name,Title (<=30),Short Description (<=80),Full Description (<=4000)
-en-US,English (United States),PureLock: Privacy App Lock,"Offline App Lock & AES-256 Vault. Zero ads, zero telemetry, zero cloud.","PureLock is a lightweight, ad-free privacy suite and encrypted vault built to protect your apps, passwords, 2FA codes, and private notes strictly on your device. Powered by SQLCipher AES-256 and hardware-backed Android Keystore encryption, PureLock runs offline with zero ads, zero telemetry, and zero cloud accounts.
+en-US,English (United States),"PureLock: App Lock, No Ads","Offline App Lock, AES-256 Vault, 2FA & Photo Locker. Zero ads, zero cloud.","PureLock is an offline privacy suite, app locker, and AES-256 encrypted vault built to protect your apps, passwords, 2FA codes, private photos, and notes strictly on your device. Powered by SQLCipher AES-256 and hardware-backed Android Keystore encryption, PureLock runs locally with zero ads, zero telemetry, and zero cloud accounts.
 
-🔒 CORE SECURITY FEATURES:
-• App Shield (App Lock) & Custom Schedules: Protect any installed app (Banking, Social, Photos, System) with PIN, 3×3 Pattern (invisible trail), 4-Quadrant Knock Code, or Biometrics (Fingerprint / Face ID). Set per-app time windows and active days, plus Randomized Keypad Scramble and configurable re-lock grace periods.
-• Hardware-Encrypted Vault & Credentials: Store passwords, secure notes, cards, 2FA codes, and PINs in a SQLCipher AES-256 database wrapped by Android Keystore TEE, with master credentials encrypted at rest using AES-256-GCM. Includes Favorites, Pinning, configurable Trash auto-purge (7–90 days), and Password Entropy Insights.
-• Active Anti-Tamper & Stealth Decoys: Progressive brute-force lockout cooldowns, app-wide screenshot & Recents blocking (FLAG_SECURE), working Calculator disguise, Fake Crash dialog, and a Panic Duress PIN.
-• Shake-to-Lock Gesture: Gravity-filtered accelerometer emergency lockdown with adjustable sensitivity (High / Medium / Low).
-• Intruder Capture & SHA-256 Audit: Records failed unlock attempts locally with a SHA-256 Cryptographic Vault Integrity Audit and CSV log export.
-• Clipboard Auto-Wipe & Password Generator: Generates high-entropy passwords offline and automatically clears copied secrets from clipboard memory.
-• Authenticated Offline Autofill, Backups & TV: Master-locked local Android Autofill Service, AES-256-GCM encrypted .plk backup & restore (PBKDF2-HMAC-SHA256) including apps and schedules, Quick Settings Lockdown tiles, Home Screen Vault Widget, and Android TV support.
+🔒 CORE SECURITY & PRIVACY FEATURES:
+• App Shield (App Lock) & Schedules: Lock banking, social, gallery, or system apps with PIN, 3×3 Pattern (invisible trail), 4-Quadrant Knock Code, or Biometrics (Fingerprint / Face Unlock). Set per-app time windows, active days, Randomized Keypad Scramble, and re-lock grace periods.
+• Hardware-Encrypted Password Vault & 2FA: Store logins, cards, secure notes, and live 30-second 2FA TOTP codes (with offline otpauth:// QR transfer) in a SQLCipher AES-256 database wrapped by Android Keystore TEE. Includes Password Entropy & Reuse Audit, Per-Entry Password History with 1-tap rollback, Pinning, Favorites, and configurable Trash auto-purge (7–90 days).
+• Encrypted Private Photo Vault: Hide sensitive photos and documents via Android Photo Picker with zero storage permissions. Encrypted locally with AES-256-GCM (.nomedia hidden) and viewed in an interactive pinch-to-zoom lightbox.
+• Active Anti-Tamper & Stealth Decoys: Brute-force progressive cooldowns, app-wide screenshot & Recents blocking (FLAG_SECURE), working Calculator disguise, Fake Crash dialog, Shake-to-Lock gesture, and Panic Duress PIN.
+• Intruder Capture & SHA-256 Audit: Logs failed unlock attempts locally with a SHA-256 Cryptographic Vault Integrity Audit and CSV security log export.
+• Offline Autofill, CSV Migration & .plk Backups: Master-locked Android Autofill Service with save/update detection, offline CSV import (Chrome, Bitwarden, 1Password), PIN-gated Chrome/Bitwarden/JSON export, AES-256-GCM .plk backups (PBKDF2-HMAC-SHA256) with dry-run backup verifier, Quick Settings tiles, Home Widget, and Android TV support.
 
 🛡️ 100% LOCAL PRIVACY GUARANTEE:
-Zero ads, zero analytics or telemetry SDKs, zero Advertising ID, and zero cloud accounts. Your encrypted vault, credentials, schedules, and logs never leave your device.
+No ads, no analytics or crash-reporting SDKs, no Advertising ID, and no cloud servers. Your vault, photos, schedules, and logs stay strictly on your device.
 
 ────────────────────────────────────────
 ACCESSIBILITY SERVICE API USAGE & DISCLOSURE
@@ -23,19 +22,18 @@ PureLock uses the AccessibilityService API strictly to provide its core App Lock
 • Zero Data Collection: PureLock does not collect, upload, or transmit your personal vault data, app usage, or credentials.
 
 Accessibility service permission is optional and only requested when you choose to protect applications with App Shield. It can be enabled or disabled anytime in your device's Accessibility Settings."
-es-419,Spanish (Latin America),PureLock: Bloqueo de Apps,"Bloqueo de apps offline y bóveda AES-256. Sin anuncios, rastreo ni nube.","PureLock es una suite de privacidad sin anuncios y bóveda cifrada offline para proteger tus aplicaciones, contraseñas, códigos 2FA y notas privadas directamente en tu dispositivo con SQLCipher AES-256 y Android Keystore.
+es-419,Spanish (Latin America),PureLock: Bloqueo Sin Anuncios,"Bloqueo de apps offline, bóveda AES-256, 2FA y fotos. Sin anuncios ni nube.","PureLock es una suite de privacidad sin anuncios, bloqueador de aplicaciones y bóveda cifrada offline para proteger tus apps, contraseñas, códigos 2FA, fotos privadas y notas en tu dispositivo con SQLCipher AES-256 y Android Keystore.
 
 🔒 FUNCIONES PRINCIPALES:
-• Escudo de Apps (App Shield) y Horarios: Protege cualquier aplicación con PIN, Patrón 3×3 (trazo invisible), Código Knock de 4 cuadrantes o Biometría. Configura horarios y días por app, teclado aleatorio y periodo de gracia.
-• Bóveda y Credenciales Cifradas por Hardware: Guarda contraseñas, notas seguras, tarjetas y 2FA en SQLCipher AES-256 con credenciales cifradas en reposo mediante Android Keystore AES-256-GCM, papelera con autopurga configurable y análisis de entropía.
-• Defensa Activa y Camuflaje: Enfriamiento progresivo contra fuerza bruta, bloqueo de capturas de pantalla (FLAG_SECURE), Calculadora funcional, error falso y PIN de coacción (Duress).
-• Agitar para Bloquear: Bloqueo de emergencia instantáneo al agitar el teléfono con sensibilidad ajustable.
-• Registro de Intrusos y Auditoría SHA-256: Registra intentos fallidos localmente, verifica la integridad criptográfica SHA-256 y exporta registros en CSV.
-• Autolimpieza del Portapapeles y Generador Offline: Crea contraseñas seguras y borra automáticamente los secretos copiados.
-• Autocompletado Autenticado, Copias .plk y TV: Autocompletado offline protegido por bloqueo maestro, copias de seguridad cifradas AES-256-GCM (.plk), mosaicos rápidos, widget de inicio y soporte para Android TV.
+• Escudo de Apps (App Shield) y Horarios: Protege cualquier app con PIN, Patrón 3×3 (trazo invisible), Código Knock de 4 cuadrantes o Biometría. Configura horarios por app, teclado aleatorio y periodo de gracia.
+• Bóveda Cifrada, 2FA e Historial: Guarda contraseñas, notas, tarjetas y códigos 2FA TOTP en vivo (con QR otpauth:// offline) en SQLCipher AES-256 y Android Keystore AES-256-GCM. Incluye análisis de entropía, historial de contraseñas con reversión en un toque y papelera configurable.
+• Bóveda de Fotos Privadas: Oculta fotos e identificaciones mediante Android Photo Picker sin permisos de almacenamiento, cifradas con AES-256-GCM (.nomedia).
+• Defensa Activa y Camuflaje: Enfriamiento progresivo contra fuerza bruta, bloqueo de capturas (FLAG_SECURE), Calculadora funcional, error falso, agitar para bloquear y PIN de coacción (Duress).
+• Registro de Intrusos y Auditoría SHA-256: Registra intentos fallidos localmente, verifica integridad SHA-256 y exporta registros CSV.
+• Autocompletado, Migración CSV y Copias .plk: Autofill offline autenticado, importación CSV (Chrome, Bitwarden, 1Password), exportación CSV/JSON protegida por PIN, copias cifradas AES-256-GCM (.plk) con verificador, widget y Android TV.
 
 🛡️ GARANTÍA DE PRIVACIDAD LOCAL:
-Sin anuncios, sin telemetría ni rastreadores, sin ID de publicidad y sin cuentas en la nube. Tu bóveda cifrada, credenciales y registros nunca salen de tu dispositivo.
+Sin anuncios, sin telemetría ni rastreadores, sin ID de publicidad y sin cuentas en la nube. Tu bóveda y registros nunca salen de tu dispositivo.
 
 ────────────────────────────────────────
 USO Y DIVULGACIÓN DE LA API DE ACCESIBILIDAD
@@ -47,19 +45,18 @@ PureLock utiliza la API de AccessibilityService estrictamente para proporcionar 
 • Cero recolección de datos: PureLock no recopila, sube ni transmite tu bóveda, actividad de apps ni credenciales.
 
 Este permiso es opcional, solo se solicita al activar App Shield y puede habilitarse o desactivarse en cualquier momento desde Ajustes de Accesibilidad."
-es-ES,Spanish (Spain),PureLock: Bloqueo de Apps,"Bloqueo de apps offline y bóveda AES-256. Sin anuncios, rastreo ni nube.","PureLock es una suite de seguridad sin anuncios y bóveda cifrada offline diseñada para proteger tus aplicaciones, contraseñas, códigos 2FA y notas privadas en local mediante SQLCipher AES-256 y Android Keystore.
+es-ES,Spanish (Spain),PureLock: Bloqueo Sin Anuncios,"Bloqueo de apps offline, bóveda AES-256, 2FA y fotos. Sin anuncios ni nube.","PureLock es una suite de seguridad sin anuncios, bloqueador de apps y bóveda cifrada offline para proteger tus aplicaciones, contraseñas, códigos 2FA, fotos privadas y notas en local mediante SQLCipher AES-256 y Android Keystore.
 
 🔒 FUNCIONES PRINCIPALES:
-• Escudo de Apps (App Shield) y Horarios: Bloquea cualquier aplicación con PIN, Patrón 3×3 (trazo invisible), Código Knock de 4 cuadrantes o Biometría, con horarios personalizados por app, teclado aleatorio y periodo de gracia.
-• Bóveda y Credenciales Cifradas por Hardware: Almacena contraseñas, notas, tarjetas y 2FA en SQLCipher AES-256 y protege tus credenciales maestras en reposo con Android Keystore AES-256-GCM, papelera con autopurga configurable y análisis de entropía.
-• Protección Activa y Señuelos: Bloqueo progresivo ante intentos fallidos, protección contra capturas de pantalla (FLAG_SECURE), Calculadora funcional, aviso de cierre falso y PIN de coacción (Duress).
-• Agitar para Bloquear: Bloqueo inmediato al agitar el dispositivo con sensibilidad regulable.
-• Captura de Intrusos y Auditoría SHA-256: Registra accesos fallidos en local, verifica la integridad criptográfica SHA-256 y exporta en CSV.
-• Portapapeles Seguro y Generador Offline: Genera claves robustas y limpia automáticamente el portapapeles tras copiar.
-• Autocompletado Local, Copias .plk y TV: Autocompletado offline autenticado, copias cifradas AES-256-GCM (.plk), mosaicos de Ajustes Rápidos, widget de inicio y Android TV.
+• Escudo de Apps (App Shield) y Horarios: Bloquea apps con PIN, Patrón 3×3 (trazo invisible), Código Knock de 4 cuadrantes o Biometría, con horarios personalizados, teclado aleatorio y periodo de gracia.
+• Bóveda Cifrada, 2FA e Historial: Almacena contraseñas, notas, tarjetas y códigos 2FA TOTP en vivo (con visor QR otpauth:// offline) en SQLCipher AES-256 y Android Keystore AES-256-GCM. Con auditoría de contraseñas, historial por entrada con reversión y papelera autopurgable.
+• Bóveda de Fotos Privadas: Protege fotos y documentos con Android Photo Picker sin permisos de almacenamiento, cifrados localmente con AES-256-GCM (.nomedia).
+• Protección Activa y Señuelos: Bloqueo progresivo ante intentos fallidos, protección contra capturas (FLAG_SECURE), Calculadora funcional, fallo falso, agitar para bloquear y PIN de coacción (Duress).
+• Captura de Intrusos y Auditoría SHA-256: Registra accesos fallidos en local, verifica integridad SHA-256 y exporta registros CSV.
+• Autocompletado, CSV y Copias .plk: Autofill offline autenticado, importación CSV (Chrome, Bitwarden, 1Password), exportación CSV/JSON con PIN, copias cifradas .plk con verificador, widget y Android TV.
 
 🛡️ GARANTÍA DE PRIVACIDAD LOCAL:
-Sin anuncios, sin telemetría ni rastreo y sin cuentas en la nube. Tu bóveda cifrada, credenciales y registros nunca abandonan tu dispositivo.
+Sin anuncios, sin telemetría ni rastreo y sin cuentas en la nube. Tu bóveda cifrada, fotos y registros nunca abandonan tu dispositivo.
 
 ────────────────────────────────────────
 USO Y DIVULGACIÓN DE LA API DE ACCESIBILIDAD
@@ -71,19 +68,18 @@ PureLock utiliza la API de AccessibilityService estrictamente para ofrecer su fu
 • Cero recopilación de datos: PureLock no recopila, sube ni transmite tus datos cifrados, actividad de apps ni credenciales.
 
 Este permiso es opcional y solo se solicita al proteger apps con App Shield. Puedes activarlo o desactivarlo cuando quieras en Ajustes de Accesibilidad."
-pt-BR,Portuguese (Brazil),PureLock: Bloqueio de Apps,"Bloqueio de apps offline e cofre AES-256. Sem anúncios, rastreio ou nuvem.","PureLock é um pacote de privacidade sem anúncios e cofre criptografado offline para proteger aplicativos, senhas, códigos 2FA e notas privadas no seu aparelho com SQLCipher AES-256 e Android Keystore.
+pt-BR,Portuguese (Brazil),PureLock: Bloqueio Sem Anúncio,"Bloqueio offline, cofre AES-256, 2FA e fotos. Sem anúncios ou nuvem.","PureLock é um pacote de privacidade sem anúncios, bloqueador de apps e cofre criptografado offline para proteger aplicativos, senhas, códigos 2FA, fotos privadas e notas no seu aparelho com SQLCipher AES-256 e Android Keystore.
 
 🔒 RECURSOS PRINCIPAIS:
-• App Shield (Bloqueio de Apps) e Horários: Proteja qualquer aplicativo com PIN, Padrão 3×3 (trilha invisível), Knock Code de 4 quadrantes ou Biometria. Configure horários e dias por app, teclado embaralhado e tempo de carência.
-• Cofre e Credenciais Criptografados por Hardware: Guarde senhas, notas seguras, cartões e códigos 2FA em SQLCipher AES-256, com credenciais mestras cifradas em repouso no Android Keystore AES-256-GCM, lixeira configurável e análise de entropia.
-• Defesa Ativa e Disfarces: Bloqueio progressivo contra força bruta, proteção contra capturas de tela (FLAG_SECURE), Calculadora funcional, falha falsa e PIN de coação (Duress).
-• Agite para Bloquear: Bloqueio de emergência instantâneo ao agitar o celular com sensibilidade ajustável.
-• Registro de Intrusos e Auditoria SHA-256: Registra tentativas inválidas localmente, verifica integridade criptográfica SHA-256 e exporta CSV.
-• Limpeza da Área de Transferência e Gerador Offline: Cria senhas fortes e apaga segredos copiados automaticamente.
-• Preenchimento Automático, Backup .plk e TV: Autofill offline autenticado, backup e restauração cifrados AES-256-GCM (.plk), blocos rápidos, widget e suporte a Android TV.
+• App Shield (Bloqueio de Apps) e Horários: Proteja apps com PIN, Padrão 3×3 (trilha invisível), Knock Code de 4 quadrantes ou Biometria. Configure horários por app, teclado embaralhado e tempo de carência.
+• Cofre Criptografado, 2FA e Histórico: Guarde senhas, notas, cartões e códigos 2FA TOTP ao vivo (com QR otpauth:// offline) em SQLCipher AES-256 e Android Keystore AES-256-GCM. Inclui auditoria de entropia, histórico de senhas com reversão em 1 toque e lixeira configurável.
+• Cofre de Fotos Privadas: Oculte fotos e documentos via Android Photo Picker sem permissões de armazenamento, cifrados localmente em AES-256-GCM (.nomedia).
+• Defesa Ativa e Disfarces: Bloqueio progressivo contra força bruta, proteção contra capturas de tela (FLAG_SECURE), Calculadora funcional, falha falsa, agitar para bloquear e PIN de coação (Duress).
+• Registro de Intrusos e Auditoria SHA-256: Registra tentativas inválidas localmente, verifica integridade SHA-256 e exporta CSV.
+• Preenchimento Automático, CSV e Backup .plk: Autofill offline autenticado, importação CSV (Chrome, Bitwarden, 1Password), exportação CSV/JSON com PIN, backups .plk AES-256-GCM com verificador, widget e Android TV.
 
 🛡️ PRIVACIDADE 100% LOCAL:
-Sem anúncios, sem telemetria ou rastreamento e sem contas na nuvem. Seu cofre cifrado, credenciais e registros nunca saem do seu dispositivo.
+Sem anúncios, sem telemetria ou rastreamento e sem contas na nuvem. Seu cofre cifrado e registros nunca saem do dispositivo.
 
 ────────────────────────────────────────
 USO E DIVULGAÇÃO DA API ACCESSIBILITYSERVICE
@@ -95,19 +91,18 @@ O PureLock utiliza a API AccessibilityService estritamente para fornecer sua fun
 • Zero Coleta de Dados: O PureLock não coleta, envia nem transmite dados do cofre, uso de apps ou credenciais.
 
 A permissão é opcional, solicitada apenas ao ativar o App Shield, e pode ser alterada a qualquer momento nas Configurações de Acessibilidade."
-pt-PT,Portuguese (Portugal),PureLock: Bloqueio de Apps,"Bloqueio de apps offline e cofre AES-256. Sem anúncios, rastreio ou nuvem.","PureLock é uma suite de privacidade sem anúncios e cofre encriptado offline para proteger aplicações, palavras-passe, códigos 2FA e notas privadas com SQLCipher AES-256 e Android Keystore.
+pt-PT,Portuguese (Portugal),PureLock: Bloqueio Sem Anúncio,"Bloqueio offline, cofre AES-256, 2FA e fotos. Sem anúncios ou nuvem.","PureLock é uma suite de privacidade sem anúncios, bloqueio de aplicações e cofre encriptado offline para proteger apps, palavras-passe, códigos 2FA, fotos privadas e notas com SQLCipher AES-256 e Android Keystore.
 
 🔒 FUNCIONALIDADES PRINCIPAIS:
-• Bloqueio de Aplicações (App Shield) e Horários: Proteja aplicações com PIN, Padrão 3×3 (trilho invisível), Código Knock de 4 quadrantes ou Biometria. Defina horários por app, teclado aleatório e período de tolerância.
-• Cofre e Credenciais Encriptados por Hardware: Guarde palavras-passe, notas, cartões e 2FA em SQLCipher AES-256, com credenciais cifradas em repouso no Android Keystore AES-256-GCM, reciclagem automática configurável e análise de entropia.
-• Proteção Ativa e Disfarces: Bloqueio progressivo contra força bruta, proteção contra capturas de ecrã (FLAG_SECURE), Calculadora funcional, erro falso e PIN de coação (Duress).
-• Agitar para Bloquear: Bloqueio imediato ao abanar o telemóvel com sensibilidade ajustável.
+• Bloqueio de Aplicações (App Shield) e Horários: Proteja aplicações com PIN, Padrão 3×3 (trilho invisível), Código Knock de 4 quadrantes ou Biometria, com horários por app, teclado aleatório e período de tolerância.
+• Cofre Encriptado, 2FA e Histórico: Guarde palavras-passe, notas, cartões e 2FA TOTP em direto (com QR otpauth:// offline) em SQLCipher AES-256 e Android Keystore AES-256-GCM. Inclui auditoria de entropia, histórico de palavras-passe com reversão e reciclagem configurável.
+• Cofre de Fotos Privadas: Proteja fotos e documentos com o Android Photo Picker sem permissões de armazenamento, encriptados localmente em AES-256-GCM (.nomedia).
+• Proteção Ativa e Disfarces: Bloqueio progressivo contra força bruta, proteção contra capturas de ecrã (FLAG_SECURE), Calculadora funcional, erro falso, agitar para bloquear e PIN de coação (Duress).
 • Captura de Intrusos e Auditoria SHA-256: Regista tentativas falhadas localmente, verifica integridade SHA-256 e exporta CSV.
-• Área de Transferência e Gerador Offline: Cria credenciais seguras e limpa automaticamente segredos copiados.
-• Preenchimento Automático, Cópias .plk e TV: Autofill offline autenticado, cópias de segurança encriptadas AES-256-GCM (.plk), mosaicos rápidos, widget e suporte para Android TV.
+• Preenchimento Automático, CSV e Cópias .plk: Autofill offline autenticado, importação CSV (Chrome, Bitwarden, 1Password), exportação CSV/JSON com PIN, cópias .plk com verificador, widget e Android TV.
 
 🛡️ PRIVACIDADE 100% LOCAL:
-Sem anúncios, sem telemetria nem rastreamento e sem contas na nuvem. O seu cofre encriptado, credenciais e registos nunca saem do dispositivo.
+Sem anúncios, sem telemetria nem rastreamento e sem contas na nuvem. O seu cofre encriptado e registos nunca saem do dispositivo.
 
 ────────────────────────────────────────
 USO E DIVULGAÇÃO DA API ACCESSIBILITYSERVICE
@@ -119,19 +114,18 @@ O PureLock utiliza a API AccessibilityService estritamente para fornecer a funç
 • Zero Recolha de Dados: O PureLock não recolhe, carrega nem transmite os seus dados do cofre, utilização de apps ou credenciais.
 
 Esta permissão é opcional, solicitada apenas ao ativar o App Shield, podendo ser gerida a qualquer momento nas Definições de Acessibilidade."
-fr-FR,French (France),PureLock: Verrouillage Apps,"Verrouillage d'apps hors ligne & coffre AES-256. Zéro pub, pistage ni cloud.","PureLock est une suite de confidentialité sans publicité et un coffre-fort chiffré hors ligne conçu pour protéger vos applications, mots de passe, codes 2FA et notes privées via SQLCipher AES-256 et Android Keystore.
+fr-FR,French (France),PureLock: Verrou Apps Sans Pub,"Verrou d'apps hors ligne, coffre AES-256, 2FA & photos. Zéro pub, zéro cloud.","PureLock est une suite de confidentialité sans publicité, un verrou d'applications et un coffre-fort chiffré hors ligne conçu pour protéger vos apps, mots de passe, codes 2FA, photos privées et notes avec SQLCipher AES-256 et Android Keystore.
 
 🔒 FONCTIONNALITÉS CLÉS :
-• Bouclier d'Apps (App Shield) & Plages Horaires : Verrouillez toute application par PIN, Schéma 3×3 (tracé invisible), Code Knock à 4 quadrants ou Biométrie. Définissez des horaires par app, un clavier aléatoire et un délai de grâce.
-• Coffre & Identifiants Chiffrés Matériellement : Stockez mots de passe, notes sécurisées, cartes et codes 2FA dans SQLCipher AES-256, avec identifiants maîtres chiffrés au repos via Android Keystore AES-256-GCM, corbeille auto-nettoyante configurable et analyse d'entropie.
-• Défense Active & Leurres : Délais progressifs anti-force brute, blocage des captures d'écran et aperçus (FLAG_SECURE), Calculatrice fonctionnelle, faux plantage et PIN de contrainte (Duress).
-• Secouer pour Verrouiller : Verrouillage instantané par secousse avec sensibilité réglable (Haute / Moyenne / Basse).
-• Capture d'Intrus & Audit SHA-256 : Enregistre les échecs localement, vérifie l'intégrité cryptographique SHA-256 et exporte en CSV.
-• Effacement Auto du Presse-papiers & Générateur : Crée des mots de passe robustes hors ligne et purge automatiquement les secrets copiés.
-• Saisie Automatique, Sauvegardes .plk & TV : Service Autofill hors ligne authentifié, sauvegardes chiffrées AES-256-GCM (.plk), tuiles rapides, widget d'écran d'accueil et Android TV.
+• Bouclier d'Apps (App Shield) & Plages Horaires : Verrouillez toute application par PIN, Schéma 3×3 (tracé invisible), Code Knock à 4 quadrants ou Biométrie, avec plages horaires par app, clavier aléatoire et délai de grâce.
+• Coffre Chiffré, 2FA & Historique : Stockez mots de passe, notes, cartes et codes 2FA TOTP en direct (avec QR otpauth:// hors ligne) dans SQLCipher AES-256 et Android Keystore AES-256-GCM. Inclut analyse d'entropie, historique des mots de passe avec restauration en 1 geste et corbeille auto-nettoyante.
+• Coffre Photos Privées : Protégez vos photos via Android Photo Picker sans autorisation de stockage, chiffrées localement en AES-256-GCM (.nomedia).
+• Défense Active & Leurres : Délais progressifs anti-force brute, blocage des captures d'écran (FLAG_SECURE), Calculatrice fonctionnelle, faux plantage, secouer pour verrouiller et PIN de contrainte (Duress).
+• Capture d'Intrus & Audit SHA-256 : Enregistre les échecs localement, vérifie l'intégrité SHA-256 et exporte en CSV.
+• Saisie Automatique, CSV & Sauvegardes .plk : Autofill hors ligne authentifié, import CSV (Chrome, Bitwarden, 1Password), export CSV/JSON protégé par PIN, sauvegardes .plk AES-256-GCM avec vérificateur, widget et Android TV.
 
 🛡️ CONFIDENTIALITÉ 100% LOCALE :
-Zéro publicité, zéro télémétrie ni traqueur, zéro identifiant publicitaire et zéro compte cloud. Votre coffre chiffré, vos identifiants et vos journaux ne quittent jamais votre appareil.
+Zéro publicité, zéro télémétrie ni traqueur, zéro identifiant publicitaire et zéro compte cloud. Votre coffre et vos journaux ne quittent jamais votre appareil.
 
 ────────────────────────────────────────
 UTILISATION DE L'API ACCESSIBILITYSERVICE ET DIVULGATION
@@ -143,19 +137,18 @@ PureLock utilise l'API AccessibilityService uniquement pour fournir sa fonctionn
 • Zéro collecte de données : PureLock ne collecte, ne téléverse ni ne transmet vos données de coffre, votre usage d'applications ou vos identifiants.
 
 Cette autorisation est facultative, demandée uniquement pour App Shield, et modifiable à tout moment dans les Paramètres d'Accessibilité."
-de-DE,German (Germany),PureLock: App Sperre & Tresor,"Offline App-Sperre & AES-256 Tresor. Keine Werbung, kein Tracking, keine Cloud.","PureLock ist eine werbefreie Datenschutz-Suite und ein verschlüsselter Offline-Tresor für Apps, Passwörter, 2FA-Codes und private Notizen — geschützt durch SQLCipher AES-256 und Android Keystore.
+de-DE,German (Germany),PureLock: App-Sperre Werbefrei,"Offline App-Sperre, AES-256 Tresor, 2FA & Fotos. Keine Werbung, keine Cloud.","PureLock ist eine werbefreie Datenschutz-Suite, App-Sperre und verschlüsselter Offline-Tresor für Apps, Passwörter, 2FA-Codes, private Fotos und Notizen — geschützt durch SQLCipher AES-256 und Android Keystore.
 
 🔒 HAUPTFUNKTIONEN:
-• App Shield (App-Sperre) & Zeitpläne: Sichern Sie beliebige Apps per PIN, 3×3-Muster (unsichtbarer Pfad), 4-Quadranten-Knock-Code oder Biometrie — mit individuellen App-Zeitplänen, Zufallstastatur und Kulanzzeit.
-• Hardware-Verschlüsselter Tresor & Zugangsdaten: Speichern Sie Passwörter, Notizen, Karten und 2FA-Codes in SQLCipher AES-256; Master-Zugangsdaten werden per Android Keystore AES-256-GCM geschützt. Inkl. konfigurierbarem Papierkorb und Entropie-Analyse.
-• Aktiver Manipulationsschutz & Tarnung: Progressive Brute-Force-Sperrfristen, Screenshot- und Vorschauschutz (FLAG_SECURE), funktionierender Taschenrechner, Absturz-Dialog und Notfall-PIN (Duress).
-• Schütteln zum Sperren: Sofortige Notfallsperre per Schüttelgeste mit einstellbarer Empfindlichkeit.
-• Eindringlings-Schutz & SHA-256-Audit: Protokolliert Fehlversuche lokal, prüft die kryptografische SHA-256-Integrität und bietet CSV-Export.
-• Zwischenablage-Auto-Löschung & Generator: Erstellt starke Passwörter offline und löscht kopierte Geheimnisse automatisch.
-• Authentifiziertes Autofill, .plk-Backups & TV: Lokaler Autofill-Dienst mit Master-Sperre, AES-256-GCM-verschlüsselte .plk-Backups, Schnelleinstellungen, Widget und Android TV.
+• App Shield (App-Sperre) & Zeitpläne: Sichern Sie Apps per PIN, 3×3-Muster (unsichtbarer Pfad), 4-Quadranten-Knock-Code oder Biometrie — mit App-Zeitplänen, Zufallstastatur und Kulanzzeit.
+• Hardware-Verschlüsselter Tresor, 2FA & Verlauf: Speichern Sie Passwörter, Notizen, Karten und Live-2FA-TOTP-Codes (mit Offline-otpauth://-QR) in SQLCipher AES-256 und Android Keystore AES-256-GCM. Mit Entropie-Analyse, Passwortverlauf samt 1-Tipp-Wiederherstellung und Papierkorb.
+• Privater Fototresor: Verbergen Sie sensible Fotos über den Android Photo Picker ohne Speicherberechtigung, lokal verschlüsselt mit AES-256-GCM (.nomedia).
+• Aktiver Manipulationsschutz & Tarnung: Brute-Force-Sperrfristen, Screenshot-Schutz (FLAG_SECURE), funktionierender Taschenrechner, Absturz-Dialog, Schüttelsperre und Notfall-PIN (Duress).
+• Eindringlings-Schutz & SHA-256-Audit: Lokale Protokollierung, SHA-256-Integritätsprüfung und CSV-Export.
+• Autofill, CSV-Migration & .plk-Backups: Authentifiziertes Offline-Autofill, CSV-Import (Chrome, Bitwarden, 1Password), PIN-geschützter CSV/JSON-Export, .plk-Backups mit Prüf-Modus, Widget und Android TV.
 
 🛡️ 100% LOKALER DATENSCHUTZ:
-Keine Werbung, keine Telemetrie oder Tracker, keine Werbe-ID und kein Cloud-Konto. Ihr verschlüsselter Tresor, Zugangsdaten und Protokolle verlassen niemals Ihr Gerät.
+Keine Werbung, keine Telemetrie oder Tracker, keine Werbe-ID und kein Cloud-Konto. Ihr Tresor, Fotos und Protokolle verlassen niemals Ihr Gerät.
 
 ────────────────────────────────────────
 BARRIEREFREIHEITSDIENST (ACCESSIBILITY API) OFFENLEGUNG
@@ -167,19 +160,18 @@ PureLock verwendet die AccessibilityService-API ausschließlich zur Bereitstellu
 • Keine Datenerfassung: PureLock sammelt, überträgt oder teilt keinerlei Tresordaten, App-Nutzung oder Zugangsdaten.
 
 Die Berechtigung ist optional, wird nur für App Shield angefordert und kann jederzeit in den Bedienungshilfen-Einstellungen geändert werden."
-it-IT,Italian (Italy),PureLock: Blocco App e Vault,"Blocco app offline e cassaforte AES-256. Zero pubblicità, tracciamento o cloud.","PureLock è una suite di sicurezza senza pubblicità e una cassaforte crittografata offline per proteggere app, password, codici 2FA e note private con SQLCipher AES-256 e Android Keystore.
+it-IT,Italian (Italy),"PureLock: Blocco App, No Ads","Blocco app offline, vault AES-256, 2FA e foto. Zero pubblicità o cloud.","PureLock è una suite di sicurezza senza pubblicità, blocco app e cassaforte crittografata offline per proteggere app, password, codici 2FA, foto private e note con SQLCipher AES-256 e Android Keystore.
 
 🔒 FUNZIONALITÀ PRINCIPALI:
-• App Shield (Blocco App) e Orari: Proteggi qualsiasi app con PIN, Sequenza 3×3 (traccia invisibile), Codice Knock a 4 quadranti o Biometria. Imposta orari e giorni personalizzati per app, tastierino casuale e periodo di grazia.
-• Cassaforte e Credenziali Crittografate Hardware: Salva password, note, carte e codici 2FA in SQLCipher AES-256, con credenziali master cifrate a riposo tramite Android Keystore AES-256-GCM, cestino auto-svuotante configurabile e analisi dell'entropia.
-• Difesa Attiva e Camuffamento: Blocco progressivo anti-forza bruta, blocco screenshot e schermata Recenti (FLAG_SECURE), Calcolatrice funzionante, finto arresto anomalo e PIN di coercizione (Duress).
-• Scuoti per Bloccare: Blocco immediato d'emergenza scuotendo il telefono con sensibilità regolabile.
-• Cattura Intrusi e Audit SHA-256: Registra i tentativi falliti in locale, esegue verifiche crittografiche SHA-256 ed esporta in CSV.
-• Pulizia Appunti e Generatore Offline: Genera password sicure e cancella automaticamente i segreti copiati dagli appunti.
-• Compilazione Automatica, Backup .plk e TV: Autofill offline autenticato, backup e ripristino cifrati AES-256-GCM (.plk), riquadri rapidi, widget e supporto Android TV.
+• App Shield (Blocco App) e Orari: Proteggi le app con PIN, Sequenza 3×3 (traccia invisibile), Codice Knock a 4 quadranti o Biometria, con orari personalizzati, tastierino casuale e periodo di grazia.
+• Cassaforte Crittografata, 2FA e Cronologia: Salva password, note, carte e codici 2FA TOTP live (con QR otpauth:// offline) in SQLCipher AES-256 e Android Keystore AES-256-GCM. Con analisi entropia, cronologia password con ripristino rapido e cestino configurabile.
+• Cassaforte Foto Private: Nascondi foto e documenti tramite Android Photo Picker senza permessi di archiviazione, cifrati in locale con AES-256-GCM (.nomedia).
+• Difesa Attiva e Camuffamento: Blocco progressivo anti-forza bruta, blocco screenshot (FLAG_SECURE), Calcolatrice funzionante, finto arresto anomalo, scuoti per bloccare e PIN di coercizione (Duress).
+• Cattura Intrusi e Audit SHA-256: Registra tentativi falliti in locale, esegue verifiche SHA-256 ed esporta in CSV.
+• Autofill, CSV e Backup .plk: Compilazione automatica offline autenticata, importazione CSV (Chrome, Bitwarden, 1Password), export CSV/JSON con PIN, backup .plk con verifica integrità, widget e Android TV.
 
 🛡️ PRIVACY 100% LOCALE:
-Zero pubblicità, zero telemetria o tracciamento, nessun ID pubblicitario e nessun account cloud. Cassaforte, credenziali e registri non lasciano mai il tuo dispositivo.
+Zero pubblicità, zero telemetria o tracciamento, nessun ID pubblicitario e nessun account cloud. Cassaforte e registri restano solo sul tuo dispositivo.
 
 ────────────────────────────────────────
 USO E DIVULGAZIONE DELL'API ACCESSIBILITYSERVICE
@@ -191,19 +183,18 @@ PureLock utilizza l'API AccessibilityService esclusivamente per fornire la sua f
 • Zero Raccolta Dati: PureLock non raccoglie, carica né trasmette dati della cassaforte, utilizzo delle app o credenziali.
 
 L'autorizzazione è facoltativa, richiesta solo attivando App Shield, e può essere attivata o disattivata in qualsiasi momento nelle Impostazioni di Accessibilità."
-ru-RU,Russian (Russia),PureLock: Блокировка и Сейф,"Офлайн-блокировка и сейф AES-256. Без рекламы, телеметрии и облака.","PureLock — автономный комплекс безопасности без рекламы и зашифрованный сейф для защиты приложений, паролей, кодов 2FA и заметок на базе SQLCipher AES-256 и Android Keystore.
+ru-RU,Russian (Russia),"PureLock: Сейф, Без рекламы","Офлайн-блок приложений, сейф AES-256, 2FA и фото. Без рекламы и облака.","PureLock — автономный комплекс безопасности без рекламы, блокировщик приложений и зашифрованный сейф для защиты приложений, паролей, кодов 2FA, личных фото и заметок на базе SQLCipher AES-256 и Android Keystore.
 
 🔒 ОСНОВНЫЕ ВОЗМОЖНОСТИ:
-• Защита приложений (App Shield) и расписание: Блокировка любых приложений по PIN, графическому ключу 3×3 (невидимый след), 4-квадрантному Knock-коду или биометрии. Индивидуальные графики по времени и дням, случайная клавиатура и отсрочка блокировки.
-• Аппаратный шифрованный сейф: Хранение паролей, заметок, карт и 2FA в SQLCipher AES-256 с шифрованием мастер-данных через Android Keystore AES-256-GCM, настраиваемой корзиной автоочистки и анализом энтропии.
-• Активная защита и маскировка: Прогрессивная задержка от перебора, запрет скриншотов и превью (FLAG_SECURE), рабочий Калькулятор, ложный сбой и экстренный PIN принуждения (Duress).
-• Блокировка встряхиванием: Мгновенная защита при встряхивании с настройкой чувствительности.
-• Фиксация взломщиков и аудит SHA-256: Локальный журнал безопасности, проверка целостности SHA-256 и экспорт в CSV.
-• Очистка буфера и генератор паролей: Генерация стойких паролей офлайн и автоматическая очистка буфера обмена.
-• Автозаполнение, резервные копии .plk и TV: Офлайн-Autofill с мастер-аутентификацией, шифрованные копии AES-256-GCM (.plk), плитки быстрых настроек, виджет и Android TV.
+• Защита приложений (App Shield) и расписание: Блокировка приложений по PIN, графическому ключу 3×3 (невидимый след), Knock-коду или биометрии, с расписаниями, случайной клавиатурой и отсрочкой.
+• Шифрованный сейф, 2FA и история паролей: Хранение паролей, заметок, карт и живых 2FA TOTP (с офлайн-QR otpauth://) в SQLCipher AES-256 и Android Keystore AES-256-GCM. Анализ стойкости, история изменений с откатом в 1 касание и настраиваемая корзина.
+• Скрытый фотосейф: Импорт фото через Android Photo Picker без разрешений на память с локальным шифрованием AES-256-GCM (.nomedia).
+• Активная защита и маскировка: Прогрессивная задержка от перебора, запрет скриншотов (FLAG_SECURE), рабочий Калькулятор, ложный сбой, блокировка встряхиванием и тревожный PIN (Duress).
+• Фиксация взломщиков и аудит SHA-256: Локальный журнал попыток, проверка целостности SHA-256 и экспорт CSV.
+• Автозаполнение, CSV и бэкапы .plk: Офлайн-Autofill с мастер-замком, импорт CSV (Chrome, Bitwarden, 1Password), PIN-защищённый экспорт CSV/JSON, шифрованные копии .plk с проверкой, виджет и Android TV.
 
 🛡️ 100% ЛОКАЛЬНАЯ КОНФИДЕНЦИАЛЬНОСТЬ:
-Без рекламы, телеметрии, трекеров и облачных аккаунтов. Ваш сейф, пароли и журналы никогда не покидают устройство.
+Без рекламы, телеметрии, трекеров и облачных аккаунтов. Ваш сейф, фото и журналы никогда не покидают устройство.
 
 ────────────────────────────────────────
 ИСПОЛЬЗОВАНИЕ API ACCESSIBILITYSERVICE
@@ -215,19 +206,18 @@ PureLock использует AccessibilityService API исключительн�
 • Ноль сбора данных: PureLock не собирает и не передаёт данные сейфа, статистику приложений или учётные данные.
 
 Разрешение необязательно, запрашивается только для App Shield и может быть отключено в любой момент в настройках Специальных возможностей."
-ja-JP,Japanese (Japan),PureLock: アプリロック＆保管庫,完全オフラインのアプリロック＆AES-256保管庫。広告・追跡・クラウドなし。,"PureLockは、SQLCipher AES-256とAndroid Keystoreのハードウェア暗号化でアプリ・パスワード・2FAコード・秘密メモを端末内で保護する、広告なし・テレメトリなしのオフラインセキュリティ＆暗号化保管庫です。
+ja-JP,Japanese (Japan),PureLock: アプリロック・広告なし,オフラインのアプリロック＆AES-256保管庫・2FA・写真保護。広告・クラウドなし。,"PureLockは、SQLCipher AES-256とAndroid Keystoreのハードウェア暗号化でアプリ・パスワード・2FA・非公開写真・メモを端末内で保護する、広告なし・完全オフラインのプライバシー保管庫＆アプリロックです。
 
 🔒 主な機能:
-• アプリロック（App Shield）＆カスタムスケジュール: PIN、3×3パターン（軌跡非表示）、4分割ノックコード、生体認証で保護。アプリごとの時間帯・曜日スケジュール、ランダムキーパッド、再ロック猶予時間に対応。
-• ハードウェア暗号化保管庫＆認証情報: パスワード、メモ、カード、2FAコードをSQLCipher AES-256で保存し、マスター認証情報もAndroid Keystore AES-256-GCMで保護。ゴミ箱自動削除設定とエントロピー強度分析を搭載。
-• 不正対策＆カモフラージュ: 段階的ブルートフォース待機ロック、画面キャプチャ・履歴プレビュー防止（FLAG_SECURE）、電卓ロック、偽クラッシュ画面、緊急用デュレスPINに対応。
-• シェイクでロック: 感度調整可能な加速度センサーによる緊急ロックダウン。
-• 侵入者記録＆SHA-256監査: 解除失敗のローカル記録、SHA-256整合性チェック、CSVエクスポート。
-• クリップボード自動消去＆パスワード生成: 高強度パスワードのローカル生成とコピー後の自動消去。
-• 認証付きローカル自動入力・暗号化バックアップ・TV対応: マスター認証付きオフライン自動入力、AES-256-GCM暗号化 .plk バックアップ＆復元、クイック設定タイル、ウィジェット、Android TV対応。
+• アプリロック（App Shield）＆スケジュール: PIN、3×3パターン（軌跡非表示）、4分割ノックコード、生体認証で保護。曜日・時間帯指定、ランダムキーパッド、再ロック猶予時間に対応。
+• 暗号化保管庫・2FA・パスワード履歴: パスワード、メモ、カード、ライブ2FA TOTP（オフラインotpauth:// QR対応）をSQLCipher AES-256で保護。強度・重複診断、ワンタップ復元付きパスワード履歴、ゴミ箱自動削除を搭載。
+• 非公開写真保管庫: ストレージ権限不要のAndroid Photo Pickerから写真を取り込み、端末内でAES-256-GCM暗号化（.nomedia非表示）しピンチズームで閲覧可能。
+• 不正対策＆カモフラージュ: 段階的ロック待機、画面キャプチャ防止（FLAG_SECURE）、電卓偽装、偽クラッシュ画面、シェイクロック、緊急デュレスPIN。
+• 侵入者記録＆SHA-256監査: 解除失敗の記録、SHA-256整合性チェック、監査ログCSV出力。
+• ローカル自動入力・CSV移行・.plkバックアップ: 認証付き自動入力、CSVインポート（Chrome/Bitwarden/1Password）、PIN保護CSV/JSON出力、復元前検証付き暗号化.plkバックアップ、ウィジェット、Android TV対応。
 
 🛡️ 100%ローカルプライバシー保証:
-広告、分析・テレメトリSDK、広告ID、クラウドアカウントは一切ありません。暗号化データや記録は端末外へ一切送信されません。
+広告、分析・テレメトリSDK、広告ID、クラウドアカウントは一切ありません。データは端末外へ送信されません。
 
 ────────────────────────────────────────
 ユーザー補助（ACCESSIBILITY SERVICE）APIの利用開示
@@ -239,19 +229,18 @@ PureLockは、コア機能である「アプリロック（App Shield）」を�
 ・データ収集ゼロ: 保管庫データ、アプリ利用履歴、認証情報を収集・アップロード・送信することはありません。
 
 ユーザー補助権限は任意で、App Shield使用時のみリクエストされ、端末のユーザー補助設定からいつでも変更できます。"
-ko-KR,Korean (South Korea),PureLock: 앱 잠금 및 금고,오프라인 앱 잠금 및 AES-256 금고. 광고·추적·클라우드 없는 완벽한 프라이버시.,"PureLock은 SQLCipher AES-256 및 Android Keystore 하드웨어 암호화로 앱, 비밀번호, 2FA 코드, 비공개 메모를 기기 내부에서만 안전하게 보호하는 무광고·무추적 오프라인 보안 앱입니다.
+ko-KR,Korean (South Korea),"PureLock: 앱 잠금·금고, 광고 없음","오프라인 앱 잠금, AES-256 금고, 2FA 및 비밀 사진함. 광고·클라우드 없음.","PureLock은 SQLCipher AES-256 및 Android Keystore로 앱, 비밀번호, 2FA 코드, 비밀 사진, 메모를 기기 내부에서만 보호하는 광고 없는 오프라인 앱 잠금 및 암호화 금고입니다.
 
 🔒 주요 기능:
-• 앱 잠금(App Shield) 및 맞춤 일정: PIN, 3×3 패턴(경로 숨김), 4분할 노크 코드, 생체 인증으로 모든 앱 보호. 앱별 요일·시간대 잠금 일정, 랜덤 키패드, 재잠금 유예 시간 지원.
-• 하드웨어 암호화 금고 및 인증 정보: 비밀번호, 보안 메모, 카드, 2FA 코드를 SQLCipher AES-256에 저장하며 마스터 인증 정보도 Android Keystore AES-256-GCM으로 암호화. 휴지통 자동 삭제 주기 설정 및 엔트로피 분석 제공.
-• 능동 방어 및 위장 화면: 무차별 대입 방지 단계별 대기 잠금, 화면 캡처 및 최근 앱 미리보기 차단(FLAG_SECURE), 계산기 위장, 가짜 오류 화면, 비상 Duress PIN 지원.
-• 흔들어서 잠금: 민감도 조절이 가능한 즉시 비상 잠금 제스처.
-• 침입자 기록 및 SHA-256 감사: 실패 시도 로컬 기록, SHA-256 무결성 검사, CSV 내보내기.
-• 클립보드 자동 삭제 및 비밀번호 생성기: 오프라인 고강도 비밀번호 생성과 복사 후 자동 삭제.
-• 인증형 로컬 자동 완성, .plk 백업 및 Android TV: 마스터 잠금 기반 오프라인 자동 완성, AES-256-GCM 암호화 .plk 백업/복원, 빠른 설정 타일, 홈 위젯, Android TV 지원.
+• 앱 잠금(App Shield) 및 일정: PIN, 3×3 패턴(경로 숨김), 4분할 노크 코드, 생체 인증으로 모든 앱 보호. 앱별 시간·요일 일정, 랜덤 키패드, 재잠금 유예 시간 지원.
+• 암호화 금고, 2FA 및 비밀번호 기록: 비밀번호, 메모, 카드, 실시간 2FA TOTP(오프라인 otpauth:// QR 포함)를 SQLCipher AES-256에 저장. 엔트로피·재사용 진단, 원탭 복원 비밀번호 기록, 휴지통 자동 삭제 지원.
+• 암호화 비밀 사진 금고: 저장소 권한 없이 Android Photo Picker로 사진을 가져와 AES-256-GCM(.nomedia)으로 로컬 암호화 보관.
+• 능동 방어 및 위장 화면: 무차별 대입 방지 단계별 대기, 화면 캡처 차단(FLAG_SECURE), 계산기 위장, 가짜 오류, 흔들어 잠금, 비상 Duress PIN.
+• 침입자 기록 및 SHA-256 감사: 실패 시도 로컬 기록, SHA-256 무결성 검증 및 CSV 감사 로그 내보내기.
+• 로컬 자동 완성, CSV 이전 및 .plk 백업: 마스터 잠금 오프라인 자동 완성, CSV 가져오기(Chrome·Bitwarden·1Password), PIN 보호 CSV/JSON 내보내기, 검증 가능한 .plk 백업, 위젯 및 Android TV 지원.
 
 🛡️ 100% 로컬 개인정보 보호:
-광고, 분석·텔레메트리 SDK, 광고 ID, 클라우드 계정 없이 모든 암호화 데이터와 기록은 기기 내부에만 보관됩니다.
+광고, 분석·텔레메트리 SDK, 광고 ID, 클라우드 계정 없이 모든 데이터가 기기 내부에만 안전하게 유지됩니다.
 
 ────────────────────────────────────────
 접근성(ACCESSIBILITY SERVICE) API 사용 및 고지
@@ -263,19 +252,18 @@ PureLock은 핵심 기능인 '앱 잠금(App Shield)' 제공을 위해서만 Acc
 • 데이터 수집 제로: 금고 데이터, 앱 사용 기록, 인증 정보를 수집·업로드·전송하지 않습니다.
 
 접근성 권한은 선택 사항이며 App Shield 사용 시에만 요청되고 기기의 접근성 설정에서 언제든 변경할 수 있습니다."
-zh-CN,Chinese (Simplified),PureLock: 应用锁与隐私保险箱,离线应用锁与 AES-256 加密保险箱。无广告、无遥测追踪、无云端。,"PureLock 是一款无广告、无遥测追踪的离线隐私应用锁与加密保险箱，依托 SQLCipher AES-256 与 Android Keystore 硬件密钥，在设备本地保护您的应用、密码、2FA 验证码与私密笔记。
+zh-CN,Chinese (Simplified),PureLock: 应用锁与保险箱 无广告,离线应用锁、AES-256 保险箱、2FA 与私密相册。无广告、无遥测、无云端。,"PureLock 是一款无广告、无遥测的离线应用锁与加密隐私保险箱，依托 SQLCipher AES-256 与 Android Keystore 硬件密钥，在设备本地保护您的应用、密码、2FA 验证码、私密照片与笔记。
 
 🔒 核心功能：
-• 应用锁（App Shield）与定时规则：支持 PIN 码、九宫格图案（隐藏轨迹）、四象限敲击密码与生物识别，支持按应用自定义时段与星期锁定、随机键盘和重新锁定宽限期。
-• 硬件加密保险箱与主凭据保护：使用 SQLCipher AES-256 存储密码、笔记、卡片与 2FA，主凭据静态经 Android Keystore AES-256-GCM 加密，内置可自定义回收站自动清理与密码熵值分析。
-• 主动防篡改与伪装模式：连续输错渐进冷却锁定、全局防截屏与后台模糊保护（FLAG_SECURE）、可运算计算器伪装、模拟崩溃弹窗及紧急胁迫 PIN 码。
-• 摇一摇锁屏：灵敏度可调的重力滤波加速度计一键应急锁定。
-• 入侵记录与 SHA-256 完整性审计：本地记录失败尝试、执行 SHA-256 加密校验并支持 CSV 导出。
-• 剪贴板自动清除与密码生成器：离线生成高强度密码，复制后自动清空剪贴板。
-• 认证本地自动填充、加密备份与 TV 支持：受主锁保护的离线自动填充服务、AES-256-GCM 加密 .plk 备份与恢复、快捷磁贴、桌面小组件及 Android TV 支持。
+• 应用锁（App Shield）与定时规则：支持 PIN 码、九宫格图案（隐藏轨迹）、四象限敲击密码与生物识别，支持按应用设置时段与星期锁定、随机数字键盘与宽限期。
+• 硬件加密保险箱、2FA 与密码历史：使用 SQLCipher AES-256 与 Android Keystore AES-256-GCM 保护密码、卡片、笔记和实时 2FA TOTP（含离线 otpauth:// 二维码）。支持密码强度诊断、历史版本一键回滚及回收站自动清理。
+• 私密照片保险箱：通过无需存储权限的 Android Photo Picker 导入照片，本机 AES-256-GCM 加密与 .nomedia 隐藏。
+• 主动防篡改与伪装模式：渐进冷却锁定、防截屏与后台遮罩（FLAG_SECURE）、计算器伪装、假崩溃弹窗、摇一摇锁屏与紧急胁迫 PIN。
+• 入侵记录与 SHA-256 审计：本地记录失败尝试、SHA-256 完整性校验及安全日志 CSV 导出。
+• 本地自动填充、CSV 迁移与 .plk 备份：受主锁保护的离线自动填充、Chrome/Bitwarden/1Password CSV 导入、PIN 验证 CSV/JSON 导出、支持校验的 .plk 加密备份、桌面小组件与 Android TV 支持。
 
 🛡️ 100% 本地隐私保障：
-零广告、零分析与遥测 SDK、无广告 ID、无云端账号。您的加密保险箱、凭据、定时规则和日志始终仅存于本机。
+零广告、零分析与遥测 SDK、无广告 ID、无云端账号。您的保险箱、照片与日志始终仅存于本机。
 
 ────────────────────────────────────────
 无障碍服务（ACCESSIBILITY SERVICE）API 使用声明
@@ -287,19 +275,18 @@ PureLock 仅使用 AccessibilityService API 提供核心“应用锁（App Shiel
 • 零数据收集：不收集、上传或传输您的保险箱数据、应用使用记录或凭据。
 
 无障碍权限为可选项，仅在启用 App Shield 时申请，您可随时在系统“无障碍设置”中开启或关闭。"
-zh-TW,Chinese (Traditional),PureLock: 應用程式鎖與保險箱,離線應用程式鎖與 AES-256 加密保險箱。無廣告、無遙測追蹤、無雲端。,"PureLock 是一款無廣告、無遙測追蹤的離線隱私應用程式鎖與加密保險箱，採用 SQLCipher AES-256 與 Android Keystore 硬體金鑰，在裝置本機保護您的應用程式、密碼、2FA 驗證碼與私密筆記。
+zh-TW,Chinese (Traditional),PureLock: 應用程式鎖與保險箱 無廣告,離線應用程式鎖、AES-256 保險箱、2FA 與私密相簿。無廣告、無雲端。,"PureLock 是一款無廣告、無遙測追蹤的離線應用程式鎖與加密隱私保險箱，採用 SQLCipher AES-256 與 Android Keystore 硬體金鑰，在裝置本機保護您的應用程式、密碼、2FA 驗證碼、私密照片與筆記。
 
 🔒 核心功能：
-• 應用程式鎖（App Shield）與排程規則：支援 PIN 碼、3×3 圖形（隱藏軌跡）、四象限敲擊密碼與生物辨識，支援各應用程式自訂時段與星期排程、隨機鍵盤與寬限時間。
-• 硬體加密保險箱與主憑證保護：使用 SQLCipher AES-256 儲存密碼、筆記、卡片與 2FA，主憑證以 Android Keystore AES-256-GCM 靜態加密，內建可調式垃圾桶自動清除與熵值強度分析。
-• 主動防護與偽裝模式：連續錯誤漸進式冷卻鎖定、全應用防截圖與最近使用保護（FLAG_SECURE）、可運作計算機偽裝、假當機視窗及緊急脅迫 PIN 碼。
-• 搖一搖鎖定：靈敏度可調的緊急快速鎖定手勢。
-• 入侵紀錄與 SHA-256 稽核：本機記錄解鎖失敗、執行 SHA-256 完整性驗證並支援 CSV 匯出。
-• 剪貼簿自動清除與密碼產生器：離線產生高強度密碼，複製後自動清空剪貼簿。
-• 認證本機自動填入、加密備份與 TV 支援：受主鎖保護的離線自動填入、AES-256-GCM 加密 .plk 備份與還原、快速設定方塊、桌面小工具與 Android TV 支援。
+• 應用程式鎖（App Shield）與排程規則：支援 PIN 碼、3×3 圖形（隱藏軌跡）、四象限敲擊密碼與生物辨識，支援各應用程式自訂時段與星期排程、隨機數字鍵盤與寬限時間。
+• 硬體加密保險箱、2FA 與密碼歷程：以 SQLCipher AES-256 與 Android Keystore AES-256-GCM 保護密碼、卡片、筆記與即時 2FA TOTP（含離線 otpauth:// QR 碼）。內建強度診斷、密碼歷程一鍵還原與垃圾桶自動清除。
+• 私密照片保險箱：透過免儲存權限的 Android Photo Picker 匯入照片，本機 AES-256-GCM 加密並以 .nomedia 隱藏。
+• 主動防護與偽裝模式：漸進式冷卻鎖定、防截圖保護（FLAG_SECURE）、計算機偽裝、假當機視窗、搖一搖鎖定與緊急脅迫 PIN 碼。
+• 入侵紀錄與 SHA-256 稽核：本機記錄解鎖失敗、SHA-256 完整性驗證與安全日誌 CSV 匯出。
+• 本機自動填入、CSV 移轉與 .plk 備份：受主鎖保護的離線自動填入、Chrome/Bitwarden/1Password CSV 匯入、PIN 驗證 CSV/JSON 匯出、支援預檢的 .plk 加密備份、小工具與 Android TV 支援。
 
 🛡️ 100% 本機隱私保障：
-零廣告、零分析與遙測 SDK、無廣告 ID、無雲端帳號。您的加密保險箱、憑證、排程與紀錄絕不離開裝置。
+零廣告、零分析與遙測 SDK、無廣告 ID、無雲端帳號。您的保險箱與紀錄絕不離開裝置。
 
 ────────────────────────────────────────
 無障礙服務（ACCESSIBILITY SERVICE）API 使用聲明
@@ -311,19 +298,18 @@ PureLock 僅使用 AccessibilityService API 提供核心「應用程式鎖（App
 • 零資料收集：不會收集、上傳或傳送您的保險箱資料、應用程式使用紀錄或憑證。
 
 無障礙權限為選擇性項目，僅於啟用 App Shield 時請求，您可隨時於裝置的無障礙設定中變更。"
-vi,Vietnamese,PureLock: Khóa ứng dụng,"Khóa ứng dụng offline & két AES-256. Không quảng cáo, theo dõi hay đám mây.","PureLock là bộ công cụ bảo mật không quảng cáo, không theo dõi và két mã hóa offline giúp bảo vệ ứng dụng, mật khẩu, mã 2FA và ghi chú riêng tư ngay trên thiết bị với SQLCipher AES-256 và Android Keystore.
+vi,Vietnamese,PureLock: Khóa App Không Ads,"Khóa app offline, két AES-256, 2FA & ảnh riêng tư. Không quảng cáo, không cloud.","PureLock là bộ công cụ bảo mật không quảng cáo, khóa ứng dụng và két mã hóa offline giúp bảo vệ ứng dụng, mật khẩu, mã 2FA, ảnh riêng tư và ghi chú ngay trên thiết bị với SQLCipher AES-256 và Android Keystore.
 
 🔒 TÍNH NĂNG NỔI BẬT:
-• Lá Chắn Ứng Dụng (App Shield) & Lịch Khóa: Khóa bất kỳ ứng dụng nào bằng PIN, Hình vẽ 3×3 (ẩn đường vẽ), Mã gõ 4 vùng (Knock Code) hoặc Sinh trắc học. Hỗ trợ lịch khóa theo khung giờ/ngày cho từng ứng dụng, bàn phím xáo trộn và thời gian ân hạn.
-• Két & Thông Tin Xác Thực Mã Hóa Phần Cứng: Lưu mật khẩu, ghi chú, thẻ và mã 2FA trong SQLCipher AES-256; mã khóa chính được mã hóa bằng Android Keystore AES-256-GCM. Có Thùng rác tự dọn tùy chỉnh và Phân tích độ mạnh mật khẩu.
-• Phòng Vệ Chủ Động & Ngụy Trang: Khóa chờ tăng dần chống dò mật khẩu, chống chụp màn hình & ẩn xem trước (FLAG_SECURE), Máy tính hoạt động thật, Lỗi ứng dụng giả và PIN khẩn cấp (Duress).
-• Lắc Để Khóa: Khóa khẩn cấp tức thì khi lắc điện thoại với 3 mức độ nhạy tùy chỉnh.
-• Ghi Nhận Kẻ Xâm Nhập & Kiểm Toán SHA-256: Lưu lịch sử mở khóa sai cục bộ, kiểm tra toàn vẹn mật mã SHA-256 và xuất nhật ký CSV.
-• Tự Xóa Bộ Nhớ Tạm & Tạo Mật Khẩu Offline: Tạo mật khẩu mạnh và tự động xóa bí mật đã sao chép khỏi clipboard.
-• Tự Điền Xác Thực, Sao Lưu .plk & Android TV: Dịch vụ Autofill cục bộ có xác thực khóa chính, sao lưu/khôi phục mã hóa AES-256-GCM (.plk), Ô Cài Đặt Nhanh, Widget và Android TV.
+• Lá Chắn Ứng Dụng (App Shield) & Lịch Khóa: Khóa bất kỳ app nào bằng PIN, Hình vẽ 3×3 (ẩn nét), Knock Code 4 vùng hoặc Sinh trắc học; hỗ trợ lịch theo giờ/ngày, bàn phím xáo trộn và thời gian ân hạn.
+• Két Mã Hóa Phần Cứng, 2FA & Lịch Sử Mật Khẩu: Lưu mật khẩu, ghi chú, thẻ và mã 2FA TOTP trực tiếp (kèm mã QR otpauth:// offline) trong SQLCipher AES-256 & Android Keystore AES-256-GCM. Có kiểm tra độ mạnh, lịch sử mật khẩu khôi phục 1 chạm và thùng rác tự dọn.
+• Két Ảnh Riêng Tư: Ẩn ảnh và giấy tờ qua Android Photo Picker không cần quyền bộ nhớ, mã hóa AES-256-GCM (.nomedia).
+• Phòng Vệ Chủ Động & Ngụy Trang: Khóa chờ chống dò mật khẩu, chống chụp màn hình (FLAG_SECURE), Máy tính hoạt động thật, Lỗi giả, Lắc để khóa và PIN khẩn cấp (Duress).
+• Ghi Nhận Kẻ Xâm Nhập & Kiểm Toán SHA-256: Lưu lịch sử mở sai cục bộ, kiểm tra toàn vẹn SHA-256 và xuất CSV.
+• Tự Điền Offline, Nhập/Xuất CSV & Sao Lưu .plk: Autofill có xác thực khóa chính, nhập CSV (Chrome, Bitwarden, 1Password), xuất CSV/JSON cần PIN, sao lưu .plk AES-256-GCM kèm bộ kiểm tra, Widget và Android TV.
 
 🛡️ CAM KẾT RIÊNG TƯ 100% CỤC BỘ:
-Không quảng cáo, không SDK phân tích hay theo dõi, không ID quảng cáo và không tài khoản đám mây. Két mã hóa, thông tin xác thực và nhật ký luôn nằm trọn trên thiết bị của bạn.
+Không quảng cáo, không SDK theo dõi, không ID quảng cáo và không tài khoản đám mây. Dữ liệu luôn nằm trọn trên thiết bị của bạn.
 
 ────────────────────────────────────────
 CÔNG KHAI SỬ DỤNG ACCESSIBILITY SERVICE API
@@ -335,19 +321,18 @@ PureLock sử dụng AccessibilityService API nghiêm ngặt chỉ nhằm phục
 • Không thu thập dữ liệu: PureLock không thu thập, tải lên hoặc truyền dữ liệu két, lịch sử dùng ứng dụng hay thông tin đăng nhập của bạn.
 
 Quyền Trợ năng là tùy chọn, chỉ yêu cầu khi bật App Shield và có thể bật/tắt bất cứ lúc nào trong Cài đặt Trợ năng."
-id,Indonesian,PureLock: Kunci Aplikasi,"Kunci aplikasi offline & brankas AES-256. Tanpa iklan, pelacakan, atau cloud.","PureLock adalah aplikasi keamanan bebas iklan, bebas pelacakan, dan brankas terenkripsi offline untuk melindungi aplikasi, kata sandi, kode 2FA, dan catatan pribadi dengan SQLCipher AES-256 dan Android Keystore.
+id,Indonesian,PureLock: Kunci Tanpa Iklan,"Kunci app offline, brankas AES-256, 2FA & foto pribadi. Tanpa iklan atau cloud.","PureLock adalah aplikasi keamanan bebas iklan, pengunci aplikasi, dan brankas terenkripsi offline untuk melindungi aplikasi, kata sandi, kode 2FA, foto pribadi, dan catatan dengan SQLCipher AES-256 dan Android Keystore.
 
 🔒 FITUR UTAMA:
-• App Shield (Kunci Aplikasi) & Jadwal Khusus: Lindungi aplikasi dengan PIN, Pola 3×3 (jejak tak terlihat), Kode Ketuk 4-Kuadran, atau Biometrik. Atur jadwal waktu & hari per aplikasi, keypad acak, dan masa tenggang.
-• Brankas & Kredensial Enkripsi Perangkat Keras: Simpan kata sandi, catatan, kartu, dan 2FA di SQLCipher AES-256 dengan kredensial utama terenkripsi Android Keystore AES-256-GCM, tempat sampah otomatis yang dapat diatur, dan wawasan entropi.
-• Pertahanan Aktif & Penyamaran: Jeda kunci progresif anti-brute-force, blokir tangkapan layar & pratinjau (FLAG_SECURE), Kalkulator aktif, dialog Crash Palsu, dan PIN Darurat (Duress).
-• Goyangkan untuk Mengunci: Kunci darurat seketika dengan sensitivitas akselerometer yang dapat diatur.
-• Catatan Penyusup & Audit SHA-256: Merekam percobaan gagal secara lokal, memverifikasi integritas kriptografi SHA-256, dan ekspor CSV.
-• Pembersih Clipboard & Generator Offline: Buat kata sandi kuat dan hapus otomatis rahasia yang disalin.
-• Autofill Terautentikasi, Cadangan .plk & TV: Autofill lokal terlindungi kunci utama, cadangan & pemulihan terenkripsi AES-256-GCM (.plk), Ubin Cepat, Widget, dan dukungan Android TV.
+• App Shield (Kunci Aplikasi) & Jadwal: Lindungi aplikasi dengan PIN, Pola 3×3 (jejak tak terlihat), Knock Code 4-Kuadran, atau Biometrik; lengkap dengan jadwal per aplikasi, keypad acak, dan masa tenggang.
+• Brankas Enkripsi, 2FA & Riwayat Sandi: Simpan kata sandi, catatan, kartu, dan kode 2FA TOTP langsung (dengan QR otpauth:// offline) di SQLCipher AES-256 & Android Keystore AES-256-GCM. Tersedia audit entropi, riwayat sandi dengan pemulihan 1-ketuk, dan tempat sampah otomatis.
+• Brankas Foto Pribadi: Sembunyikan foto lewat Android Photo Picker tanpa izin penyimpanan, terenkripsi lokal AES-256-GCM (.nomedia).
+• Pertahanan Aktif & Penyamaran: Jeda brute-force progresif, blokir tangkapan layar (FLAG_SECURE), Kalkulator aktif, Crash Palsu, goyang untuk mengunci, dan PIN Darurat (Duress).
+• Catatan Penyusup & Audit SHA-256: Merekam percobaan gagal secara lokal, verifikasi SHA-256, dan ekspor CSV.
+• Autofill, Migrasi CSV & Cadangan .plk: Autofill offline terautentikasi, impor CSV (Chrome, Bitwarden, 1Password), ekspor CSV/JSON ber-PIN, cadangan .plk dengan pemverifikasi, Widget, dan Android TV.
 
 🛡️ JAMINAN PRIVASI 100% LOKAL:
-Tanpa iklan, tanpa SDK analitik atau telemetri, tanpa ID iklan, dan tanpa akun cloud. Brankas terenkripsi, kredensial, dan log tidak pernah meninggalkan perangkat Anda.
+Tanpa iklan, tanpa SDK pelacakan, tanpa ID iklan, dan tanpa akun cloud. Brankas dan log tidak pernah meninggalkan perangkat Anda.
 
 ────────────────────────────────────────
 PENGGUNAAN & PENGUNGKAPAN ACCESSIBILITY SERVICE API
@@ -359,19 +344,18 @@ PureLock menggunakan AccessibilityService API semata-mata untuk fitur utama Peng
 • Nol Pengumpulan Data: PureLock tidak mengumpulkan, mengunggah, atau mengirimkan data brankas, penggunaan aplikasi, maupun kredensial Anda.
 
 Izin Aksesibilitas bersifat opsional, hanya diminta saat mengaktifkan App Shield, dan dapat diubah kapan saja di Pengaturan Aksesibilitas."
-hi-IN,Hindi,PureLock: ऐप लॉक और वॉल्ट,"ऑफ़लाइन ऐप लॉक व AES-256 वॉल्ट। बिना विज्ञापन, ट्रैकिंग या क्लाउड के।","PureLock एक विज्ञापन-मुक्त, ट्रैकिंग-रहित ऑफ़लाइन सुरक्षा ऐप और एन्क्रिप्टेड वॉल्ट है जो SQLCipher AES-256 और Android Keystore से आपके ऐप्स, पासवर्ड, 2FA कोड और निजी नोट्स की डिवाइस पर ही रक्षा करता है।
+hi-IN,Hindi,"PureLock: ऐप लॉक, नो ऐड्स","ऑफ़लाइन ऐप लॉक, AES-256 वॉल्ट, 2FA और फोटो लॉकर। बिना विज्ञापन या क्लाउड के।","PureLock एक विज्ञापन-मुक्त, ट्रैकिंग-रहित ऑफ़लाइन ऐप लॉक और एन्क्रिप्टेड वॉल्ट है जो SQLCipher AES-256 और Android Keystore से आपके ऐप्स, पासवर्ड, 2FA कोड, निजी फ़ोटो और नोट्स की डिवाइस पर ही रक्षा करता है।
 
 🔒 मुख्य विशेषताएँ:
-• App Shield (ऐप लॉक) व कस्टम शेड्यूल: PIN, 3×3 पैटर्न (अदृश्य रेखा), 4-क्वाड्रंट नॉक कोड या बायोमेट्रिक से ऐप लॉक करें। प्रति-ऐप समय व दिन का शेड्यूल, रैंडम कीपैड और री-लॉक ग्रेस पीरियड शामिल हैं।
-• हार्डवेयर-एन्क्रिप्टेड वॉल्ट व क्रेडेंशियल्स: SQLCipher AES-256 में पासवर्ड, नोट्स, कार्ड और 2FA सुरक्षित रखें; मास्टर क्रेडेंशियल Android Keystore AES-256-GCM से एन्क्रिप्ट रहते हैं। कॉन्फ़िगर करने योग्य ट्रैश ऑटो-पर्ज व एन्ट्रॉपी विश्लेषण सहित।
-• सक्रिय सुरक्षा व डिकॉय: ब्रूट-फ़ोर्स से बचाव हेतु प्रोग्रेसिव लॉकआउट कूलडाउन, स्क्रीनशॉट व रीसेंट्स ब्लॉक (FLAG_SECURE), कैलकुलेटर लॉक, नकली क्रैश डायलॉग और ड्यूरेस PIN।
-• हिलाकर लॉक करें: एडजस्टेबल सेंसर संवेदनशीलता के साथ तुरंत लॉकडाउन।
-• घुसपैठिया रिकॉर्ड व SHA-256 ऑडिट: असफल प्रयासों का स्थानीय लॉग, SHA-256 अखंडता जाँच और CSV एक्सपोर्ट।
-• क्लिपबोर्ड ऑटो-वाइप व पासवर्ड जनरेटर: मजबूत पासवर्ड बनाएं और कॉपी किए गए सीक्रेट स्वतः साफ करें।
-• प्रमाणीकृत लोकल ऑटोफ़िल, .plk बैकअप व Android TV: मास्टर-लॉक आधारित ऑफ़लाइन ऑटोफ़िल, AES-256-GCM एन्क्रिप्टेड .plk बैकअप/रीस्टोर, क्विक टाइल्स, विजेट और Android TV समर्थन।
+• App Shield (ऐप लॉक) व शेड्यूल: PIN, 3×3 पैटर्न (अदृश्य रेखा), 4-क्वाड्रंट नॉक कोड या बायोमेट्रिक से ऐप लॉक करें; प्रति-ऐप समय शेड्यूल, रैंडम कीपैड और ग्रेस पीरियड सहित।
+• एन्क्रिप्टेड वॉल्ट, 2FA व पासवर्ड इतिहास: SQLCipher AES-256 और Android Keystore AES-256-GCM में पासवर्ड, नोट्स, कार्ड और लाइव 2FA TOTP (ऑफ़लाइन otpauth:// QR सहित) सुरक्षित रखें। पासवर्ड ऑडिट, 1-टैप रोलबैक इतिहास और ऑटो-पर्ज ट्रैश शामिल हैं।
+• निजी फ़ोटो वॉल्ट: बिना स्टोरेज अनुमति के Android Photo Picker से फ़ोटो छिपाएं, जो AES-256-GCM (.nomedia) से सुरक्षित रहते हैं।
+• सक्रिय सुरक्षा व डिकॉय: ब्रूट-फ़ोर्स कूलडाउन, स्क्रीनशॉट ब्लॉक (FLAG_SECURE), कैलकुलेटर लॉक, नकली क्रैश, हिलाकर लॉक और ड्यूरेस PIN।
+• घुसपैठिया रिकॉर्ड व SHA-256 ऑडिट: असफल प्रयासों का स्थानीय लॉग, SHA-256 जाँच और CSV एक्सपोर्ट।
+• लोकल ऑटोफ़िल, CSV व .plk बैकअप: मास्टर-लॉक ऑफ़लाइन ऑटोफ़िल, CSV इम्पोर्ट (Chrome, Bitwarden, 1Password), PIN-सुरक्षित CSV/JSON एक्सपोर्ट, सत्यापन योग्य .plk बैकअप, विजेट और Android TV समर्थन।
 
 🛡️ 100% स्थानीय गोपनीयता गारंटी:
-कोई विज्ञापन नहीं, कोई एनालिटिक्स/टेलीमेट्री SDK नहीं, कोई विज्ञापन ID नहीं और कोई क्लाउड खाता नहीं। आपका एन्क्रिप्टेड डेटा केवल आपके डिवाइस पर रहता है।
+कोई विज्ञापन नहीं, कोई ट्रैकिंग SDK नहीं, कोई विज्ञापन ID नहीं और कोई क्लाउड खाता नहीं। आपका डेटा केवल आपके डिवाइस पर रहता है।
 
 ────────────────────────────────────────
 ACCESSIBILITY SERVICE API उपयोग और प्रकटीकरण
@@ -383,19 +367,18 @@ PureLock केवल अपने मुख्य ऐप लॉक (App Shield)
 • शून्य डेटा संग्रह: PureLock आपके वॉल्ट डेटा, ऐप उपयोग या क्रेडेंशियल्स को एकत्र, अपलोड या प्रसारित नहीं करता।
 
 यह अनुमति वैकल्पिक है, केवल App Shield के लिए माँगी जाती है और डिवाइस की Accessibility Settings से कभी भी बदली जा सकती है।"
-tr-TR,Turkish (Turkey),PureLock: Uygulama Kilidi,"Çevrimdışı uygulama kilidi ve AES-256 kasa. Reklamsız, takipsiz, bulutsuz.","PureLock, uygulamalarınızı, şifrelerinizi, 2FA kodlarınızı ve özel notlarınızı SQLCipher AES-256 ve Android Keystore ile cihazınızda koruyan reklamsız, telemetrisiz çevrimdışı güvenlik kasasıdır.
+tr-TR,Turkish (Turkey),"PureLock: Kilit, Reklamsız","Çevrimdışı uygulama kilidi, AES-256 kasa, 2FA ve foto. Reklamsız, bulutsuz.","PureLock, uygulamalarınızı, şifrelerinizi, 2FA kodlarınızı, gizli fotoğraflarınızı ve notlarınızı SQLCipher AES-256 ve Android Keystore ile cihazınızda koruyan reklamsız, telemetrisiz çevrimdışı uygulama kilidi ve şifreli kasadır.
 
 🔒 TEMEL ÖZELLİKLER:
-• App Shield (Uygulama Kilidi) ve Zamanlama: PIN, 3×3 Desen (görünmez iz), 4 Bölgeli Knock Kodu veya Biyometri ile koruma; uygulama bazlı saat/gün programları, rastgele tuş takımı ve yeniden kilitleme gecikmesi.
-• Donanım Şifreli Kasa ve Kimlik Bilgileri: Parola, not, kart ve 2FA kodlarını SQLCipher AES-256 ile saklayın; ana kilit bilgileri Android Keystore AES-256-GCM ile şifrelenir. Özelleştirilebilir çöp kutusu ve entropi analizi içerir.
-• Aktif Koruma ve Kamuflaj: Kaba kuvvet saldırılarına karşı kademeli bekleme kilidi, ekran görüntüsü engelleme (FLAG_SECURE), çalışan Hesap Makinesi, Sahte Çökme ve acil durum Baskı PIN'i (Duress).
-• Kilitlemek İçin Salla: Ayarlanabilir hassasiyetle anında acil kilitleme.
-• İzinsiz Giriş Kaydı ve SHA-256 Denetimi: Başarısız denemeleri yerel kaydeder, SHA-256 bütünlük doğrulaması ve CSV dışa aktarım sunar.
-• Pano Otomatik Temizleme ve Şifre Üretici: Çevrimdışı güçlü parola oluşturur ve kopyalanan sırları panodan otomatik siler.
-• Kimlik Doğrulamalı Autofill, .plk Yedek ve TV: Ana kilit korumalı çevrimdışı Otomatik Doldurma, AES-256-GCM şifreli .plk yedekleme/geri yükleme, Hızlı Ayarlar, Widget ve Android TV desteği.
+• App Shield (Uygulama Kilidi) ve Zamanlama: PIN, 3×3 Desen (görünmez iz), 4 Bölgeli Knock Kodu veya Biyometri ile koruma; uygulama bazlı saat/gün programları, rastgele tuş takımı ve gecikme süresi.
+• Şifreli Kasa, 2FA ve Parola Geçmişi: Parola, not, kart ve canlı 2FA TOTP kodlarını (çevrimdışı otpauth:// QR ile) SQLCipher AES-256 ve Android Keystore AES-256-GCM ile saklayın. Entropi denetimi, tek dokunuşla geri yüklemeli parola geçmişi ve çöp kutusu içerir.
+• Gizli Fotoğraf Kasası: Depolama izni olmadan Android Photo Picker ile gizli fotoğrafları AES-256-GCM (.nomedia) olarak saklayın.
+• Aktif Koruma ve Kamuflaj: Kaba kuvvet bekleme kilidi, ekran görüntüsü engelleme (FLAG_SECURE), çalışan Hesap Makinesi, Sahte Çökme, sallayarak kilitleme ve Baskı PIN'i (Duress).
+• İzinsiz Giriş Kaydı ve SHA-256 Denetimi: Başarısız denemeleri yerel kaydeder, SHA-256 doğrulaması ve CSV dışa aktarım sunar.
+• Autofill, CSV Geçişi ve .plk Yedek: Kimlik doğrulamalı çevrimdışı Autofill, CSV içe aktarma (Chrome, Bitwarden, 1Password), PIN korumalı CSV/JSON dışa aktarım, doğrulanabilir .plk yedekleri, Widget ve Android TV desteği.
 
 🛡️ %100 YEREL GİZLİLİK:
-Reklam yok, analiz/telemetri SDK'sı yok, reklam kimliği yok ve bulut hesabı yok. Şifreli verileriniz ve günlükleriniz asla cihazınızdan ayrılmaz.
+Reklam yok, takip SDK'sı yok, reklam kimliği yok ve bulut hesabı yok. Verileriniz asla cihazınızdan ayrılmaz.
 
 ────────────────────────────────────────
 ACCESSIBILITY SERVICE API KULLANIMI VE AÇIKLAMASI
@@ -407,19 +390,18 @@ PureLock, AccessibilityService API'sini yalnızca temel Uygulama Kilidi (App Shi
 • Sıfır Veri Toplama: PureLock kasa verilerinizi, uygulama kullanımınızı veya kimlik bilgilerinizi toplamaz, yüklemez veya iletmez.
 
 Bu izin isteğe bağlıdır, yalnızca App Shield için istenir ve cihazınızın Erişilebilirlik Ayarları'ndan dilediğiniz zaman kapatılabilir."
-th,Thai,PureLock: ล็อกแอปและตู้เซฟ,ล็อกแอปออฟไลน์ & ตู้เซฟ AES-256 ไร้โฆษณา ไร้การติดตาม ไร้คลาวด์,"PureLock คือชุดความปลอดภัยไร้โฆษณา ไร้การติดตาม และตู้เซฟเข้ารหัสออฟไลน์ ปกป้องแอป รหัสผ่าน รหัส 2FA และโน้ตส่วนตัวด้วย SQLCipher AES-256 และ Android Keystore บนเครื่องของคุณ
+th,Thai,PureLock: ล็อกแอป ไร้โฆษณา,"ล็อกแอปออฟไลน์ ตู้เซฟ AES-256, 2FA และซ่อนรูป ไร้โฆษณา ไร้คลาวด์","PureLock คือชุดความปลอดภัยไร้โฆษณา ไร้การติดตาม แอปล็อก และตู้เซฟเข้ารหัสออฟไลน์ ปกป้องแอป รหัสผ่าน รหัส 2FA รูปภาพส่วนตัว และโน้ตด้วย SQLCipher AES-256 และ Android Keystore บนเครื่องของคุณ
 
 🔒 ฟีเจอร์หลัก:
-• ล็อกแอป (App Shield) และตารางเวลา: ป้องกันแอปด้วย PIN, รูปแบบ 3×3 (ซ่อนเส้น), รหัสเคาะ 4 ช่อง (Knock Code) หรือไบโอเมตริกซ์ ตั้งตารางเวลาและวันแยกตามแอป พร้อมแป้นตัวเลขสุ่มและเวลาหน่วงล็อกซ้ำ
-• ตู้เซฟและรหัสหลักเข้ารหัสฮาร์ดแวร์: เก็บรหัสผ่าน โน้ต บัตร และ 2FA ใน SQLCipher AES-256 พร้อมเข้ารหัสรหัสหลักด้วย Android Keystore AES-256-GCM ถังขยะล้างอัตโนมัติที่ปรับวันได้ และวิเคราะห์ความแข็งแกร่งรหัสผ่าน
-• ป้องกันเชิงรุกและโหมดพรางตัว: หน่วงเวลาล็อกแบบขั้นบันไดเมื่อใส่รหัสผิดซ้ำ ป้องกันแคปหน้าจอและพรีวิวแอป (FLAG_SECURE) หน้าจอเครื่องคิดเลข หน้าต่างแอปหยุดทำงานปลอม และ PIN ฉุกเฉิน (Duress)
-• เขย่าเพื่อล็อก: ล็อกฉุกเฉินทันทีเมื่อเขย่าเครื่อง ปรับความไวได้ 3 ระดับ
-• บันทึกผู้บุกรุกและตรวจสอบ SHA-256: บันทึกการปลดล็อกผิดในเครื่อง ตรวจสอบความสมบูรณ์ SHA-256 และส่งออก CSV
-• ล้างคลิปบอร์ดอัตโนมัติและสร้างรหัสผ่านออฟไลน์: สร้างรหัสผ่านปลอดภัยและลบข้อมูลที่คัดลอกอัตโนมัติ
-• ป้อนอัตโนมัติแบบยืนยันตัวตน สำรองข้อมูล .plk และ TV: Autofill ออฟไลน์ที่ต้องปลดล็อกหลัก สำรองและกู้คืนไฟล์ .plk เข้ารหัส AES-256-GCM ปุ่มตั้งค่าด่วน วิดเจ็ต และ Android TV
+• ล็อกแอป (App Shield) และตารางเวลา: ป้องกันแอปด้วย PIN, รูปแบบ 3×3 (ซ่อนเส้น), รหัสเคาะ 4 ช่อง (Knock Code) หรือไบโอเมตริกซ์ ตั้งเวลาและวันแยกตามแอป พร้อมแป้นตัวเลขสุ่ม
+• ตู้เซฟ 2FA และประวัติรหัสผ่าน: เก็บรหัสผ่าน โน้ต บัตร และ 2FA TOTP สด (พร้อม QR otpauth:// ออฟไลน์) ใน SQLCipher AES-256 และ Android Keystore AES-256-GCM พร้อมตรวจความแข็งแรง ประวัติรหัสผ่านย้อนกลับในแตะเดียว และถังขยะอัตโนมัติ
+• ตู้เซฟรูปภาพส่วนตัว: ซ่อนรูปภาพผ่าน Android Photo Picker โดยไม่ต้องขอสิทธิ์พื้นที่เก็บข้อมูล เข้ารหัสในเครื่องด้วย AES-256-GCM (.nomedia)
+• ป้องกันเชิงรุกและโหมดพรางตัว: หน่วงเวลาเมื่อใส่รหัสผิดซ้ำ ป้องกันแคปหน้าจอ (FLAG_SECURE) เครื่องคิดเลข แจ้งขัดข้องปลอม เขย่าเพื่อล็อก และ PIN ฉุกเฉิน
+• บันทึกผู้บุกรุกและตรวจสอบ SHA-256: บันทึกการปลดล็อกผิดในเครื่อง ตรวจสอบ SHA-256 และส่งออก CSV
+• ป้อนอัตโนมัติ CSV และสำรอง .plk: Autofill ออฟไลน์ นำเข้า CSV (Chrome, Bitwarden, 1Password) ส่งออก CSV/JSON ด้วย PIN ไฟล์สำรอง .plk พร้อมตัวตรวจสอบ วิดเจ็ต และ Android TV
 
 🛡️ ความเป็นส่วนตัวในเครื่อง 100%:
-ไม่มีโฆษณา ไม่มี SDK วิเคราะห์หรือติดตาม ไม่มีรหัสโฆษณา และไม่มีบัญชีคลาวด์ ข้อมูลเข้ารหัสและบันทึกทั้งหมดอยู่บนอุปกรณ์ของคุณเท่านั้น
+ไม่มีโฆษณา ไม่มี SDK ติดตาม ไม่มีรหัสโฆษณา และไม่มีบัญชีคลาวด์ ข้อมูลทั้งหมดอยู่บนอุปกรณ์ของคุณเท่านั้น
 
 ────────────────────────────────────────
 การเปิดเผยการใช้งาน ACCESSIBILITY SERVICE API
@@ -431,19 +413,18 @@ PureLock ใช้ AccessibilityService API เพื่อฟีเจอร์
 • ไม่เก็บข้อมูลส่วนบุคคล: PureLock ไม่เก็บรวบรวม อัปโหลด หรือส่งข้อมูลตู้เซฟ การใช้งานแอป หรือรหัสผ่านของคุณ
 
 สิทธิ์การเข้าถึงนี้เป็นทางเลือก ขอเฉพาะเมื่อเปิดใช้ App Shield และสามารถเปิด/ปิดได้ตลอดเวลาในการตั้งค่าการเข้าถึงของอุปกรณ์"
-ar,Arabic,PureLock: قفل التطبيقات وخزنة,قفل تطبيقات دون إنترنت وخزنة AES-256. بلا إعلانات أو تتبع أو سحابة.,"PureLock هو تطبيق أمان خالٍ من الإعلانات والتتبع وخزنة مشفرة تعمل دون إنترنت لحماية تطبيقاتك وكلمات مرورك ورموز 2FA وملاحظاتك الخاصة باستخدام SQLCipher AES-256 و Android Keystore.
+ar,Arabic,PureLock: قفل وخزنة بلا إعلان,قفل تطبيقات دون إنترنت، خزنة AES-256، 2FA وإخفاء صور. بلا إعلانات أو سحابة.,"PureLock هو تطبيق أمان وقفل تطبيقات وخزنة مشفرة تعمل دون إنترنت وبلا إعلانات لحماية تطبيقاتك وكلمات مرورك ورموز 2FA وصورك الخاصة باستخدام SQLCipher AES-256 و Android Keystore.
 
 🔒 الميزات الرئيسية:
-• درع التطبيقات (App Shield) والجدولة: اقفل أي تطبيق برمز PIN أو نمط 3×3 (بمسار مخفي) أو رمز النقر الرباعي (Knock Code) أو البصمة، مع جداول أوقات وأيام مخصصة لكل تطبيق ولوحة أرقام عشوائية وفترة سماح.
-• خزنة وبيانات اعتماد مشفرة بالأجهزة: احفظ كلمات المرور والملاحظات والبطاقات ورموز 2FA في SQLCipher AES-256 مع تشفير مفاتيح القفل بـ Android Keystore AES-256-GCM وسلة محذوفات قابلة للتخصيص وتحليل قوة كلمات المرور.
-• دفاع نشط وتمويه: تهدئة تدريجية ضد التخمين العشوائي، منع لقطات الشاشة ومعاينة التطبيقات الأخيرة (FLAG_SECURE)، آلة حاسبة حقيقية، تعطل وهمي ورمز PIN للإكراه (Duress).
-• الهز للقفل: قفل فوري للطوارئ عند هز الجهاز بحساسية قابلة للتعديل.
-• سجل الدخلاء وتدقيق SHA-256: تسجيل المحاولات الفاشلة محلياً مع فحص سلامة الخزنة SHA-256 وتصدير CSV.
-• مسح الحافظة التلقائي ومولد كلمات المرور: إنشاء كلمات مرور قوية محلياً ومسح الأسرار المنسوخة تلقائياً.
-• ملء تلقائي محمي، نسخ .plk و Android TV: خدمة Autofill محلية تتطلب المصادقة، نسخ احتياطي واستعادة مشفر بـ AES-256-GCM (.plk)، مربعات الإعدادات السريعة، ويدجت ودعم Android TV.
+• درع التطبيقات (App Shield) والجدولة: اقفل أي تطبيق برمز PIN أو نمط 3×3 (بمسار مخفي) أو Knock Code أو البصمة، مع جداول أوقات وأيام ولوحة أرقام عشوائية.
+• خزنة مشفرة و 2FA وسجل كلمات المرور: احفظ كلمات المرور والملاحظات والبطاقات ورموز 2FA TOTP الحية (مع رمز QR لـ otpauth:// دون إنترنت) في SQLCipher AES-256 و Android Keystore AES-256-GCM، مع تدقيق القوة واستعادة كلمات المرور السابقة بنقرة واحدة وسلة محذوفات قابلة للضبط.
+• خزنة الصور الخاصة: أخفِ الصور الحساسة عبر Android Photo Picker دون أذونات تخزين، مشفرة محلياً بـ AES-256-GCM (.nomedia).
+• دفاع نشط وتمويه: تهدئة تدريجية ضد التخمين، منع لقطات الشاشة (FLAG_SECURE)، آلة حاسبة حقيقية، تعطل وهمي، الهز للقفل ورمز PIN للإكراه (Duress).
+• سجل الدخلاء وتدقيق SHA-256: تسجيل المحاولات الفاشلة محلياً مع فحص سلامة SHA-256 وتصدير CSV.
+• ملء تلقائي، CSV ونسخ .plk: خدمة Autofill محلية، استيراد CSV (Chrome و Bitwarden و 1Password)، تصدير CSV/JSON برمز PIN، نسخ .plk مع أداة تحقق، ويدجت ودعم Android TV.
 
 🛡️ خصوصية محلية 100%:
-بلا إعلانات، بلا أدوات تحليل أو تتبع، بلا معرّف إعلاني وبلا حسابات سحابية. تبقى خزنتك المشفرة وسجلاتك حصراً داخل جهازك.
+بلا إعلانات، بلا أدوات تتبع، بلا معرّف إعلاني وبلا حسابات سحابية. تبقى بياناتك حصراً داخل جهازك.
 
 ────────────────────────────────────────
 إفصاح استخدام واجهة ACCESSIBILITY SERVICE API
@@ -455,19 +436,18 @@ ar,Arabic,PureLock: قفل التطبيقات وخزنة,قفل تطبيقات �
 • عدم جمع البيانات: لا يجمع PureLock أو يرفع أو ينقل بيانات خزنتك أو استخدام التطبيقات أو بيانات اعتمادك.
 
 هذا الإذن اختياري ولا يُطلب إلا عند تفعيل App Shield، ويمكن تفعيله أو إيقافه في أي وقت من إعدادات إمكانية الوصول."
-nl-NL,Dutch (Netherlands),PureLock: App-vergrendeling,"Offline app-slot & AES-256 kluis. Geen reclame, geen tracking, geen cloud.","PureLock is een advertentie- en trackingvrije privacysuite en offline versleutelde kluis voor je apps, wachtwoorden, 2FA-codes en privénotities — beveiligd met SQLCipher AES-256 en Android Keystore.
+nl-NL,Dutch (Netherlands),"PureLock: Slot, Geen Reclame","Offline app-slot, AES-256 kluis, 2FA & fotokluis. Geen reclame, geen cloud.","PureLock is een advertentie- en trackingvrije privacysuite, app-vergrendeling en offline versleutelde kluis voor apps, wachtwoorden, 2FA-codes, privéfoto's en notities met SQLCipher AES-256 en Android Keystore.
 
 🔒 BELANGRIJKSTE FUNCTIES:
-• App Shield & Aangepaste Schema's: Vergrendel elke app met PIN, 3×3-Patroon (onzichtbaar spoor), 4-kwadrant Knock Code of Biometrie, met tijdschema's per app, willekeurig toetsenbord en hervergrendel-pauze.
-• Hardware-versleutelde Kluis & Gegevens: Bewaar wachtwoorden, notities, kaarten en 2FA in SQLCipher AES-256; hoofdtoegangscodes worden versleuteld via Android Keystore AES-256-GCM. Inclusief instelbare prullenbak en entropie-inzichten.
-• Actieve Beveiliging & Camouflage: Progressieve afkoeltijd tegen brute-force, blokkering van schermafbeeldingen en recente-apps (FLAG_SECURE), werkende Rekenmachine, nep-crash en nood-PIN (Duress).
-• Schudden om te Vergrendelen: Directe noodvergrendeling met instelbare gevoeligheid.
-• Indringersregistratie & SHA-256-audit: Lokale beveiligingslogs, SHA-256 integriteitscontrole en CSV-export.
-• Klembord Auto-Wissen & Wachtwoordgenerator: Genereer sterke wachtwoorden offline en wis gekopieerde geheimen automatisch.
-• Geauthenticeerde Autofill, .plk-Back-ups & TV: Lokale Autofill achter hoofdvergrendeling, AES-256-GCM versleutelde .plk back-up & herstel, Snelle Tegels, Widget en Android TV-ondersteuning.
+• App Shield & Aangepaste Schema's: Vergrendel elke app met PIN, 3×3-Patroon (onzichtbaar spoor), 4-kwadrant Knock Code of Biometrie, met tijdschema's per app, gehusseld toetsenbord en hervergrendel-pauze.
+• Versleutelde Kluis, 2FA & Wachtwoordgeschiedenis: Bewaar wachtwoorden, notities, kaarten en live 2FA TOTP (met offline otpauth:// QR) in SQLCipher AES-256 en Android Keystore AES-256-GCM. Met entropie-audit, herstelbare wachtwoordgeschiedenis en instelbare prullenbak.
+• Privé Fotokluis: Verberg gevoelige foto's via Android Photo Picker zonder opslagmachtigingen, lokaal versleuteld met AES-256-GCM (.nomedia).
+• Actieve Beveiliging & Camouflage: Progressieve afkoeltijd tegen brute-force, blokkering van schermafbeeldingen (FLAG_SECURE), werkende Rekenmachine, nep-crash, schudden om te vergrendelen en nood-PIN.
+• Indringersregistratie & SHA-256-audit: Lokale logs, SHA-256 integriteitscontrole en CSV-export.
+• Autofill, CSV-migratie & .plk-Back-ups: Geauthenticeerde offline Autofill, CSV-import (Chrome, Bitwarden, 1Password), PIN-beveiligde CSV/JSON-export, .plk-back-ups met controlefunctie, Widget en Android TV.
 
 🛡️ 100% LOKALE PRIVACY:
-Geen advertenties, geen analytics of telemetrie-SDK's, geen advertentie-ID en geen cloudaccounts. Je versleutelde kluis, codes en logs verlaten nooit je apparaat.
+Geen advertenties, geen analytics of telemetrie, geen advertentie-ID en geen cloudaccounts. Je versleutelde kluis en logs verlaten nooit je apparaat.
 
 ────────────────────────────────────────
 TOELICHTING ACCESSIBILITY SERVICE API
@@ -479,19 +459,18 @@ PureLock gebruikt de AccessibilityService API uitsluitend voor de kernfunctie Ap
 • Geen gegevensverzameling: PureLock verzamelt, uploadt of verzendt geen kluisgegevens, app-gebruik of inloggegevens.
 
 Deze toestemming is optioneel, wordt alleen gevraagd voor App Shield en kan altijd worden gewijzigd in de Toegankelijkheidsinstellingen."
-pl-PL,Polish (Poland),PureLock: Blokada Aplikacji,"Blokada aplikacji offline i sejf AES-256. Bez reklam, śledzenia i chmury.","PureLock to wolny od reklam i telemetrii pakiet prywatności oraz zaszyfrowany sejf offline chroniący aplikacje, hasła, kody 2FA i notatki za pomocą SQLCipher AES-256 i Android Keystore.
+pl-PL,Polish (Poland),"PureLock: Blokada, Bez Reklam","Blokada aplikacji offline, sejf AES-256, 2FA i zdjęcia. Bez reklam i chmury.","PureLock to wolny od reklam i telemetrii pakiet prywatności, blokada aplikacji oraz zaszyfrowany sejf offline chroniący aplikacje, hasła, kody 2FA, prywatne zdjęcia i notatki dzięki SQLCipher AES-256 i Android Keystore.
 
 🔒 GŁÓWNE FUNKCJE:
-• App Shield (Blokada Aplikacji) i Harmonogramy: Zabezpiecz aplikacje kodem PIN, Wzorem 3×3 (niewidoczna ścieżka), Kodem Knock (4 ćwiartki) lub Biometrią. Ustaw harmonogramy godzin i dni dla aplikacji, losową klawiaturę i czas karencji.
-• Sejf i Poświadczenia Szyfrowane Sprzętowo: Przechowuj hasła, notatki, karty i kody 2FA w SQLCipher AES-256 z głównymi poświadczeniami szyfrowanymi w spoczynku przez Android Keystore AES-256-GCM, konfigurowalnym koszem i analizą entropii.
-• Aktywna Obrona i Kamuflaż: Progresywna blokada czasowa przed atakami brute-force, blokowanie zrzutów ekranu (FLAG_SECURE), działający Kalkulator, fałszywy błąd i PIN przymusu (Duress).
-• Potrząśnij, aby Zablokować: Natychmiastowa blokada awaryjna z regulacją czułości akcelerometru.
-• Rejestr Intruzów i Audyt SHA-256: Lokalne logi bezpieczeństwa, kryptograficzny audyt integralności SHA-256 i eksport CSV.
-• Auto-czyszczenie Schowka i Generator Haseł: Twórz silne hasła offline i automatycznie usuwaj skopiowane sekrety ze schowka.
-• Uwierzytelnione Autouzupełnianie, Kopie .plk i TV: Lokalny Autofill chroniony blokadą główną, szyfrowane kopie zapasowe AES-256-GCM (.plk), Szybkie Kafelki, Widżet i Android TV.
+• App Shield i Harmonogramy: Zabezpiecz aplikacje kodem PIN, Wzorem 3×3 (niewidoczna ścieżka), Kodem Knock lub Biometrią, z harmonogramami dla aplikacji, losową klawiaturą i karencją.
+• Szyfrowany Sejf, 2FA i Historia Haseł: Przechowuj hasła, notatki, karty i kody 2FA TOTP na żywo (z kodem QR otpauth:// offline) w SQLCipher AES-256 i Android Keystore AES-256-GCM. Z audytem entropii, historią haseł z cofaniem zmian i konfigurowalnym koszem.
+• Prywatny Sejf Zdjęć: Ukrywaj zdjęcia przez Android Photo Picker bez uprawnień do pamięci, szyfrowane lokalnie AES-256-GCM (.nomedia).
+• Aktywna Obrona i Kamuflaż: Progresywne opóźnienie brute-force, blokada zrzutów ekranu (FLAG_SECURE), działający Kalkulator, fałszywy błąd, potrząśnij by zablokować i PIN przymusu.
+• Rejestr Intruzów i Audyt SHA-256: Lokalne logi bezpieczeństwa, kontrola integralności SHA-256 i eksport CSV.
+• Autouzupełnianie, CSV i Kopie .plk: Uwierzytelniony offline Autofill, import CSV (Chrome, Bitwarden, 1Password), eksport CSV/JSON na PIN, weryfikowalne kopie .plk, Widżet i Android TV.
 
 🛡️ 100% LOKALNEJ PRYWATNOŚCI:
-Zero reklam, zero telemetrii i analityki, brak identyfikatora reklamowego i brak kont w chmurze. Twój zaszyfrowany sejf, dane i dzienniki nigdy nie opuszczają urządzenia.
+Zero reklam, zero telemetrii, brak ID reklamowego i brak kont w chmurze. Twój sejf i logi nigdy nie opuszczają urządzenia.
 
 ────────────────────────────────────────
 UJAWNIENIE UŻYCIA ACCESSIBILITY SERVICE API
@@ -503,19 +482,18 @@ PureLock korzysta z AccessibilityService API wyłącznie w celu zapewnienia gł�
 • Zero zbierania danych: PureLock nie gromadzi, nie przesyła ani nie udostępnia danych sejfu, historii aplikacji ani poświadczeń.
 
 Uprawnienie jest opcjonalne, wymagane tylko dla App Shield i można je w dowolnym momencie zmienić w Ustawieniach Ułatwień Dostępu."
-uk,Ukrainian,PureLock: Блокування і Сейф,"Офлайн-блокування додатків і сейф AES-256. Без реклами, стеження та хмари.","PureLock — автономний комплекс приватності без реклами й телеметрії та зашифрований сейф для захисту додатків, паролів, кодів 2FA і нотаток на базі SQLCipher AES-256 та Android Keystore.
+uk,Ukrainian,"PureLock: Замок, Без реклами","Офлайн-блок додатків, сейф AES-256, 2FA і фото. Без реклами та хмари.","PureLock — автономний захист приватності без реклами й телеметрії, блокувальник додатків і зашифрований сейф для додатків, паролів, кодів 2FA, приватних фото та нотаток із SQLCipher AES-256 та Android Keystore.
 
 🔒 ОСНОВНІ МОЖЛИВОСТІ:
-• App Shield (Блокування додатків) і Розклади: Захист додатків PIN-кодом, графічним ключем 3×3 (невидимий слід), 4-квадрантним Knock-кодом або біометрією. Налаштуйте розклади за часом і днями для кожного додатка, випадкову клавіатуру та період відтермінування.
-• Апаратно зашифрований сейф: Зберігання паролів, нотаток, карток і 2FA у SQLCipher AES-256 із шифруванням майстер-даних через Android Keystore AES-256-GCM, налаштовуваним кошиком автоочищення та аналізом ентропії.
-• Активний захист і маскування: Прогресивна пауза проти підбору паролів, захист від скриншотів і прев'ю (FLAG_SECURE), робочий Калькулятор, фальшивий збій та екстрений PIN примусу (Duress).
-• Струснути для блокування: Миттєве аварійне блокування з налаштуванням чутливості.
-• Фіксація зловмисників і аудит SHA-256: Локальний журнал безпеки, перевірка цілісності SHA-256 та експорт CSV.
-• Автоочищення буфера і генератор паролів: Створення надійних паролів офлайн та автоматичне очищення буфера обміну.
-• Автозаповнення з автентифікацією, Бекапи .plk і TV: Локальний Autofill під майстер-замком, шифровані резервні копії AES-256-GCM (.plk), швидкі плитки, віджет і Android TV.
+• App Shield і Розклади: Захист додатків PIN-кодом, графічним ключем 3×3 (невидимий слід), Knock-кодом або біометрією, з розкладами для кожного додатка, перемішаною клавіатурою та відтермінуванням.
+• Шифрований сейф, 2FA та історія паролів: Паролі, нотатки, картки й живі 2FA TOTP (з офлайн-QR otpauth://) у SQLCipher AES-256 і Android Keystore AES-256-GCM. Аудит надійності, історія паролів із відкатом в 1 дотик та налаштовуваний кошик.
+• Приватне фотосховище: Імпорт фото через Android Photo Picker без дозволів на пам'ять із локальним шифруванням AES-256-GCM (.nomedia).
+• Активний захист і маскування: Пауза проти перебору, заборона скриншотів (FLAG_SECURE), робочий Калькулятор, фальшивий збій, струшування для блокування та тривожний PIN (Duress).
+• Журнал зловмисників і аудит SHA-256: Локальний журнал безпеки, перевірка цілісності SHA-256 та експорт CSV.
+• Автозаповнення, CSV і бекапи .plk: Локальний Autofill, імпорт CSV (Chrome, Bitwarden, 1Password), PIN-експорт CSV/JSON, шифровані копії .plk із перевіркою, віджет і Android TV.
 
 🛡️ 100% ЛОКАЛЬНА ПРИВАТНІСТЬ:
-Без реклами, телеметрії, трекерів і хмарних акаунтів. Ваш зашифрований сейф, облікові дані та журнали ніколи не покидають пристрій.
+Без реклами, телеметрії, трекерів і хмарних акаунтів. Ваш сейф, фото та журнали ніколи не покидають пристрій.
 
 ────────────────────────────────────────
 РОЗКРИТТЯ ВИКОРИСТАННЯ ACCESSIBILITY SERVICE API
@@ -527,19 +505,18 @@ PureLock використовує AccessibilityService API виключно дл
 • Нуль збору даних: PureLock не збирає, не завантажує і не передає дані сейфа, використання додатків чи паролі.
 
 Дозвіл є необов'язковим, запитується лише для App Shield і може бути вимкнений у будь-який момент у налаштуваннях Спеціальних можливостей."
-sv-SE,Swedish (Sweden),PureLock: Applås & Valv,"Offline applås & AES-256 valv. Ingen reklam, ingen spårning, inget moln.","PureLock är en reklam- och spårningsfri integritetssvit och ett offline krypterat valv för appar, lösenord, 2FA-koder och anteckningar — skyddat med SQLCipher AES-256 och Android Keystore.
+sv-SE,Swedish (Sweden),"PureLock: Applås, Ingen Reklam","Offline applås, AES-256 valv, 2FA & fotovalv. Ingen reklam, inget moln.","PureLock är en reklam- och spårningsfri integritetssvit, applås och offline krypterat valv för appar, lösenord, 2FA-koder, privata foton och anteckningar med SQLCipher AES-256 och Android Keystore.
 
 🔒 HUVUDFUNKTIONER:
-• App Shield (Applås) & Scheman: Lås appar med PIN, 3×3-Mönster (osynligt spår), 4-kvadrant Knock-kod eller Biometri, med anpassade tidsscheman per app, slumpad knappsats och nådatid.
-• Hårdvarukrypterat Valv & Inloggning: Lagra lösenord, anteckningar, kort och 2FA i SQLCipher AES-256 med huvuduppgifter krypterade via Android Keystore AES-256-GCM, inställbar papperskorg och entropianalys.
-• Aktivt Skydd & Kamouflage: Progressiv fördröjning mot brute-force, blockering av skärmdumpar (FLAG_SECURE), fungerande Miniräknare, falsk kraschdialog och nöd-PIN (Duress).
-• Skaka för att Låsa: Omedelbar nödlåsning med justerbar känslighet.
-• Inkräktarlogg & SHA-256-granskning: Lokala säkerhetsloggar, SHA-256 integritetskontroll och CSV-export.
-• Auto-rensning av Urklipp & Lösenordsgenerator: Skapa starka lösenord offline och rensa kopierade hemligheter automatiskt.
-• Autentiserad Autofyll, .plk-Backuper & TV: Lokal Autofyll bakom huvudlåset, AES-256-GCM krypterade .plk-säkerhetskopior, Snabbpaneler, Widget och Android TV.
+• App Shield (Applås) & Scheman: Lås appar med PIN, 3×3-Mönster (osynligt spår), 4-kvadrant Knock-kod eller Biometri, med anpassade tidsscheman, blandad knappsats och nådatid.
+• Krypterat Valv, 2FA & Lösenordshistorik: Lagra lösenord, anteckningar, kort och live 2FA TOTP (med offline otpauth:// QR) i SQLCipher AES-256 och Android Keystore AES-256-GCM. Med entropikontroll, lösenordshistorik med återställning och papperskorg.
+• Privat Fotovalv: Dölj foton via Android Photo Picker utan lagringsbehörigheter, lokalt krypterade med AES-256-GCM (.nomedia).
+• Aktivt Skydd & Kamouflage: Progressiv brute-force-fördröjning, skärmdumpsblockering (FLAG_SECURE), fungerande Miniräknare, falsk krasch, skaka för låsning och nöd-PIN.
+• Inkräktarlogg & SHA-256-granskning: Lokala loggar, SHA-256 integritetskontroll och CSV-export.
+• Autofyll, CSV-migrering & .plk-Backuper: Autentiserad offline-autofyll, CSV-import (Chrome, Bitwarden, 1Password), PIN-skyddad CSV/JSON-export, verifierbara .plk-backuper, Widget och Android TV.
 
 🛡️ 100% LOKAL INTEGRITET:
-Ingen reklam, ingen analys eller telemetri, inget annons-ID och inga molnkonton. Ditt krypterade valv och dina loggar lämnar aldrig enheten.
+Ingen reklam, ingen telemetri, inget annons-ID och inga molnkonton. Ditt krypterade valv och dina loggar lämnar aldrig enheten.
 
 ────────────────────────────────────────
 ANVÄNDNING AV ACCESSIBILITY SERVICE API
@@ -551,19 +528,18 @@ PureLock använder AccessibilityService API enbart för kärnfunktionen Applås 
 • Ingen datainsamling: PureLock samlar inte in, laddar upp eller skickar dina valvdata, appanvändning eller inloggningsuppgifter.
 
 Behörigheten är valfri, begärs endast för App Shield och kan ändras när som helst i enhetens Tillgänglighetsinställningar."
-da-DK,Danish (Denmark),PureLock: Applås & Boks,"Offline applås & AES-256 boks. Ingen reklamer, ingen sporing, ingen sky.","PureLock er en reklame- og sporingsfri privatlivssuite og offline krypteret boks til apps, adgangskoder, 2FA-koder og private noter — beskyttet med SQLCipher AES-256 og Android Keystore.
+da-DK,Danish (Denmark),"PureLock: Applås, Uden Reklame","Offline applås, AES-256 boks, 2FA & fotoboks. Ingen reklamer, ingen sky.","PureLock er en reklame- og sporingsfri privatlivssuite, applås og offline krypteret boks til apps, adgangskoder, 2FA-koder, private fotos og noter med SQLCipher AES-256 og Android Keystore.
 
 🔒 NØGLEFUNKTIONER:
-• App Shield (Applås) & Tidsplaner: Lås apps med PIN, 3×3-Mønster (usynligt spor), 4-kvadrant Knock-kode eller Biometri, med tilpassede tidsplaner pr. app, tilfældigt tastatur og henstandstid.
-• Hardwarekrypteret Boks & Legitimationsoplysninger: Gem adgangskoder, noter, kort og 2FA i SQLCipher AES-256 med hovedkoder krypteret i Android Keystore AES-256-GCM, justerbar papirkurv og entropianalyse.
-• Aktiv Beskyttelse & Camouflage: Progressiv venteperiode mod brute-force, blokering af skærmbilleder (FLAG_SECURE), fungerende Lommeregner, falsk nedbrud og nød-PIN (Duress).
-• Ryst for at Låse: Øjeblikkelig nødlåsning med justerbar følsomhed.
+• App Shield (Applås) & Tidsplaner: Lås apps med PIN, 3×3-Mønster (usynligt spor), 4-kvadrant Knock-kode eller Biometri, med tidsplaner pr. app, blandet tastatur og henstandstid.
+• Krypteret Boks, 2FA & Kodehistorik: Gem adgangskoder, noter, kort og live 2FA TOTP (med offline otpauth:// QR) i SQLCipher AES-256 og Android Keystore AES-256-GCM. Med entropianalyse, kodehistorik med 1-tryks gendannelse og papirkurv.
+• Privat Fotoboks: Skjul fotos via Android Photo Picker uden lagertilladelser, krypteret lokalt med AES-256-GCM (.nomedia).
+• Aktiv Beskyttelse & Camouflage: Progressiv brute-force-spærring, skærmbilledeblokering (FLAG_SECURE), fungerende Lommeregner, falsk nedbrud, ryst for at låse og nød-PIN.
 • Ubuden Gæst-log & SHA-256-revision: Lokale sikkerhedslogs, SHA-256 integritetstjek og CSV-eksport.
-• Auto-ryd Udklipsholder & Adgangskodegenerator: Opret stærke koder offline og ryd kopierede hemmeligheder automatisk.
-• Godkendt Autofyld, .plk-Backups & TV: Lokal Autofyld beskyttet af hovedlås, AES-256-GCM krypterede .plk-backups, Hurtigfelter, Widget og Android TV.
+• Autofyld, CSV-import & .plk-Backups: Godkendt offline Autofyld, CSV-import (Chrome, Bitwarden, 1Password), PIN-sikret CSV/JSON-eksport, verificerbare .plk-backups, Widget og Android TV.
 
 🛡️ 100% LOKALT PRIVATLIV:
-Ingen reklamer, ingen telemetri eller sporing, intet annonce-ID og ingen skykonti. Din krypterede boks og logs forlader aldrig din enhed.
+Ingen reklamer, ingen telemetri, intet annonce-ID og ingen skykonti. Din krypterede boks og logs forlader aldrig din enhed.
 
 ────────────────────────────────────────
 OPLYSNING OM ACCESSIBILITY SERVICE API
@@ -575,19 +551,18 @@ PureLock bruger udelukkende AccessibilityService API til kernefunktionen Applås
 • Ingen dataindsamling: PureLock indsamler, uploader eller sender ikke dine boksdata, appbrug eller adgangskoder.
 
 Tilladelsen er valgfri, anmodes kun for App Shield og kan når som helst ændres i enhedens Tilgængelighedsindstillinger."
-fi-FI,Finnish (Finland),PureLock: Sovelluslukko,"Offline-sovelluslukko & AES-256 holvi. Ei mainoksia, seurantaa tai pilveä.","PureLock on mainokseton ja seurannaton offline-tietosuojapaketti sekä salattu holvi sovelluksille, salasanoille, 2FA-koodeille ja muistiinpanoille — suojattu SQLCipher AES-256:lla ja Android Keystorella.
+fi-FI,Finnish (Finland),"PureLock: Lukko, Ei Mainoksia","Offline-sovelluslukko, AES-256 holvi, 2FA & kuvat. Ei mainoksia tai pilveä.","PureLock on mainokseton offline-tietosuojapaketti, sovelluslukko ja salattu holvi sovelluksille, salasanoille, 2FA-koodeille, yksityisille kuville ja muistiinpanoille SQLCipher AES-256:lla ja Android Keystorella.
 
 🔒 PÄÄOMINAISUUDET:
-• App Shield (Sovelluslukko) & Aikataulut: Suojaa sovellukset PIN-koodilla, 3×3-kuviolla (näkymätön viiva), 4-alueisella Knock-koodilla tai biometriikalla; sovelluskohtaiset aikataulut, satunnainen näppäimistö ja viiveaika.
-• Laitteistosalattu Holvi & Tunnukset: Tallenna salasanat, muistiinpanot, kortit ja 2FA SQLCipher AES-256 -kantaan; päätunnukset salataan Android Keystore AES-256-GCM:llä. Säädettävä roskakori ja entropia-analyysi.
-• Aktiivinen Suojaus & Naamiointi: Asteittainen brute-force-lukitusviive, kuvakaappausten esto (FLAG_SECURE), toimiva Laskin, valekaatumisikkuna ja hätä-PIN (Duress).
-• Ravista Lukitaksesi: Välitön hätälukitus säädettävällä herkkyydellä.
+• App Shield (Sovelluslukko) & Aikataulut: Suojaa sovellukset PIN-koodilla, 3×3-kuviolla (näkymätön viiva), Knock-koodilla tai biometriikalla; sovelluskohtaiset aikataulut, sekoitettu näppäimistö ja viiveaika.
+• Salattu Holvi, 2FA & Salasanahistoria: Tallenna salasanat, muistiinpanot, kortit ja live 2FA TOTP (offline otpauth:// QR) SQLCipher AES-256 -kantaan ja Android Keystore AES-256-GCM:llä. Entropia-analyysi, salasanahistoria palautuksella ja roskakori.
+• Yksityinen Kuvaholvi: Piilota kuvat Android Photo Pickerillä ilman tallennuslupia, salattuna paikallisesti AES-256-GCM:llä (.nomedia).
+• Aktiivinen Suojaus & Naamiointi: Asteittainen brute-force-viive, kuvakaappausesto (FLAG_SECURE), toimiva Laskin, valekaatuminen, ravistuslukitus ja hätä-PIN.
 • Tunkeilijaloki & SHA-256-tarkastus: Paikalliset lokit, SHA-256-eheystarkistus ja CSV-vienti.
-• Leikepöydän Automaattityhjennys & Salasanageneraattori: Luo vahvoja salasanoja offline-tilassa ja tyhjennä kopioidut salaisuudet automaattisesti.
-• Todennettu Automaattitäyttö, .plk-Varmuuskopiot & TV: Päälukon takana toimiva paikallinen Autofill, AES-256-GCM salatut .plk-varmuuskopiot, Pikaruudut, Widget ja Android TV.
+• Automaattitäyttö, CSV & .plk-Varmuuskopiot: Paikallinen Autofill, CSV-tuonti (Chrome, Bitwarden, 1Password), PIN-suojattu CSV/JSON-vienti, tarkistettavat .plk-varmuuskopiot, Widget ja Android TV.
 
 🛡️ 100% PAIKALLINEN TIETOSUOJA:
-Ei mainoksia, ei analytiikka- tai telemetria-SDK:ita, ei mainostunnusta eikä pilvitilejä. Salatut tietosi ja lokisi eivät koskaan poistu laitteeltasi.
+Ei mainoksia, ei telemetriaa, ei mainostunnusta eikä pilvitilejä. Salatut tietosi eivät koskaan poistu laitteeltasi.
 
 ────────────────────────────────────────
 ACCESSIBILITY SERVICE API -TIEDONANTO
@@ -599,19 +574,18 @@ PureLock käyttää AccessibilityService API -rajapintaa ainoastaan ydintoiminto
 • Ei tiedonkeruuta: PureLock ei kerää, lataa tai välitä holvitietojasi, sovelluskäyttöäsi tai tunnuksiasi.
 
 Lupa on valinnainen, sitä pyydetään vain App Shieldiä varten ja sen voi muuttaa milloin tahansa laitteen Esteettömyysasetuksissa."
-no-NO,Norwegian (Norway),PureLock: Applås og Hvelv,"Offline applås & AES-256 hvelv. Ingen reklame, ingen sporing, ingen sky.","PureLock er en reklame- og sporingsfri personvernpakke og offline kryptert hvelv for apper, passord, 2FA-koder og private notater — beskyttet med SQLCipher AES-256 og Android Keystore.
+no-NO,Norwegian (Norway),"PureLock: Applås, Uten Reklame","Offline applås, AES-256 hvelv, 2FA & bildehvelv. Ingen reklame, ingen sky.","PureLock er en reklame- og sporingsfri personvernpakke, applås og offline kryptert hvelv for apper, passord, 2FA-koder, private bilder og notater med SQLCipher AES-256 og Android Keystore.
 
 🔒 HOVEDFUNKSJONER:
-• App Shield (Applås) & Tidsplaner: Lås apper med PIN, 3×3-Mønster (usynlig spor), 4-kvadrant Knock-kode eller Biometri, med egne tidsplaner per app, tilfeldig tastatur og utsettelsestid.
-• Maskinvarekryptert Hvelv & Pålogging: Lagre passord, notater, kort og 2FA i SQLCipher AES-256 med hovedkoder kryptert i Android Keystore AES-256-GCM, justerbar papirkurv og entropianalyse.
-• Aktiv Beskyttelse & Kamuflasje: Progressiv ventetid mot brute-force, skjermbildeblokkering (FLAG_SECURE), fungerende Kalkulator, falsk krasjdialog og nød-PIN (Duress).
-• Rist for å Låse: Umiddelbar nødlåsing med justerbar følsomhet.
+• App Shield (Applås) & Tidsplaner: Lås apper med PIN, 3×3-Mønster (usynlig spor), Knock-kode eller Biometri, med egne tidsplaner, blandet tastatur og utsettelsestid.
+• Kryptert Hvelv, 2FA & Passordhistorikk: Lagre passord, notater, kort og live 2FA TOTP (med offline otpauth:// QR) i SQLCipher AES-256 og Android Keystore AES-256-GCM. Med entropianalyse, passordhistorikk med tilbakerulling og papirkurv.
+• Privat Bildehvelv: Skjul bilder via Android Photo Picker uten lagringstillatelser, kryptert lokalt med AES-256-GCM (.nomedia).
+• Aktiv Beskyttelse & Kamuflasje: Progressiv brute-force-ventetid, skjermbildeblokkering (FLAG_SECURE), fungerende Kalkulator, falsk krasj, rist for å låse og nød-PIN.
 • Inntrengerlogg & SHA-256-revisjon: Lokale sikkerhetslogger, SHA-256 integritetssjekk og CSV-eksport.
-• Auto-tømming av Utklippstavle & Passordgenerator: Lag sterke passord offline og slett kopierte hemmeligheter automatisk.
-• Autentisert Autofyll, .plk-Sikkerhetskopier & TV: Lokal Autofyll bak hovedlås, AES-256-GCM krypterte .plk-sikkerhetskopier, Hurtigfliser, Widget og Android TV.
+• Autofyll, CSV-import & .plk-Sikkerhetskopier: Autentisert lokal Autofyll, CSV-import (Chrome, Bitwarden, 1Password), PIN-beskyttet CSV/JSON-eksport, verifiserbare .plk-sikkerhetskopier, Widget og Android TV.
 
 🛡️ 100% LOKALT PERSONVERN:
-Ingen reklame, ingen analyse eller telemetri, ingen annonse-ID og ingen skykontoer. Krypterte data og logger forlater aldri enheten din.
+Ingen reklame, ingen telemetri, ingen annonse-ID og ingen skykontoer. Krypterte data forlater aldri enheten din.
 
 ────────────────────────────────────────
 OPPLYSNING OM ACCESSIBILITY SERVICE API
@@ -623,19 +597,18 @@ PureLock bruker AccessibilityService API utelukkende til kjernefunksjonen Applå
 • Ingen datainnsamling: PureLock samler ikke inn, laster opp eller overfører hvelvdata, appbruk eller påloggingsinformasjon.
 
 Tillatelsen er valgfri, bes kun om for App Shield og kan når som helst endres i Tilgjengelighetsinnstillingene."
-cs-CZ,Czech (Czechia),PureLock: Zámek Aplikací,"Offline zámek aplikací a trezor AES-256. Bez reklam, sledování a cloudu.","PureLock je bezpečnostní sada bez reklam a telemetrie a offline šifrovaný trezor pro vaše aplikace, hesla, 2FA kódy a soukromé poznámky — chráněný pomocí SQLCipher AES-256 a Android Keystore.
+cs-CZ,Czech (Czechia),"PureLock: Zámek, Bez Reklam","Offline zámek aplikací, trezor AES-256, 2FA a fotky. Bez reklam a cloudu.","PureLock je bezpečnostní sada bez reklam, zámek aplikací a offline šifrovaný trezor pro aplikace, hesla, 2FA kódy, soukromé fotky a poznámky chráněný pomocí SQLCipher AES-256 a Android Keystore.
 
 🔒 HLAVNÍ FUNKCE:
-• App Shield (Zámek aplikací) a Rozvrhy: Zamkněte aplikace pomocí PIN, Vzoru 3×3 (neviditelná stopa), 4-kvadrantového Knock kódu nebo Biometrie. Nastavte časové rozvrhy pro jednotlivé aplikace, náhodnou klávesnici a dobu odkladu.
-• Hardwarově šifrovaný trezor: Ukládejte hesla, poznámky, karty a 2FA v SQLCipher AES-256 s hlavními údaji šifrovanými přes Android Keystore AES-256-GCM, nastavitelným košem a analýzou entropie.
-• Aktivní ochrana a Kamufláž: Progresivní prodleva proti hrubé síle, blokování snímků obrazovky (FLAG_SECURE), funkční Kalkulačka, falešný pád a nátlakový PIN (Duress).
-• Zatřesení pro zamknutí: Okamžité nouzové uzamčení s nastavitelnou citlivostí.
-• Záznam narušitelů a SHA-256 audit: Lokální bezpečnostní protokoly, kryptografické ověření integrity SHA-256 a export CSV.
-• Automatické mazání schránky a generátor hesel: Generujte silná hesla offline a automaticky mazejte zkopírovaná tajemství.
-• Ověřené automatické vyplňování, Zálohy .plk a TV: Lokální Autofill chráněný hlavním zámkem, šifrované zálohy AES-256-GCM (.plk), rychlé dlaždice, widget a Android TV.
+• App Shield (Zámek aplikací) a Rozvrhy: Zamkněte aplikace pomocí PIN, Vzoru 3×3 (neviditelná stopa), Knock kódu nebo Biometrie, s časovými rozvrhy, zamíchanou klávesnicí a dobou odkladu.
+• Šifrovaný trezor, 2FA a Historie hesel: Ukládejte hesla, poznámky, karty a živé 2FA TOTP (s offline QR otpauth://) v SQLCipher AES-256 a Android Keystore AES-256-GCM. S auditem entropie, historií hesel s vrácením změny a nastavitelným košem.
+• Soukromý trezor fotek: Skryjte citlivé fotky přes Android Photo Picker bez oprávnění úložiště, lokálně šifrované AES-256-GCM (.nomedia).
+• Aktivní ochrana a Kamufláž: Progresivní prodleva proti hrubé síle, blokování snímků obrazovky (FLAG_SECURE), funkční Kalkulačka, falešný pád, zatřesení pro zamknutí a tísňový PIN.
+• Záznam narušitelů a SHA-256 audit: Lokální bezpečnostní protokoly, ověření SHA-256 a export CSV.
+• Automatické vyplňování, CSV a Zálohy .plk: Lokální Autofill, import CSV (Chrome, Bitwarden, 1Password), PINem chráněný export CSV/JSON, ověřitelné zálohy .plk, Widget a Android TV.
 
 🛡️ 100% LOKÁLNÍ SOUKROMÍ:
-Žádné reklamy, žádná telemetrie ani sledování, žádné reklamní ID ani cloudové účty. Váš šifrovaný trezor a záznamy nikdy neopustí zařízení.
+Žádné reklamy, žádná telemetrie, žádné reklamní ID ani cloudové účty. Váš trezor nikdy neopustí zařízení.
 
 ────────────────────────────────────────
 PROHLÁŠENÍ K ACCESSIBILITY SERVICE API
@@ -647,19 +620,18 @@ PureLock používá AccessibilityService API výhradně pro hlavní funkci Záme
 • Žádný sběr dat: PureLock neshromažďuje, nenahrává ani neodesílá data trezoru, používání aplikací ani přihlašovací údaje.
 
 Oprávnění je volitelné, vyžaduje se pouze pro App Shield a lze jej kdykoli změnit v Nastavení přístupnosti."
-hu-HU,Hungarian (Hungary),PureLock: Alkalmazászár,"Offline alkalmazászár és AES-256 széf. Reklám, követés és felhő nélkül.","A PureLock egy reklám- és követésmentes offline adatvédelmi csomag és titkosított széf alkalmazásai, jelszavai, 2FA kódjai és jegyzetei védelmére SQLCipher AES-256 és Android Keystore segítségével.
+hu-HU,Hungarian (Hungary),"PureLock: Appzár, Reklámmentes","Offline alkalmazászár, AES-256 széf, 2FA és fotók. Reklám és felhő nélkül.","A PureLock egy reklám- és követésmentes offline adatvédelmi csomag, alkalmazászár és titkosított széf appjai, jelszavai, 2FA kódjai, privát fotói és jegyzetei védelmére SQLCipher AES-256 és Android Keystore segítségével.
 
 🔒 FŐBB FUNKCIÓK:
-• App Shield (Alkalmazászár) és Ütemezés: Zároljon bármely appot PIN-kóddal, 3×3 Mintával (láthatatlan útvonal), 4-negyedes Knock kóddal vagy Biometriával. Állítson be alkalmazásonkénti időzítést, véletlen billentyűzetet és türelmi időt.
-• Hardveresen Titkosított Széf: Tároljon jelszavakat, jegyzeteket, kártyákat és 2FA kódokat SQLCipher AES-256 adatbázisban, Android Keystore AES-256-GCM mesterhitelesítéssel, állítható lomtárral és entrópia-elemzéssel.
-• Aktív Védelem és Álcázás: Fokozatos brute-force késleltetés, képernyőkép- és előnézet-tiltás (FLAG_SECURE), működő Számológép álca, hamis összeomlás és kényszerített vész-PIN (Duress).
-• Rázásra Zárolás: Azonnali vészzárolás állítható érzékenységgel.
-• Behatoló Napló és SHA-256 Audit: Helyi biztonsági naplók, SHA-256 integritás-ellenőrzés és CSV export.
-• Vágólap Auto-törlés és Jelszógenerátor: Erős jelszavak generálása offline és a másolt adatok automatikus törlése.
-• Hitelesített Automatikus Kitöltés, .plk Mentés és TV: Mesterzárral védett helyi Autofill, AES-256-GCM titkosított .plk biztonsági mentések, Gyorsbeállítások, Widget és Android TV.
+• App Shield (Alkalmazászár) és Ütemezés: Zároljon appokat PIN-kóddal, 3×3 Mintával (láthatatlan útvonal), Knock kóddal vagy Biometriával, alkalmazásonkénti időzítéssel és kevert billentyűzettel.
+• Titkosított Széf, 2FA és Jelszóelőzmények: Tároljon jelszavakat, jegyzeteket, kártyákat és élő 2FA TOTP kódokat (offline otpauth:// QR-rel) SQLCipher AES-256 és Android Keystore AES-256-GCM védelemmel. Entrópia-elemzéssel, egyérintéses visszaállítású jelszóelőzményekkel és lomtárral.
+• Privát Fotószéf: Rejtse el fotóit az Android Photo Pickerrel tárhelyengedély nélkül, helyi AES-256-GCM titkosítással (.nomedia).
+• Aktív Védelem és Álcázás: Fokozatos brute-force késleltetés, képernyőkép-tiltás (FLAG_SECURE), működő Számológép, hamis összeomlás, rázásra zárolás és vész-PIN.
+• Behatoló Napló és SHA-256 Audit: Helyi naplók, SHA-256 integritás-ellenőrzés és CSV export.
+• Automatikus Kitöltés, CSV és .plk Mentés: Hitelesített helyi Autofill, CSV import (Chrome, Bitwarden, 1Password), PIN-védett CSV/JSON export, ellenőrizhető .plk mentések, Widget és Android TV.
 
 🛡️ 100% HELYI ADATVÉDELEM:
-Nincs reklám, nincs analitika vagy telemetria, nincs hirdetési azonosító és nincs felhőfiók. Titkosított adatai és naplói soha nem hagyják el az eszközét.
+Nincs reklám, nincs telemetria, nincs hirdetési azonosító és nincs felhőfiók. Adatai soha nem hagyják el az eszközt.
 
 ────────────────────────────────────────
 ACCESSIBILITY SERVICE API NYILATKOZAT
@@ -671,19 +643,18 @@ A PureLock kizárólag az Alkalmazászár (App Shield) fő funkcióhoz használj
 • Nulla adatgyűjtés: A PureLock nem gyűjt, nem tölt fel és nem továbbít széfadatokat, alkalmazáshasználatot vagy hitelesítő adatokat.
 
 Az engedély opcionális, csak az App Shield használatához szükséges, és bármikor módosítható a Kisegítő lehetőségek beállításaiban."
-ro,Romanian,PureLock: Blocare Aplicații,"Blocare aplicații offline și seif AES-256. Fără reclame, urmărire sau cloud.","PureLock este o suită de confidențialitate fără reclame și fără telemetrie și un seif criptat offline pentru aplicații, parole, coduri 2FA și notițe private — protejat cu SQLCipher AES-256 și Android Keystore.
+ro,Romanian,PureLock: Blocare Fără Reclame,"Blocare aplicații offline, seif AES-256, 2FA & foto. Fără reclame sau cloud.","PureLock este o suită de confidențialitate fără reclame, blocare aplicații și seif criptat offline pentru aplicații, parole, coduri 2FA, fotografii private și notițe cu SQLCipher AES-256 și Android Keystore.
 
 🔒 FUNCȚII PRINCIPALE:
-• App Shield (Blocare Aplicații) și Programe: Protejează orice aplicație cu PIN, Model 3×3 (traseu invizibil), Cod Knock în 4 cadrane sau Biometrie, cu intervale orare și zile personalizate per aplicație, tastatură aleatorie și perioadă de grație.
-• Seif și Credențiale Criptate Hardware: Salvează parole, notițe, carduri și 2FA în SQLCipher AES-256, cu credențiale principale criptate prin Android Keystore AES-256-GCM, coș de gunoi configurabil și analiză a entropiei.
-• Protecție Activă și Camuflaj: Blocare progresivă împotriva forței brute, blocarea capturilor de ecran (FLAG_SECURE), Calculator funcțional, eroare falsă și PIN sub constrângere (Duress).
-• Scutură pentru Blocare: Blocare de urgență instantanee cu sensibilitate reglabilă.
-• Jurnal Intruși și Audit SHA-256: Înregistrează încercările eșuate local, verifică integritatea criptografică SHA-256 și exportă CSV.
-• Curățare Clipboard și Generator Offline: Creează parole puternice și șterge automat secretele copiate.
-• Completare Automată Autentificată, Backup .plk și TV: Autofill local protejat de blocarea principală, backup-uri criptate AES-256-GCM (.plk), Dale Rapide, Widget și Android TV.
+• App Shield (Blocare Aplicații) și Programe: Protejează aplicațiile cu PIN, Model 3×3 (traseu invizibil), Cod Knock sau Biometrie, cu intervale orare per aplicație, tastatură amestecată și perioadă de grație.
+• Seif Criptat, 2FA și Istoric Parole: Salvează parole, notițe, carduri și coduri 2FA TOTP live (cu QR otpauth:// offline) în SQLCipher AES-256 și Android Keystore AES-256-GCM. Cu audit de entropie, istoric parole cu revenire rapidă și coș de gunoi configurabil.
+• Seif Foto Privat: Ascunde fotografii prin Android Photo Picker fără permisiuni de stocare, criptate local AES-256-GCM (.nomedia).
+• Protecție Activă și Camuflaj: Blocare progresivă anti-forță brută, blocarea capturilor de ecran (FLAG_SECURE), Calculator funcțional, eroare falsă, scutură pentru blocare și PIN de urgență.
+• Jurnal Intruși și Audit SHA-256: Înregistrare locală, verificare SHA-256 și export CSV.
+• Completare Automată, CSV și Backup .plk: Autofill offline autentificat, import CSV (Chrome, Bitwarden, 1Password), export CSV/JSON protejat prin PIN, backup-uri .plk verificabile, Widget și Android TV.
 
 🛡️ CONFIDENȚIALITATE 100% LOCALĂ:
-Fără reclame, fără SDK-uri de analiză sau telemetrie, fără ID publicitar și fără conturi în cloud. Seiful criptat și jurnalele tale nu părăsesc niciodată dispozitivul.
+Fără reclame, fără telemetrie, fără ID publicitar și fără conturi în cloud. Datele tale nu părăsesc niciodată dispozitivul.
 
 ────────────────────────────────────────
 UTILIZAREA ȘI DIVULGAREA ACCESSIBILITY SERVICE API
@@ -695,19 +666,18 @@ PureLock folosește AccessibilityService API strict pentru funcția principală 
 • Zero colectare de date: PureLock nu colectează, nu încarcă și nu transmite datele seifului, utilizarea aplicațiilor sau credențialele tale.
 
 Permisiunea este opțională, solicitată doar pentru App Shield, și poate fi modificată oricând din Setările de Accesibilitate."
-el-GR,Greek (Greece),PureLock: Κλείδωμα Εφαρμογών,Offline κλείδωμα & θησαυροφυλάκιο AES-256. Χωρίς διαφημίσεις ή παρακολούθηση.,"Το PureLock είναι μια σουίτα απορρήτου χωρίς διαφημίσεις και χωρίς τηλεμετρία και ένα offline κρυπτογραφημένο θησαυροφυλάκιο για εφαρμογές, κωδικούς, 2FA και σημειώσεις με SQLCipher AES-256 και Android Keystore.
+el-GR,Greek (Greece),PureLock: Κλείδωμα Χωρίς Ads,"Offline κλείδωμα, θησαυροφυλάκιο AES-256, 2FA & φωτό. Χωρίς διαφημίσεις.","Το PureLock είναι μια σουίτα απορρήτου χωρίς διαφημίσεις, κλείδωμα εφαρμογών και offline κρυπτογραφημένο θησαυροφυλάκιο για εφαρμογές, κωδικούς, 2FA, ιδιωτικές φωτογραφίες και σημειώσεις με SQLCipher AES-256 και Android Keystore.
 
 🔒 ΚΥΡΙΑ ΧΑΡΑΚΤΗΡΙΣΤΙΚΑ:
-• App Shield (Κλείδωμα Εφαρμογών) & Προγράμματα: Κλειδώστε εφαρμογές με PIN, Μοτίβο 3×3 (αόρατη διαδρομή), Κωδικό Knock 4 τεταρτημορίων ή Βιομετρικά, με ωράρια ανά εφαρμογή, τυχαίο πληκτρολόγιο και περίοδο χάριτος.
-• Κρυπτογραφημένο Θησαυροφυλάκιο: Αποθηκεύστε κωδικούς, σημειώσεις, κάρτες και 2FA σε SQLCipher AES-256 με κρυπτογράφηση κύριων στοιχείων μέσω Android Keystore AES-256-GCM, ρυθμιζόμενο κάδο και ανάλυση εντροπίας.
-• Ενεργή Προστασία & Καμουφλάζ: Προοδευτική καθυστέρηση κατά brute-force, αποκλεισμός στιγμιοτύπων οθόνης (FLAG_SECURE), λειτουργική Αριθμομηχανή, ψεύτικο σφάλμα και PIN έκτακτης ανάγκης (Duress).
-• Κούνημα για Κλείδωμα: Άμεσο κλείδωμα έκτακτης ανάγκης με ρυθμιζόμενη ευαισθησία.
-• Καταγραφή Εισβολέων & Έλεγχος SHA-256: Τοπικά αρχεία ασφαλείας, κρυπτογραφικός έλεγχος ακεραιότητας SHA-256 και εξαγωγή CSV.
-• Καθαρισμός Προχείρου & Γεννήτρια Κωδικών: Δημιουργεί ισχυρούς κωδικούς offline και διαγράφει αυτόματα τα αντιγραμμένα μυστικά.
-• Αυτόματη Συμπλήρωση, Αντίγραφα .plk & TV: Τοπικό Autofill με κύρια επαλήθευση, κρυπτογραφημένα αντίγραφα AES-256-GCM (.plk), Πλακίδια, Widget και Android TV.
+• App Shield (Κλείδωμα Εφαρμογών) & Προγράμματα: Κλειδώστε εφαρμογές με PIN, Μοτίβο 3×3 (αόρατη διαδρομή), Knock Code ή Βιομετρικά, με ωράρια ανά εφαρμογή και ανακατεμένο πληκτρολόγιο.
+• Κρυπτογραφημένο Θησαυροφυλάκιο, 2FA & Ιστορικό: Αποθηκεύστε κωδικούς, σημειώσεις, κάρτες και ζωντανό 2FA TOTP (με offline QR otpauth://) σε SQLCipher AES-256 και Android Keystore AES-256-GCM. Με έλεγχο εντροπίας, ιστορικό κωδικών με επαναφορά και ρυθμιζόμενο κάδο.
+• Ιδιωτικό Θησαυροφυλάκιο Φωτογραφιών: Απόκρυψη φωτογραφιών μέσω Android Photo Picker χωρίς άδειες αποθήκευσης, με τοπική κρυπτογράφηση AES-256-GCM (.nomedia).
+• Ενεργή Προστασία & Καμουφλάζ: Προοδευτική καθυστέρηση brute-force, αποκλεισμός στιγμιοτύπων (FLAG_SECURE), λειτουργική Αριθμομηχανή, ψεύτικο σφάλμα, κούνημα για κλείδωμα και PIN ανάγκης.
+• Καταγραφή Εισβολέων & Έλεγχος SHA-256: Τοπικά αρχεία ασφαλείας, έλεγχος SHA-256 και εξαγωγή CSV.
+• Αυτόματη Συμπλήρωση, CSV & Αντίγραφα .plk: Τοπικό Autofill, εισαγωγή CSV (Chrome, Bitwarden, 1Password), εξαγωγή CSV/JSON με PIN, επαληθεύσιμα αντίγραφα .plk, Widget και Android TV.
 
 🛡️ 100% ΤΟΠΙΚΟ ΑΠΟΡΡΗΤΟ:
-Χωρίς διαφημίσεις, χωρίς SDK ανάλυσης ή τηλεμετρίας, χωρίς διαφημιστικό ID και χωρίς λογαριασμούς cloud. Τα κρυπτογραφημένα δεδομένα σας δεν φεύγουν ποτέ από τη συσκευή σας.
+Χωρίς διαφημίσεις, χωρίς τηλεμετρία, χωρίς διαφημιστικό ID και χωρίς λογαριασμούς cloud. Τα δεδομένα σας μένουν πάντα στη συσκευή σας.
 
 ────────────────────────────────────────
 ΓΝΩΣΤΟΠΟΙΗΣΗ ΧΡΗΣΗΣ ACCESSIBILITY SERVICE API
@@ -719,3 +689,72 @@ el-GR,Greek (Greece),PureLock: Κλείδωμα Εφαρμογών,Offline κλ�
 • Μηδενική συλλογή δεδομένων: Το PureLock δεν συλλέγει, δεν ανεβάζει ούτε μεταδίδει τα δεδομένα του θησαυροφυλακίου, τη χρήση εφαρμογών ή τα διαπιστευτήριά σας.
 
 Η άδεια είναι προαιρετική, ζητείται μόνο για το App Shield και μπορεί να αλλάξει ανά πάσα στιγμή στις Ρυθμίσεις Προσβασιμότητας."
+iw-IL,Hebrew (Israel),PureLock: נעילה ללא פרסומות,"נעילת אפליקציות לא מקוונת, כספת AES-256, 2FA ותמונות. ללא פרסומות או ענן.","PureLock היא חבילת פרטיות ללא פרסומות, נעילת אפליקציות וכספת מוצפנת לא מקוונת להגנה על האפליקציות, הסיסמאות, קודי 2FA, תמונות פרטיות והערות שלך במכשיר בלבד עם SQLCipher AES-256 ו-Android Keystore.
+
+🔒 תכונות עיקריות:
+• מגן אפליקציות (App Shield) ותזמונים: נעל אפליקציות עם PIN, דפוס 3×3 (שביל נסתר), קוד הקשה או ביומטריה, עם לוחות זמנים לפי אפליקציה ומקלדת אקראית.
+• כספת מוצפנת, 2FA והיסטוריית סיסמאות: שמור סיסמאות, הערות, כרטיסים וקודי 2FA TOTP חיים (כולל QR otpauth:// לא מקוון) ב-SQLCipher AES-256 ו-Android Keystore AES-256-GCM. כולל בדיקת חוזק, שחזור סיסמאות קודמות בלחיצה אחת וסל מיחזור אוטומטי.
+• כספת תמונות פרטיות: הסתר תמונות דרך Android Photo Picker ללא הרשאות אחסון, מוצפנות מקומית ב-AES-256-GCM (.nomedia).
+• הגנה אקטיבית והסוואה: השהיית ניסיונות כושלים, חסימת צילומי מסך (FLAG_SECURE), מחשבון פעיל, התרסקות מדומה, ניעור לנעילה ו-PIN חירום.
+• תיעוד פורצים וביקורת SHA-256: יומן אבטחה מקומי, אימות שלמות SHA-256 וייצוא CSV.
+• מילוי אוטומטי, CSV וגיבויי .plk: Autofill לא מקוון מאומת, ייבוא CSV (Chrome, Bitwarden, 1Password), ייצוא CSV/JSON מוגן PIN, גיבויי .plk עם אימות, ווידג׳ט ותמיכה ב-Android TV.
+
+🛡️ פרטיות מקומית 100%:
+ללא פרסומות, ללא טלמטריה, ללא מזהה פרסום וללא חשבונות ענן. הכספת והיומנים שלך לעולם לא עוזבים את המכשיר.
+
+────────────────────────────────────────
+גילוי נאות לשימוש ב-ACCESSIBILITY SERVICE API
+────────────────────────────────────────
+PureLock משתמש ב-AccessibilityService API אך ורק כדי לספק את תכונת הליבה של נעילת אפליקציות (App Shield).
+
+• אופן השימוש: מנטר שינויי חלון (TYPE_WINDOW_STATE_CHANGED) בלבד כדי לזהות מתי נפתחת אפליקציה מוגנת ולהציג מיד את מסך הנעילה המאובטח (PIN, דפוס, קוד הקשה או ביומטריה).
+• פרטיות ואבטחה: PureLock אינו קורא, מתעד או ניגש לתוכן המסך, הקלדות, סיסמאות או הודעות אישיות (canRetrieveWindowContent מושבת).
+• אפס איסוף נתונים: PureLock אינו אוסף, מעלה או משדר את נתוני הכספת, השימוש באפליקציות או פרטי ההתחברות שלך.
+
+הרשאה זו היא אופציונלית, מתבקשת רק בעת הפעלת App Shield וניתנת לשינוי בכל עת בהגדרות הנגישות."
+ms,Malay,PureLock: Kunci Tanpa Iklan,"Kunci app luar talian, peti AES-256, 2FA & foto peribadi. Tiada iklan atau awan.","PureLock ialah suit privasi bebas iklan, pengunci aplikasi dan peti besi disulitkan luar talian untuk melindungi aplikasi, kata laluan, kod 2FA, foto peribadi dan nota pada peranti anda dengan SQLCipher AES-256 dan Android Keystore.
+
+🔒 CIRI UTAMA:
+• Perisai App (App Shield) & Jadual: Kunci sebarang app dengan PIN, Corak 3×3 (jejak tersembunyi), Kod Ketuk 4-Kuadran atau Biometrik, dengan jadual masa setiap app dan pad kekunci rawak.
+• Peti Besi Disulitkan, 2FA & Sejarah Kata Laluan: Simpan kata laluan, nota, kad dan kod 2FA TOTP langsung (dengan QR otpauth:// luar talian) dalam SQLCipher AES-256 dan Android Keystore AES-256-GCM. Termasuk audit entropi, sejarah kata laluan dengan undur balik satu ketikan dan tong sampah automatik.
+• Peti Besi Foto Peribadi: Sembunyikan foto melalui Android Photo Picker tanpa kebenaran storan, disulitkan secara tempatan dengan AES-256-GCM (.nomedia).
+• Pertahanan Aktif & Samaran: Kelewatan cubaan salah progresif, sekatan tangkapan skrin (FLAG_SECURE), Kalkulator berfungsi, ralat palsu, goncang untuk kunci dan PIN Kecemasan.
+• Rekod Penceroboh & Audit SHA-256: Log keselamatan tempatan, semakan integriti SHA-256 dan eksport CSV.
+• Autoisi, Migrasi CSV & Sandaran .plk: Autoisi luar talian terautentikasi, import CSV (Chrome, Bitwarden, 1Password), eksport CSV/JSON ber-PIN, sandaran .plk dengan pengesah, Widget dan Android TV.
+
+🛡️ JAMINAN PRIVASI 100% TEMPATAN:
+Tiada iklan, tiada telemetri, tiada ID pengiklanan dan tiada akaun awan. Peti besi dan log anda tidak pernah meninggalkan peranti anda.
+
+────────────────────────────────────────
+PENGGUNAAN & PENDEDAHAN ACCESSIBILITY SERVICE API
+────────────────────────────────────────
+PureLock menggunakan AccessibilityService API semata-mata untuk fungsi teras Pengunci Aplikasi (App Shield).
+
+• Cara Penggunaan: Memantau perubahan tetingkap (TYPE_WINDOW_STATE_CHANGED) hanya untuk mengesan apabila aplikasi dilindungi dibuka dan memaparkan skrin kunci selamat dengan segera (PIN, Corak, Kod Ketuk atau Biometrik).
+• Privasi Data: PureLock TIDAK membaca, merakam atau mengakses kandungan skrin, ketikan kekunci, kata laluan atau mesej peribadi (canRetrieveWindowContent dinyahdayakan).
+• Sifar Pengumpulan Data: PureLock tidak mengumpul, memuat naik atau menghantar data peti besi, penggunaan aplikasi atau bukti kelayakan anda.
+
+Kebenaran ini adalah pilihan, hanya diminta apabila App Shield diaktifkan dan boleh diubah pada bila-bila masa dalam Tetapan Kebolehcapaian."
+fil,Filipino,"PureLock: App Lock, Walang Ads","Offline app lock, AES-256 vault, 2FA at pribadong larawan. Walang ads o cloud.","Ang PureLock ay isang pribadong security suite na walang ads, app locker, at offline encrypted vault upang protektahan ang iyong mga app, password, 2FA code, pribadong larawan, at tala sa iyong device gamit ang SQLCipher AES-256 at Android Keystore.
+
+🔒 PANGUNAHING TAMPOK:
+• App Shield (App Lock) at Mga Iskedyul: I-lock ang mga app gamit ang PIN, 3×3 Pattern (nakatagong guhit), 4-Quadrant Knock Code, o Biometrics, na may iskedyul bawat app at hinalong PIN keypad.
+• Naka-encrypt na Vault, 2FA at Kasaysayan ng Password: I-save ang mga password, tala, card, at live na 2FA TOTP (may offline otpauth:// QR) sa SQLCipher AES-256 at Android Keystore AES-256-GCM. May audit ng lakas ng password, kasaysayan ng password na may 1-tap rollback, at auto-purge Trash.
+• Pribadong Photo Vault: Itago ang mga sensitibong larawan gamit ang Android Photo Picker nang walang storage permissions, naka-encrypt nang lokal gamit AES-256-GCM (.nomedia).
+• Aktibong Depensa at Pagkukubli: Progresibong pagkaantala laban sa hula, harang sa screenshot (FLAG_SECURE), gumaganang Calculator, pekeng pag-crash, pag-alog para i-lock, at Duress PIN.
+• Tala ng Nanghimasok at Audit na SHA-256: Lokal na security log, SHA-256 integrity check, at CSV export.
+• Offline Autofill, CSV at .plk Backup: Autentikadong lokal na Autofill, CSV import (Chrome, Bitwarden, 1Password), PIN-protected CSV/JSON export, beripikadong .plk backup, Widget, at Android TV.
+
+🛡️ 100% LOKAL NA PRIBASYA:
+Walang ads, walang analytics o telemetry SDK, walang Advertising ID, at walang cloud account. Hindi umaalis sa device mo ang iyong data.
+
+────────────────────────────────────────
+PAGGAMIT AT PAGHAHAYAG NG ACCESSIBILITY SERVICE API
+────────────────────────────────────────
+Ginagamit ng PureLock ang AccessibilityService API para lamang sa pangunahing tampok na App Lock (App Shield).
+
+• Paano Ito Ginagamit: Sinusubaybayan lamang ang mga kaganapan sa pagbabago ng window (TYPE_WINDOW_STATE_CHANGED) upang matukoy kapag binuksan ang protektadong app at agad na ipakita ang lock screen (PIN, Pattern, Knock Code, o Biometrics).
+• Proteksyon sa Pribasya: HINDI nagbabasa, kumukuha, o sumusuri ang PureLock ng nilalaman ng screen, mga pinindot sa keyboard, password, o personal na mensahe (naka-off ang canRetrieveWindowContent).
+• Walang Pangongolekta ng Data: Hindi nangongolekta, nag-a-upload, o nagpapadala ang PureLock ng iyong vault data, paggamit ng app, o mga kredensyal.
+
+Opsyonal ang pahintulot na ito, hinihiling lamang kapag pinagana ang App Shield, at maaaring baguhin anumang oras sa Accessibility Settings ng iyong device."

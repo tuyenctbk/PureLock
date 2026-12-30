@@ -29,17 +29,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.model.EncryptedVaultEntity
+import com.example.service.HealthIssueType
 import com.example.service.PasswordGeneratorService
 import com.example.service.PasswordStrength
+import com.example.service.VaultHealthAnalyzer
+import com.example.service.VaultHealthIssue
+import com.example.service.VaultHealthReport
 import kotlin.math.cos
 import kotlin.math.sin
 
 @Composable
 fun VaultInsightsDialog(
     vaultItems: List<EncryptedVaultEntity>,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    onFixItem: ((EncryptedVaultEntity) -> Unit)? = null
 ) {
     val passwordService = remember { PasswordGeneratorService() }
+    val healthReport = remember(vaultItems) {
+        VaultHealthAnalyzer.analyze(vaultItems, passwordService = passwordService)
+    }
 
     // Statistical calculations
     val totalCount = vaultItems.size
@@ -66,10 +74,13 @@ fun VaultInsightsDialog(
         }
     )
 
-    // Health Index (0 - 100%)
-    val healthIndex = remember(avgEntropy, totalCount) {
-        if (totalCount == 0) 100
-        else (avgEntropy.coerceIn(0.0, 100.0)).toInt()
+    // Health Index (0 - 100%) driven by Password Health Audit when passwords exist, else entropy average
+    val healthIndex = remember(healthReport, avgEntropy, totalCount) {
+        when {
+            totalCount == 0 -> 100
+            healthReport.totalAuditedPasswords > 0 -> healthReport.overallScore
+            else -> avgEntropy.coerceIn(0.0, 100.0).toInt()
+        }
     }
 
     // Strength tier breakdown (half-open intervals to avoid floating-point gaps)
@@ -186,6 +197,12 @@ fun VaultInsightsDialog(
                         modifier = Modifier.weight(1f)
                     )
                 }
+
+                // Actionable Password Health Audit Card (Weak / Reused / Stale + 1-tap Fix)
+                PasswordHealthAuditCard(
+                    report = healthReport,
+                    onFixItem = onFixItem
+                )
 
                 // Section 1: Average Strength Gauge (D3 Circular Gauge Chart)
                 Card(
@@ -747,6 +764,229 @@ private fun D3TimelineFrequencyChart(
                             .clip(RoundedCornerShape(4.dp))
                             .background(MaterialTheme.colorScheme.primary)
                     )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PasswordHealthAuditCard(
+    report: VaultHealthReport,
+    onFixItem: ((EncryptedVaultEntity) -> Unit)?
+) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
+        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("card_password_health_audit")
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.HealthAndSafety,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = stringResource(R.string.vault_health_audit_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+                if (report.activeTotpCount > 0) {
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer
+                    ) {
+                        Text(
+                            text = "${report.activeTotpCount} 2FA",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                }
+            }
+
+            // Summary counter chips for Weak / Reused / Stale
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                HealthCategoryPill(
+                    label = stringResource(R.string.vault_health_weak_label),
+                    count = report.weakCount,
+                    tint = Color(0xFFE53935),
+                    modifier = Modifier.weight(1f)
+                )
+                HealthCategoryPill(
+                    label = stringResource(R.string.vault_health_reused_label),
+                    count = report.reusedCount,
+                    tint = Color(0xFFFB8C00),
+                    modifier = Modifier.weight(1f)
+                )
+                HealthCategoryPill(
+                    label = stringResource(R.string.vault_health_stale_label),
+                    count = report.staleCount,
+                    tint = Color(0xFF00ACC1),
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            when {
+                report.totalAuditedPasswords == 0 -> {
+                    Text(
+                        text = stringResource(R.string.vault_health_no_passwords_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                report.issues.isEmpty() -> {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = Color(0xFF10B981).copy(alpha = 0.12f),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF10B981).copy(alpha = 0.3f)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = null,
+                                tint = Color(0xFF10B981),
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Column {
+                                Text(
+                                    text = stringResource(R.string.vault_health_all_clear_title),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = stringResource(R.string.vault_health_all_clear_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+                else -> {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        report.issues.take(5).forEach { issue ->
+                            HealthIssueRow(
+                                issue = issue,
+                                onFixClick = onFixItem?.let { callback -> { callback(issue.item) } }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HealthCategoryPill(
+    label: String,
+    count: Int,
+    tint: Color,
+    modifier: Modifier = Modifier
+) {
+    val activeTint = if (count > 0) tint else MaterialTheme.colorScheme.outline
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = activeTint.copy(alpha = if (count > 0) 0.14f else 0.08f),
+        modifier = modifier
+    ) {
+        Column(
+            modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = count.toString(),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = activeTint
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+private fun HealthIssueRow(
+    issue: VaultHealthIssue,
+    onFixClick: (() -> Unit)?
+) {
+    val reasonLabels = issue.reasons.map { reason ->
+        when (reason) {
+            HealthIssueType.WEAK -> stringResource(R.string.vault_health_weak_label)
+            HealthIssueType.REUSED -> stringResource(R.string.vault_health_reused_count_format, issue.reuseCount)
+            HealthIssueType.STALE -> stringResource(R.string.vault_health_stale_days_format, issue.ageDays)
+        }
+    }
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.14f)),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("health_issue_row_${issue.item.id}")
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = issue.item.title,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1
+                )
+                Text(
+                    text = reasonLabels.joinToString(" • "),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+            if (onFixClick != null) {
+                FilledTonalButton(
+                    onClick = onFixClick,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                    modifier = Modifier.testTag("btn_fix_health_${issue.item.id}")
+                ) {
+                    Text(stringResource(R.string.vault_health_fix_btn), fontSize = 12.sp)
                 }
             }
         }

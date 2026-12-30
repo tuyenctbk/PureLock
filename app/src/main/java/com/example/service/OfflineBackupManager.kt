@@ -16,11 +16,40 @@ import org.json.JSONObject
 import java.nio.charset.StandardCharsets
 import java.security.SecureRandom
 import java.util.Arrays
+import javax.crypto.AEADBadTagException
+import javax.crypto.BadPaddingException
 import javax.crypto.Cipher
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
+
+enum class BackupVerificationStatus {
+    VALID,
+    WRONG_PASSPHRASE,
+    CORRUPTED
+}
+
+data class BackupVerificationResult(
+    val status: BackupVerificationStatus,
+    val archiveTimestampMs: Long = 0L,
+    val appVersion: String = "",
+    val algorithm: String = "AES-256-GCM",
+    val kdfIterations: Int = 0,
+    val lockedAppsCount: Int = 0,
+    val scheduleRulesCount: Int = 0,
+    val activeVaultItemsCount: Int = 0,
+    val trashedVaultItemsCount: Int = 0,
+    val privatePhotosCount: Int = 0,
+    val passwordHistoryEntriesCount: Int = 0,
+    val securityLogsCount: Int = 0
+)
+
+internal fun classifyBackupVerificationException(error: Throwable): BackupVerificationStatus =
+    when (error) {
+        is AEADBadTagException, is BadPaddingException -> BackupVerificationStatus.WRONG_PASSPHRASE
+        else -> BackupVerificationStatus.CORRUPTED
+    }
 
 class OfflineBackupManager(context: Context) {
 
@@ -38,7 +67,10 @@ class OfflineBackupManager(context: Context) {
         private val secureRandom = SecureRandom()
     }
 
-    suspend fun exportEncryptedBackup(passphrase: String): String = withContext(Dispatchers.IO) {
+    suspend fun exportEncryptedBackup(
+        passphrase: String,
+        includePrivatePhotos: Boolean = true
+    ): String = withContext(Dispatchers.IO) {
         val db = PureLockDatabase.getDatabase(appContext)
 
         val lockedApps = db.appLockDao().getAllLockedApps().first()
@@ -108,6 +140,28 @@ class OfflineBackupManager(context: Context) {
                 })
             }
             put("vaultItems", vaultArray)
+
+            if (includePrivatePhotos) {
+                val photoManager = EncryptedPhotoVaultManager(appContext)
+                val portablePhotos = photoManager.exportPortablePhotos()
+                val photosArray = JSONArray()
+                portablePhotos.forEach { photo ->
+                    photosArray.put(JSONObject().apply {
+                        put("displayName", photo.displayName)
+                        put("addedTimestamp", photo.addedTimestamp)
+                        put("width", photo.width)
+                        put("height", photo.height)
+                        put("fullB64", Base64.encodeToString(photo.fullBytes, Base64.NO_WRAP))
+                        put("thumbB64", Base64.encodeToString(photo.thumbnailBytes, Base64.NO_WRAP))
+                    })
+                }
+                put("privatePhotos", photosArray)
+            }
+
+            val pwHistoryRaw = db.userSettingDao().getSetting(VaultPasswordHistoryStore.SETTING_KEY)?.value
+            if (!pwHistoryRaw.isNullOrBlank()) {
+                put("passwordHistory", pwHistoryRaw)
+            }
         }
 
         val encryptedPackage = encryptPayload(backupDataJson.toString(), passphrase, typeHeader = null)
@@ -207,9 +261,13 @@ class OfflineBackupManager(context: Context) {
         return dir
     }
 
-    suspend fun exportEncryptedBackupToUri(uri: Uri, passphrase: String): Boolean = withContext(Dispatchers.IO) {
+    suspend fun exportEncryptedBackupToUri(
+        uri: Uri,
+        passphrase: String,
+        includePrivatePhotos: Boolean = true
+    ): Boolean = withContext(Dispatchers.IO) {
         try {
-            val encryptedJson = exportEncryptedBackup(passphrase)
+            val encryptedJson = exportEncryptedBackup(passphrase, includePrivatePhotos)
             appContext.contentResolver.openOutputStream(uri)?.use { stream ->
                 stream.write(encryptedJson.toByteArray(StandardCharsets.UTF_8))
                 stream.flush()
@@ -231,6 +289,73 @@ class OfflineBackupManager(context: Context) {
         } catch (e: Exception) {
             e.printStackTrace()
             false
+        }
+    }
+
+    /**
+     * Strictly read-only dry-run verification of an encrypted .plk backup archive.
+     * Decrypts and inspects counts strictly in memory without touching the live DB or photo vault.
+     */
+    suspend fun verifyEncryptedBackupFromUri(uri: Uri, passphrase: String): BackupVerificationResult =
+        withContext(Dispatchers.IO) {
+            try {
+                val content = appContext.contentResolver.openInputStream(uri)?.use { stream ->
+                    stream.bufferedReader(StandardCharsets.UTF_8).readText()
+                } ?: return@withContext BackupVerificationResult(BackupVerificationStatus.CORRUPTED)
+                verifyEncryptedBackup(content, passphrase)
+            } catch (e: Throwable) {
+                BackupVerificationResult(classifyBackupVerificationException(e))
+            }
+        }
+
+    fun verifyEncryptedBackup(jsonPackageStr: String, passphrase: String): BackupVerificationResult {
+        return try {
+            val packageObj = JSONObject(jsonPackageStr)
+            if (!packageObj.has("salt") || !packageObj.has("iv") || !packageObj.has("ciphertext")) {
+                return BackupVerificationResult(BackupVerificationStatus.CORRUPTED)
+            }
+            val algorithm = packageObj.optString("algorithm", "AES-256-GCM")
+            val iterations = packageObj.optInt("iterations", LEGACY_ITERATIONS).coerceIn(MIN_ITERATIONS, MAX_ITERATIONS)
+            val dataObj = decryptPayload(jsonPackageStr, passphrase)
+
+            val hasRecognizedSection = dataObj.has("lockedApps") ||
+                dataObj.has("scheduleRules") ||
+                dataObj.has("vaultItems") ||
+                dataObj.has("privatePhotos")
+            if (!hasRecognizedSection) {
+                return BackupVerificationResult(BackupVerificationStatus.CORRUPTED)
+            }
+
+            var activeVault = 0
+            var trashedVault = 0
+            val vaultArray = dataObj.optJSONArray("vaultItems")
+            if (vaultArray != null) {
+                for (i in 0 until vaultArray.length()) {
+                    val obj = vaultArray.optJSONObject(i) ?: continue
+                    if (obj.optBoolean("isDeleted", false)) trashedVault++ else activeVault++
+                }
+            }
+
+            val pwHistoryCount = VaultPasswordHistoryStore.countTotalEntries(
+                VaultPasswordHistoryStore.decode(dataObj.optString("passwordHistory", ""))
+            )
+
+            BackupVerificationResult(
+                status = BackupVerificationStatus.VALID,
+                archiveTimestampMs = dataObj.optLong("timestamp", 0L),
+                appVersion = dataObj.optString("app_version", ""),
+                algorithm = algorithm,
+                kdfIterations = iterations,
+                lockedAppsCount = dataObj.optJSONArray("lockedApps")?.length() ?: 0,
+                scheduleRulesCount = dataObj.optJSONArray("scheduleRules")?.length() ?: 0,
+                activeVaultItemsCount = activeVault,
+                trashedVaultItemsCount = trashedVault,
+                privatePhotosCount = dataObj.optJSONArray("privatePhotos")?.length() ?: 0,
+                passwordHistoryEntriesCount = pwHistoryCount,
+                securityLogsCount = dataObj.optJSONArray("securityLogs")?.length() ?: 0
+            )
+        } catch (e: Throwable) {
+            BackupVerificationResult(classifyBackupVerificationException(e))
         }
     }
 
@@ -289,7 +414,8 @@ class OfflineBackupManager(context: Context) {
             val backupDataObj = decryptPayload(jsonPackageStr, passphrase)
             val hasRecognizedSection = backupDataObj.has("lockedApps") ||
                 backupDataObj.has("scheduleRules") ||
-                backupDataObj.has("vaultItems")
+                backupDataObj.has("vaultItems") ||
+                backupDataObj.has("privatePhotos")
             if (!hasRecognizedSection) {
                 return@withContext false
             }
@@ -355,6 +481,55 @@ class OfflineBackupManager(context: Context) {
                 // Restore Vault Items (deduplicated, preserving isFavorite and updatedTimestamp)
                 if (backupDataObj.has("vaultItems")) {
                     restoreVaultItems(db, backupDataObj.getJSONArray("vaultItems"))
+                }
+
+                // Merge encrypted password history when present in archive
+                if (backupDataObj.has("passwordHistory")) {
+                    val incoming = VaultPasswordHistoryStore.decode(backupDataObj.optString("passwordHistory", ""))
+                    if (incoming.isNotEmpty()) {
+                        val existing = VaultPasswordHistoryStore.loadMap(db.userSettingDao())
+                        val merged = VaultPasswordHistoryStore.mergeMaps(existing, incoming)
+                        VaultPasswordHistoryStore.saveMap(db.userSettingDao(), merged)
+                    }
+                }
+            }
+
+            // Restore Encrypted Private Photos (deduplicated, backward-compatible with older .plk backups)
+            if (backupDataObj.has("privatePhotos")) {
+                val photosArray = backupDataObj.getJSONArray("privatePhotos")
+                val portableList = mutableListOf<PortablePhotoBackupItem>()
+                for (i in 0 until photosArray.length()) {
+                    val photoObj = photosArray.optJSONObject(i) ?: continue
+                    val fullB64 = photoObj.optString("fullB64", "")
+                    if (fullB64.isBlank()) continue
+                    val fullBytes = try {
+                        Base64.decode(fullB64, Base64.NO_WRAP)
+                    } catch (_: Exception) {
+                        continue
+                    }
+                    val thumbB64 = photoObj.optString("thumbB64", "")
+                    val thumbBytes = if (thumbB64.isNotBlank()) {
+                        try {
+                            Base64.decode(thumbB64, Base64.NO_WRAP)
+                        } catch (_: Exception) {
+                            fullBytes
+                        }
+                    } else {
+                        fullBytes
+                    }
+                    portableList.add(
+                        PortablePhotoBackupItem(
+                            displayName = photoObj.optString("displayName", "Private Photo"),
+                            addedTimestamp = photoObj.optLong("addedTimestamp", System.currentTimeMillis()),
+                            width = photoObj.optInt("width", 0),
+                            height = photoObj.optInt("height", 0),
+                            fullBytes = fullBytes,
+                            thumbnailBytes = thumbBytes
+                        )
+                    )
+                }
+                if (portableList.isNotEmpty()) {
+                    EncryptedPhotoVaultManager(appContext).importPortablePhotos(portableList)
                 }
             }
 

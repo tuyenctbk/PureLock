@@ -277,7 +277,32 @@ class MainActivity : FragmentActivity() {
                                 }
                             }
 
-                            Box(
+                            val navDestinations = remember {
+                                listOf(
+                                    Triple("vault", R.string.nav_vault, Pair(Icons.Filled.Lock, Icons.Outlined.Lock)),
+                                    Triple("shield", R.string.nav_shield, Pair(Icons.Filled.Shield, Icons.Outlined.Shield)),
+                                    Triple("intruder", R.string.nav_intruder, Pair(Icons.Filled.CameraAlt, Icons.Outlined.CameraAlt)),
+                                    Triple("suite", R.string.nav_settings, Pair(Icons.Filled.Tune, Icons.Outlined.Tune)),
+                                    Triple("audit", R.string.nav_audit, Pair(Icons.Filled.VerifiedUser, Icons.Outlined.VerifiedUser))
+                                )
+                            }
+
+                            var pendingSettingsFocusSection by remember {
+                                mutableStateOf<SettingsSectionFocus?>(null)
+                            }
+
+                            val navigateToTab: (String) -> Unit = { route ->
+                                viewModel.onUserActivity()
+                                navController.navigate(route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            }
+
+                            BoxWithConstraints(
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .pointerInput(Unit) {
@@ -289,147 +314,13 @@ class MainActivity : FragmentActivity() {
                                         }
                                     }
                             ) {
-                                Scaffold(
-                                    modifier = Modifier.fillMaxSize(),
-                                    bottomBar = {
-                                        NavigationBar(
-                                            containerColor = MaterialTheme.colorScheme.surface,
-                                            contentColor = MaterialTheme.colorScheme.onSurface,
-                                            modifier = Modifier
-                                                .windowInsetsPadding(WindowInsets.navigationBars)
-                                                .testTag("main_navigation_bar")
-                                        ) {
-                                            val navColors = NavigationBarItemDefaults.colors(
-                                                selectedIconColor = MaterialTheme.colorScheme.onPrimary,
-                                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                                indicatorColor = MaterialTheme.colorScheme.primary,
-                                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                                            )
+                                val useNavigationRail = maxWidth >= 600.dp
 
-                                            NavigationBarItem(
-                                                selected = currentRoute == "vault",
-                                                colors = navColors,
-                                                onClick = {
-                                                    viewModel.onUserActivity()
-                                                    navController.navigate("vault") {
-                                                        popUpTo(navController.graph.findStartDestination().id) {
-                                                            saveState = true
-                                                        }
-                                                        launchSingleTop = true
-                                                        restoreState = true
-                                                    }
-                                                },
-                                                icon = {
-                                                    Icon(
-                                                        imageVector = if (currentRoute == "vault") Icons.Filled.Lock else Icons.Outlined.Lock,
-                                                        contentDescription = androidx.compose.ui.res.stringResource(R.string.nav_vault)
-                                                    )
-                                                },
-                                                label = { Text(androidx.compose.ui.res.stringResource(R.string.nav_vault), fontSize = 11.sp, fontWeight = if (currentRoute == "vault") FontWeight.Bold else FontWeight.Medium) },
-                                                modifier = Modifier.testTag("nav_item_vault")
-                                            )
-
-                                            NavigationBarItem(
-                                                selected = currentRoute == "shield",
-                                                colors = navColors,
-                                                onClick = {
-                                                    viewModel.onUserActivity()
-                                                    navController.navigate("shield") {
-                                                        popUpTo(navController.graph.findStartDestination().id) {
-                                                            saveState = true
-                                                        }
-                                                        launchSingleTop = true
-                                                        restoreState = true
-                                                    }
-                                                },
-                                                icon = {
-                                                    Icon(
-                                                        imageVector = if (currentRoute == "shield") Icons.Filled.Shield else Icons.Outlined.Shield,
-                                                        contentDescription = androidx.compose.ui.res.stringResource(R.string.nav_shield)
-                                                    )
-                                                },
-                                                label = { Text(androidx.compose.ui.res.stringResource(R.string.nav_shield), fontSize = 11.sp, fontWeight = if (currentRoute == "shield") FontWeight.Bold else FontWeight.Medium) },
-                                                modifier = Modifier.testTag("nav_item_shield")
-                                            )
-
-                                            NavigationBarItem(
-                                                selected = currentRoute == "intruder",
-                                                colors = navColors,
-                                                onClick = {
-                                                    viewModel.onUserActivity()
-                                                    navController.navigate("intruder") {
-                                                        popUpTo(navController.graph.findStartDestination().id) {
-                                                            saveState = true
-                                                        }
-                                                        launchSingleTop = true
-                                                        restoreState = true
-                                                    }
-                                                },
-                                                icon = {
-                                                    Icon(
-                                                        imageVector = if (currentRoute == "intruder") Icons.Filled.CameraAlt else Icons.Outlined.CameraAlt,
-                                                        contentDescription = androidx.compose.ui.res.stringResource(R.string.nav_intruder)
-                                                    )
-                                                },
-                                                label = { Text(androidx.compose.ui.res.stringResource(R.string.nav_intruder), fontSize = 11.sp, fontWeight = if (currentRoute == "intruder") FontWeight.Bold else FontWeight.Medium) },
-                                                modifier = Modifier.testTag("nav_item_intruder")
-                                            )
-
-                                            NavigationBarItem(
-                                                selected = currentRoute == "suite",
-                                                colors = navColors,
-                                                onClick = {
-                                                    viewModel.onUserActivity()
-                                                    navController.navigate("suite") {
-                                                        popUpTo(navController.graph.findStartDestination().id) {
-                                                            saveState = true
-                                                        }
-                                                        launchSingleTop = true
-                                                        restoreState = true
-                                                    }
-                                                },
-                                                icon = {
-                                                    Icon(
-                                                        imageVector = if (currentRoute == "suite") Icons.Filled.Tune else Icons.Outlined.Tune,
-                                                        contentDescription = androidx.compose.ui.res.stringResource(R.string.nav_settings)
-                                                    )
-                                                },
-                                                label = { Text(androidx.compose.ui.res.stringResource(R.string.nav_settings), fontSize = 11.sp, fontWeight = if (currentRoute == "suite") FontWeight.Bold else FontWeight.Medium) },
-                                                modifier = Modifier.testTag("nav_item_suite")
-                                            )
-
-                                            NavigationBarItem(
-                                                selected = currentRoute == "audit",
-                                                colors = navColors,
-                                                onClick = {
-                                                    viewModel.onUserActivity()
-                                                    navController.navigate("audit") {
-                                                        popUpTo(navController.graph.findStartDestination().id) {
-                                                            saveState = true
-                                                        }
-                                                        launchSingleTop = true
-                                                        restoreState = true
-                                                    }
-                                                },
-                                                icon = {
-                                                    Icon(
-                                                        imageVector = if (currentRoute == "audit") Icons.Filled.VerifiedUser else Icons.Outlined.VerifiedUser,
-                                                        contentDescription = androidx.compose.ui.res.stringResource(R.string.nav_audit)
-                                                    )
-                                                },
-                                                label = { Text(androidx.compose.ui.res.stringResource(R.string.nav_audit), fontSize = 11.sp, fontWeight = if (currentRoute == "audit") FontWeight.Bold else FontWeight.Medium) },
-                                                modifier = Modifier.testTag("nav_item_audit")
-                                            )
-                                        }
-                                    }
-                                ) { innerPadding ->
+                                val navHostContent: @Composable (Modifier) -> Unit = { hostModifier ->
                                     NavHost(
                                         navController = navController,
                                         startDestination = "vault",
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .padding(innerPadding),
+                                        modifier = hostModifier,
                                         enterTransition = {
                                             fadeIn(animationSpec = tween(250)) + slideInHorizontally(
                                                 initialOffsetX = { it / 10 },
@@ -464,40 +355,164 @@ class MainActivity : FragmentActivity() {
                                                         shortcutActionState.value = null
                                                     }
                                                 },
-                                                onNavigateToSettings = {
-                                                    navController.navigate("suite") {
-                                                        popUpTo(navController.graph.findStartDestination().id) {
-                                                            saveState = true
-                                                        }
-                                                        launchSingleTop = true
-                                                        restoreState = true
-                                                    }
-                                                }
+                                                onNavigateToSettings = { navigateToTab("suite") }
                                             )
                                         }
                                         composable("shield") {
                                             AppShieldScreen(
                                                 viewModel = viewModel,
-                                                onNavigateToSettings = {
-                                                    navController.navigate("suite") {
-                                                        popUpTo(navController.graph.findStartDestination().id) {
-                                                            saveState = true
-                                                        }
-                                                        launchSingleTop = true
-                                                        restoreState = true
-                                                    }
-                                                }
+                                                onNavigateToSettings = { navigateToTab("suite") }
                                             )
                                         }
                                         composable("intruder") {
                                             IntruderVaultScreen(viewModel = viewModel)
                                         }
                                         composable("suite") {
-                                            InvisibleSuiteScreen(viewModel = viewModel)
+                                            InvisibleSuiteScreen(
+                                                viewModel = viewModel,
+                                                initialFocusSection = pendingSettingsFocusSection,
+                                                onFocusConsumed = { pendingSettingsFocusSection = null }
+                                            )
                                         }
                                         composable("audit") {
-                                            PrivacyShieldScreen(viewModel = viewModel)
+                                            PrivacyShieldScreen(
+                                                viewModel = viewModel,
+                                                onNavigateToVault = { navigateToTab("vault") },
+                                                onNavigateToSettings = { section ->
+                                                    pendingSettingsFocusSection = section
+                                                    navigateToTab("suite")
+                                                }
+                                            )
                                         }
+                                    }
+                                }
+
+                                if (useNavigationRail) {
+                                    // Medium & Expanded Form Factors: Side NavigationRail + Content Pane
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .background(MaterialTheme.colorScheme.background)
+                                    ) {
+                                        NavigationRail(
+                                            containerColor = MaterialTheme.colorScheme.surface,
+                                            contentColor = MaterialTheme.colorScheme.onSurface,
+                                            header = {
+                                                Box(modifier = Modifier.padding(top = 8.dp, bottom = 12.dp)) {
+                                                    PureLockLogoEmblem(
+                                                        size = 38.dp,
+                                                        showGlowRing = false,
+                                                        badgeBackground = MaterialTheme.colorScheme.primaryContainer
+                                                    )
+                                                }
+                                            },
+                                            modifier = Modifier
+                                                .windowInsetsPadding(
+                                                    WindowInsets.safeDrawing.only(
+                                                        WindowInsetsSides.Start + WindowInsetsSides.Vertical
+                                                    )
+                                                )
+                                                .testTag("main_navigation_bar")
+                                        ) {
+                                            val railColors = NavigationRailItemDefaults.colors(
+                                                selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                                indicatorColor = MaterialTheme.colorScheme.primary,
+                                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
+                                            )
+                                            navDestinations.forEach { (route, labelRes, icons) ->
+                                                val isSelected = currentRoute == route
+                                                val label = androidx.compose.ui.res.stringResource(labelRes)
+                                                NavigationRailItem(
+                                                    selected = isSelected,
+                                                    colors = railColors,
+                                                    onClick = { navigateToTab(route) },
+                                                    icon = {
+                                                        Icon(
+                                                            imageVector = if (isSelected) icons.first else icons.second,
+                                                            contentDescription = label
+                                                        )
+                                                    },
+                                                    label = {
+                                                        Text(
+                                                            text = label,
+                                                            fontSize = 11.sp,
+                                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                                                        )
+                                                    },
+                                                    modifier = Modifier.testTag("nav_item_$route")
+                                                )
+                                            }
+                                        }
+                                        VerticalDivider(
+                                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.14f)
+                                        )
+                                        Scaffold(
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .fillMaxHeight(),
+                                            contentWindowInsets = WindowInsets.safeDrawing.only(
+                                                WindowInsetsSides.Top + WindowInsetsSides.End + WindowInsetsSides.Bottom
+                                            )
+                                        ) { innerPadding ->
+                                            navHostContent(
+                                                Modifier
+                                                    .fillMaxSize()
+                                                    .padding(innerPadding)
+                                            )
+                                        }
+                                    }
+                                } else {
+                                    // Compact Form Factor: Standard Bottom NavigationBar
+                                    Scaffold(
+                                        modifier = Modifier.fillMaxSize(),
+                                        bottomBar = {
+                                            NavigationBar(
+                                                containerColor = MaterialTheme.colorScheme.surface,
+                                                contentColor = MaterialTheme.colorScheme.onSurface,
+                                                modifier = Modifier
+                                                    .windowInsetsPadding(WindowInsets.navigationBars)
+                                                    .testTag("main_navigation_bar")
+                                            ) {
+                                                val navColors = NavigationBarItemDefaults.colors(
+                                                    selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                                                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                                                    indicatorColor = MaterialTheme.colorScheme.primary,
+                                                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                                                )
+                                                navDestinations.forEach { (route, labelRes, icons) ->
+                                                    val isSelected = currentRoute == route
+                                                    val label = androidx.compose.ui.res.stringResource(labelRes)
+                                                    NavigationBarItem(
+                                                        selected = isSelected,
+                                                        colors = navColors,
+                                                        onClick = { navigateToTab(route) },
+                                                        icon = {
+                                                            Icon(
+                                                                imageVector = if (isSelected) icons.first else icons.second,
+                                                                contentDescription = label
+                                                            )
+                                                        },
+                                                        label = {
+                                                            Text(
+                                                                text = label,
+                                                                fontSize = 11.sp,
+                                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                                                            )
+                                                        },
+                                                        modifier = Modifier.testTag("nav_item_$route")
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    ) { innerPadding ->
+                                        navHostContent(
+                                            Modifier
+                                                .fillMaxSize()
+                                                .padding(innerPadding)
+                                        )
                                     }
                                 }
                             }

@@ -1,8 +1,8 @@
-# Google Play Store Listing & Accessibility Policy Documentation (PureLock v2.8)
+# Google Play Store Listing & Accessibility Policy Documentation (PureLock)
 
 ## 1. App Title & Short Description
-- **App Title (max 30 chars)**: `PureLock: Privacy App Lock`
-- **Short Description (max 80 chars)**: `Offline App Lock & AES-256 Vault. Zero ads, zero telemetry, zero cloud.`
+- **App Title (max 30 chars)**: `PureLock: App Lock, No Ads`
+- **Short Description (max 80 chars)**: `Offline App Lock, AES-256 Vault, 2FA & Photo Locker. Zero ads, zero cloud.`
 
 ---
 
@@ -28,19 +28,18 @@ Accessibility service permission is optional and only requested when you choose 
 ## 3. Complete Full Description (English)
 
 ```text
-PureLock is a lightweight, ad-free privacy suite and encrypted vault built to protect your apps, passwords, 2FA codes, and private notes strictly on your device. Powered by SQLCipher AES-256 and hardware-backed Android Keystore encryption, PureLock runs offline with zero ads, zero telemetry, and zero cloud accounts.
+PureLock is an offline privacy suite, app locker, and AES-256 encrypted vault built to protect your apps, passwords, 2FA codes, private photos, and notes strictly on your device. Powered by SQLCipher AES-256 and hardware-backed Android Keystore encryption, PureLock runs locally with zero ads, zero telemetry, and zero cloud accounts.
 
-🔒 CORE SECURITY FEATURES:
-• App Shield (App Lock) & Custom Schedules: Protect any installed app (Banking, Social, Photos, System) with PIN, 3×3 Pattern (invisible trail), 4-Quadrant Knock Code, or Biometrics (Fingerprint / Face ID). Set per-app time windows and active days, plus Randomized Keypad Scramble and configurable re-lock grace periods.
-• Hardware-Encrypted Vault & Credentials: Store passwords, secure notes, cards, 2FA codes, and PINs in a SQLCipher AES-256 database wrapped by Android Keystore TEE, with master credentials encrypted at rest using AES-256-GCM. Includes Favorites, Pinning, configurable Trash auto-purge (7–90 days), and Password Entropy Insights.
-• Active Anti-Tamper & Stealth Decoys: Progressive brute-force lockout cooldowns, app-wide screenshot & Recents blocking (FLAG_SECURE), working Calculator disguise, Fake Crash dialog, and a Panic Duress PIN.
-• Shake-to-Lock Gesture: Gravity-filtered accelerometer emergency lockdown with adjustable sensitivity (High / Medium / Low).
-• Intruder Capture & SHA-256 Audit: Records failed unlock attempts locally with a SHA-256 Cryptographic Vault Integrity Audit and CSV log export.
-• Clipboard Auto-Wipe & Password Generator: Generates high-entropy passwords offline and automatically clears copied secrets from clipboard memory.
-• Authenticated Offline Autofill, Backups & TV: Master-locked local Android Autofill Service, AES-256-GCM encrypted .plk backup & restore (PBKDF2-HMAC-SHA256) including apps and schedules, Quick Settings Lockdown tiles, Home Screen Vault Widget, and Android TV support.
+🔒 CORE SECURITY & PRIVACY FEATURES:
+• App Shield (App Lock) & Schedules: Lock banking, social, gallery, or system apps with PIN, 3×3 Pattern (invisible trail), 4-Quadrant Knock Code, or Biometrics (Fingerprint / Face Unlock). Set per-app time windows, active days, Randomized Keypad Scramble, and re-lock grace periods.
+• Hardware-Encrypted Password Vault & 2FA: Store logins, cards, secure notes, and live 30-second 2FA TOTP codes (with offline otpauth:// QR transfer) in a SQLCipher AES-256 database wrapped by Android Keystore TEE. Includes Password Entropy & Reuse Audit, Per-Entry Password History with 1-tap rollback, Pinning, Favorites, and configurable Trash auto-purge (7–90 days).
+• Encrypted Private Photo Vault: Hide sensitive photos and documents via Android Photo Picker with zero storage permissions. Encrypted locally with AES-256-GCM (.nomedia hidden) and viewed in an interactive pinch-to-zoom lightbox.
+• Active Anti-Tamper & Stealth Decoys: Brute-force progressive cooldowns, app-wide screenshot & Recents blocking (FLAG_SECURE), working Calculator disguise, Fake Crash dialog, Shake-to-Lock gesture, and Panic Duress PIN.
+• Intruder Capture & SHA-256 Audit: Logs failed unlock attempts locally with a SHA-256 Cryptographic Vault Integrity Audit and CSV security log export.
+• Offline Autofill, CSV Migration & .plk Backups: Master-locked Android Autofill Service with save/update detection, offline CSV import (Chrome, Bitwarden, 1Password), PIN-gated Chrome/Bitwarden/JSON export, AES-256-GCM .plk backups (PBKDF2-HMAC-SHA256) with dry-run backup verifier, Quick Settings tiles, Home Widget, and Android TV support.
 
 🛡️ 100% LOCAL PRIVACY GUARANTEE:
-Zero ads, zero analytics or telemetry SDKs, zero Advertising ID, and zero cloud accounts. Your encrypted vault, credentials, schedules, and logs never leave your device.
+No ads, no analytics or crash-reporting SDKs, no Advertising ID, and no cloud servers. Your vault, photos, schedules, and logs stay strictly on your device.
 
 ────────────────────────────────────────
 ACCESSIBILITY SERVICE API USAGE & DISCLOSURE
@@ -58,7 +57,7 @@ Accessibility service permission is optional and only requested when you choose 
 
 ## 4. Multi-Language Accessibility Disclosures (For Translated Store Listings)
 
-> Note: All 30 localized listings (Title, Short Description, and Full Description including these disclosures) are generated and validated in `store_listing.csv` via `python3 generate_store_listing_csv.py`.
+> Note: All 33 localized listings (Title, Short Description, and Full Description including these disclosures) are generated and validated in `store_listing.csv` via `python3 generate_store_listing_csv.py`.
 
 ### 🇪🇸 Spanish (Español)
 ```text
@@ -289,7 +288,7 @@ PureLock ใช้ AccessibilityService API เพื่อฟีเจอร์
 ## 5. Play Console Step-by-Step Checklist
 1. **Main Store Listing**:
    - Go to **Play Console** -> **Grow** -> **Store presence** -> **Main store listing**.
-   - Import or copy localized fields from `store_listing.csv` (30 validated locales).
+   - Import or copy localized fields from `store_listing.csv` (33 validated locales).
    - Verify the English and translated Full Descriptions retain the complete AccessibilityService disclosure block.
 2. **App Content Declaration**:
    - Go to **Policy and programs** -> **App content** -> **Accessibility services**.

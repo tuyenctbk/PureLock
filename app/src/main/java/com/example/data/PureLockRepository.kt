@@ -102,9 +102,62 @@ class PureLockRepository(
         com.example.service.VaultWidgetProvider.requestUpdate(context)
     }
 
-    suspend fun updateEncryptedVaultItem(item: EncryptedVaultEntity) {
+    suspend fun batchInsertVaultItems(items: List<EncryptedVaultEntity>, sourceLabel: String): Int {
+        if (items.isEmpty()) return 0
+        items.forEach { encryptedVaultDao.insertVaultItem(it) }
+        logSecurityEvent("VAULT_CSV_IMPORTED", "Imported ${items.size} encrypted items from offline CSV ($sourceLabel).")
+        com.example.service.VaultWidgetProvider.requestUpdate(context)
+        return items.size
+    }
+
+    suspend fun updateEncryptedVaultItem(
+        item: EncryptedVaultEntity,
+        source: com.example.service.PasswordChangeSource = com.example.service.PasswordChangeSource.MANUAL_EDIT
+    ) {
+        val existing = encryptedVaultDao.getAllVaultItems().first().firstOrNull { it.id == item.id }
+        if (existing != null && existing.secretContent != item.secretContent) {
+            com.example.service.VaultPasswordHistoryStore.recordSecretTransition(
+                userSettingDao = userSettingDao,
+                itemId = item.id,
+                oldSecret = existing.secretContent,
+                newSecret = item.secretContent,
+                source = source
+            )
+        }
         encryptedVaultDao.updateVaultItem(item.copy(updatedTimestamp = System.currentTimeMillis()))
         logSecurityEvent("VAULT_ITEM_UPDATED", "Encrypted ${item.category} credential updated: ${item.title}")
+    }
+
+    suspend fun rollbackVaultItemSecret(
+        item: EncryptedVaultEntity,
+        entry: com.example.service.PasswordHistoryEntry
+    ) {
+        if (item.secretContent == entry.previousSecret) return
+        com.example.service.VaultPasswordHistoryStore.recordSecretTransition(
+            userSettingDao = userSettingDao,
+            itemId = item.id,
+            oldSecret = item.secretContent,
+            newSecret = entry.previousSecret,
+            source = com.example.service.PasswordChangeSource.ROLLBACK
+        )
+        encryptedVaultDao.updateVaultItem(
+            item.copy(
+                secretContent = entry.previousSecret,
+                updatedTimestamp = System.currentTimeMillis()
+            )
+        )
+        logSecurityEvent("VAULT_PASSWORD_ROLLED_BACK", "Restored previous secret for vault item #${item.id}: ${item.title}")
+        com.example.service.VaultWidgetProvider.requestUpdate(context)
+    }
+
+    val vaultPasswordHistoryFlow: Flow<Map<Long, List<com.example.service.PasswordHistoryEntry>>> =
+        userSettingDao.getSettingFlow(com.example.service.VaultPasswordHistoryStore.SETTING_KEY).map { setting ->
+            com.example.service.VaultPasswordHistoryStore.decode(setting?.value)
+        }
+
+    suspend fun clearVaultPasswordHistory(itemId: Long) {
+        com.example.service.VaultPasswordHistoryStore.clearForItems(userSettingDao, setOf(itemId))
+        logSecurityEvent("VAULT_HISTORY_CLEARED", "Cleared password history for vault item #$itemId.")
     }
 
     suspend fun toggleVaultItemPin(id: Long, isPinned: Boolean) {
@@ -144,7 +197,45 @@ class PureLockRepository(
 
     suspend fun deleteEncryptedVaultItem(id: Long) {
         encryptedVaultDao.deleteVaultItemById(id)
+        com.example.service.VaultPasswordHistoryStore.clearForItems(userSettingDao, setOf(id))
         logSecurityEvent("VAULT_ITEM_DELETED", "Encrypted item #$id permanently removed from local DB.")
+        com.example.service.VaultWidgetProvider.requestUpdate(context)
+    }
+
+    suspend fun bulkSetVaultPinned(ids: Set<Long>, isPinned: Boolean) {
+        if (ids.isEmpty()) return
+        val now = System.currentTimeMillis()
+        ids.forEach { encryptedVaultDao.setPinned(it, isPinned, now) }
+        logSecurityEvent("VAULT_BULK_PIN", "Updated pin=$isPinned on ${ids.size} vault item(s).")
+    }
+
+    suspend fun bulkSetVaultFavorite(ids: Set<Long>, isFavorite: Boolean) {
+        if (ids.isEmpty()) return
+        val now = System.currentTimeMillis()
+        ids.forEach { encryptedVaultDao.setFavorite(it, isFavorite, now) }
+        logSecurityEvent("VAULT_BULK_FAVORITE", "Updated favorite=$isFavorite on ${ids.size} vault item(s).")
+    }
+
+    suspend fun bulkMoveVaultItemsToTrash(ids: Set<Long>) {
+        if (ids.isEmpty()) return
+        val now = System.currentTimeMillis()
+        ids.forEach { encryptedVaultDao.moveToTrash(it, now) }
+        logSecurityEvent("VAULT_BULK_TRASHED", "Moved ${ids.size} encrypted item(s) to Trash Bin.")
+        com.example.service.VaultWidgetProvider.requestUpdate(context)
+    }
+
+    suspend fun bulkRestoreVaultItemsFromTrash(ids: Set<Long>) {
+        if (ids.isEmpty()) return
+        ids.forEach { encryptedVaultDao.restoreFromTrash(it) }
+        logSecurityEvent("VAULT_BULK_RESTORED", "Restored ${ids.size} encrypted item(s) from Trash Bin.")
+        com.example.service.VaultWidgetProvider.requestUpdate(context)
+    }
+
+    suspend fun bulkDeleteVaultItemsPermanently(ids: Set<Long>) {
+        if (ids.isEmpty()) return
+        ids.forEach { encryptedVaultDao.deleteVaultItemById(it) }
+        com.example.service.VaultPasswordHistoryStore.clearForItems(userSettingDao, ids)
+        logSecurityEvent("VAULT_BULK_DELETED", "Permanently erased ${ids.size} encrypted item(s).")
         com.example.service.VaultWidgetProvider.requestUpdate(context)
     }
 
@@ -318,6 +409,29 @@ class PureLockRepository(
             )
         )
         com.example.service.VaultWidgetProvider.requestUpdate(context)
+    }
+
+    suspend fun applyAppLockStates(
+        targetLockMap: Map<String, Boolean>,
+        auditAction: String,
+        auditDetails: String
+    ) {
+        if (targetLockMap.isEmpty()) return
+        val currentApps = appLockDao.getAllLockedApps().first()
+        val changedApps = currentApps.mapNotNull { app ->
+            val desired = targetLockMap[app.packageName] ?: return@mapNotNull null
+            if (desired != app.isLocked) app.copy(isLocked = desired) else null
+        }
+        if (changedApps.isNotEmpty()) {
+            appLockDao.upsertApps(changedApps)
+            logDao.insertLog(
+                SecurityLogEntity(
+                    action = auditAction,
+                    details = auditDetails
+                )
+            )
+            com.example.service.VaultWidgetProvider.requestUpdate(context)
+        }
     }
 
     suspend fun updateLastUnlocked(packageName: String) {

@@ -38,3 +38,13 @@ val SapphireSurface = Color(0xFF0B1528)
 val SapphireSurfaceVariant = Color(0xFF13233F)
 val SapphireAccent = Color(0xFF7DD3FC)
 
+// Semantic Status & Security Health Tokens
+val StatusSuccess = Color(0xFF10B981)
+val StatusStrongGreen = Color(0xFF22C55E)
+val StatusWarning = Color(0xFFF59E0B)
+val StatusDanger = Color(0xFFEF4444)
+val StatusInfo = Color(0xFF0284C7)
+val StatusCyanAccent = Color(0xFF38BDF8)
+val StatusPurpleAccent = Color(0xFF8B5CF6)
+val StatusCoralAlert = Color(0xFFFF6B6B)
+
