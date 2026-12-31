@@ -966,5 +966,18 @@
     <string name="in_app_update_unavailable">Google Play updates are unavailable offline or for sideloaded builds.</string>
     <string name="in_app_update_failed">Unable to check for updates right now. Please try again later.</string>
     <string name="in_app_update_open_play_btn">Open Play Store</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Rate this app</string>
+    <string name="in_app_rate_desc">Leave a review on Google Play</string>
+    <string name="in_app_share_title">Share with a friend</string>
+    <string name="in_app_share_desc">Recommend this app to friends and family</string>
+    <string name="in_app_share_chooser_title">Share app via</string>
+    <string name="in_app_share_message">Check out %1$s! Download it on Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nShared via %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Share with a friend</string>
+    <string name="in_app_share_banner_desc">Help others discover this app on Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Share</string>
+    <string name="in_app_share_banner_btn_not_now">Not now</string>
 </resources>
 

@@ -16,8 +16,8 @@ android {
     applicationId = "com.soloprono.purelock"
     minSdk = 24
     targetSdk = 36
-    versionCode = 20
-    versionName = "3.0"
+    versionCode = 21
+    versionName = "3.1"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -85,6 +85,8 @@ secrets {
 
 // Zero-cloud, zero-telemetry dependencies only (no ad/analytics/network SDK bloat)
 dependencies {
+    implementation(libs.play.review)
+    implementation(libs.play.review.ktx)
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.activity.compose)
   implementation(libs.androidx.fragment.ktx)

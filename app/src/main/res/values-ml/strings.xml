@@ -950,4 +950,17 @@
     <string name="in_app_update_unavailable">ഓഫ്‌ലൈനിലോ സൈഡ്‌ലോഡ് ചെയ്ത ബിൽഡുകളിലോ Google Play അപ്‌ഡേറ്റുകൾ ലഭ്യമല്ല.</string>
     <string name="in_app_update_failed">ഇപ്പോൾ അപ്‌ഡേറ്റുകൾ പരിശോധിക്കാൻ കഴിയുന്നില്ല. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="in_app_update_open_play_btn">Play Store തുറക്കുക</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">ഈ ആപ്പ് റേറ്റ് ചെയ്യുക</string>
+    <string name="in_app_rate_desc">Google Play-യിൽ ഒരു അവലോകനം നൽകുക</string>
+    <string name="in_app_share_title">സുഹൃത്തുമായി പങ്കിടുക</string>
+    <string name="in_app_share_desc">സുഹൃത്തുക്കൾക്കും കുടുംബാംഗങ്ങൾക്കും ഈ ആപ്പ് ശുപാർശ ചെയ്യുക</string>
+    <string name="in_app_share_chooser_title">ആപ്പ് പങ്കിടുക</string>
+    <string name="in_app_share_message">%1$s കാണൂ! Google Play-യിൽ ഡൗൺലോഡ് ചെയ്യൂ: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\n%2$s വഴി പങ്കിട്ടത്: %3$s</string>
+    <string name="in_app_share_banner_title">സുഹൃത്തുമായി പങ്കിടുക</string>
+    <string name="in_app_share_banner_desc">മറ്റുള്ളവർക്ക് Google Play-യിൽ ഈ ആപ്പ് കണ്ടെത്താൻ സഹായിക്കുക.</string>
+    <string name="in_app_share_banner_btn_share">പങ്കിടുക</string>
+    <string name="in_app_share_banner_btn_not_now">ഇപ്പോൾ വേണ്ട</string>
 </resources>

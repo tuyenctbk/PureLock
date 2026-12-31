@@ -950,4 +950,17 @@
     <string name="in_app_update_unavailable">As atualizações do Google Play não estão disponíveis offline ou em versões instaladas manualmente.</string>
     <string name="in_app_update_failed">Não foi possível verificar atualizações no momento. Tente novamente mais tarde.</string>
     <string name="in_app_update_open_play_btn">Abrir Play Store</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Avaliar este aplicativo</string>
+    <string name="in_app_rate_desc">Deixe uma avaliação no Google Play</string>
+    <string name="in_app_share_title">Compartilhar com um amigo</string>
+    <string name="in_app_share_desc">Recomende este aplicativo a amigos e familiares</string>
+    <string name="in_app_share_chooser_title">Compartilhar aplicativo via</string>
+    <string name="in_app_share_message">Confira o %1$s! Baixe no Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nCompartilhado via %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Compartilhar com um amigo</string>
+    <string name="in_app_share_banner_desc">Ajude outras pessoas a descobrir este aplicativo no Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Compartilhar</string>
+    <string name="in_app_share_banner_btn_not_now">Agora não</string>
 </resources>

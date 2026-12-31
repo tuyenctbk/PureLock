@@ -950,4 +950,17 @@
     <string name="in_app_update_unavailable">Les mises à jour Google Play sont indisponibles hors ligne ou pour les versions installées manuellement.</string>
     <string name="in_app_update_failed">Impossible de rechercher des mises à jour pour le moment. Veuillez réessayer plus tard.</string>
     <string name="in_app_update_open_play_btn">Ouvrir le Play Store</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Noter cette application</string>
+    <string name="in_app_rate_desc">Laisser un avis sur Google Play</string>
+    <string name="in_app_share_title">Partager avec un ami</string>
+    <string name="in_app_share_desc">Recommander cette application à vos proches</string>
+    <string name="in_app_share_chooser_title">Partager l\'application via</string>
+    <string name="in_app_share_message">Découvrez %1$s ! Téléchargez-la sur Google Play : %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nPartagé via %2$s : %3$s</string>
+    <string name="in_app_share_banner_title">Partager avec un ami</string>
+    <string name="in_app_share_banner_desc">Aidez d\'autres personnes à découvrir cette application sur Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Partager</string>
+    <string name="in_app_share_banner_btn_not_now">Plus tard</string>
 </resources>

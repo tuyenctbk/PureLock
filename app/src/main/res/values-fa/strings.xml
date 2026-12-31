@@ -950,4 +950,17 @@
     <string name="in_app_update_unavailable">به‌روزرسانی‌های Google Play به‌صورت آفلاین یا برای نسخه‌های نصب‌شده از خارج از فروشگاه در دسترس نیست.</string>
     <string name="in_app_update_failed">اکنون امکان بررسی به‌روزرسانی وجود ندارد. لطفاً بعداً دوباره تلاش کنید.</string>
     <string name="in_app_update_open_play_btn">باز کردن فروشگاه Play</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">امتیاز به این برنامه</string>
+    <string name="in_app_rate_desc">نظرتان را در Google Play بنویسید</string>
+    <string name="in_app_share_title">اشتراک‌گذاری با دوستان</string>
+    <string name="in_app_share_desc">این برنامه را به دوستان و خانواده پیشنهاد دهید</string>
+    <string name="in_app_share_chooser_title">اشتراک‌گذاری برنامه از طریق</string>
+    <string name="in_app_share_message">%1$s را امتحان کنید! از Google Play دانلود کنید: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nاشتراک‌گذاری شده از طریق %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">اشتراک‌گذاری با دوستان</string>
+    <string name="in_app_share_banner_desc">به دیگران کمک کنید این برنامه را در Google Play پیدا کنند.</string>
+    <string name="in_app_share_banner_btn_share">اشتراک‌گذاری</string>
+    <string name="in_app_share_banner_btn_not_now">فعلاً نه</string>
 </resources>

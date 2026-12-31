@@ -950,4 +950,17 @@
     <string name="in_app_update_unavailable">ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಅಥವಾ ಸೈಡ್‌ಲೋಡ್ ಮಾಡಿದ ಬಿಲ್ಡ್‌ಗಳಿಗೆ Google Play ಅಪ್‌ಡೇಟ್‌ಗಳು ಲಭ್ಯವಿರುವುದಿಲ್ಲ.</string>
     <string name="in_app_update_failed">ಈಗ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="in_app_update_open_play_btn">Play Store ತೆರೆಯಿರಿ</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">ಈ ಆ್ಯಪ್ ಅನ್ನು ರೇಟ್ ಮಾಡಿ</string>
+    <string name="in_app_rate_desc">Google Play ನಲ್ಲಿ ವಿಮರ್ಶೆ ಬರೆಯಿರಿ</string>
+    <string name="in_app_share_title">ಸ್ನೇಹಿತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="in_app_share_desc">ಸ್ನೇಹಿತರು ಮತ್ತು ಕುಟುಂಬದವರಿಗೆ ಈ ಆ್ಯಪ್ ಶಿಫಾರಸು ಮಾಡಿ</string>
+    <string name="in_app_share_chooser_title">ಇದರ ಮೂಲಕ ಆ್ಯಪ್ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="in_app_share_message">%1$s ನೋಡಿ! Google Play ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\n%2$s ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ: %3$s</string>
+    <string name="in_app_share_banner_title">ಸ್ನೇಹಿತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="in_app_share_banner_desc">ಇತರರು Google Play ನಲ್ಲಿ ಈ ಆ್ಯಪ್ ಅನ್ನು ಹುಡುಕಲು ಸಹಾಯ ಮಾಡಿ.</string>
+    <string name="in_app_share_banner_btn_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="in_app_share_banner_btn_not_now">ಈಗ ಬೇಡ</string>
 </resources>

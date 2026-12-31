@@ -950,4 +950,17 @@
     <string name="in_app_update_unavailable">Google Play yeniləmələri oflayn rejimdə və ya kənardan quraşdırılmış versiyalar üçün əlçatan deyil.</string>
     <string name="in_app_update_failed">Hazırda yeniləmələri yoxlamaq mümkün deyil. Zəhmət olmasa, bir az sonra yenidən cəhd edin.</string>
     <string name="in_app_update_open_play_btn">Play Store-u aç</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Bu tətbiqi qiymətləndirin</string>
+    <string name="in_app_rate_desc">Google Play-də rəy yazın</string>
+    <string name="in_app_share_title">Dostla paylaşın</string>
+    <string name="in_app_share_desc">Bu tətbiqi dostlarınıza və ailənizə tövsiyə edin</string>
+    <string name="in_app_share_chooser_title">Tətbiqi paylaş</string>
+    <string name="in_app_share_message">%1$s tətbiqinə baxın! Google Play-dən endirin: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\n%2$s vasitəsilə paylaşıldı: %3$s</string>
+    <string name="in_app_share_banner_title">Dostla paylaşın</string>
+    <string name="in_app_share_banner_desc">Başqalarının bu tətbiqi Google Play-də kəşf etməsinə kömək edin.</string>
+    <string name="in_app_share_banner_btn_share">Paylaş</string>
+    <string name="in_app_share_banner_btn_not_now">İndi yox</string>
 </resources>

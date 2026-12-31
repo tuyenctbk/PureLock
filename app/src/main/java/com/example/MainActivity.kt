@@ -1,5 +1,7 @@
 package com.example
 
+import com.example.review.InAppReviewAndShareManager
+
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -47,6 +49,8 @@ import com.example.ui.*
 import com.example.ui.theme.PureLockTheme
 
 class MainActivity : FragmentActivity() {
+    private lateinit var inAppReviewAndShareManager: InAppReviewAndShareManager
+
 
     private val viewModel: PureLockViewModel by viewModels()
 
@@ -90,6 +94,9 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppReviewAndShareManager = InAppReviewAndShareManager(this).also {
+            it.recordAppLaunch()
+        }
         // Prevent plaintext screenshots, screen recording, and Recents thumbnails in release builds.
         // Debug builds permit screenshots for local QA/AVD verification.
         if (!BuildConfig.DEBUG) {
