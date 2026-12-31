@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">Ræsir neyðarlæsingarham þegar skyndileg hristihreyfing greinist.</string>
     <string name="snapshots">Myndir</string>
     <string name="trash_purge">Sjálfvirk hreinsun</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Hætta við</string>
     <string name="clear_search">Hreinsa leit</string>
     <string name="store_first_secret">Geyma fyrstu leyniglósuna</string>
     <string name="category_password">Lykilorð</string>
     <string name="category_note">Leyniglósa</string>
     <string name="category_pin">Banka-PIN</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">Dulkóðunarlykilorð</string>
+    <string name="import_passphrase_label">Afkóðunarlykilorð</string>
+    <string name="export_passphrase_hint">Sláðu inn sterkt lykilorð til að dulkóða minnisskrána...</string>
+    <string name="import_passphrase_hint">Sláðu inn lykilorðið sem notað var við dulkóðun skrárinnar...</string>
+    <string name="export_file_success">Dulkóðaðar glósur fluttar út í: %1$s</string>
+    <string name="import_file_error">Afkóðun mistókst. Rangt lykilorð eða skemmd skrá.</string>
     <string name="copied_clipboard_countdown">Afritað! Klippiborð hreinsast eftir %1$ds</string>
     <string name="clear_clipboard_now">Hreinsa núna</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Töf á sjálfvirkri hreinsun klippiborðs</string>
     <string name="clipboard_clear_delay_desc">Hreinsar afrituð leyndarmál sjálfkrafa af klippiborðinu til að koma í veg fyrir hlerun í bakgrunni.</string>
     <string name="clipboard_delay_disabled">Aldrei (handvirk hreinsun)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Vinna</string>
     <string name="category_personal">Persónulegt</string>
     <string name="category_finance">Fjármál</string>
     <string name="category_passwords">Lykilorð</string>
     <string name="category_pins">PIN-númer</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Aðgangur veittur</string>
     <string name="lock_security_shield">PureLock öryggisskjöldur</string>
     <string name="lock_auth_success_opening">Auðkenning tókst. Opna %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Hætta við og loka skildi</string>
     <string name="lock_keypad_clear">Hreinsa</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Afrita lykilorð</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Geymslugreining</string>
     <string name="vault_insights_subtitle">Dulritunartölfræði og styrkleikamælingar</string>
     <string name="insights_strength_breakdown">Sundurliðun á styrkleika lykilorða</string>
     <string name="insights_category_distribution">Dreifing eftir flokkum</string>
     <string name="insights_usage_frequency">Notkunar- og geymslutíðni</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">Flytja út</string>
+    <string name="import_btn_label">Flytja inn</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Geymslan þín er tóm</string>
     <string name="empty_notes_main_desc">Verndaðu lykilorð, einkaglósur, banka-PIN og viðkvæm atriði staðbundið með AES-256-GCM vélbúnaðarvörn.</string>
     <string name="empty_category_title">Engin atriði í %1$s</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">Ef óviðkomandi reynir að opna læst forrit með röngum auðkennum verður tekin mynd af viðkomandi og hún birt hér.</string>
     <string name="empty_trash_title">Ruslið er tómt</string>
     <string name="empty_trash_desc">Eyddar glósur og leyndarmál eru í ruslinu í %1$d daga áður en þeim er eytt endanlega.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">Ruslið geymir eydd atriði tímabundið. Atriðum er eytt sjálfkrafa eftir %1$d daga.</string>
     <string name="store_first_category_secret">Geyma leyndarmál í %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Dulrituð geymsla</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Núllþekking</string>
     <string name="vault_clipboard_protected">Klippiborð varið</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN-númer</string>
     <string name="vault_filter_favorites">Uppáhald</string>
     <string name="vault_filter_trash">Rusl</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Geymsla</string>
     <string name="nav_shield">Forritaskjöldur</string>
     <string name="nav_intruder">Innbrot</string>
     <string name="nav_settings">Stillingar</string>
     <string name="nav_audit">Endurskoðun</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Ótengt öryggi með núllþekkingu</string>
     <string name="splash_status_initializing">Ræsi AES-256 geymslu…</string>
     <string name="splash_badge_offline">100% ótengt • Engin fjarmæling</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d læst</string>
     <string name="shield_lock_all">Læsa öllum</string>
     <string name="shield_unlock_all">Aflæsa öllum</string>
     <string name="shield_details_title">Upplýsingar um vörn</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Velkomin í PureLock</string>
     <string name="onboarding_welcome_desc">Ótengd öryggisvél án skýs.\nVerndaðu forrit, myndir og leyndarmál með hernaðarlegri staðbundinni dulritun.</string>
     <string name="onboarding_setup_key_title">Setja upp aðalöryggislykil</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Teiknaðu aðalmynstur hér að neðan</string>
     <string name="onboarding_selected_nodes_format">Valdir punktar: %1$s</string>
     <string name="onboarding_reset_pattern">Endurstilla mynstur</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Deildu persónuvernd með núllþekkingu</string>
     <string name="smart_share_desc">Ánægð(ur) með PureLock? Deildu hámarks persónuvernd með vinum og fjölskyldu!</string>
     <string name="smart_share_later">Síðar</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">5 stjörnu umsögn þín hjálpar okkur að halda PureLock 100% ókeypis og án skýs fyrir alla!</string>
     <string name="smart_rate_not_now">Ekki núna</string>
     <string name="smart_rate_btn">Gefa einkunn</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Leita í uppsettum forritum…</string>
     <string name="shield_no_apps_found">Engin forrit uppsett eða fundust</string>
     <string name="shield_unlocked_state">Aflæst</string>
     <string name="shield_locked_state">Læst</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">Sérsniðnar lásáætlanir</string>
+    <string name="shield_schedule_desc">Virkja reglu um forritalás aðeins á ákveðnum tímabilum</string>
+    <string name="shield_add_schedule">Bæta við tímareglu</string>
+    <string name="shield_start_time">Upphafstími</string>
+    <string name="shield_end_time">Lokatími</string>
+    <string name="shield_rule_days">Virkir dagar</string>
+    <string name="shield_delete_schedule">Eyða áætlun</string>
+    <string name="shield_all_apps_locked_toast">Öllum %1$d forritum læst</string>
+    <string name="shield_all_apps_unlocked_toast">Öll forrit opnuð</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Ósýnileg mynsturslóð</string>
     <string name="suite_random_keypad_title">Handahófskennt talnaborð</string>
     <string name="suite_intruder_selfie_title">Sjálfa af innbrotsþjófi</string>
     <string name="suite_clipboard_autoclear_format">%1$d sekúndur</string>
     <string name="suite_export_backup_title">AES-256 dulritað öryggisafrit</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">Flyttu út allar dulkóðaðar glósur og stillingar læstra forrita í lykilorðavarið JSON-öryggisafrit.</string>
+    <string name="suite_import_backup_title">Endurheimta dulkóðað afrit</string>
+    <string name="suite_import_backup_desc">Endurheimtu glósur og stillingar úr AES-256 öryggisafritsskrá.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Myndageymsla innbrotsþjófa</string>
     <string name="intruder_attempt_at">Tilraun: %1$s</string>
     <string name="intruder_attempt_app">Markmið: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Engin flokkagögn tiltæk enn.</string>
     <string name="insights_zero_cloud_title">Vélbúnaðarvörn án skýs</string>
     <string name="insights_zero_cloud_desc">Öll greining geymslu fer fram á tækinu án netfjarmælinga eða rakningar.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Sæmilegt (35-54 bitar)</string>
     <string name="insights_tier_weak">Veikt (&lt;35 bitar)</string>
     <string name="insights_period_older">Eldra (&gt;30d)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Hætta</string>
     <string name="lock_fake_crash_system_alert">Kerfistilkynning</string>
     <string name="lock_fake_crash_stopped">Því miður hefur %1$s hætt að svara.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Kveikjur og tímatakmörk</string>
     <string name="suite_shake_title">Hrista til að læsa</string>
     <string name="suite_autolock_label">Tímamörk sjálfvirkrar læsingar</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Innbrotsmyndir (%1$d)</string>
     <string name="vault_security_details_title">Öryggisupplýsingar geymslu</string>
     <string name="vault_security_details_bullet1">• Innbrotsmyndataka notar frammyndavél til að taka myndir sjálfkrafa eftir 1–3 misheppnaðar tilraunir.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Eyða mynd</string>
     <string name="clear_all_snapshots_title">Eyða öllum myndum?</string>
     <string name="clear_all_snapshots_desc">Þetta mun eyða öllum innbrotsmyndum varanlega.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Bank</string>
     <string name="suite_change_pattern_title">Breyta aðalmynstri</string>
     <string name="suite_change_knock_title">Stilla bankkóða (4 fjórðungar)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Sláðu inn tálbeitu-PIN sem er frábrugðið aðal-PIN:</string>
     <string name="suite_duress_pin_configured_toast">Neyðar-PIN stillt</string>
     <string name="lock_unlock_biometrics">Aflæsa með lífkennum</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock hefur ENGAR netheimildir („android.permission.INTERNET“ er sleppt).</string>
     <string name="insights_zero_cloud_bullet2">• Öll öryggisskrár, myndir, PIN-númer og mynstur eru dulrituð með SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Tölfræði um forritalæsingar fer aldrei út af tækinu þínu.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Skil</string>
     <string name="btn_copy">Afrita</string>
     <string name="btn_close">Loka</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Heildarfjöldi glósa</string>
     <string name="insights_metric_encrypted_at_rest">Dulritað í geymslu</string>
     <string name="insights_metric_health_index">Heilbrigðisvísitala</string>
     <string name="details">Upplýsingar</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds sjálfvirk læsing</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Viðkvæmu klippiborði eytt sjálfkrafa.</string>
     <string name="backup_overdue_notif_text">Ekkert dulritað öryggisafrit tekið í meira en 30 daga! Ýttu til að taka afrit núna.</string>
     <string name="backup_health_notif_title">Viðvörun um öryggisafrit</string>
     <string name="backup_health_channel_name">Viðvaranir um öryggisafrit</string>
     <string name="backup_health_channel_desc">Lætur vita þegar ekkert dulritað öryggisafrit hefur verið tekið í yfir 30 daga.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Samstillt: %1$d fjarlægð forrit tekin úr skildi.</string>
     <string name="shield_synced_toast">Uppsett forrit samstillt.</string>
     <string name="shield_sync_apps">Samstilla uppsett forrit</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Tafarlaus læsingarstaðfesting með aðgengisþjónustu</string>
     <string name="shield_offline_desc">Engar netheimildir og engin fjarmæling</string>
     <string name="shield_decoy_desc">Dulbúin reiknivél eða falskt hrun</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Loka</string>
     <string name="export">Flytja út</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore staðfest</string>
     <string name="splash_database_mounted">SQLCipher AES-256 gagnagrunnur tengdur</string>
     <string name="splash_defense_armed">Virk vörn tilbúin</string>
     <string name="splash_skip">Sleppa</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Heimildir og uppsetningarleiðbeiningar</string>
     <string name="perm_guide_subtitle">Veittu nauðsynlegar tækisheimildir til að virkja forritavörn</string>
     <string name="perm_guide_diagnostics">Greiningar- og heimildaleiðbeiningar</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Virkjar hljóðlausa myndatöku af innbrotsþjófi með frammyndavél við misheppnaðar aflæsingar.</string>
     <string name="perm_guide_notif_name">Tilkynningaheimildir (valfrjálst)</string>
     <string name="perm_guide_notif_desc">Leyfir birtingu öryggistilkynninga og stöðu skjaldarins.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Engir atburðir skráðir</string>
     <string name="audit_alerts_detected_format">%1$d viðvaranir greindar</string>
     <string name="audit_protection_status">Staða varnar</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Virk vörn</string>
     <string name="audit_timestamp_label">Tímastimpill</string>
     <string name="audit_details_label">Upplýsingar</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Meðalstyrkur lykilorða og óreiða</string>
     <string name="insights_entropy_summary_high">Meðalóreiða er %1$.1f bitar á hvert leyndarmál. Auðkennin þín hafa mikla dulritunarmótstöðu gegn árásum.</string>
     <string name="insights_entropy_summary_low">Meðalóreiða er %1$.1f bitar á hvert leyndarmál. Íhugaðu lengri lykilorð með blönduðum sértáknum.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Síðustu 24 klst.</string>
     <string name="insights_period_past_7d">Síðustu 7 d.</string>
     <string name="insights_period_past_30d">Síðustu 30 d.</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Miðnætti</string>
     <string name="theme_oled_black">OLED svart</string>
     <string name="theme_emerald">Smaragður</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Hraðlæsing</string>
     <string name="tile_vault_reauth_label">Endurauðkenning geymslu</string>
     <string name="autofill_service_label">PureLock ótengd sjálfvirk útfylling</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Styðja PureLock</string>
     <string name="donation_dialog_subtitle">100% ótengt • Engar auglýsingar • Sjálfstæður persónuverndarhugbúnaður</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Staðfesti SHA-256 gildi…</string>
     <string name="audit_integrity_passed_format">Stóðst • %1$d einingar staðfestar</string>
     <string name="audit_integrity_support_strip">Geymsla staðfest óskemmd! Styddu sjálfstæða ótengda þróun.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock skjöldur</string>
     <string name="widget_title">PureLock geymsla</string>
     <string name="widget_btn_lock">LÆSA</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock verndaði %1$s sjálfkrafa samkvæmt ströngum persónuverndarstillingum.</string>
     <string name="new_app_notif_prompt_text">Viltu læsa %1$s til að tryggja persónuvernd þína?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock lífkennaöryggi</string>
     <string name="biometric_prompt_subtitle">Staðfestu fingrafar eða andlit til að halda áfram</string>
     <string name="biometric_prompt_negative_btn">Nota PIN / Mynstur</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">Skannaðu fingrafar eða Face ID til að aflæsa</string>
     <string name="intruder_capture_badge">INNBROTSMYND</string>
     <string name="intruder_capture_app_format">Forrit: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Fjármál</string>
     <string name="app_cat_social">Samfélagsmiðlar</string>
     <string name="app_cat_system">Kerfi</string>
     <string name="app_cat_media">Margmiðlun</string>
     <string name="app_cat_games">Leikir</string>
     <string name="app_cat_other">Annað</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">24 klst.</string>
+    <string name="audit_range_7d">7 d.</string>
+    <string name="audit_range_30d">30 d.</string>
     <string name="audit_range_all">Allt</string>
     <string name="audit_cat_all">Allt</string>
     <string name="audit_cat_threats">Ógnir</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Endurheimtulyklar</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Bæta við dulritaðri færslu</string>
     <string name="cd_search">Leita</string>
     <string name="cd_clear_search">Hreinsa leit</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock persónuvernd með núllþekkingu</string>
     <string name="share_app_text_format">Verndaðu friðhelgi þína með PureLock! Ótengd forritalæsing og dulrituð geymsla án skýs. Sæktu núna: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Deila PureLock með</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">Nýtt forrit greint</string>
     <string name="log_action_package_uninstalled">Forrit fjarlægt</string>
     <string name="log_action_apps_synced">Forrit samstillt</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">VIRKT 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">Afrita 2FA-kóða</string>
+    <string name="totp_code_copied_toast">2FA-kóði afritaður (%1$s)</string>
+    <string name="totp_field_secret_label">2FA-leynilykill (Base32) eða otpauth:// URI *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP eða otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">Reikningsupplýsingar fylltar út sjálfkrafa úr otpauth:// URI</string>
+    <string name="totp_live_preview_label">Forskoðun virks kóða</string>
+    <string name="totp_static_backup_hint">Vistað sem fastur 2FA-endurheimtukóði</string>
+    <string name="totp_invalid_secret_hint">Sláðu inn gildan Base32-lykil eða otpauth:// URI fyrir 30 sek. kóða</string>
+    <string name="totp_show_raw_secret">Sýna leynilykil</string>
+    <string name="totp_hide_raw_secret">Fela leynilykil</string>
+    <string name="vault_summary_items_label">Atriði</string>
+    <string name="vault_summary_totp_label">Virkt 2FA</string>
+    <string name="vault_summary_issues_format">%1$d til lagfæringar</string>
+    <string name="vault_summary_all_clear">Í lagi</string>
+    <string name="vault_health_audit_title">Öryggisúttekt lykilorða</string>
+    <string name="vault_health_weak_label">Veik</string>
+    <string name="vault_health_reused_label">Endurnýtt</string>
+    <string name="vault_health_stale_label">Gömul</string>
+    <string name="vault_health_reused_count_format">Endurnýtt ×%1$d</string>
+    <string name="vault_health_stale_days_format">%1$dd gömul</string>
+    <string name="vault_health_fix_btn">Laga</string>
+    <string name="vault_health_all_clear_title">Öll lykilorð virðast sterk</string>
+    <string name="vault_health_all_clear_desc">Engin veik, endurnýtt eða gömul auðkenni fundust í dulkóðuðu hirslunni þinni.</string>
+    <string name="vault_health_no_passwords_desc">Bættu við lykilorðum til að keyra ótengdar athuganir á endurnotkun, styrkleika og aldri.</string>
+    <string name="cd_more_actions">Fleiri aðgerðir</string>
+    <string name="vault_action_pin">Festa efst</string>
+    <string name="vault_action_unpin">Losa</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">Einkamyndir (%1$d)</string>
+    <string name="private_photos_title">Dulkóðuð myndahirsla</string>
+    <string name="private_photos_subtitle">AES-256-GCM • Falin í myndasafni</string>
+    <string name="private_photos_import_btn">Flytja inn myndir</string>
+    <string name="private_photos_empty_title">Einkamyndahirslan þín er tóm</string>
+    <string name="private_photos_empty_desc">Flyttu inn viðkvæmar myndir, skilríki eða skjöl í gegnum Android-myndaveljara án geymsluheimilda. Skrár eru dulkóðaðar staðbundið með AES-256-GCM og sjást ekki í myndasafninu.</string>
+    <string name="private_photos_imported_toast">%1$d mynd(ir) dulkóðaðar og fluttar inn</string>
+    <string name="private_photos_import_failed_toast">Ekki tókst að flytja inn valdar myndir</string>
+    <string name="private_photos_deleted_toast">Einkamynd eytt varanlega</string>
+    <string name="private_photos_exported_toast">Afkóðað eintak flutt út á öruggan hátt</string>
+    <string name="private_photos_export_failed_toast">Ekki tókst að flytja út mynd</string>
+    <string name="private_photos_btn_export">Flytja út eintak</string>
+    <string name="private_photos_btn_delete">Eyða mynd</string>
+    <string name="private_photos_clear_all_title">Eyða öllum einkamyndum?</string>
+    <string name="private_photos_clear_all_desc">Öllum %1$d dulkóðuðum myndum í einkahirslunni verður eytt varanlega af þessu tæki.</string>
+    <string name="private_photos_security_bullet">• Einkamyndir eru dulkóðaðar í tækinu með Android Keystore AES-256-GCM og faldar með .nomedia án geymsluheimilda.</string>
+    <string name="cd_import_private_photos">Flytja inn einkamyndir</string>
+    <string name="cd_private_photo_preview">Dulkóðuð einkamynd</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">Öryggisgátlisti</string>
+    <string name="posture_score_format">%1$d/%2$d hert</string>
+    <string name="posture_all_hardened_subtitle">Hámarks ótengd vörn virk í öllum lögum.</string>
+    <string name="posture_attention_subtitle_format">%1$d ráðlögð skref til aukins öryggis.</string>
+    <string name="posture_fix_action">Laga</string>
+    <string name="posture_done_badge">Virkt</string>
+    <string name="posture_check_core_title">Kjarnaheimildir forritaskjaldar</string>
+    <string name="posture_check_core_desc">Virkjaðu aðgengis- og yfirlagsheimildir svo læst forrit séu varin samstundis.</string>
+    <string name="posture_check_passwords_title">Heilsa og sérstaða lykilorða</string>
+    <string name="posture_check_passwords_desc">Lagaðu veik, endurnýtt eða gömul lykilorð í hirslunni til að auka öryggi.</string>
+    <string name="posture_check_2fa_title">Virkur 2FA-auðkennir</string>
+    <string name="posture_check_2fa_desc">Verndaðu mikilvæga reikninga með ótengdum 30 sekúndna TOTP-kóðum í hirslunni.</string>
+    <string name="posture_check_stealth_title">Dulin tálbeita eða neyðar-PIN</string>
+    <string name="posture_check_stealth_desc">Stilltu reiknivélar-/falskt hrun-dulargervi eða neyðar-PIN í stillingum.</string>
+    <string name="posture_check_backup_title">Dulkóðað ótengt öryggisafrit</string>
+    <string name="posture_check_backup_desc">Flyttu út AES-256 .plk öryggisafrit að minnsta kosti einu sinni á 30 dögum.</string>
+    <string name="posture_check_autolock_title">Strangur biðtími sjálflæsingar</string>
+    <string name="posture_check_autolock_desc">Haltu sjálfvirkri læsingu við óvirkni í 60 sekúndum eða skemur til að minnka áhættu.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">Flytja inn lykilorð úr CSV</string>
+    <string name="csv_import_row_desc">Ótengdur innflutningur úr Chrome, Bitwarden, 1Password eða almennu CSV</string>
+    <string name="csv_import_dialog_title">Forskoða CSV-innflutning</string>
+    <string name="csv_import_format_label">Greint snið: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">Staðlað CSV</string>
+    <string name="csv_import_stat_logins">Innskráningar og glósur</string>
+    <string name="csv_import_stat_totp">Virkt 2FA</string>
+    <string name="csv_import_stat_duplicates">Tvíteknum sleppt</string>
+    <string name="csv_import_preview_header">Atriði tilbúin til dulkóðunar</string>
+    <string name="csv_import_more_items_format">+%1$d fleiri dulkóðuð atriði</string>
+    <string name="csv_import_none_new">Allar færslur í þessari CSV-skrá eru þegar í hirslunni eða innihalda engin innflytjanleg leyndarmál.</string>
+    <string name="csv_import_confirm_btn">Flytja inn %1$d atriði</string>
+    <string name="csv_import_success_toast">%1$d atriði dulkóðuð og flutt inn úr CSV</string>
+    <string name="csv_import_parse_error_toast">Ekki tókst að lesa gildar lykilorðafærslur úr þessari CSV-skrá</string>
+    <string name="backup_include_photos_toggle">Taka einkamyndir með (%1$d)</string>
+    <string name="backup_include_photos_desc">Fella dulkóðaðar einkamyndir inn í .plk öryggisafritsskrána</string>
+    <string name="backup_photos_restored_toast">Öryggisafrit endurheimt (þ.m.t. hirsla og einkamyndir)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">Leita í stillingum (PIN, afrit, CSV, tálbeita…)</string>
+    <string name="settings_filter_all">Allt</string>
+    <string name="settings_filter_credentials">Lás</string>
+    <string name="settings_filter_stealth">Hulda</string>
+    <string name="settings_filter_autolock">Sjálflæsing</string>
+    <string name="settings_filter_backup">Afrit og CSV</string>
+    <string name="settings_filter_theme">Þema</string>
+    <string name="settings_no_matches_title">Engar stillingar fundust</string>
+    <string name="settings_no_matches_desc">Prófaðu að leita að PIN, tálbeitu, tímamörkum, afriti eða CSV.</string>
+    <string name="settings_clear_search_btn">Hreinsa leit</string>
+    <string name="settings_section_backup_portability">AFRIT, CSV-INNFLUTNINGUR OG SJÁLFVIRK ÚTFYLLING</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">Bankaforrit</string>
+    <string name="profile_social_title">Samfélag + Banki</string>
+    <string name="profile_guest_title">Gestastilling</string>
+    <string name="profile_lockdown_title">Algjör læsing</string>
+    <string name="profile_applied_banner_format">%1$s virkt • %2$d forrit læst</string>
+    <string name="profile_undo_btn">Afturkalla</string>
+    <string name="profile_restored_toast">Fyrra val forritaláss endurheimt</string>
+    <string name="shield_menu_more_actions">Fleiri skjaldaaðgerðir</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">Endurstilla %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">Klíptu eða tvíbankaðu til að þysja • Strjúktu til að fletta</string>
+    <string name="cd_close_lightbox">Loka myndaskoðara</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">Lykilorðasmiður</string>
+    <string name="gen_tab_password">Lykilorð</string>
+    <string name="gen_tab_passphrase">Lykilsetning</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">Lengd: %1$d</string>
+    <string name="gen_words_format">Orð: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f bita óreiða</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">Án tvíræðra stafa</string>
+    <string name="gen_opt_separator">Skiltákn</string>
+    <string name="gen_sep_hyphen">Bandstrik</string>
+    <string name="gen_sep_underscore">Undirstrik</string>
+    <string name="gen_sep_dot">Punktur</string>
+    <string name="gen_sep_space">Bil</string>
+    <string name="gen_opt_capitalize">Stór upphafsstafur</string>
+    <string name="gen_opt_append_number">Bæta við tölu</string>
+    <string name="gen_opt_avoid_simple">Forðast endurtekna &amp; samfellda tölustafi</string>
+    <string name="gen_btn_regenerate">Endurgera</string>
+    <string name="gen_btn_copy">Afrita</string>
+    <string name="gen_btn_use_secret">Nota leyndarmál</string>
+    <string name="gen_copied_toast">Nýtt leyndarmál afritað á klippiborð</string>
+    <string name="gen_history_title">Lotuferill (%1$d)</string>
+    <string name="gen_history_clear">Hreinsa</string>
+    <string name="gen_history_ephemeral_note">Aðeins í minni • Aldrei vistað á disk</string>
+    <string name="gen_studio_cd">Opna lykilorða- og lykilsetningasmið</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">Ekki tókst að vista innskráningu í dulritaða geymslu</string>
+    <string name="vault_sort_cd">Raða atriðum í geymslu</string>
+    <string name="vault_sort_pinned_recent">Fest &amp; nýleg</string>
+    <string name="vault_sort_name_asc">Heiti (A–Ö)</string>
+    <string name="vault_sort_category">Flokkur</string>
+    <string name="vault_sort_health_issues">Heilbrigðisvandamál fyrst</string>
+    <string name="vault_bulk_select_btn">Velja</string>
+    <string name="vault_bulk_cancel_cd">Hætta í valham</string>
+    <string name="vault_bulk_selected_count">%1$d valin</string>
+    <string name="vault_bulk_select_all">Velja allt</string>
+    <string name="vault_bulk_clear_all">Hreinsa</string>
+    <string name="vault_bulk_selected_cd">Valið</string>
+    <string name="vault_bulk_unselected_cd">Ekki valið</string>
+    <string name="vault_bulk_pin">Festa</string>
+    <string name="vault_bulk_unpin">Losa</string>
+    <string name="vault_bulk_favorite">Uppáhald</string>
+    <string name="vault_bulk_unfavorite">Úr uppáhaldi</string>
+    <string name="vault_bulk_trash">Í rusl</string>
+    <string name="vault_bulk_restore">Endurheimta</string>
+    <string name="vault_bulk_delete">Eyða</string>
+    <string name="vault_bulk_pinned_toast">Festi %1$d atriði</string>
+    <string name="vault_bulk_unpinned_toast">Losaði %1$d atriði</string>
+    <string name="vault_bulk_favorited_toast">Merkti %1$d atriði sem uppáhald</string>
+    <string name="vault_bulk_unfavorited_toast">Fjarlægði %1$d atriði úr uppáhaldi</string>
+    <string name="vault_bulk_trashed_toast">Færði %1$d atriði í ruslið</string>
+    <string name="vault_bulk_restored_toast">Endurheimti %1$d atriði úr ruslinu</string>
+    <string name="vault_bulk_deleted_toast">Eyddi %1$d atriðum varanlega</string>
+    <string name="vault_bulk_delete_dialog_title">Eyða %1$d atriðum varanlega?</string>
+    <string name="vault_bulk_delete_dialog_message">Þessum %1$d dulrituðu atriðum verður eytt varanlega úr þessu tæki og ekki verður hægt að endurheimta þau.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">Flytja út geymslu (CSV / JSON)</string>
+    <string name="vault_export_row_desc">Ótengdur útflutningur í venjulegum texta fyrir Chrome, Bitwarden eða JSON</string>
+    <string name="vault_export_dialog_title">Flytja út geymslugögn</string>
+    <string name="vault_export_warning">Þessi útflutningur er ódulritaður texti. Geymdu hann á öruggum stað, eyddu honum eftir flutning eða notaðu dulritað .plk öryggisafrit í staðinn.</string>
+    <string name="vault_export_format_label">Veldu útflutningssnið</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">Staðlað vafrasnið fyrir CSV (aðeins virk lykilorð)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">Innskráningar, glósur, uppáhöld og 2FA otpauth:// URI-slóðir</string>
+    <string name="vault_export_fmt_json">Flytjanlegt JSON</string>
+    <string name="vault_export_fmt_json_desc">Full uppbygging virkrar geymslu með tímastimplum og flöggum</string>
+    <string name="vault_export_count_format">%1$d virk atriði tilbúin til útflutnings</string>
+    <string name="vault_export_pin_label">Staðfestu aðal-PIN</string>
+    <string name="vault_export_pin_placeholder">Sláðu inn aðal-PIN til að opna útflutning</string>
+    <string name="vault_export_pin_error">Rangt aðal-PIN. Útflutningur stöðvaður.</string>
+    <string name="vault_export_confirm_btn">Staðfesta &amp; flytja út</string>
+    <string name="vault_export_success_toast">Flutti út %1$d atriði ótengt</string>
+    <string name="vault_export_error_toast">Ekki tókst að vista útflutningsskrá</string>
+    <string name="totp_qr_menu_action">Sýna 2FA QR</string>
+    <string name="totp_qr_dialog_title">QR kóði fyrir 2FA flutning</string>
+    <string name="totp_qr_meta_format">%1$d tölustafir • %2$ds • %3$s</string>
+    <string name="totp_qr_cd">QR kóði fyrir 2FA leyndarmál %1$s</string>
+    <string name="totp_qr_privacy_note">Skannaðu beint í hinu tækinu án nettengingar. Ekki deila skjáskotum.</string>
+    <string name="totp_qr_copy_uri_btn">Afrita otpauth:// URI</string>
+    <string name="totp_qr_uri_copied">2FA uppsetningar-URI afritað á klippiborð</string>
+    <string name="totp_qr_close_btn">Loka</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">Ruglað • Ýttu til að stokka upp</string>
+    <string name="lock_keypad_reshuffle_cd">Stokka tölustafi á PIN-lyklaborði upp á nýtt</string>
+    <string name="audit_export_dialog_title">Flytja út öryggisendurskoðunarskrá</string>
+    <string name="audit_export_save_csv_btn">Vista CSV</string>
+    <string name="audit_export_success_toast">Vistaði %1$d atburði úr endurskoðunarskrá í CSV</string>
+    <string name="audit_export_error_toast">Ekki tókst að vista CSV skrá öryggisendurskoðunar</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">Lykilorðaferill</string>
+    <string name="pw_history_menu_action_count">Lykilorðaferill (%1$d)</string>
+    <string name="pw_history_dialog_title">Lykilorðaferill</string>
+    <string name="pw_history_subtitle_format">Fyrri dulrituð leyndarmál fyrir %1$s</string>
+    <string name="pw_history_empty_state">Engin fyrri leyndarmál skráð ennþá. Breytingar frá handvirkum breytingum og uppfærslum Android sjálfvirkrar útfyllingar vistast hér sjálfkrafa.</string>
+    <string name="pw_history_source_manual">Handvirk breyting</string>
+    <string name="pw_history_source_autofill">Sjálfvirk útfylling</string>
+    <string name="pw_history_source_rollback">Afturköllun</string>
+    <string name="pw_history_restore_btn">Endurheimta</string>
+    <string name="pw_history_clear_btn">Hreinsa feril</string>
+    <string name="pw_history_copied_toast">Fyrra leyndarmál afritað á klippiborð</string>
+    <string name="pw_history_restored_toast">Endurheimti fyrra leyndarmál fyrir %1$s</string>
+    <string name="pw_history_cleared_toast">Lykilorðaferill hreinsaður fyrir þetta atriði</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">Staðfesta öryggisafrit (.plk)</string>
+    <string name="backup_verify_row_desc">Skrifvarin lykilsetningar- og heilindaskoðun án þess að breyta virkum gögnum</string>
+    <string name="backup_verify_dialog_title">Staðfesta dulritað öryggisafrit</string>
+    <string name="backup_verify_dialog_desc">Sláðu inn lykilsetningu öryggisafritsins til að afkóða og skoða safnið eingöngu í minni. Núverandi geymslu þinni verður ekki breytt.</string>
+    <string name="backup_verify_checking">Staðfesti heilindi safns…</string>
+    <string name="backup_verify_action_btn">Staðfesta</string>
+    <string name="backup_verify_status_valid">Öryggisafrit staðfest &amp; heilt</string>
+    <string name="backup_verify_status_wrong_pass">Röng lykilsetning. Afkóðunarmerki hafnað.</string>
+    <string name="backup_verify_status_corrupted">Safnið er skemmt eða ekki gilt PureLock .plk öryggisafrit.</string>
+    <string name="backup_verify_meta_date">Búið til: %1$s • Forrit v%2$s</string>
+    <string name="backup_verify_counts_vault">Geymsla: %1$d virk, %2$d í rusli, %3$d ferilfærslur</string>
+    <string name="backup_verify_counts_other">Skjöldur: %1$d forrit, %2$d áætlanir, %3$d einkamyndir</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 ítranir</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">PureLock leyndarmál</string>
+    <string name="pw_history_clipboard_label_format">%1$s (Fyrra)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Skanna 2FA QR kóða</string>
+    <string name="qr_scanner_btn_scan_or_import">Skanna QR / Flytja inn skjáskot</string>
+    <string name="qr_scanner_no_code_found">Enginn gildur QR kóði fannst í valinni mynd</string>
+    <string name="qr_scanner_perm_needed_title">Myndavélarheimild nauðsynleg</string>
+    <string name="qr_scanner_perm_needed_desc">Aðgangur að myndavél er nauðsynlegur til að skanna QR kóða í rauntíma. Allt fer fram 100% ótengt í tækinu þínu.</string>
+    <string name="qr_scanner_btn_grant_cam">Veita myndavélarheimild</string>
+    <string name="qr_scanner_btn_from_gallery">Flytja inn QR mynd úr myndasafni</string>
+    <string name="qr_scanner_decoding_image">Afkóða mynd ótengt…</string>
+    <string name="qr_scanner_hint_align_code">Stilltu QR kóðann inn í rammann til að skanna sjálfkrafa</string>
+    <string name="qr_scanner_action_cd">Skanna QR kóða eða flytja inn mynd</string>
+    <string name="qr_scanner_dashboard_action_cd">Skanna 2FA QR-kóða</string>
+    <string name="cd_close_scanner">Loka QR-skanna</string>
+    <string name="cd_toggle_torch">Kveikja/slökkva á vasaljósi myndavélar</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Engin færsla valin</string>
+    <string name="vault_detail_empty_desc">Veldu færslu af listanum til að skoða dulkóðaðar innskráningarupplýsingar, rauntíma 2FA-kóða og lykilorðasögu.</string>
+    <string name="vault_detail_view_history_btn">Saga</string>
+    <string name="vault_detail_created_format">Búið til: %1$s</string>
+    <string name="vault_detail_updated_format">Uppfært: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Ekki tókst að staðfesta aðal-PIN. Læstu og opnaðu PureLock til að reyna aftur áður en þú flytur út.</string>
+    <string name="private_photos_load_failed">Ekki tókst að afkóða mynd</string>
+    <string name="private_photos_delete_confirm_title">Eyða einkamynd?</string>
+    <string name="private_photos_delete_confirm_desc">Eyða \"%1$s\" varanlega úr dulkóðaða öryggishólfinu þínu? Ekki er hægt að afturkalla þetta.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Leita að uppfærslum á forriti</string>
+    <string name="in_app_update_row_desc">Leita á Google Play að nýjustu öryggisbótum</string>
+    <string name="in_app_update_checking">Leita að uppfærslum á Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock er í nýjustu útgáfu (v%1$s)</string>
+    <string name="in_app_update_available_title">Uppfærsla í boði</string>
+    <string name="in_app_update_available_desc">Nýrri útgáfa af PureLock er tilbúin á Google Play.</string>
+    <string name="in_app_update_btn_update">Uppfæra núna</string>
+    <string name="in_app_update_downloading">Sæki uppfærslu…</string>
+    <string name="in_app_update_downloading_progress">Sæki uppfærslu (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Uppfærsla tilbúin til uppsetningar</string>
+    <string name="in_app_update_ready_desc">Endurræstu PureLock til að ljúka öryggisuppfærslunni.</string>
+    <string name="in_app_update_btn_restart">Endurræsa</string>
+    <string name="in_app_update_installing">Set upp uppfærslu…</string>
+    <string name="in_app_update_unavailable">Uppfærslur frá Google Play eru ekki tiltækar án nettengingar eða fyrir handvirkt uppsettar útgáfur.</string>
+    <string name="in_app_update_failed">Ekki tókst að leita að uppfærslum núna. Reyndu aftur síðar.</string>
+    <string name="in_app_update_open_play_btn">Opna Play Store</string>
 </resources>

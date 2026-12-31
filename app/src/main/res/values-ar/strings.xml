@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">يفعّل القفل الفوري للطوارئ عند اكتشاف هزّة مفاجئة للجهاز.</string>
     <string name="snapshots">اللقطات</string>
     <string name="trash_purge">تلقائي إفراغ المهملات</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">إلغاء</string>
     <string name="clear_search">مسح البحث</string>
     <string name="store_first_secret">احفظ أول ملاحظة سرية</string>
     <string name="category_password">كلمة مرور</string>
     <string name="category_note">ملاحظة سرية</string>
     <string name="category_pin">رمز PIN بنكي</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">عبارة التشفير</string>
     <string name="import_passphrase_label">عبارة فك التشفير</string>
     <string name="export_passphrase_hint">أدخل عبارة مرور قوية لتشفير ملاحظاتك...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">فشل فك التشفير. عبارة المرور خاطئة أو الملف تالف.</string>
     <string name="copied_clipboard_countdown">تم النسخ! تُمسح الحافظة خلال %1$d ث</string>
     <string name="clear_clipboard_now">مسح الآن</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">مهلة مسح الحافظة التلقائي</string>
     <string name="clipboard_clear_delay_desc">يحذف الأسرار المنسوخة تلقائياً من ذاكرة الحافظة لمنع التطفل في الخلفية.</string>
     <string name="clipboard_delay_disabled">أبداً (مسح يدوي)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">العمل</string>
     <string name="category_personal">شخصي</string>
     <string name="category_finance">المالية</string>
     <string name="category_passwords">كلمات المرور</string>
     <string name="category_pins">رموز PIN</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">تم منح الوصول</string>
     <string name="lock_security_shield">درع أمان PureLock</string>
     <string name="lock_auth_success_opening">تم التحقق بنجاح. جارٍ فتح %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">إلغاء والخروج</string>
     <string name="lock_keypad_clear">مسح</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">نسخ المولّدة</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">تحليلات الخزنة</string>
     <string name="vault_insights_subtitle">إحصاءات التشفير وقوة كلمات المرور</string>
     <string name="insights_strength_breakdown">توزيع قوة كلمات المرور</string>
     <string name="insights_category_distribution">توزيع الفئات</string>
     <string name="insights_usage_frequency">معدل الاستخدام والتخزين</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">تصدير</string>
     <string name="import_btn_label">استيراد</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">خزنتك فارغة</string>
     <string name="empty_notes_main_desc">احمِ كلمات المرور والملاحظات الخاصة ورموز PIN البنكية محلياً بتشفير العتاد AES-256-GCM.</string>
     <string name="empty_category_title">لا توجد عناصر في %1$s</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">تبقى الملاحظات والأسرار المحذوفة في السلة %1$d يوماً قبل مسحها نهائياً.</string>
     <string name="trash_banner_info">تحمي سلة المهملات العناصر المحذوفة وتُفرغ تلقائياً بعد %1$d يوماً.</string>
     <string name="store_first_category_secret">حفظ سر في %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">الخزنة المشفرة</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • معرفة صفرية</string>
     <string name="vault_clipboard_protected">الحافظة محمية</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN</string>
     <string name="vault_filter_favorites">المفضلة</string>
     <string name="vault_filter_trash">السلة</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">الخزنة</string>
     <string name="nav_shield">الحماية</string>
     <string name="nav_intruder">الدخيل</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="nav_audit">التدقيق</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">أمان بدون إنترنت وبمعرفة صفرية</string>
     <string name="splash_status_initializing">جارٍ تهيئة خزنة AES-256…</string>
     <string name="splash_badge_offline">100% دون إنترنت • بلا تتبع</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">مقفل %1$d/%2$d</string>
     <string name="shield_lock_all">قفل الكل</string>
     <string name="shield_unlock_all">فتح الكل</string>
     <string name="shield_details_title">تفاصيل الحماية</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">مرحباً بك في PureLock</string>
     <string name="onboarding_welcome_desc">محرك أمان محلي بلا سحابة.\nاحمِ تطبيقاتك وصورك وأسرارك بتشفير عسكري محلي.</string>
     <string name="onboarding_setup_key_title">إعداد مفتاح الأمان الرئيسي</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">ارسم النمط الرئيسي أدناه</string>
     <string name="onboarding_selected_nodes_format">النقاط المحددة: %1$s</string>
     <string name="onboarding_reset_pattern">إعادة ضبط النمط</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">انشر خصوصية المعرفة الصفرية</string>
     <string name="smart_share_desc">هل أعجبك PureLock؟ شارك أقصى حماية للخصوصية مع الأصدقاء والعائلة!</string>
     <string name="smart_share_later">لاحقاً</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">تقييمك بـ 5 نجوم يساعدنا على إبقاء PureLock مجانياً تماماً وبلا سحابة للجميع!</string>
     <string name="smart_rate_not_now">ليس الآن</string>
     <string name="smart_rate_btn">قيّمنا</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">ابحث في التطبيقات المثبتة…</string>
     <string name="shield_no_apps_found">لم يتم العثور على تطبيقات</string>
     <string name="shield_unlocked_state">مفتوح</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">حذف الجدول</string>
     <string name="shield_all_apps_locked_toast">تم قفل جميع التطبيقات (%1$d)</string>
     <string name="shield_all_apps_unlocked_toast">تم إلغاء قفل جميع التطبيقات</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">مسار نمط مخفي</string>
     <string name="suite_random_keypad_title">ترتيب لوحة أرقام عشوائي</string>
     <string name="suite_intruder_selfie_title">لقطة الدخيل التلقائية</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">تصدير جميع الملاحظات المشفرة وإعدادات القفل إلى نسخة احتياطية محمية بكلمة مرور.</string>
     <string name="suite_import_backup_title">استعادة نسخة احتياطية مشفرة</string>
     <string name="suite_import_backup_desc">استعادة الملاحظات والإعدادات من ملف نسخ احتياطي AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">خزنة صور المتسللين</string>
     <string name="intruder_attempt_at">المحاولة: %1$s</string>
     <string name="intruder_attempt_app">الهدف: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">لا توجد بيانات فئات بعد.</string>
     <string name="insights_zero_cloud_title">حماية عتادية بدون سحابة</string>
     <string name="insights_zero_cloud_desc">تُحسب جميع تحليلات الخزنة محلياً على جهازك دون أي تتبع.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">متوسطة (35-54 بت)</string>
     <string name="insights_tier_weak">ضعيفة (&lt;35 بت)</string>
     <string name="insights_period_older">أقدم (&gt;30 يوماً)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">خروج</string>
     <string name="lock_fake_crash_system_alert">تنبيه النظام</string>
     <string name="lock_fake_crash_stopped">للأسف، توقف %1$s عن العمل.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">المشغلات والمهلة</string>
     <string name="suite_shake_title">الهز للقفل</string>
     <string name="suite_autolock_label">مهلة القفل التلقائي</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">صور المتطفلين (%1$d)</string>
     <string name="vault_security_details_title">تفاصيل أمان الخزنة</string>
     <string name="vault_security_details_bullet1">• يستخدم التقاط المتسللين الكاميرا الأمامية بعد 1-3 محاولات خاطئة.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">حذف اللقطة</string>
     <string name="clear_all_snapshots_title">مسح جميع اللقطات؟</string>
     <string name="clear_all_snapshots_desc">سيؤدي هذا إلى حذف جميع صور المتطفلين نهائيًا.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">رمز النقر</string>
     <string name="suite_change_pattern_title">تغيير النمط الرئيسي</string>
     <string name="suite_change_knock_title">إعداد رمز النقر (4 أرباع)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">أدخل رمز PIN تمويهي مختلف عن رمزك الرئيسي:</string>
     <string name="suite_duress_pin_configured_toast">تم إعداد رمز الإكراه</string>
     <string name="lock_unlock_biometrics">فتح القفل بالقياسات الحيوية</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• لا يحتوي PureLock على أي إذن إنترنت (تمت إزالة INTERNET).</string>
     <string name="insights_zero_cloud_bullet2">• جميع السجلات والصور ورموز PIN والأنماط مشفرة بـ SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• إحصائيات القفل لا تغادر جهازك أبداً.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">فهمت</string>
     <string name="btn_copy">نسخ</string>
     <string name="btn_close">إغلاق</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">إجمالي الملاحظات</string>
     <string name="insights_metric_encrypted_at_rest">مشفر محلياً</string>
     <string name="insights_metric_health_index">مؤشر الأمان</string>
     <string name="details">التفاصيل</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">قفل تلقائي %1$ds</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">تم مسح الحافظة الحساسة تلقائيًا.</string>
     <string name="backup_overdue_notif_text">لم يتم إجراء نسخ احتياطي مشفر منذ أكثر من 30 يومًا! انقر للنسخ الاحتياطي الآن.</string>
     <string name="backup_health_notif_title">تحذير حالة النسخ الاحتياطي</string>
     <string name="backup_health_channel_name">تنبيهات حالة النسخ الاحتياطي</string>
     <string name="backup_health_channel_desc">ينبه عند عدم إجراء أي نسخ احتياطي مشفر لأكثر من 30 يومًا.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">تمت المزامنة: أُزيل %1$d تطبيق محذوف.</string>
     <string name="shield_synced_toast">تمت مزامنة التطبيقات المثبتة بنجاح.</string>
     <string name="shield_sync_apps">مزامنة التطبيقات</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">تحقق فوري عبر خدمة إمكانية الوصول</string>
     <string name="shield_offline_desc">بلا أذونات شبكة وبلا تتبع</string>
     <string name="shield_decoy_desc">تمويه الآلة الحاسبة أو التعطل الوهمي</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">إغلاق</string>
     <string name="export">تصدير</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">تم التحقق من Android Keystore</string>
     <string name="splash_database_mounted">تم تحميل قاعدة SQLCipher AES-256</string>
     <string name="splash_defense_armed">الدفاع النشط جاهز</string>
     <string name="splash_skip">تخطي</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">دليل الأذونات والإعداد</string>
     <string name="perm_guide_subtitle">امنح الصلاحيات المطلوبة لتفعيل حماية التطبيقات</string>
     <string name="perm_guide_diagnostics">التشخيص ودليل الأذونات</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">يمكّن التقاط صور صامتة للمتسلل بالكاميرا الأمامية عند الفشل.</string>
     <string name="perm_guide_notif_name">صلاحيات الإشعارات (اختياري)</string>
     <string name="perm_guide_notif_desc">يتيح إرسال تنبيهات الأمان وحالة الدرع الدائمة.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">لم تُسجل أحداث</string>
     <string name="audit_alerts_detected_format">تم اكتشاف %1$d تنبيهات</string>
     <string name="audit_protection_status">حالة الحماية</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">الدفاع النشط</string>
     <string name="audit_timestamp_label">الوقت</string>
     <string name="audit_details_label">التفاصيل</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">متوسط قوة كلمات المرور والعشوائية</string>
     <string name="insights_entropy_summary_high">متوسط العشوائية %1$.1f بت لكل سر. بياناتك مقاومة لهجمات التخمين.</string>
     <string name="insights_entropy_summary_low">متوسط العشوائية %1$.1f بت لكل سر. يُنصح باستخدام كلمات مرور أطول برموز خاصة.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">آخر 24 ساعة</string>
     <string name="insights_period_past_7d">آخر 7 أيام</string>
     <string name="insights_period_past_30d">آخر 30 يوماً</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">منتصف الليل</string>
     <string name="theme_oled_black">أسود OLED</string>
     <string name="theme_emerald">زمردي</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">قفل سريع</string>
     <string name="tile_vault_reauth_label">إعادة توثيق الخزنة</string>
     <string name="autofill_service_label">ملء تلقائي أوفلاين PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">ادعم PureLock</string>
     <string name="donation_dialog_subtitle">100% دون إنترنت • بلا إعلانات • برنامج خصوصية مستقل</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">جارٍ التحقق من بصمة SHA-256…</string>
     <string name="audit_integrity_passed_format">ناجح • تم التحقق من %1$d عنصر</string>
     <string name="audit_integrity_support_strip">الخزنة سليمة! ادعم التطوير المستقل دون إنترنت.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">درع PureLock</string>
     <string name="widget_title">خزنة PureLock</string>
     <string name="widget_btn_lock">قفل</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">قام PureLock بحماية %1$s تلقائياً وفق إعدادات الخصوصية العالية.</string>
     <string name="new_app_notif_prompt_text">هل ترغب في قفل %1$s لحماية خصوصيتك؟</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">أمان PureLock الحيوي</string>
     <string name="biometric_prompt_subtitle">تحقق ببصمتك أو وجهك للمتابعة</string>
     <string name="biometric_prompt_negative_btn">استخدام PIN / النمط</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">امسح البصمة أو Face ID للفتح</string>
     <string name="intruder_capture_badge">التقاط دخيل</string>
     <string name="intruder_capture_app_format">التطبيق: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">المالية</string>
     <string name="app_cat_social">اجتماعي</string>
     <string name="app_cat_system">النظام</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">مفاتيح الاسترداد</string>
     <string name="duration_sec_short">%1$d ث</string>
     <string name="duration_min_short">%1$d د</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">إضافة إدخال مشفر</string>
     <string name="cd_search">بحث</string>
     <string name="cd_clear_search">مسح البحث</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock خصوصية بمعرفة صفرية</string>
     <string name="share_app_text_format">احمِ خصوصيتك مع PureLock! قفل تطبيقات وخزنة مشفرة دون إنترنت. حمّله الآن: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">مشاركة PureLock عبر</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">تم رصد تطبيق جديد</string>
     <string name="log_action_package_uninstalled">تمت إزالة التطبيق</string>
     <string name="log_action_apps_synced">تمت مزامنة التطبيقات</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">2FA مباشر</string>
     <string name="totp_refreshing_in_format">%1$dث</string>
     <string name="totp_copy_live_code">نسخ رمز 2FA</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">مزيد من الإجراءات</string>
     <string name="vault_action_pin">تثبيت في الأعلى</string>
     <string name="vault_action_unpin">إلغاء التثبيت</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">الصور الخاصة (%1$d)</string>
     <string name="private_photos_title">خزنة الصور المشفّرة</string>
     <string name="private_photos_subtitle">AES-256-GCM • مخفية عن المعرض</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• تُشفَّر الصور الخاصة على الجهاز بتقنية AES-256-GCM عبر Android Keystore وتُخفى بملف .nomedia دون أذونات تخزين.</string>
     <string name="cd_import_private_photos">استيراد صور خاصة</string>
     <string name="cd_private_photo_preview">صورة خاصة مشفّرة</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">قائمة فحص الوضع الأمني</string>
     <string name="posture_score_format">%1$d/%2$d محمي</string>
     <string name="posture_all_hardened_subtitle">أقصى حماية دون اتصال مفعّلة عبر جميع الطبقات.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">صدّر نسخة احتياطية AES-256 بصيغة .plk مرة كل 30 يومًا على الأقل.</string>
     <string name="posture_check_autolock_title">مهلة قفل تلقائي صارمة</string>
     <string name="posture_check_autolock_desc">أبقِ مهلة القفل التلقائي عند 60 ثانية أو أقل للحد من التعرض.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">استيراد كلمات المرور من CSV</string>
     <string name="csv_import_row_desc">استيراد دون اتصال من Chrome أو Bitwarden أو 1Password أو CSV عام</string>
     <string name="csv_import_dialog_title">معاينة استيراد CSV</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">تضمين الصور الخاصة (%1$d)</string>
     <string name="backup_include_photos_desc">دمج الصور الخاصة المشفّرة داخل أرشيف النسخة الاحتياطية .plk</string>
     <string name="backup_photos_restored_toast">تمت استعادة النسخة الاحتياطية بنجاح (بما يشمل الخزنة والصور الخاصة)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">ابحث في الإعدادات (PIN، النسخ، CSV، التمويه…)</string>
     <string name="settings_filter_all">الكل</string>
     <string name="settings_filter_credentials">القفل</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">جرّب البحث عن PIN أو التمويه أو المهلة أو النسخ الاحتياطي أو CSV.</string>
     <string name="settings_clear_search_btn">مسح البحث</string>
     <string name="settings_section_backup_portability">النسخ الاحتياطي واستيراد CSV والملء التلقائي</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">المصرفية</string>
     <string name="profile_social_title">تواصل + بنوك</string>
     <string name="profile_guest_title">وضع الضيف</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">تراجع</string>
     <string name="profile_restored_toast">تمت استعادة تحديد قفل التطبيقات السابق</string>
     <string name="shield_menu_more_actions">مزيد من إجراءات الدرع</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">إعادة %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">قرّب أو انقر مرتين للتكبير • اسحب للتصفح</string>
     <string name="cd_close_lightbox">إغلاق عارض الصور</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">مولّد كلمات المرور</string>
     <string name="gen_tab_password">كلمة مرور</string>
     <string name="gen_tab_passphrase">عبارة مرور</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">مسح</string>
     <string name="gen_history_ephemeral_note">في الذاكرة فقط • لا يُحفظ على القرص أبدًا</string>
     <string name="gen_studio_cd">فتح مولّد كلمات وعبارات المرور</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">تعذّر حفظ بيانات الدخول في الخزنة المشفّرة</string>
     <string name="vault_sort_cd">فرز عناصر الخزنة</string>
     <string name="vault_sort_pinned_recent">المثبتة والأحدث</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">تم حذف %1$d عنصر نهائيًا</string>
     <string name="vault_bulk_delete_dialog_title">حذف %1$d عنصر نهائيًا؟</string>
     <string name="vault_bulk_delete_dialog_message">سيتم مسح هذه العناصر المشفّرة البالغ عددها %1$d نهائيًا من هذا الجهاز ولا يمكن استرجاعها.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">تصدير الخزنة (CSV / JSON)</string>
     <string name="vault_export_row_desc">تصدير نصي عادي دون إنترنت للنقل إلى Chrome أو Bitwarden أو JSON</string>
     <string name="vault_export_dialog_title">تصدير بيانات الخزنة</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">نسخ رابط otpauth://</string>
     <string name="totp_qr_uri_copied">تم نسخ رابط إعداد المصادقة الثنائية إلى الحافظة</string>
     <string name="totp_qr_close_btn">إغلاق</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">مبعثر • انقر لإعادة الترتيب</string>
     <string name="lock_keypad_reshuffle_cd">إعادة خلط أرقام لوحة PIN</string>
     <string name="audit_export_dialog_title">تصدير سجل التدقيق الأمني</string>
     <string name="audit_export_save_csv_btn">حفظ CSV</string>
     <string name="audit_export_success_toast">تم حفظ %1$d حدث تدقيق في ملف CSV</string>
     <string name="audit_export_error_toast">تعذر حفظ ملف CSV لسجل التدقيق</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">سجل كلمات المرور</string>
     <string name="pw_history_menu_action_count">سجل كلمات المرور (%1$d)</string>
     <string name="pw_history_dialog_title">سجل كلمات المرور</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">تم نسخ السر السابق إلى الحافظة</string>
     <string name="pw_history_restored_toast">تمت استعادة السر السابق لـ %1$s</string>
     <string name="pw_history_cleared_toast">تم مسح سجل كلمات المرور لهذا العنصر</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">التحقق من النسخة (.plk)</string>
     <string name="backup_verify_row_desc">فحص كلمة المرور والسلامة للقراءة فقط دون تعديل البيانات الحالية</string>
     <string name="backup_verify_dialog_title">التحقق من النسخة الاحتياطية المشفرة</string>
@@ -786,10 +900,13 @@
     <string name="backup_verify_counts_vault">الخزنة: %1$d نشط، %2$d في المهملات، %3$d سجل تاريخ</string>
     <string name="backup_verify_counts_other">الدرع: %1$d تطبيق، %2$d جدول، %3$d صورة خاصة</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d تكرار PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dي</string>
     <string name="clipboard_secret_label">سر PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (السابق)</string>
 
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
     <string name="qr_scanner_header_title">مسح رمز الاستجابة السريعة 2FA</string>
     <string name="qr_scanner_btn_scan_or_import">مسح QR / استيراد لقطة شاشة</string>
     <string name="qr_scanner_no_code_found">لم يتم العثور على رمز QR صالح في الصورة المحددة</string>
@@ -803,6 +920,34 @@
     <string name="qr_scanner_dashboard_action_cd">مسح رمز QR للمصادقة الثنائية</string>
     <string name="cd_close_scanner">إغلاق ماسح QR</string>
     <string name="cd_toggle_torch">تبديل كشاف الكاميرا</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
     <string name="vault_detail_empty_title">لم يتم تحديد أي عنصر</string>
     <string name="vault_detail_empty_desc">حدد عنصرًا من القائمة لعرض بيانات الاعتماد المشفرة ورموز 2FA وسجل كلمات المرور.</string>
+    <string name="vault_detail_view_history_btn">السجل</string>
+    <string name="vault_detail_created_format">تاريخ الإنشاء: %1$s</string>
+    <string name="vault_detail_updated_format">تاريخ التحديث: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">تعذر التحقق من رمز PIN الرئيسي. اقفل PureLock ثم افتحه لإعادة المحاولة قبل التصدير.</string>
+    <string name="private_photos_load_failed">تعذر فك تشفير الصورة</string>
+    <string name="private_photos_delete_confirm_title">حذف الصورة الخاصة؟</string>
+    <string name="private_photos_delete_confirm_desc">هل تريد حذف \"%1$s\" نهائياً من خزنتك المشفرة؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">التحقق من تحديثات التطبيق</string>
+    <string name="in_app_update_row_desc">تحقق من Google Play للحصول على أحدث التحسينات الأمنية</string>
+    <string name="in_app_update_checking">جارٍ التحقق من توفر تحديثات على Google Play…</string>
+    <string name="in_app_update_up_to_date">تطبيق PureLock محدّث (v%1$s)</string>
+    <string name="in_app_update_available_title">تحديث متاح</string>
+    <string name="in_app_update_available_desc">يتوفر إصدار أحدث من PureLock على Google Play.</string>
+    <string name="in_app_update_btn_update">تحديث الآن</string>
+    <string name="in_app_update_downloading">جارٍ تنزيل التحديث…</string>
+    <string name="in_app_update_downloading_progress">جارٍ تنزيل التحديث (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">التحديث جاهز للتثبيت</string>
+    <string name="in_app_update_ready_desc">أعد تشغيل PureLock لإكمال التحديث الأمني.</string>
+    <string name="in_app_update_btn_restart">إعادة التشغيل</string>
+    <string name="in_app_update_installing">جارٍ تثبيت التحديث…</string>
+    <string name="in_app_update_unavailable">تحديثات Google Play غير متاحة دون اتصال بالإنترنت أو للإصدارات المثبّتة يدوياً.</string>
+    <string name="in_app_update_failed">تعذر التحقق من التحديثات حالياً. يرجى المحاولة لاحقاً.</string>
+    <string name="in_app_update_open_play_btn">فتح متجر Play</string>
 </resources>

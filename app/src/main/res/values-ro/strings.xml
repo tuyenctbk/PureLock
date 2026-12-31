@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Declanșează blocarea de urgență la detectarea unei scuturări bruște.</string>
     <string name="snapshots">Capturi</string>
     <string name="trash_purge">Perioadă ștergere automată</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Anulează</string>
     <string name="clear_search">Șterge căutarea</string>
     <string name="store_first_secret">Salvează prima notiță secretă</string>
     <string name="category_password">Parolă</string>
     <string name="category_note">Notiță secretă</string>
     <string name="category_pin">PIN bancar</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Frază de criptare</string>
     <string name="import_passphrase_label">Frază de decriptare</string>
     <string name="export_passphrase_hint">Introdu o frază puternică pentru criptarea fișierului de notițe...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Decriptare eșuată. Frază greșită sau fișier corupt.</string>
     <string name="copied_clipboard_countdown">Copiat! Clipboardul se golește în %1$ds</string>
     <string name="clear_clipboard_now">Golește acum</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Întârziere curățare automată clipboard</string>
     <string name="clipboard_clear_delay_desc">Șterge automat secretele copiate din memoria clipboard pentru a preveni interceptarea în fundal.</string>
     <string name="clipboard_delay_disabled">Niciodată (ștergere manuală)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Serviciu</string>
     <string name="category_personal">Personal</string>
     <string name="category_finance">Finanțe</string>
     <string name="category_passwords">Parole</string>
     <string name="category_pins">Coduri PIN</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Acces permis</string>
     <string name="lock_security_shield">Scut de securitate PureLock</string>
     <string name="lock_auth_success_opening">Autentificare reușită. Se deschide %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Anulează și ieși din scut</string>
     <string name="lock_keypad_clear">Șterge</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Copiază generat</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Statistici Seif</string>
     <string name="vault_insights_subtitle">Statistici criptografice și telemetrie de putere</string>
     <string name="insights_strength_breakdown">Distribuția puterii parolelor</string>
     <string name="insights_category_distribution">Distribuția pe categorii</string>
     <string name="insights_usage_frequency">Frecvența utilizării și stocării</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Exportă</string>
     <string name="import_btn_label">Importă</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Seiful dvs. este gol</string>
     <string name="empty_notes_main_desc">Protejați parolele, notițele private, codurile PIN bancare și datele sensibile local cu protecție hardware AES-256-GCM.</string>
     <string name="empty_category_title">Nu s-au găsit elemente %1$s</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">Notițele și secretele șterse rămân în coșul de gunoi %1$d zile înainte de ștergerea hardware permanentă.</string>
     <string name="trash_banner_info">Coșul protejează elementele șterse. Acestea sunt șterse definitiv după %1$d zile.</string>
     <string name="store_first_category_secret">Salvează secret în %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Seif Criptat</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Zero-Knowledge</string>
     <string name="vault_clipboard_protected">Clipboard protejat</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN-uri</string>
     <string name="vault_filter_favorites">Favorite</string>
     <string name="vault_filter_trash">Coș</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Seif</string>
     <string name="nav_shield">Scut Aplicații</string>
     <string name="nav_intruder">Intrus</string>
     <string name="nav_settings">Setări</string>
     <string name="nav_audit">Audit</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Securitate offline Zero-Knowledge</string>
     <string name="splash_status_initializing">Se inițializează seiful AES-256…</string>
     <string name="splash_badge_offline">100% Offline • Zero telemetrie</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d Blocate</string>
     <string name="shield_lock_all">Blochează tot</string>
     <string name="shield_unlock_all">Deblochează tot</string>
     <string name="shield_details_title">Detalii protecție</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Bun venit la PureLock</string>
     <string name="onboarding_welcome_desc">Motor de securitate offline fără cloud.\nProtejați aplicațiile, fotografiile și secretele cu criptare locală de grad militar.</string>
     <string name="onboarding_setup_key_title">Configurați cheia principală de securitate</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Desenați modelul principal mai jos</string>
     <string name="onboarding_selected_nodes_format">Puncte selectate: %1$s</string>
     <string name="onboarding_reset_pattern">Resetează modelul</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Împărtășiți confidențialitatea Zero-Knowledge</string>
     <string name="smart_share_desc">Vă place PureLock? Împărtășiți protecția maximă a confidențialității cu prietenii și familia!</string>
     <string name="smart_share_later">Mai târziu</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Recenzia dvs. de 5 stele ne ajută să menținem PureLock 100% gratuit și privat fără cloud pentru toată lumea!</string>
     <string name="smart_rate_not_now">Nu acum</string>
     <string name="smart_rate_btn">Evaluează-ne</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Caută aplicații instalate…</string>
     <string name="shield_no_apps_found">Nicio aplicație instalată sau găsită</string>
     <string name="shield_unlocked_state">Deblocată</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Șterge programul</string>
     <string name="shield_all_apps_locked_toast">Toate cele %1$d aplicații blocate</string>
     <string name="shield_all_apps_unlocked_toast">Toate aplicațiile deblocate</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Traseu model invizibil</string>
     <string name="suite_random_keypad_title">Amestecare aleatorie tastatură</string>
     <string name="suite_intruder_selfie_title">Selfie intrus</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Exportă toate notițele criptate și setările aplicațiilor într-o copie protejată cu parolă.</string>
     <string name="suite_import_backup_title">Restaurează copie criptată</string>
     <string name="suite_import_backup_desc">Restaurează notițele și setările dintr-un fișier AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Seif Capturi Intrus</string>
     <string name="intruder_attempt_at">Încercare: %1$s</string>
     <string name="intruder_attempt_app">Țintă: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Nu există încă date pe categorii.</string>
     <string name="insights_zero_cloud_title">Protecție hardware fără cloud</string>
     <string name="insights_zero_cloud_desc">Toate statisticile seifului sunt calculate pe dispozitiv fără telemetrie de rețea sau urmărire.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Medie (35-54 biți)</string>
     <string name="insights_tier_weak">Slabă (&lt;35 biți)</string>
     <string name="insights_period_older">Mai vechi (&gt;30z)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Ieșire</string>
     <string name="lock_fake_crash_system_alert">Alertă sistem</string>
     <string name="lock_fake_crash_stopped">Din păcate, %1$s s-a oprit.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Declanșatori și expirare</string>
     <string name="suite_shake_title">Scutură pentru blocare</string>
     <string name="suite_autolock_label">Timp autoblocare</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Fotografii intrus (%1$d)</string>
     <string name="vault_security_details_title">Detalii securitate seif</string>
     <string name="vault_security_details_bullet1">• Captura intrusului folosește camera frontală automat după 1-3 încercări eșuate.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Șterge captura</string>
     <string name="clear_all_snapshots_title">Ștergeți toate capturile?</string>
     <string name="clear_all_snapshots_desc">Aceasta va șterge definitiv toate fotografiile cu intruși.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Cod Knock</string>
     <string name="suite_change_pattern_title">Schimbă modelul principal</string>
     <string name="suite_change_knock_title">Configurează Cod Knock (4 cadrane)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Introduceți un PIN momeală diferit de PIN-ul principal:</string>
     <string name="suite_duress_pin_configured_toast">PIN de constrângere configurat</string>
     <string name="lock_unlock_biometrics">Deblochează cu Biometrie</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock conține ZERO permisiuni de internet („android.permission.INTERNET” este omisă).</string>
     <string name="insights_zero_cloud_bullet2">• Toate jurnalele, capturile, PIN-urile și modelele sunt criptate cu SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Statisticile de blocare nu părăsesc niciodată dispozitivul dvs.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Am înțeles</string>
     <string name="btn_copy">Copiază</string>
     <string name="btn_close">Închide</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Total notițe</string>
     <string name="insights_metric_encrypted_at_rest">Criptat în repaus</string>
     <string name="insights_metric_health_index">Indice sănătate</string>
     <string name="details">Detalii</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">Autoblocare %1$ds</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Clipboardul sensibil a fost curățat automat.</string>
     <string name="backup_overdue_notif_text">Niciun backup criptat realizat de peste 30 de zile! Atingeți pentru backup acum.</string>
     <string name="backup_health_notif_title">Avertisment sănătate backup</string>
     <string name="backup_health_channel_name">Alerte stare backup</string>
     <string name="backup_health_channel_desc">Alertează când nu s-a efectuat niciun backup criptat de peste 30 de zile.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Sincronizat: %1$d aplicații dezinstalate eliminate din scut.</string>
     <string name="shield_synced_toast">Aplicațiile instalate au fost sincronizate cu succes.</string>
     <string name="shield_sync_apps">Sincronizează aplicațiile</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Verificare instantanee a blocării prin Serviciul de Accesibilitate</string>
     <string name="shield_offline_desc">Zero permisiuni de rețea și fără telemetrie</string>
     <string name="shield_decoy_desc">Camuflaj cu calculator sau eroare falsă</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Închide</string>
     <string name="export">Exportă</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore verificat</string>
     <string name="splash_database_mounted">Bază SQLCipher AES-256 montată</string>
     <string name="splash_defense_armed">Apărare activă pregătită</string>
     <string name="splash_skip">Omite</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Ghid Permisiuni și Configurare</string>
     <string name="perm_guide_subtitle">Acordați privilegiile necesare ale dispozitivului pentru a activa scutul aplicațiilor</string>
     <string name="perm_guide_diagnostics">Ghid Diagnostic și Permisiuni</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Activează captura silențioasă cu camera frontală la încercări eșuate de deblocare.</string>
     <string name="perm_guide_notif_name">Permisiuni Notificări (Opțional)</string>
     <string name="perm_guide_notif_desc">Permite afișarea notificărilor de securitate și a stării persistente a scutului.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Niciun eveniment înregistrat</string>
     <string name="audit_alerts_detected_format">%1$d alerte detectate</string>
     <string name="audit_protection_status">Stare protecție</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Apărare activă</string>
     <string name="audit_timestamp_label">Marcaj temporal</string>
     <string name="audit_details_label">Detalii</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Putere medie și entropie parole</string>
     <string name="insights_entropy_summary_high">Entropia medie este de %1$.1f biți per secret. Datele dvs. au rezistență criptografică ridicată împotriva atacurilor brute-force.</string>
     <string name="insights_entropy_summary_low">Entropia medie este de %1$.1f biți per secret. Luați în considerare parole mai lungi cu caractere speciale.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Ultimele 24h</string>
     <string name="insights_period_past_7d">Ultimele 7z</string>
     <string name="insights_period_past_30d">Ultimele 30z</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Miezul nopții</string>
     <string name="theme_oled_black">Negru OLED</string>
     <string name="theme_emerald">Smarald</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Blocare rapidă</string>
     <string name="tile_vault_reauth_label">Reautentificare Seif</string>
     <string name="autofill_service_label">Completare automată offline PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Susține PureLock</string>
     <string name="donation_dialog_subtitle">100% Offline • Fără reclame • Software independent de confidențialitate</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Se verifică rezumatul SHA-256…</string>
     <string name="audit_integrity_passed_format">Trecut • %1$d entități verificate</string>
     <string name="audit_integrity_support_strip">Seif verificat intact! Susțineți dezvoltarea offline independentă.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">Scut PureLock</string>
     <string name="widget_title">Seif PureLock</string>
     <string name="widget_btn_lock">BLOCARE</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock a protejat automat %1$s conform setărilor de confidențialitate ridicată.</string>
     <string name="new_app_notif_prompt_text">Doriți să blocați %1$s pentru a vă proteja confidențialitatea?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">Securitate biometrică PureLock</string>
     <string name="biometric_prompt_subtitle">Verificați amprenta sau fața pentru a continua</string>
     <string name="biometric_prompt_negative_btn">Folosește PIN / Model</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">Scanați amprenta sau Face ID pentru deblocare</string>
     <string name="intruder_capture_badge">CAPTURĂ INTRUS</string>
     <string name="intruder_capture_app_format">Aplicație: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Finanțe</string>
     <string name="app_cat_social">Social</string>
     <string name="app_cat_system">Sistem</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Chei recuperare</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Adaugă intrare criptată</string>
     <string name="cd_search">Caută</string>
     <string name="cd_clear_search">Șterge căutarea</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Confidențialitate fără Cloud</string>
     <string name="share_app_text_format">Protejați-vă confidențialitatea personală cu PureLock! Blocare aplicații offline fără cloud și seif criptat. Descărcați acum: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Distribuie PureLock prin</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,12 +651,14 @@
     <string name="log_action_new_package_detected">Aplicație nouă detectată</string>
     <string name="log_action_package_uninstalled">Aplicație dezinstalată</string>
     <string name="log_action_apps_synced">Aplicații sincronizate</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">2FA LIVE</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
     <string name="totp_copy_live_code">Copiază codul 2FA</string>
     <string name="totp_code_copied_toast">Cod 2FA copiat (%1$s)</string>
     <string name="totp_field_secret_label">Cheie secretă 2FA (Base32) sau otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP sau otpauth://totp/...</string>
     <string name="totp_uri_parsed_hint">Detaliile contului completate automat din otpauth:// URI</string>
     <string name="totp_live_preview_label">Previzualizare cod live</string>
     <string name="totp_static_backup_hint">Salvat ca cod static de recuperare 2FA</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Mai multe acțiuni</string>
     <string name="vault_action_pin">Fixează sus</string>
     <string name="vault_action_unpin">Desprinde</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Fotografii private (%1$d)</string>
     <string name="private_photos_title">Seif foto criptat</string>
     <string name="private_photos_subtitle">AES-256-GCM • Ascuns din galerie</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Fotografiile private sunt criptate pe dispozitiv cu Android Keystore AES-256-GCM și ascunse prin .nomedia fără permisiuni de stocare.</string>
     <string name="cd_import_private_photos">Importă fotografii private</string>
     <string name="cd_private_photo_preview">Fotografie privată criptată</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Listă de verificare securitate</string>
     <string name="posture_score_format">%1$d/%2$d Protejat</string>
     <string name="posture_all_hardened_subtitle">Protecție offline maximă activă pe toate straturile.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Exportă o copie AES-256 .plk cel puțin o dată la 30 de zile.</string>
     <string name="posture_check_autolock_title">Timp strict de autoblocare</string>
     <string name="posture_check_autolock_desc">Păstrează blocarea automată la inactivitate la cel mult 60 de secunde.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Importă parole din CSV</string>
     <string name="csv_import_row_desc">Import offline din Chrome, Bitwarden, 1Password sau CSV standard</string>
     <string name="csv_import_dialog_title">Previzualizare import CSV</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Include fotografii private (%1$d)</string>
     <string name="backup_include_photos_desc">Încorporează fotografiile private criptate în arhiva .plk</string>
     <string name="backup_photos_restored_toast">Copia a fost restaurată (cu seif și fotografii private)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Caută setări (PIN, copie, CSV, camuflaj…)</string>
     <string name="settings_filter_all">Toate</string>
     <string name="settings_filter_credentials">Blocare</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">Încearcă să cauți PIN, camuflaj, timp limită, copie sau CSV.</string>
     <string name="settings_clear_search_btn">Șterge căutarea</string>
     <string name="settings_section_backup_portability">COPII DE REZERVĂ, IMPORT CSV ȘI AUTOFILL</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Bancar</string>
     <string name="profile_social_title">Social + Bancă</string>
     <string name="profile_guest_title">Mod vizitator</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Anulează</string>
     <string name="profile_restored_toast">Selecția anterioară de blocare a fost restaurată</string>
     <string name="shield_menu_more_actions">Mai multe acțiuni scut</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Resetează %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Ciupire sau dublă atingere pentru zoom • Glisează pentru navigare</string>
     <string name="cd_close_lightbox">Închide vizualizarea foto</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Generator de parole</string>
     <string name="gen_tab_password">Parolă</string>
     <string name="gen_tab_passphrase">Frază</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Șterge</string>
     <string name="gen_history_ephemeral_note">Doar în memorie • Nu se salvează pe disc</string>
     <string name="gen_studio_cd">Deschide generatorul de parole și fraze</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Nu s-a putut salva autentificarea în seiful criptat</string>
     <string name="vault_sort_cd">Sortează elementele seifului</string>
     <string name="vault_sort_pinned_recent">Fixate și recente</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">S-au șters definitiv %1$d elemente</string>
     <string name="vault_bulk_delete_dialog_title">Ștergi definitiv %1$d elemente?</string>
     <string name="vault_bulk_delete_dialog_message">Aceste %1$d elemente criptate vor fi șterse definitiv de pe acest dispozitiv și nu pot fi recuperate.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Exportă seiful (CSV / JSON)</string>
     <string name="vault_export_row_desc">Export text simplu offline pentru Chrome, Bitwarden sau migrare JSON</string>
     <string name="vault_export_dialog_title">Exportă datele seifului</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">Copiază otpauth:// URI</string>
     <string name="totp_qr_uri_copied">URI configurare 2FA copiat în clipboard</string>
     <string name="totp_qr_close_btn">Închide</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Amestecat • Atinge pentru reamestecare</string>
     <string name="lock_keypad_reshuffle_cd">Reamestecă cifrele tastaturii PIN</string>
     <string name="audit_export_dialog_title">Exportă jurnalul de audit de securitate</string>
     <string name="audit_export_save_csv_btn">Salvează CSV</string>
     <string name="audit_export_success_toast">S-au salvat %1$d evenimente de audit în CSV</string>
     <string name="audit_export_error_toast">Nu s-a putut salva fișierul CSV de audit</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Istoric parole</string>
     <string name="pw_history_menu_action_count">Istoric parole (%1$d)</string>
     <string name="pw_history_dialog_title">Istoric parole</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Secretul anterior a fost copiat în clipboard</string>
     <string name="pw_history_restored_toast">Secretul anterior restaurat pentru %1$s</string>
     <string name="pw_history_cleared_toast">Istoricul parolelor a fost șters pentru acest element</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Verifică copia (.plk)</string>
     <string name="backup_verify_row_desc">Verificare doar-citire a frazei și integrității fără a modifica datele</string>
     <string name="backup_verify_dialog_title">Verifică copia de rezervă criptată</string>
@@ -786,23 +900,54 @@
     <string name="backup_verify_counts_vault">Seif: %1$d active, %2$d în coș, %3$d intrări istoric</string>
     <string name="backup_verify_counts_other">Scut: %1$d aplicații, %2$d programe, %3$d foto private</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d iterații PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dz</string>
     <string name="clipboard_secret_label">Secret PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Anterior)</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Scanează codul QR 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Scanează QR / Importă captură</string>
+    <string name="qr_scanner_no_code_found">Nu s-a găsit niciun cod QR valid în imaginea selectată</string>
+    <string name="qr_scanner_perm_needed_title">Permisiune cameră necesară</string>
+    <string name="qr_scanner_perm_needed_desc">Accesul la cameră este necesar pentru scanarea live a codurilor QR. Totul se procesează 100% offline pe dispozitivul tău.</string>
+    <string name="qr_scanner_btn_grant_cam">Acordă permisiunea camerei</string>
+    <string name="qr_scanner_btn_from_gallery">Importă imagine QR din galerie</string>
+    <string name="qr_scanner_decoding_image">Se decodifică imaginea offline…</string>
+    <string name="qr_scanner_hint_align_code">Aliniază codul QR în cadru pentru scanare automată</string>
+    <string name="qr_scanner_action_cd">Scanează cod QR sau importă imagine</string>
+    <string name="qr_scanner_dashboard_action_cd">Scanează codul QR 2FA</string>
+    <string name="cd_close_scanner">Închide scanerul QR</string>
+    <string name="cd_toggle_torch">Comută lanterna camerei</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Nicio intrare selectată</string>
+    <string name="vault_detail_empty_desc">Selectează o intrare din listă pentru a vedea datele de autentificare criptate, codurile 2FA live și istoricul parolelor.</string>
+    <string name="vault_detail_view_history_btn">Istoric</string>
+    <string name="vault_detail_created_format">Creat: %1$s</string>
+    <string name="vault_detail_updated_format">Actualizat: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Codul PIN principal nu a putut fi verificat. Blochează și deblochează PureLock pentru a reîncerca înainte de export.</string>
+    <string name="private_photos_load_failed">Fotografia nu poate fi decriptată</string>
+    <string name="private_photos_delete_confirm_title">Ștergi fotografia privată?</string>
+    <string name="private_photos_delete_confirm_desc">Ștergi definitiv „%1$s” din seiful criptat? Această acțiune nu poate fi anulată.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Verifică actualizările aplicației</string>
+    <string name="in_app_update_row_desc">Verifică pe Google Play cele mai recente îmbunătățiri de securitate</string>
+    <string name="in_app_update_checking">Se verifică actualizările pe Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock este la zi (v%1$s)</string>
+    <string name="in_app_update_available_title">Actualizare disponibilă</string>
+    <string name="in_app_update_available_desc">O versiune mai nouă de PureLock este disponibilă pe Google Play.</string>
+    <string name="in_app_update_btn_update">Actualizează acum</string>
+    <string name="in_app_update_downloading">Se descarcă actualizarea…</string>
+    <string name="in_app_update_downloading_progress">Se descarcă actualizarea (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Actualizare gata de instalare</string>
+    <string name="in_app_update_ready_desc">Repornește PureLock pentru a finaliza actualizarea de securitate.</string>
+    <string name="in_app_update_btn_restart">Repornește</string>
+    <string name="in_app_update_installing">Se instalează actualizarea…</string>
+    <string name="in_app_update_unavailable">Actualizările Google Play nu sunt disponibile offline sau pentru versiunile instalate manual.</string>
+    <string name="in_app_update_failed">Nu se pot verifica actualizările momentan. Încearcă din nou mai târziu.</string>
+    <string name="in_app_update_open_play_btn">Deschide Magazin Play</string>
 </resources>

@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Utløser nødlåsing når en plutselig ristebevegelse oppdages.</string>
     <string name="snapshots">Øyeblikksbilder</string>
     <string name="trash_purge">Periode for auto-sletting</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Avbryt</string>
     <string name="clear_search">Tøm søk</string>
     <string name="store_first_secret">Lagre første hemmelige notat</string>
     <string name="category_password">Passord</string>
     <string name="category_note">Hemmelig notat</string>
     <string name="category_pin">Bank-PIN</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Krypteringspassordfrase</string>
     <string name="import_passphrase_label">Dekrypteringspassordfrase</string>
     <string name="export_passphrase_hint">Skriv inn en sterk passordfrase for å kryptere notatfilen...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Dekryptering mislyktes. Feil passordfrase eller skadet fil.</string>
     <string name="copied_clipboard_countdown">Kopiert! Utklippstavlen tømmes om %1$ds</string>
     <string name="clear_clipboard_now">Tøm nå</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Forsinkelse for automatisk tømming av utklippstavle</string>
     <string name="clipboard_clear_delay_desc">Fjerner automatisk kopierte hemmeligheter fra utklippstavlen for å hindre avlytting i bakgrunnen.</string>
     <string name="clipboard_delay_disabled">Aldri (tøm manuelt)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Arbeid</string>
     <string name="category_personal">Personlig</string>
     <string name="category_finance">Økonomi</string>
     <string name="category_passwords">Passord</string>
     <string name="category_pins">PIN-koder</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Tilgang gitt</string>
     <string name="lock_security_shield">PureLock Sikkerhetsskjold</string>
     <string name="lock_auth_success_opening">Autentisering vellykket. Åpner %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Avbryt og lukk skjold</string>
     <string name="lock_keypad_clear">Tøm</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Kopier generert</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Hvelvinnsikt</string>
     <string name="vault_insights_subtitle">Kryptografisk statistikk og styrketelemetri</string>
     <string name="insights_strength_breakdown">Fordeling av passordstyrke</string>
     <string name="insights_category_distribution">Kategorifordeling</string>
     <string name="insights_usage_frequency">Bruks- og lagringsfrekvens</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Eksporter</string>
     <string name="import_btn_label">Importer</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Hvelvet ditt er tomt</string>
     <string name="empty_notes_main_desc">Beskytt passordene, private notater, bank-PIN-koder og sensitive data lokalt med AES-256-GCM maskinvarebeskyttelse.</string>
     <string name="empty_category_title">Ingen %1$s-elementer funnet</string>
@@ -70,8 +96,10 @@
     <string name="empty_trash_desc">Slettede notater og hemmeligheter blir i papirkurven i %1$d dager før permanent fjerning.</string>
     <string name="trash_banner_info">Papirkurven beskytter slettede elementer. De slettes permanent etter %1$d dager.</string>
     <string name="store_first_category_secret">Lagre hemmelighet i %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Kryptert hvelv</string>
-    <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Zero-Knowledge</string>
+    <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Nullkunnskap</string>
     <string name="vault_clipboard_protected">Utklippstavle beskyttet</string>
     <string name="vault_clipboard_wiping_in">Tømmer sensitivt utklipp om %1$ds</string>
     <string name="vault_clipboard_wiped_toast">Utklippstavlen tømt umiddelbart</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN-koder</string>
     <string name="vault_filter_favorites">Favoritter</string>
     <string name="vault_filter_trash">Papirkurv</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Hvelv</string>
     <string name="nav_shield">App-skjold</string>
     <string name="nav_intruder">Inntrenger</string>
     <string name="nav_settings">Innstillinger</string>
     <string name="nav_audit">Revisjon</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Zero-Knowledge frakoblet sikkerhet</string>
     <string name="splash_status_initializing">Initialiserer AES-256-hvelv…</string>
     <string name="splash_badge_offline">100 % Frakoblet • Null telemetri</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d låst</string>
     <string name="shield_lock_all">Lås alle</string>
     <string name="shield_unlock_all">Lås opp alle</string>
     <string name="shield_details_title">Beskyttelsesdetaljer</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Velkommen til PureLock</string>
     <string name="onboarding_welcome_desc">Skyfri sikkerhetsmotor uten nett.\nBeskytt apper, bilder og hemmeligheter med lokal kryptering i militærklasse.</string>
     <string name="onboarding_setup_key_title">Konfigurer hovedsikkerhetsnøkkel</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Tegn hovedmønster nedenfor</string>
     <string name="onboarding_selected_nodes_format">Valgte punkter: %1$s</string>
     <string name="onboarding_reset_pattern">Tilbakestill mønster</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Del Zero-Knowledge personvern</string>
     <string name="smart_share_desc">Liker du PureLock? Del maksimal personvernbeskyttelse med venner og familie!</string>
     <string name="smart_share_later">Senere</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Din 5-stjerners vurdering hjelper oss med å holde PureLock 100 % gratis og skyfri for alle!</string>
     <string name="smart_rate_not_now">Ikke nå</string>
     <string name="smart_rate_btn">Vurder oss</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Søk i installerte apper…</string>
     <string name="shield_no_apps_found">Ingen apper installert eller funnet</string>
     <string name="shield_unlocked_state">Låst opp</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Slett tidsplan</string>
     <string name="shield_all_apps_locked_toast">Alle %1$d apper låst</string>
     <string name="shield_all_apps_unlocked_toast">Alle apper låst opp</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Usynlig mønsterspor</string>
     <string name="suite_random_keypad_title">Tilfeldig tastaturblanding</string>
     <string name="suite_intruder_selfie_title">Inntrengerselfie</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Eksporter alle krypterte notater og låste appinnstillinger til en passordbeskyttet sikkerhetskopi.</string>
     <string name="suite_import_backup_title">Gjenopprett kryptert sikkerhetskopi</string>
     <string name="suite_import_backup_desc">Gjenopprett notater og oppsett fra en AES-256 sikkerhetskopifil.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Hvelv for inntrengerbilder</string>
     <string name="intruder_attempt_at">Forsøk: %1$s</string>
     <string name="intruder_attempt_app">Mål: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Ingen kategoridata tilgjengelig ennå.</string>
     <string name="insights_zero_cloud_title">Skyfri maskinvarebeskyttelse</string>
     <string name="insights_zero_cloud_desc">All hvelvinnsikt beregnes lokalt på enheten uten nettverkstelemetri eller sporing.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Middels (35-54 bit)</string>
     <string name="insights_tier_weak">Svakt (&lt;35 bit)</string>
     <string name="insights_period_older">Eldre (&gt;30d)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Avslutt</string>
     <string name="lock_fake_crash_system_alert">Systemvarsel</string>
     <string name="lock_fake_crash_stopped">Dessverre har %1$s stoppet.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Utløsere og tidsavbrudd</string>
     <string name="suite_shake_title">Rist for å låse</string>
     <string name="suite_autolock_label">Tidsavbrudd for autolås</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Inntrengerbilder (%1$d)</string>
     <string name="vault_security_details_title">Sikkerhetsdetaljer for hvelv</string>
     <string name="vault_security_details_bullet1">• Inntrengerfangst bruker frontkameraet automatisk etter 1-3 mislykkede forsøk.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Slett øyeblikksbilde</string>
     <string name="clear_all_snapshots_title">Tømme alle øyeblikksbilder?</string>
     <string name="clear_all_snapshots_desc">Dette vil slette alle inntrengerbilder permanent.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Bankekode</string>
     <string name="suite_change_pattern_title">Endre hovedmønster</string>
     <string name="suite_change_knock_title">Konfigurer bankekode (4-kvadrant)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Skriv inn en lokke-PIN forskjellig fra hoved-PIN-koden din:</string>
     <string name="suite_duress_pin_configured_toast">Tvangs-PIN konfigurert</string>
     <string name="lock_unlock_biometrics">Lås opp med biometri</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock har NULL internettilganger (\'android.permission.INTERNET\' er utelatt).</string>
     <string name="insights_zero_cloud_bullet2">• Alle sikkerhetslogger, bilder, PIN-koder og mønstre krypteres med SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Applåsningsstatistikk forlater aldri enheten din.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Skjønner</string>
     <string name="btn_copy">Kopier</string>
     <string name="btn_close">Lukk</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Totalt antall notater</string>
     <string name="insights_metric_encrypted_at_rest">Kryptert i hvile</string>
     <string name="insights_metric_health_index">Helseindeks</string>
     <string name="details">Detaljer</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds auto-lås</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Sensitiv utklippstavle tømt automatisk.</string>
     <string name="backup_overdue_notif_text">Ingen kryptert sikkerhetskopi utført på over 30 dager! Trykk for å sikkerhetskopiere nå.</string>
     <string name="backup_health_notif_title">Advarsel om sikkerhetskopi</string>
     <string name="backup_health_channel_name">Varsler om sikkerhetskopistatus</string>
     <string name="backup_health_channel_desc">Varsler når ingen kryptert sikkerhetskopi er utført på over 30 dager.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Synkronisert: %1$d avinstallerte apper fjernet fra skjoldet.</string>
     <string name="shield_synced_toast">Installerte apper synkronisert.</string>
     <string name="shield_sync_apps">Synkroniser apper</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Umiddelbar låsekontroll via Tilgjengelighetstjeneste</string>
     <string name="shield_offline_desc">Null nettverkstillatelser og ingen telemetri</string>
     <string name="shield_decoy_desc">Kamuflasje som kalkulator eller falsk krasj</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Lukk</string>
     <string name="export">Eksporter</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore bekreftet</string>
     <string name="splash_database_mounted">SQLCipher AES-256 DB tilkoblet</string>
     <string name="splash_defense_armed">Aktivt forsvar klart</string>
     <string name="splash_skip">Hopp over</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Veiledning for tillatelser og oppsett</string>
     <string name="perm_guide_subtitle">Gi nødvendige enhetsrettigheter for å aktivere appskjold</string>
     <string name="perm_guide_diagnostics">Diagnostikk- og tillatelsesveiledning</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Aktiverer lydløs frontkamera-selfie ved mislykkede opplåsingsforsøk.</string>
     <string name="perm_guide_notif_name">Varslingsrettigheter (Valgfritt)</string>
     <string name="perm_guide_notif_desc">Tillater sikkerhetsvarsler og vedvarende skjoldstatus.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Ingen hendelser registrert</string>
     <string name="audit_alerts_detected_format">%1$d varsler oppdaget</string>
     <string name="audit_protection_status">Beskyttelsesstatus</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Aktivt forsvar</string>
     <string name="audit_timestamp_label">Tidsstempel</string>
     <string name="audit_details_label">Detaljer</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Gjennomsnittlig passordstyrke og entropi</string>
     <string name="insights_entropy_summary_high">Gjennomsnittlig entropi er %1$.1f bit per hemmelighet. Opplysningene dine har høy kryptografisk motstand mot brute-force-angrep.</string>
     <string name="insights_entropy_summary_low">Gjennomsnittlig entropi er %1$.1f bit per hemmelighet. Vurder lengre passord med blandede spesialtegn.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Siste 24t</string>
     <string name="insights_period_past_7d">Siste 7d</string>
     <string name="insights_period_past_30d">Siste 30d</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Midnatt</string>
     <string name="theme_oled_black">OLED Svart</string>
     <string name="theme_emerald">Smaragd</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Rask nedlåsning</string>
     <string name="tile_vault_reauth_label">Bekreft hvelv på nytt</string>
     <string name="autofill_service_label">PureLock Offline Autofyll</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Støtt PureLock</string>
     <string name="donation_dialog_subtitle">100 % Frakoblet • Ingen annonser • Uavhengig personvernprogramvare</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Verifiserer SHA-256-sum…</string>
     <string name="audit_integrity_passed_format">Bestått • %1$d enheter verifisert</string>
     <string name="audit_integrity_support_strip">Hvelv bekreftet intakt! Støtt uavhengig frakoblet utvikling.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock-skjold</string>
     <string name="widget_title">PureLock-hvelv</string>
     <string name="widget_btn_lock">LÅS</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock beskyttet automatisk %1$s basert på høye personverninnstillinger.</string>
     <string name="new_app_notif_prompt_text">Vil du låse %1$s for å sikre personvernet ditt?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock Biometrisk sikkerhet</string>
     <string name="biometric_prompt_subtitle">Bekreft fingeravtrykk eller ansikt for å fortsette</string>
     <string name="biometric_prompt_negative_btn">Bruk PIN / Mønster</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">Skann fingeravtrykk eller Face ID for å låse opp</string>
     <string name="intruder_capture_badge">INNTRENGERBILDE</string>
     <string name="intruder_capture_app_format">App: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Økonomi</string>
     <string name="app_cat_social">Sosialt</string>
     <string name="app_cat_system">System</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Gjenopprettingsnøkler</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Legg til kryptert oppføring</string>
     <string name="cd_search">Søk</string>
     <string name="cd_clear_search">Tøm søk</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Zero-Knowledge Personvern</string>
     <string name="share_app_text_format">Beskytt ditt personvern med PureLock! Skyfri frakoblet applås og kryptert hvelv. Last ned nå: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Del PureLock via</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,12 +651,14 @@
     <string name="log_action_new_package_detected">Ny app oppdaget</string>
     <string name="log_action_package_uninstalled">App avinstallert</string>
     <string name="log_action_apps_synced">Apper synkronisert</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">SANNTIDS-2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
     <string name="totp_copy_live_code">Kopiér 2FA-kode</string>
     <string name="totp_code_copied_toast">2FA-kode kopiert (%1$s)</string>
     <string name="totp_field_secret_label">2FA-hemmelig nøkkel (Base32) eller otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP eller otpauth://totp/...</string>
     <string name="totp_uri_parsed_hint">Kontodetaljer fylt ut automatisk fra otpauth:// URI</string>
     <string name="totp_live_preview_label">Direkte forhåndsvisning</string>
     <string name="totp_static_backup_hint">Lagret som statisk 2FA-gjenopprettingskode</string>
@@ -576,7 +666,7 @@
     <string name="totp_show_raw_secret">Vis hemmelig nøkkel</string>
     <string name="totp_hide_raw_secret">Skjul hemmelig nøkkel</string>
     <string name="vault_summary_items_label">Elementer</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
+    <string name="vault_summary_totp_label">Sanntids-2FA</string>
     <string name="vault_summary_issues_format">%1$d å fikse</string>
     <string name="vault_summary_all_clear">Sunn</string>
     <string name="vault_health_audit_title">Passordhelsekontroll</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Flere handlinger</string>
     <string name="vault_action_pin">Fest øverst</string>
     <string name="vault_action_unpin">Løsne</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Private bilder (%1$d)</string>
     <string name="private_photos_title">Kryptert bildehvelv</string>
     <string name="private_photos_subtitle">AES-256-GCM • Skjult fra galleriet</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Private bilder krypteres på enheten med Android Keystore AES-256-GCM og skjules med .nomedia uten lagringstillatelser.</string>
     <string name="cd_import_private_photos">Importer private bilder</string>
     <string name="cd_private_photo_preview">Kryptert privat bilde</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Sikkerhetssjekkliste</string>
     <string name="posture_score_format">%1$d/%2$d Sikret</string>
     <string name="posture_all_hardened_subtitle">Maksimal offline-beskyttelse aktiv i alle lag.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Eksporter en AES-256 .plk-sikkerhetskopi minst hver 30. dag.</string>
     <string name="posture_check_autolock_title">Streng tidsgrense for autolås</string>
     <string name="posture_check_autolock_desc">Hold autolås ved inaktivitet på 60 sekunder eller kortere.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Importer passord fra CSV</string>
     <string name="csv_import_row_desc">Offlineimport fra Chrome, Bitwarden, 1Password eller standard CSV</string>
     <string name="csv_import_dialog_title">Forhåndsvis CSV-import</string>
@@ -637,7 +733,7 @@
     <string name="csv_format_1password">1Password / KeePass</string>
     <string name="csv_format_generic">Standard CSV</string>
     <string name="csv_import_stat_logins">Pålogginger og notater</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
+    <string name="csv_import_stat_totp">Sanntids-2FA</string>
     <string name="csv_import_stat_duplicates">Duplikater hoppet over</string>
     <string name="csv_import_preview_header">Elementer klare for kryptering</string>
     <string name="csv_import_more_items_format">+%1$d flere krypterte elementer</string>
@@ -648,17 +744,21 @@
     <string name="backup_include_photos_toggle">Ta med private bilder (%1$d)</string>
     <string name="backup_include_photos_desc">Bygg inn krypterte private bilder i .plk-sikkerhetskopien</string>
     <string name="backup_photos_restored_toast">Sikkerhetskopi gjenopprettet (inkl. hvelv og private bilder)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Søk i innstillinger (PIN, backup, CSV, forkledning…)</string>
     <string name="settings_filter_all">Alle</string>
     <string name="settings_filter_credentials">Lås</string>
     <string name="settings_filter_stealth">Skjult</string>
     <string name="settings_filter_autolock">Autolås</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
+    <string name="settings_filter_backup">Sikkerhetskopi og CSV</string>
     <string name="settings_filter_theme">Tema</string>
     <string name="settings_no_matches_title">Ingen matchende innstillinger</string>
     <string name="settings_no_matches_desc">Prøv å søke etter PIN, forkledning, tidsavbrudd, backup eller CSV.</string>
     <string name="settings_clear_search_btn">Tøm søk</string>
     <string name="settings_section_backup_portability">BACKUP, CSV-IMPORT &amp; AUTOFYLL</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Bank</string>
     <string name="profile_social_title">Sosialt + Bank</string>
     <string name="profile_guest_title">Gjestemodus</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Angre</string>
     <string name="profile_restored_toast">Forrige valg for applås gjenopprettet</string>
     <string name="shield_menu_more_actions">Flere skjoldhandlinger</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Tilbakestill %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Klyp eller dobbelttrykk for å zoome • Sveip for å bla</string>
     <string name="cd_close_lightbox">Lukk bildevisning</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Passordgenerator</string>
     <string name="gen_tab_password">Passord</string>
     <string name="gen_tab_passphrase">Passordfrase</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Tøm</string>
     <string name="gen_history_ephemeral_note">Kun i minne • Lagres aldri på disk</string>
     <string name="gen_studio_cd">Åpne passord- og frasegenerator</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Kunne ikke lagre innlogging i kryptert hvelv</string>
     <string name="vault_sort_cd">Sorter hvelvelementer</string>
     <string name="vault_sort_pinned_recent">Festet og nylige</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">Slettet %1$d element(er) permanent</string>
     <string name="vault_bulk_delete_dialog_title">Slette %1$d element(er) for alltid?</string>
     <string name="vault_bulk_delete_dialog_message">Disse %1$d krypterte elementene vil bli slettet permanent fra denne enheten og kan ikke gjenopprettes.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Eksporter hvelv (CSV / JSON)</string>
     <string name="vault_export_row_desc">Offline klartekst-eksport for Chrome, Bitwarden eller JSON-migrering</string>
     <string name="vault_export_dialog_title">Eksporter hvelvdata</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">Kopiér otpauth:// URI</string>
     <string name="totp_qr_uri_copied">2FA-oppsetts-URI kopiert til utklippstavlen</string>
     <string name="totp_qr_close_btn">Lukk</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Blandet • Trykk for å blande på nytt</string>
     <string name="lock_keypad_reshuffle_cd">Bland PIN-tastaturets sifre på nytt</string>
     <string name="audit_export_dialog_title">Eksporter sikkerhetsrevisjonslogg</string>
     <string name="audit_export_save_csv_btn">Lagre CSV</string>
     <string name="audit_export_success_toast">Lagret %1$d revisjonshendelser til CSV</string>
     <string name="audit_export_error_toast">Kunne ikke lagre CSV-fil for sikkerhetsrevisjon</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Passordhistorikk</string>
     <string name="pw_history_menu_action_count">Passordhistorikk (%1$d)</string>
     <string name="pw_history_dialog_title">Passordhistorikk</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Tidligere hemmelighet kopiert til utklippstavlen</string>
     <string name="pw_history_restored_toast">Gjenopprettet tidligere hemmelighet for %1$s</string>
     <string name="pw_history_cleared_toast">Passordhistorikk tømt for dette elementet</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Bekreft sikkerhetskopi (.plk)</string>
     <string name="backup_verify_row_desc">Skrivebeskyttet kontroll av passordfrase og integritet uten å endre aktive data</string>
     <string name="backup_verify_dialog_title">Bekreft kryptert sikkerhetskopi</string>
@@ -786,23 +900,54 @@
     <string name="backup_verify_counts_vault">Hvelv: %1$d aktive, %2$d i papirkurv, %3$d historikkoppføringer</string>
     <string name="backup_verify_counts_other">Skjold: %1$d apper, %2$d tidsplaner, %3$d private bilder</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2-iterasjoner</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dd</string>
     <string name="clipboard_secret_label">PureLock-hemmelighet</string>
     <string name="pw_history_clipboard_label_format">%1$s (Tidligere)</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Skann QR-kode for 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Skann QR / Importer skjermbilde</string>
+    <string name="qr_scanner_no_code_found">Fant ingen gyldig QR-kode i det valgte bildet</string>
+    <string name="qr_scanner_perm_needed_title">Kameratillatelse kreves</string>
+    <string name="qr_scanner_perm_needed_desc">Kameratilgang kreves for å skanne QR-koder direkte. Alt skjer 100 % frakoblet på enheten din.</string>
+    <string name="qr_scanner_btn_grant_cam">Gi kameratillatelse</string>
+    <string name="qr_scanner_btn_from_gallery">Importer QR-bilde fra galleriet</string>
+    <string name="qr_scanner_decoding_image">Dekoder bilde frakoblet…</string>
+    <string name="qr_scanner_hint_align_code">Plasser QR-koden innenfor rammen for å skanne automatisk</string>
+    <string name="qr_scanner_action_cd">Skann QR-kode eller importer bilde</string>
+    <string name="qr_scanner_dashboard_action_cd">Skann QR-kode for 2FA</string>
+    <string name="cd_close_scanner">Lukk QR-skanner</string>
+    <string name="cd_toggle_torch">Slå kameralommelykt av/på</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Ingen oppføring valgt</string>
+    <string name="vault_detail_empty_desc">Velg en oppføring fra listen for å se krypterte påloggingsdata, 2FA-koder i sanntid og passordhistorikk.</string>
+    <string name="vault_detail_view_history_btn">Historikk</string>
+    <string name="vault_detail_created_format">Opprettet: %1$s</string>
+    <string name="vault_detail_updated_format">Oppdatert: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Hoved-PIN kunne ikke bekreftes. Lås og lås opp PureLock for å prøve igjen før eksport.</string>
+    <string name="private_photos_load_failed">Kan ikke dekryptere bildet</string>
+    <string name="private_photos_delete_confirm_title">Slette privat bilde?</string>
+    <string name="private_photos_delete_confirm_desc">Vil du slette «%1$s» permanent fra det krypterte hvelvet ditt? Dette kan ikke angres.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Se etter appoppdateringer</string>
+    <string name="in_app_update_row_desc">Sjekk Google Play for de nyeste sikkerhetsforbedringene</string>
+    <string name="in_app_update_checking">Ser etter oppdateringer på Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock er oppdatert (v%1$s)</string>
+    <string name="in_app_update_available_title">Oppdatering tilgjengelig</string>
+    <string name="in_app_update_available_desc">En nyere versjon av PureLock er klar på Google Play.</string>
+    <string name="in_app_update_btn_update">Oppdater nå</string>
+    <string name="in_app_update_downloading">Laster ned oppdatering…</string>
+    <string name="in_app_update_downloading_progress">Laster ned oppdatering (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Oppdatering klar til installering</string>
+    <string name="in_app_update_ready_desc">Start PureLock på nytt for å fullføre sikkerhetsoppdateringen.</string>
+    <string name="in_app_update_btn_restart">Start på nytt</string>
+    <string name="in_app_update_installing">Installerer oppdatering…</string>
+    <string name="in_app_update_unavailable">Google Play-oppdateringer er utilgjengelige frakoblet eller for sidelastede versjoner.</string>
+    <string name="in_app_update_failed">Kan ikke se etter oppdateringer akkurat nå. Prøv igjen senere.</string>
+    <string name="in_app_update_open_play_btn">Åpne Play Butikk</string>
 </resources>

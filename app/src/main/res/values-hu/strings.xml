@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Hirtelen rázás észlelésekor azonnali vészzárolást indít el.</string>
     <string name="snapshots">Pillanatképek</string>
     <string name="trash_purge">Automatikus törlési időszak</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Mégse</string>
     <string name="clear_search">Keresés törlése</string>
     <string name="store_first_secret">Első titkos jegyzet mentése</string>
     <string name="category_password">Jelszó</string>
     <string name="category_note">Titkos jegyzet</string>
     <string name="category_pin">Banki PIN</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Titkosító jelmondat</string>
     <string name="import_passphrase_label">Visszafejtő jelmondat</string>
     <string name="export_passphrase_hint">Adjon meg erős jelmondatot a jegyzetfájl titkosításához...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Visszafejtés sikertelen. Hibás jelmondat vagy sérült fájl.</string>
     <string name="copied_clipboard_countdown">Másolva! A vágólap %1$d mp múlva törlődik</string>
     <string name="clear_clipboard_now">Törlés most</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Vágólap automatikus törlési késleltetése</string>
     <string name="clipboard_clear_delay_desc">Automatikusan törli a másolt titkokat a vágólap memóriájából a háttérbeli lehallgatás megelőzésére.</string>
     <string name="clipboard_delay_disabled">Soha (kézi törlés)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Munka</string>
     <string name="category_personal">Személyes</string>
     <string name="category_finance">Pénzügy</string>
     <string name="category_passwords">Jelszavak</string>
     <string name="category_pins">PIN-kódok</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Hozzáférés megadva</string>
     <string name="lock_security_shield">PureLock Biztonsági pajzs</string>
     <string name="lock_auth_success_opening">Sikeres hitelesítés. %1$s megnyitása…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Mégse és kilépés a pajzsból</string>
     <string name="lock_keypad_clear">Törlés</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Generált másolása</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Széf elemzése</string>
     <string name="vault_insights_subtitle">Kriptográfiai statisztikák és erősségi telemetria</string>
     <string name="insights_strength_breakdown">Jelszóerősség megoszlása</string>
     <string name="insights_category_distribution">Kategóriák megoszlása</string>
     <string name="insights_usage_frequency">Használati és tárolási gyakoriság</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Exportálás</string>
     <string name="import_btn_label">Importálás</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">A széfe üres</string>
     <string name="empty_notes_main_desc">Védje jelszavait, privát jegyzeteit, banki PIN-kódjait és érzékeny adatait helyileg AES-256-GCM hardveres védelemmel.</string>
     <string name="empty_category_title">Nem található %1$s elem</string>
@@ -70,8 +96,10 @@
     <string name="empty_trash_desc">A törölt jegyzetek és titkok %1$d napig maradnak a kukában végleges törlés előtt.</string>
     <string name="trash_banner_info">A lomtár védi a törölt elemeket. Az elemek %1$d nap után végleg törlődnek.</string>
     <string name="store_first_category_secret">Titok mentése ide: %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Titkosított széf</string>
-    <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Zero-Knowledge</string>
+    <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Zéró tudású</string>
     <string name="vault_clipboard_protected">Vágólap védve</string>
     <string name="vault_clipboard_wiping_in">Érzékeny vágólap törlése %1$d mp múlva</string>
     <string name="vault_clipboard_wiped_toast">Vágólap azonnal törölve</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN-ek</string>
     <string name="vault_filter_favorites">Kedvencek</string>
     <string name="vault_filter_trash">Lomtár</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Széf</string>
     <string name="nav_shield">App-pajzs</string>
     <string name="nav_intruder">Behatoló</string>
     <string name="nav_settings">Beállítások</string>
     <string name="nav_audit">Napló</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Zéró tudású offline biztonság</string>
     <string name="splash_status_initializing">AES-256 széf inicializálása…</string>
     <string name="splash_badge_offline">100% Offline • Nulla telemetria</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d zárolva</string>
     <string name="shield_lock_all">Összes zárolása</string>
     <string name="shield_unlock_all">Összes feloldása</string>
     <string name="shield_details_title">Védelem részletei</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Üdvözli a PureLock</string>
     <string name="onboarding_welcome_desc">Felhőmentes offline biztonsági motor.\nVédje alkalmazásait, fotóit és titkait katonai szintű helyi titkosítással.</string>
     <string name="onboarding_setup_key_title">Fő biztonsági kulcs beállítása</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Rajzolja meg a fő mintát alább</string>
     <string name="onboarding_selected_nodes_format">Kiválasztott pontok: %1$s</string>
     <string name="onboarding_reset_pattern">Minta visszaállítása</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Ossza meg a zéró tudású adatvédelmet</string>
     <string name="smart_share_desc">Tetszik a PureLock? Ossza meg a maximális adatvédelmet barátaival és családjával!</string>
     <string name="smart_share_later">Később</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Az 5 csillagos értékelése segít abban, hogy a PureLock mindenki számára 100%-ban ingyenes és felhőmentes maradjon!</string>
     <string name="smart_rate_not_now">Most nem</string>
     <string name="smart_rate_btn">Értékeljen minket</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Telepített alkalmazások keresése…</string>
     <string name="shield_no_apps_found">Nem találhatók telepített alkalmazások</string>
     <string name="shield_unlocked_state">Feloldva</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Ütemezés törlése</string>
     <string name="shield_all_apps_locked_toast">Mind a(z) %1$d alkalmazás zárolva</string>
     <string name="shield_all_apps_unlocked_toast">Minden alkalmazás feloldva</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Láthatatlan mintaút</string>
     <string name="suite_random_keypad_title">Véletlenszerű billentyűzetkeverés</string>
     <string name="suite_intruder_selfie_title">Behatoló szelfi</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Összes titkosított jegyzet és zárolt alkalmazásbeállítás exportálása jelszóval védett biztonsági mentésbe.</string>
     <string name="suite_import_backup_title">Titkosított mentés visszaállítása</string>
     <string name="suite_import_backup_desc">Jegyzetek és beállítások visszaállítása AES-256 mentési fájlból.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Behatoló pillanatképek széfe</string>
     <string name="intruder_attempt_at">Próbálkozás: %1$s</string>
     <string name="intruder_attempt_app">Célpont: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Még nincs elérhető kategóriaadat.</string>
     <string name="insights_zero_cloud_title">Felhőmentes hardveres védelem</string>
     <string name="insights_zero_cloud_desc">Minden széfstatisztika közvetlenül az eszközön számolódik hálózati telemetria vagy követés nélkül.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Közepes (35-54 bit)</string>
     <string name="insights_tier_weak">Gyenge (&lt;35 bit)</string>
     <string name="insights_period_older">Régebbi (&gt;30n)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Kilépés</string>
     <string name="lock_fake_crash_system_alert">Rendszerriasztás</string>
     <string name="lock_fake_crash_stopped">Sajnos a(z) %1$s leállt.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Aktiválók és időkorlát</string>
     <string name="suite_shake_title">Rázás a zároláshoz</string>
     <string name="suite_autolock_label">Automatikus zárolási időkorlát</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Behatoló fotók (%1$d)</string>
     <string name="vault_security_details_title">Széf biztonsági részletei</string>
     <string name="vault_security_details_bullet1">• A behatolófotózás az előlapi kamerával automatikusan képet készít 1-3 hibás próbálkozás után.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Pillanatkép törlése</string>
     <string name="clear_all_snapshots_title">Törli az összes pillanatképet?</string>
     <string name="clear_all_snapshots_desc">Ez véglegesen törli az összes behatolóról készült fotót.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Kopogáskód</string>
     <string name="suite_change_pattern_title">Fő minta módosítása</string>
     <string name="suite_change_knock_title">Kopogáskód beállítása (4 negyed)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Adjon meg a fő PIN-től eltérő csali PIN-t:</string>
     <string name="suite_duress_pin_configured_toast">Kényszerítő PIN beállítva</string>
     <string name="lock_unlock_biometrics">Feloldás biometriával</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• A PureLock NULLA internet-engedéllyel rendelkezik (az „android.permission.INTERNET” hiányzik).</string>
     <string name="insights_zero_cloud_bullet2">• Minden biztonsági napló, kép, PIN és minta SQLCipher AES-256 titkosítással védett.</string>
     <string name="insights_zero_cloud_bullet3">• Az alkalmazászárolási statisztikák soha nem hagyják el az eszközét.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Értettem</string>
     <string name="btn_copy">Másolás</string>
     <string name="btn_close">Bezárás</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Összes jegyzet</string>
     <string name="insights_metric_encrypted_at_rest">Helyileg titkosítva</string>
     <string name="insights_metric_health_index">Biztonsági index</string>
     <string name="details">Részletek</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds auto-zár</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Az érzékeny vágólap automatikusan törölve lett.</string>
     <string name="backup_overdue_notif_text">Több mint 30 napja nem készült titkosított biztonsági mentés! Koppintson a mentéshez most.</string>
     <string name="backup_health_notif_title">Biztonsági mentés figyelmeztetés</string>
     <string name="backup_health_channel_name">Biztonsági mentés riasztások</string>
     <string name="backup_health_channel_desc">Figyelmeztet, ha több mint 30 napja nem készült titkosított biztonsági mentés.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Szinkronizálva: %1$d eltávolított alkalmazás törölve a pajzsból.</string>
     <string name="shield_synced_toast">A telepített alkalmazások sikeresen szinkronizálva.</string>
     <string name="shield_sync_apps">Telepített alkalmazások szinkronizálása</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Azonnali zárolásellenőrzés a Kisegítő szolgáltatáson keresztül</string>
     <string name="shield_offline_desc">Nulla hálózati engedély és semmilyen telemetria</string>
     <string name="shield_decoy_desc">Álcázott számológép vagy hamis összeomlás</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Bezárás</string>
     <string name="export">Exportálás</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore hitelesítve</string>
     <string name="splash_database_mounted">SQLCipher AES-256 adatbázis csatolva</string>
     <string name="splash_defense_armed">Aktív védelem élesítve</string>
     <string name="splash_skip">Kihagyás</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Engedélyek és beállítási útmutató</string>
     <string name="perm_guide_subtitle">Adja meg a szükséges eszközjogosultságokat az alkalmazáspajzs aktiválásához</string>
     <string name="perm_guide_diagnostics">Diagnosztika és engedélyútmutató</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Lehetővé teszi a néma előlapi behatolószelfit hibás feloldási kísérletek esetén.</string>
     <string name="perm_guide_notif_name">Értesítési engedélyek (Opcionális)</string>
     <string name="perm_guide_notif_desc">Lehetővé teszi a biztonsági értesítések és az állandó pajzsállapot megjelenítését.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Nincs rögzített esemény</string>
     <string name="audit_alerts_detected_format">%1$d riasztás észlelve</string>
     <string name="audit_protection_status">Védelmi állapot</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Aktív védelem</string>
     <string name="audit_timestamp_label">Időbélyeg</string>
     <string name="audit_details_label">Részletek</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Átlagos jelszóerősség és entrópia</string>
     <string name="insights_entropy_summary_high">Az átlagos entrópia %1$.1f bit titkonként. A hitelesítő adatai magas kriptográfiai ellenállással bírnak a nyers erő támadásokkal szemben.</string>
     <string name="insights_entropy_summary_low">Az átlagos entrópia %1$.1f bit titkonként. Fontolja meg hosszabb, speciális karaktereket tartalmazó jelszavak használatát.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Elmúlt 24 óra</string>
     <string name="insights_period_past_7d">Elmúlt 7 nap</string>
     <string name="insights_period_past_30d">Elmúlt 30 nap</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Éjfél</string>
     <string name="theme_oled_black">OLED Fekete</string>
     <string name="theme_emerald">Smaragd</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Gyors lezárás</string>
     <string name="tile_vault_reauth_label">Széf újrahitelesítés</string>
     <string name="autofill_service_label">PureLock Offline Automatikus kitöltés</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">A PureLock támogatása</string>
     <string name="donation_dialog_subtitle">100% Offline • Reklámmentes • Független adatvédelmi szoftver</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">SHA-256 kivonat ellenőrzése…</string>
     <string name="audit_integrity_passed_format">Sikeres • %1$d entitás ellenőrizve</string>
     <string name="audit_integrity_support_strip">A széf sértetlen! Támogassa a független offline fejlesztést.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock pajzs</string>
     <string name="widget_title">PureLock széf</string>
     <string name="widget_btn_lock">ZÁROLÁS</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">A PureLock a magas adatvédelmi beállítások alapján automatikusan levédte a(z) %1$s alkalmazást.</string>
     <string name="new_app_notif_prompt_text">Szeretné zárolni a(z) %1$s alkalmazást adatai védelmében?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock Biometrikus védelem</string>
     <string name="biometric_prompt_subtitle">Folytatáshoz igazolja ujjlenyomatát vagy arcát</string>
     <string name="biometric_prompt_negative_btn">PIN / Minta használata</string>
@@ -479,7 +561,9 @@
     <string name="biometric_no_activity_error">Tevékenység-kontextus nem elérhető a biometrikus kéréshez.</string>
     <string name="lock_biometric_subtitle">Olvassa be ujjlenyomatát vagy Face ID-ját a feloldáshoz</string>
     <string name="intruder_capture_badge">BEHATOLÓ FELVÉTEL</string>
-    <string name="intruder_capture_app_format">App: %1$s</string>
+    <string name="intruder_capture_app_format">Alkalmazás: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Pénzügyi</string>
     <string name="app_cat_social">Közösségi</string>
     <string name="app_cat_system">Rendszer</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Helyreállítási kulcsok</string>
     <string name="duration_sec_short">%1$dmp</string>
     <string name="duration_min_short">%1$dp</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Titkosított bejegyzés hozzáadása</string>
     <string name="cd_search">Keresés</string>
     <string name="cd_clear_search">Keresés törlése</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Zero-Knowledge Adatvédelem</string>
     <string name="share_app_text_format">Védje személyes adatait a PureLock segítségével! Felhőmentes offline alkalmazászár és titkosított széf. Töltse le most: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">PureLock megosztása ezen keresztül</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,12 +651,14 @@
     <string name="log_action_new_package_detected">Új alkalmazás észlelve</string>
     <string name="log_action_package_uninstalled">Alkalmazás eltávolítva</string>
     <string name="log_action_apps_synced">Alkalmazások szinkronizálva</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">ÉLŐ 2FA</string>
     <string name="totp_refreshing_in_format">%1$dmp</string>
     <string name="totp_copy_live_code">2FA-kód másolása</string>
     <string name="totp_code_copied_toast">2FA-kód másolva (%1$s)</string>
     <string name="totp_field_secret_label">2FA titkos kulcs (Base32) vagy otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP vagy otpauth://totp/...</string>
     <string name="totp_uri_parsed_hint">Fiókadatok automatikusan kitöltve az otpauth:// URI-ból</string>
     <string name="totp_live_preview_label">Élő kód előnézet</string>
     <string name="totp_static_backup_hint">Statikus 2FA helyreállítási kódként mentve</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">További műveletek</string>
     <string name="vault_action_pin">Kitűzés felülre</string>
     <string name="vault_action_unpin">Kitűzés feloldása</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Privát fotók (%1$d)</string>
     <string name="private_photos_title">Titkosított fotószéf</string>
     <string name="private_photos_subtitle">AES-256-GCM • Elrejtve a galériából</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• A privát fotók helyben Android Keystore AES-256-GCM titkosítást kapnak és .nomedia segítségével rejtve maradnak tárhelyengedély nélkül.</string>
     <string name="cd_import_private_photos">Privát fotók importálása</string>
     <string name="cd_private_photo_preview">Titkosított privát fotó</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Biztonsági ellenőrzőlista</string>
     <string name="posture_score_format">%1$d/%2$d Védett</string>
     <string name="posture_all_hardened_subtitle">Maximális offline védelem aktív minden rétegen.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Exportáljon AES-256 .plk mentést legalább 30 naponta egyszer.</string>
     <string name="posture_check_autolock_title">Szigorú automatikus zárolási idő</string>
     <string name="posture_check_autolock_desc">Tartsa az inaktivitási zárolást 60 másodpercen vagy rövidebben.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Jelszavak importálása CSV-ből</string>
     <string name="csv_import_row_desc">Offline importálás Chrome-ból, Bitwardenből, 1Passwordból vagy általános CSV-ből</string>
     <string name="csv_import_dialog_title">CSV-import előnézete</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Privát fotók csatolása (%1$d)</string>
     <string name="backup_include_photos_desc">Titkosított privát fotók beágyazása a .plk mentési archívumba</string>
     <string name="backup_photos_restored_toast">Mentés sikeresen visszaállítva (széffel és privát fotókkal)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Beállítások keresése (PIN, mentés, CSV, álcázás…)</string>
     <string name="settings_filter_all">Mind</string>
     <string name="settings_filter_credentials">Zár</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">Próbáljon PIN, álcázás, időkorlát, mentés vagy CSV kifejezésre keresni.</string>
     <string name="settings_clear_search_btn">Keresés törlése</string>
     <string name="settings_section_backup_portability">MENTÉS, CSV-IMPORT ÉS AUTOMATIKUS KITÖLTÉS</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Bankolás</string>
     <string name="profile_social_title">Közösségi + Bank</string>
     <string name="profile_guest_title">Vendég mód</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Visszavonás</string>
     <string name="profile_restored_toast">Előző alkalmazászár-kijelölés visszaállítva</string>
     <string name="shield_menu_more_actions">További pajzsműveletek</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Alaphelyzet %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Nagyítás csippentéssel vagy dupla koppintással • Lapozás csúsztatással</string>
     <string name="cd_close_lightbox">Fotónézegető bezárása</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Jelszógenerátor</string>
     <string name="gen_tab_password">Jelszó</string>
     <string name="gen_tab_passphrase">Jelmondat</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Törlés</string>
     <string name="gen_history_ephemeral_note">Csak memóriában • Soha nem kerül lemezre</string>
     <string name="gen_studio_cd">Jelszó- és jelmondat-generátor megnyitása</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Nem sikerült menteni a belépést a titkosított széfbe</string>
     <string name="vault_sort_cd">Széf elemeinek rendezése</string>
     <string name="vault_sort_pinned_recent">Kitűzött és legutóbbi</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">%1$d elem véglegesen törölve</string>
     <string name="vault_bulk_delete_dialog_title">Végleg töröl %1$d elemet?</string>
     <string name="vault_bulk_delete_dialog_message">Ez a(z) %1$d titkosított elem véglegesen törlődik erről az eszközről, és nem állítható vissza.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Széf exportálása (CSV / JSON)</string>
     <string name="vault_export_row_desc">Offline egyszerű szöveges exportálás Chrome-ba, Bitwardenbe vagy JSON-ba</string>
     <string name="vault_export_dialog_title">Széfadatok exportálása</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">otpauth:// URI másolása</string>
     <string name="totp_qr_uri_copied">2FA beállítási URI a vágólapra másolva</string>
     <string name="totp_qr_close_btn">Bezárás</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Kevert • Koppintson az újrakeveréshez</string>
     <string name="lock_keypad_reshuffle_cd">PIN-billentyűk számjegyeinek újrakeverése</string>
     <string name="audit_export_dialog_title">Biztonsági napló exportálása</string>
     <string name="audit_export_save_csv_btn">CSV mentése</string>
     <string name="audit_export_success_toast">%1$d naplóesemény mentve CSV-be</string>
     <string name="audit_export_error_toast">Nem sikerült menteni a biztonsági napló CSV-fájlját</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Jelszóelőzmények</string>
     <string name="pw_history_menu_action_count">Jelszóelőzmények (%1$d)</string>
     <string name="pw_history_dialog_title">Jelszóelőzmények</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Korábbi adat vágólapra másolva</string>
     <string name="pw_history_restored_toast">Korábbi adat visszaállítva ehhez: %1$s</string>
     <string name="pw_history_cleared_toast">Jelszóelőzmények törölve ennél az elemnél</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Mentés ellenőrzése (.plk)</string>
     <string name="backup_verify_row_desc">Csak olvasható jelmondat- és sértetlenség-ellenőrzés az élő adatok módosítása nélkül</string>
     <string name="backup_verify_dialog_title">Titkosított mentés ellenőrzése</string>
@@ -786,23 +900,54 @@
     <string name="backup_verify_counts_vault">Széf: %1$d aktív, %2$d lomtárban, %3$d előzmény</string>
     <string name="backup_verify_counts_other">Pajzs: %1$d app, %2$d ütemezés, %3$d privát fotó</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2-iteráció</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dn</string>
     <string name="clipboard_secret_label">PureLock titok</string>
     <string name="pw_history_clipboard_label_format">%1$s (Korábbi)</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">2FA QR-kód beolvasása</string>
+    <string name="qr_scanner_btn_scan_or_import">QR beolvasása / Képernyőkép importálása</string>
+    <string name="qr_scanner_no_code_found">Nem található érvényes QR-kód a kiválasztott képen</string>
+    <string name="qr_scanner_perm_needed_title">Kameraengedély szükséges</string>
+    <string name="qr_scanner_perm_needed_desc">A QR-kódok élő beolvasásához kamerahozzáférés szükséges. Minden 100%-ban offline, az eszközödön történik.</string>
+    <string name="qr_scanner_btn_grant_cam">Kameraengedély megadása</string>
+    <string name="qr_scanner_btn_from_gallery">QR-kép importálása a galériából</string>
+    <string name="qr_scanner_decoding_image">Kép dekódolása offline…</string>
+    <string name="qr_scanner_hint_align_code">Igazítsd a QR-kódot a keretbe az automatikus beolvasáshoz</string>
+    <string name="qr_scanner_action_cd">QR-kód beolvasása vagy kép importálása</string>
+    <string name="qr_scanner_dashboard_action_cd">2FA QR-kód beolvasása</string>
+    <string name="cd_close_scanner">QR-olvasó bezárása</string>
+    <string name="cd_toggle_torch">Vaku be-/kikapcsolása</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Nincs kiválasztott bejegyzés</string>
+    <string name="vault_detail_empty_desc">Válassz egy bejegyzést a listából a titkosított adatok, élő 2FA-kódok és jelszóelőzmények megtekintéséhez.</string>
+    <string name="vault_detail_view_history_btn">Előzmények</string>
+    <string name="vault_detail_created_format">Létrehozva: %1$s</string>
+    <string name="vault_detail_updated_format">Frissítve: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">A mester PIN nem ellenőrizhető. Exportálás előtt zárold, majd oldd fel a PureLock alkalmazást az újrapróbálkozáshoz.</string>
+    <string name="private_photos_load_failed">A fotó visszafejtése sikertelen</string>
+    <string name="private_photos_delete_confirm_title">Privát fotó törlése?</string>
+    <string name="private_photos_delete_confirm_desc">Véglegesen törlöd a(z) \"%1$s\" fájlt a titkosított széfből? Ez a művelet nem vonható vissza.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Alkalmazásfrissítések keresése</string>
+    <string name="in_app_update_row_desc">Legújabb biztonsági fejlesztések keresése a Google Play Áruházban</string>
+    <string name="in_app_update_checking">Frissítések keresése a Google Play Áruházban…</string>
+    <string name="in_app_update_up_to_date">A PureLock naprakész (v%1$s)</string>
+    <string name="in_app_update_available_title">Frissítés érhető el</string>
+    <string name="in_app_update_available_desc">A PureLock újabb verziója elérhető a Google Play Áruházban.</string>
+    <string name="in_app_update_btn_update">Frissítés most</string>
+    <string name="in_app_update_downloading">Frissítés letöltése…</string>
+    <string name="in_app_update_downloading_progress">Frissítés letöltése (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">A frissítés telepítésre kész</string>
+    <string name="in_app_update_ready_desc">Indítsd újra a PureLock alkalmazást a biztonsági frissítés befejezéséhez.</string>
+    <string name="in_app_update_btn_restart">Újraindítás</string>
+    <string name="in_app_update_installing">Frissítés telepítése…</string>
+    <string name="in_app_update_unavailable">A Google Play frissítések offline módban vagy külső forrásból telepített verzióknál nem érhetők el.</string>
+    <string name="in_app_update_failed">Jelenleg nem sikerült ellenőrizni a frissítéseket. Próbáld meg később.</string>
+    <string name="in_app_update_open_play_btn">Play Áruház megnyitása</string>
 </resources>

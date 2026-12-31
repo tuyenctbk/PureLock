@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">Кенеттен сілку қимылы анықталғанда шұғыл құлыптауды іске қосады.</string>
     <string name="snapshots">Суреттер</string>
     <string name="trash_purge">Қоқысты автоматты тазарту</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Бас тарту</string>
     <string name="clear_search">Іздеуді тазалау</string>
     <string name="store_first_secret">Алғашқы құпия жазбаны сақтау</string>
     <string name="category_password">Құпиясөз</string>
     <string name="category_note">Құпия жазба</string>
     <string name="category_pin">Банк PIN-і</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">Шифрлау құпия тіркесі</string>
+    <string name="import_passphrase_label">Шифрдан шығару құпия тіркесі</string>
+    <string name="export_passphrase_hint">Жазбалар файлын шифрлау үшін күрделі құпия тіркес енгізіңіз...</string>
+    <string name="import_passphrase_hint">Файлды шифрлау кезінде қолданылған құпия тіркесті енгізіңіз...</string>
+    <string name="export_file_success">Шифрланған жазбалар сәтті экспортталды: %1$s</string>
+    <string name="import_file_error">Шифрдан шығару сәтсіз. Құпия тіркес қате немесе файл бүлінген.</string>
     <string name="copied_clipboard_countdown">Көшірілді! Алмасу буфері %1$d с-тан кейін тазаланады</string>
     <string name="clear_clipboard_now">Қазір тазалау</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Алмасу буферін автотазалау кідірісі</string>
     <string name="clipboard_clear_delay_desc">Фондық тыңдауды болдырмау үшін көшірілген құпияларды алмасу буферінен автоматты түрде өшіреді.</string>
     <string name="clipboard_delay_disabled">Ешқашан (қолмен тазалау)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Жұмыс</string>
     <string name="category_personal">Жеке</string>
     <string name="category_finance">Қаржы</string>
     <string name="category_passwords">Құпиясөздер</string>
     <string name="category_pins">PIN кодтар</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Қолжетімділік берілді</string>
     <string name="lock_security_shield">PureLock қауіпсіздік қалқаны</string>
     <string name="lock_auth_success_opening">Түпнұсқалық расталды. %1$s ашылуда…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Бас тарту және қалқаннан шығу</string>
     <string name="lock_keypad_clear">Тазалау</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Жасалғанды көшіру</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Қойма талдауы</string>
     <string name="vault_insights_subtitle">Криптографиялық статистика және беріктік телеметриясы</string>
     <string name="insights_strength_breakdown">Құпиясөздер беріктігінің бөлінісі</string>
     <string name="insights_category_distribution">Санаттар бойынша бөлініс</string>
     <string name="insights_usage_frequency">Пайдалану және сақтау жиілігі</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">Экспорттау</string>
+    <string name="import_btn_label">Импорттау</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Қоймаңыз бос</string>
     <string name="empty_notes_main_desc">Құпиясөздерді, жеке жазбаларды, банк PIN-дерін және сезімтал деректерді AES-256-GCM аппараттық қорғауымен жергілікті түрде сақтаңыз.</string>
     <string name="empty_category_title">%1$s элементтері жоқ</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">Бөгде адам құлыпталған қолданбаны қате деректермен ашуға тырысса, оның селфи суреті түсіріліп, осында көрсетіледі.</string>
     <string name="empty_trash_title">Себет бос</string>
     <string name="empty_trash_desc">Жойылған жазбалар мен құпиялар құрылғыдан біржола өшірілгенше себетте %1$d күн сақталады.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">Себет жойылған элементтерді уақытша сақтайды. Элементтер %1$d күннен кейін автоматты түрде өшіріледі.</string>
     <string name="store_first_category_secret">%1$s санатында құпия сақтау</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Шифрланған қойма</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Нөлдік білім</string>
     <string name="vault_clipboard_protected">Алмасу буфері қорғалған</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN кодтар</string>
     <string name="vault_filter_favorites">Таңдаулылар</string>
     <string name="vault_filter_trash">Себет</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Қойма</string>
     <string name="nav_shield">Қолданба қалқаны</string>
     <string name="nav_intruder">Бұзушы</string>
     <string name="nav_settings">Баптаулар</string>
     <string name="nav_audit">Аудит</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Нөлдік біліммен офлайн қауіпсіздік</string>
     <string name="splash_status_initializing">AES-256 қоймасы іске қосылуда…</string>
     <string name="splash_badge_offline">100% офлайн • Телеметриясыз</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d құлыпталған</string>
     <string name="shield_lock_all">Барлығын құлыптау</string>
     <string name="shield_unlock_all">Барлығын ашу</string>
     <string name="shield_details_title">Қорғаныс мәліметтері</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">PureLock-қа қош келдіңіз</string>
     <string name="onboarding_welcome_desc">Бұлтсыз офлайн қауіпсіздік жүйесі.\nҚолданбаларды, фотосуреттерді және құпияларды әскери деңгейдегі жергілікті шифрлаумен қорғаңыз.</string>
     <string name="onboarding_setup_key_title">Негізгі қауіпсіздік кілтін баптау</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Негізгі өрнекті төменде сызыңыз</string>
     <string name="onboarding_selected_nodes_format">Таңдалған нүктелер: %1$s</string>
     <string name="onboarding_reset_pattern">Өрнекті қалпына келтіру</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Нөлдік білімді құпиялылықты таратыңыз</string>
     <string name="smart_share_desc">PureLock ұнады ма? Достарыңызбен және отбасыңызбен барынша құпиялылық қорғанысын бөлісіңіз!</string>
     <string name="smart_share_later">Кейінірек</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">5 жұлдызды бағаңыз PureLock-ты баршаға 100% тегін және бұлтсыз сақтауға көмектеседі!</string>
     <string name="smart_rate_not_now">Қазір емес</string>
     <string name="smart_rate_btn">Бағалау</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Орнатылған қолданбаларды іздеу…</string>
     <string name="shield_no_apps_found">Қолданбалар орнатылмаған немесе табылмады</string>
     <string name="shield_unlocked_state">Ашық</string>
     <string name="shield_locked_state">Құлыптаулы</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">Арнайы бұғаттау кестелері</string>
+    <string name="shield_schedule_desc">Қолданбаны бұғаттау ережелерін тек белгілі уақыт аралығында қолдану</string>
+    <string name="shield_add_schedule">Кесте ережесін қосу</string>
+    <string name="shield_start_time">Басталу уақыты</string>
+    <string name="shield_end_time">Аяқталу уақыты</string>
+    <string name="shield_rule_days">Белсенді күндер</string>
+    <string name="shield_delete_schedule">Кестені жою</string>
+    <string name="shield_all_apps_locked_toast">Барлық %1$d қолданба бұғатталды</string>
+    <string name="shield_all_apps_unlocked_toast">Барлық қолданба бұғаттан босатылды</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Көрінбейтін өрнек ізі</string>
     <string name="suite_random_keypad_title">Кездейсоқ сандық пернетақта</string>
     <string name="suite_intruder_selfie_title">Бұзушының селфи суреті</string>
     <string name="suite_clipboard_autoclear_format">%1$d секунд</string>
     <string name="suite_export_backup_title">AES-256 шифрланған сақтық көшірме</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">Барлық шифрланған жазбалар мен бұғатталған қолданба баптауларын құпия сөзбен қорғалған JSON сақтық көшірмесіне экспорттау.</string>
+    <string name="suite_import_backup_title">Шифрланған көшірмені қалпына келтіру</string>
+    <string name="suite_import_backup_desc">Жазбалар мен баптауларды AES-256 сақтық көшірме файлынан қалпына келтіру.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Бұзушы суреттері қоймасы</string>
     <string name="intruder_attempt_at">Әрекет: %1$s</string>
     <string name="intruder_attempt_app">Нысан: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Санат деректері әлі қолжетімді емес.</string>
     <string name="insights_zero_cloud_title">Бұлтсыз аппараттық қорғаныс</string>
     <string name="insights_zero_cloud_desc">Қойманың барлық талдаулары желілік телеметриясыз не бақылаусыз құрылғыда есептеледі.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Орташа (35-54 бит)</string>
     <string name="insights_tier_weak">Әлсіз (&lt;35 бит)</string>
     <string name="insights_period_older">Ескірек (&gt;30 күн)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Шығу</string>
     <string name="lock_fake_crash_system_alert">Жүйелік ескерту</string>
     <string name="lock_fake_crash_stopped">Өкінішке орай, %1$s жұмысын тоқтатты.</string>
@@ -232,7 +284,7 @@
     <string name="lock_knock_stealth_rhythm">4-секторлы жасырын ырғақты түртіңіз (%1$d түрту)</string>
     <string name="lock_knock_incorrect">Түрту өрнегі қате. Қайталап көріңіз.</string>
     <string name="lock_knock_clear">Түртулерді тазалау</string>
-    <string name="ok">OK</string>
+    <string name="ok">Жарайды</string>
     <string name="save">Сақтау</string>
     <string name="clear">Тазалау</string>
     <string name="suite_header_subtitle">Бүркемелеу, алдау экрандары және аутентификация</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Іске қосқыштар және күту уақыты</string>
     <string name="suite_shake_title">Сілкіп құлыптау</string>
     <string name="suite_autolock_label">Автоқұлыптау уақыты</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Бұзушы фотолары (%1$d)</string>
     <string name="vault_security_details_title">Қойма қауіпсіздігінің мәліметтері</string>
     <string name="vault_security_details_bullet1">• Бұзушыны түсіру 1-3 сәтсіз әрекеттен кейін алдыңғы камерамен автоматты фото түсіреді.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Суретті жою</string>
     <string name="clear_all_snapshots_title">Барлық суреттерді өшіру керек пе?</string>
     <string name="clear_all_snapshots_desc">Бұл барлық бұзушы суреттерін біржола жояды.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Түрту</string>
     <string name="suite_change_pattern_title">Негізгі өрнекті өзгерту</string>
     <string name="suite_change_knock_title">Түрту кодын баптау (4-секторлы)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Негізгі PIN-ден өзгеше алдау PIN-ін енгізіңіз:</string>
     <string name="suite_duress_pin_configured_toast">Мәжбүрлеу PIN-і бапталды</string>
     <string name="lock_unlock_biometrics">Биометриямен ашу</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock-та интернет рұқсаттары МҮЛДЕМ жоқ («android.permission.INTERNET» алынып тасталған).</string>
     <string name="insights_zero_cloud_bullet2">• Барлық қауіпсіздік журналдары, суреттер, PIN кодтар және өрнектер SQLCipher AES-256 арқылы шифрланған.</string>
     <string name="insights_zero_cloud_bullet3">• Қолданбаларды құлыптау статистикасы ешқашан құрылғыңыздан тыс шықпайды.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Түсінікті</string>
     <string name="btn_copy">Көшіру</string>
     <string name="btn_close">Жабу</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Барлық жазба</string>
     <string name="insights_metric_encrypted_at_rest">Шифрлап сақталған</string>
     <string name="insights_metric_health_index">Денсаулық индексі</string>
     <string name="details">Мәліметтер</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$dс автоқұлып</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Сезімтал алмасу буфері автоматты түрде тазаланды.</string>
     <string name="backup_overdue_notif_text">30 күннен астам уақыт шифрланған сақтық көшірме жасалмады! Қазір жасау үшін түртіңіз.</string>
     <string name="backup_health_notif_title">Сақтық көшірме ескертуі</string>
     <string name="backup_health_channel_name">Сақтық көшірме күйі ескертулері</string>
     <string name="backup_health_channel_desc">30 күннен астам шифрланған сақтық көшірме жасалмағанда ескертеді.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Синхрондалды: %1$d жойылған қолданба қалқаннан алынды.</string>
     <string name="shield_synced_toast">Орнатылған қолданбалар сәтті синхрондалды.</string>
     <string name="shield_sync_apps">Орнатылған қолданбаларды синхрондау</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Арнайы мүмкіндіктер қызметі арқылы лезде құлыптауды тексеру</string>
     <string name="shield_offline_desc">Нөлдік желі рұқсаты және телеметриясыз</string>
     <string name="shield_decoy_desc">Жасырын калькулятор немесе жалған ақау бүркемесі</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Жабу</string>
     <string name="export">Экспорт</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore расталды</string>
     <string name="splash_database_mounted">SQLCipher AES-256 дерекқоры қосылды</string>
     <string name="splash_defense_armed">Белсенді қорғаныс дайын</string>
     <string name="splash_skip">Өткізіп жіберу</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Рұқсаттар және баптау нұсқаулығы</string>
     <string name="perm_guide_subtitle">Қолданбаларды қорғауды қосу үшін қажетті құрылғы құқықтарын беріңіз</string>
     <string name="perm_guide_diagnostics">Диагностика және рұқсаттар нұсқаулығы</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Сәтсіз ашу әрекеттері кезінде алдыңғы камерамен бұзушыны дыбыссыз суретке түсіруді қосады.</string>
     <string name="perm_guide_notif_name">Хабарландыру құқықтары (міндетті емес)</string>
     <string name="perm_guide_notif_desc">Қауіпсіздік хабарландыруларын және қалқанның тұрақты күйін көрсетуге мүмкіндік береді.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Оқиғалар жазылмаған</string>
     <string name="audit_alerts_detected_format">%1$d ескерту анықталды</string>
     <string name="audit_protection_status">Қорғаныс күйі</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Белсенді қорғаныс</string>
     <string name="audit_timestamp_label">Уақыт белгісі</string>
     <string name="audit_details_label">Мәліметтер</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Құпиясөздердің орташа беріктігі мен энтропиясы</string>
     <string name="insights_entropy_summary_high">Бір құпияға орташа энтропия — %1$.1f бит. Деректеріңіздің іріктеу шабуылдарына криптографиялық төзімділігі жоғары.</string>
     <string name="insights_entropy_summary_low">Бір құпияға орташа энтропия — %1$.1f бит. Арнайы таңбалары аралас ұзағырақ құпиясөздер қолданыңыз.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Соңғы 24 сағ</string>
     <string name="insights_period_past_7d">Соңғы 7 күн</string>
     <string name="insights_period_past_30d">Соңғы 30 күн</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Түн ортасы</string>
     <string name="theme_oled_black">OLED қара</string>
     <string name="theme_emerald">Зүбәржат</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Жылдам бұғаттау</string>
     <string name="tile_vault_reauth_label">Қойманы қайта растау</string>
     <string name="autofill_service_label">PureLock офлайн автотолтыруы</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">PureLock-ты қолдау</string>
     <string name="donation_dialog_subtitle">100% офлайн • Жарнамасыз • Тәуелсіз құпиялылық бағдарламасы</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">SHA-256 дайджесті тексерілуде…</string>
     <string name="audit_integrity_passed_format">Өтті • %1$d нысан тексерілді</string>
     <string name="audit_integrity_support_strip">Қойма бүтіндігі расталды! Тәуелсіз офлайн әзірлеуді қолдаңыз.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock қалқаны</string>
     <string name="widget_title">PureLock қоймасы</string>
     <string name="widget_btn_lock">ҚҰЛЫПТАУ</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock жоғары құпиялылық баптаулары негізінде %1$s қолданбасын автоматты қорғады.</string>
     <string name="new_app_notif_prompt_text">Құпиялылықты сақтау үшін %1$s қолданбасын құлыптағыңыз келе ме?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock биометриялық қауіпсіздігі</string>
     <string name="biometric_prompt_subtitle">Жалғастыру үшін саусақ ізін немесе бетті растаңыз</string>
     <string name="biometric_prompt_negative_btn">PIN / Өрнек қолдану</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">Ашу үшін саусақ ізін немесе Face ID сканерлеңіз</string>
     <string name="intruder_capture_badge">БҰЗУШЫ СУРЕТІ</string>
     <string name="intruder_capture_app_format">Қолданба: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Қаржылық</string>
     <string name="app_cat_social">Әлеуметтік</string>
     <string name="app_cat_system">Жүйелік</string>
     <string name="app_cat_media">Медиа</string>
     <string name="app_cat_games">Ойындар</string>
     <string name="app_cat_other">Басқа</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">24 сағ</string>
+    <string name="audit_range_7d">7 күн</string>
+    <string name="audit_range_30d">30 күн</string>
     <string name="audit_range_all">Барлығы</string>
     <string name="audit_cat_all">Барлығы</string>
     <string name="audit_cat_threats">Қатерлер</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Қалпына келтіру кілттері</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Шифрланған жазба қосу</string>
     <string name="cd_search">Іздеу</string>
     <string name="cd_clear_search">Іздеуді тазалау</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock нөлдік білімді құпиялылық</string>
     <string name="share_app_text_format">Жеке құпиялылығыңызды PureLock арқылы қорғаңыз! Бұлтсыз офлайн қолданба құлпы және шифрланған қойма. Қазір жүктеп алыңыз: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">PureLock-пен бөлісу</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">Жаңа қолданба анықталды</string>
     <string name="log_action_package_uninstalled">Қолданба жойылды</string>
     <string name="log_action_apps_synced">Қолданбалар синхрондалды</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">ТІКЕЛЕЙ 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">2FA кодын көшіру</string>
+    <string name="totp_code_copied_toast">2FA коды көшірілді (%1$s)</string>
+    <string name="totp_field_secret_label">2FA құпия кілті (Base32) немесе otpauth:// URI *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP немесе otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">Тіркелгі деректері otpauth:// URI арқылы автоматты толтырылды</string>
+    <string name="totp_live_preview_label">Тікелей кодты алдын ала қарау</string>
+    <string name="totp_static_backup_hint">Тұрақты 2FA қалпына келтіру коды ретінде сақталды</string>
+    <string name="totp_invalid_secret_hint">30 сек тікелей кодтар үшін жарамды Base32 кілтін немесе otpauth:// URI енгізіңіз</string>
+    <string name="totp_show_raw_secret">Құпия кілтті көрсету</string>
+    <string name="totp_hide_raw_secret">Құпия кілтті жасыру</string>
+    <string name="vault_summary_items_label">Элементтер</string>
+    <string name="vault_summary_totp_label">Тікелей 2FA</string>
+    <string name="vault_summary_issues_format">%1$d түзету керек</string>
+    <string name="vault_summary_all_clear">Қалыпты</string>
+    <string name="vault_health_audit_title">Құпия сөздер қауіпсіздігі</string>
+    <string name="vault_health_weak_label">Әлсіз</string>
+    <string name="vault_health_reused_label">Қайталанған</string>
+    <string name="vault_health_stale_label">Ескірген</string>
+    <string name="vault_health_reused_count_format">Қайталанды ×%1$d</string>
+    <string name="vault_health_stale_days_format">%1$d күн бұрын</string>
+    <string name="vault_health_fix_btn">Түзету</string>
+    <string name="vault_health_all_clear_title">Барлық құпия сөз сенімді</string>
+    <string name="vault_health_all_clear_desc">Шифрланған қоймада әлсіз, қайталанған немесе ескірген деректер табылмады.</string>
+    <string name="vault_health_no_passwords_desc">Офлайн қайталану, беріктік және ескіру тексерісі үшін құпия сөздер қосыңыз.</string>
+    <string name="cd_more_actions">Қосымша әрекеттер</string>
+    <string name="vault_action_pin">Жоғарыға бекіту</string>
+    <string name="vault_action_unpin">Бекітуді алу</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">Жеке фотолар (%1$d)</string>
+    <string name="private_photos_title">Шифрланған фото қоймасы</string>
+    <string name="private_photos_subtitle">AES-256-GCM • Галереядан жасырылған</string>
+    <string name="private_photos_import_btn">Фото импорттау</string>
+    <string name="private_photos_empty_title">Жеке фото қоймаңыз бос</string>
+    <string name="private_photos_empty_desc">Жадыға рұқсат сұрамай-ақ Android Photo Picker арқылы маңызды фотоларды, жеке куәліктерді немесе құжаттарды импорттаңыз. Файлдар жергілікті түрде AES-256-GCM арқылы шифрланып, галереядан жасырылады.</string>
+    <string name="private_photos_imported_toast">%1$d фото шифрланып, импортталды</string>
+    <string name="private_photos_import_failed_toast">Таңдалған фото(лар)ды импорттау мүмкін болмады</string>
+    <string name="private_photos_deleted_toast">Жеке фото толығымен өшірілді</string>
+    <string name="private_photos_exported_toast">Шифрдан шығарылған көшірме қауіпсіз экспортталды</string>
+    <string name="private_photos_export_failed_toast">Фотоны экспорттау мүмкін болмады</string>
+    <string name="private_photos_btn_export">Көшірмені экспорттау</string>
+    <string name="private_photos_btn_delete">Фотоны жою</string>
+    <string name="private_photos_clear_all_title">Барлық жеке фотоны өшіру керек пе?</string>
+    <string name="private_photos_clear_all_desc">Жеке қоймадағы барлық %1$d шифрланған фото осы құрылғыдан біржола жойылады.</string>
+    <string name="private_photos_security_bullet">• Жеке фотолар құрылғыда Android Keystore AES-256-GCM арқылы шифрланады және жады рұқсатынсыз .nomedia арқылы жасырылады.</string>
+    <string name="cd_import_private_photos">Жеке фотоларды импорттау</string>
+    <string name="cd_private_photo_preview">Шифрланған жеке фото</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">Қауіпсіздік күйінің тізімі</string>
+    <string name="posture_score_format">%1$d/%2$d қорғалған</string>
+    <string name="posture_all_hardened_subtitle">Барлық деңгейде максималды офлайн қорғаныс белсенді.</string>
+    <string name="posture_attention_subtitle_format">Ұсынылған %1$d қорғау қадамы бар.</string>
+    <string name="posture_fix_action">Түзету</string>
+    <string name="posture_done_badge">Белсенді</string>
+    <string name="posture_check_core_title">Қорғаныстың негізгі рұқсаттары</string>
+    <string name="posture_check_core_desc">Бұғатталған қолданбаларды дереу қорғау үшін Арнайы мүмкіндіктер мен Үстінен көрсетуді қосыңыз.</string>
+    <string name="posture_check_passwords_title">Құпия сөз беріктігі мен бірегейлігі</string>
+    <string name="posture_check_passwords_desc">Қорғанысты күшейту үшін әлсіз, қайталанған немесе ескірген құпия сөздерді жаңартыңыз.</string>
+    <string name="posture_check_2fa_title">Тікелей 2FA аутентификаторы</string>
+    <string name="posture_check_2fa_desc">Маңызды тіркелгілерді қоймадағы 30 секундтық офлайн TOTP кодтарымен қорғаңыз.</string>
+    <string name="posture_check_stealth_title">Жасырын алдауыш немесе мәжбүрлеу PIN</string>
+    <string name="posture_check_stealth_desc">Баптауларда калькулятор/жалған ақау бүркемесін немесе мәжбүрлеу PIN кодын орнатыңыз.</string>
+    <string name="posture_check_backup_title">Шифрланған офлайн сақтық көшірме</string>
+    <string name="posture_check_backup_desc">Кемінде 30 күн сайын AES-256 .plk сақтық көшірмесін экспорттаңыз.</string>
+    <string name="posture_check_autolock_title">Қатаң авто-бұғаттау кідірісі</string>
+    <string name="posture_check_autolock_desc">Қауіпті азайту үшін әрекетсіздіктен авто-бұғаттауды 60 секунд не одан аз етіп қойыңыз.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">CSV-ден құпия сөздерді импорттау</string>
+    <string name="csv_import_row_desc">Chrome, Bitwarden, 1Password немесе жалпы CSV файлдарынан офлайн импорт</string>
+    <string name="csv_import_dialog_title">CSV импортын алдын ала қарау</string>
+    <string name="csv_import_format_label">Анықталған пішім: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">Стандартты CSV</string>
+    <string name="csv_import_stat_logins">Кірулер мен жазбалар</string>
+    <string name="csv_import_stat_totp">Тікелей 2FA</string>
+    <string name="csv_import_stat_duplicates">Өткізілген қайталанулар</string>
+    <string name="csv_import_preview_header">Шифрлауға дайын элементтер</string>
+    <string name="csv_import_more_items_format">Тағы +%1$d шифрланған элемент</string>
+    <string name="csv_import_none_new">Бұл CSV ішіндегі барлық жазба қоймаңызда бар немесе импортталатын құпия дерек жоқ.</string>
+    <string name="csv_import_confirm_btn">%1$d элементті импорттау</string>
+    <string name="csv_import_success_toast">CSV-ден %1$d элемент шифрланып, импортталды</string>
+    <string name="csv_import_parse_error_toast">Бұл CSV файлынан жарамды құпия сөз жазбаларын оқу мүмкін болмады</string>
+    <string name="backup_include_photos_toggle">Жеке фотоларды қосу (%1$d)</string>
+    <string name="backup_include_photos_desc">Шифрланған жеке фотоларды .plk сақтық мұрағатына енгізу</string>
+    <string name="backup_photos_restored_toast">Сақтық көшірме сәтті қалпына келтірілді (қойма мен жеке фотолармен бірге)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">Баптауларды іздеу (PIN, көшірме, CSV, алдауыш…)</string>
+    <string name="settings_filter_all">Барлығы</string>
+    <string name="settings_filter_credentials">Бұғаттау</string>
+    <string name="settings_filter_stealth">Жасырын</string>
+    <string name="settings_filter_autolock">Авто-бұғаттау</string>
+    <string name="settings_filter_backup">Көшірме және CSV</string>
+    <string name="settings_filter_theme">Тақырып</string>
+    <string name="settings_no_matches_title">Сәйкес баптаулар жоқ</string>
+    <string name="settings_no_matches_desc">PIN, алдауыш, кідіріс, сақтық көшірме немесе CSV сөздерін іздеп көріңіз.</string>
+    <string name="settings_clear_search_btn">Іздеуді тазалау</string>
+    <string name="settings_section_backup_portability">САҚТЫҚ КӨШІРМЕ, CSV ИМПОРТ ЖӘНЕ АВТОТОЛТЫРУ</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">Банктер</string>
+    <string name="profile_social_title">Әлеум. + Банк</string>
+    <string name="profile_guest_title">Қонақ режимі</string>
+    <string name="profile_lockdown_title">Толық бұғат</string>
+    <string name="profile_applied_banner_format">%1$s белсенді • %2$d қолданба бұғатталды</string>
+    <string name="profile_undo_btn">Болдырмау</string>
+    <string name="profile_restored_toast">Алдыңғы бұғаттау таңдауы қалпына келтірілді</string>
+    <string name="shield_menu_more_actions">Қосымша қорғаныс әрекеттері</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">%1$.1f× қалпына келтіру</string>
+    <string name="photo_lightbox_gesture_hint">Үлкейту үшін шымшыңыз не екі рет түртіңіз • Көру үшін сырғытыңыз</string>
+    <string name="cd_close_lightbox">Фотосурет қарағышты жабу</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">Құпиясөз генераторы</string>
+    <string name="gen_tab_password">Құпиясөз</string>
+    <string name="gen_tab_passphrase">Құпия тіркес</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">Ұзындығы: %1$d</string>
+    <string name="gen_words_format">Сөз саны: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f бит энтропия</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">Ұқсас таңбаларсыз</string>
+    <string name="gen_opt_separator">Бөлгіш</string>
+    <string name="gen_sep_hyphen">Дефис</string>
+    <string name="gen_sep_underscore">Астын сызу</string>
+    <string name="gen_sep_dot">Нүкте</string>
+    <string name="gen_sep_space">Бос орын</string>
+    <string name="gen_opt_capitalize">Бас әріппен</string>
+    <string name="gen_opt_append_number">Сан қосу</string>
+    <string name="gen_opt_avoid_simple">Қайталанатын және реттік сандарды болдырмау</string>
+    <string name="gen_btn_regenerate">Қайта жасау</string>
+    <string name="gen_btn_copy">Көшіру</string>
+    <string name="gen_btn_use_secret">Құпияны қолдану</string>
+    <string name="gen_copied_toast">Жасалған құпия алмасу буферіне көшірілді</string>
+    <string name="gen_history_title">Сеанс тарихы (%1$d)</string>
+    <string name="gen_history_clear">Тазалау</string>
+    <string name="gen_history_ephemeral_note">Тек жадта • Дискіге ешқашан сақталмайды</string>
+    <string name="gen_studio_cd">Құпиясөз және құпия тіркес генераторын ашу</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">Кіру деректерін шифрланған қоймаға сақтау мүмкін болмады</string>
+    <string name="vault_sort_cd">Қойма элементтерін сұрыптау</string>
+    <string name="vault_sort_pinned_recent">Бекітілген және соңғы</string>
+    <string name="vault_sort_name_asc">Атауы (A–Z)</string>
+    <string name="vault_sort_category">Санат</string>
+    <string name="vault_sort_health_issues">Алдымен қауіпсіздік ақаулары</string>
+    <string name="vault_bulk_select_btn">Таңдау</string>
+    <string name="vault_bulk_cancel_cd">Таңдау режимінен шығу</string>
+    <string name="vault_bulk_selected_count">%1$d таңдалды</string>
+    <string name="vault_bulk_select_all">Барлығын таңдау</string>
+    <string name="vault_bulk_clear_all">Тазалау</string>
+    <string name="vault_bulk_selected_cd">Таңдалған</string>
+    <string name="vault_bulk_unselected_cd">Таңдалмаған</string>
+    <string name="vault_bulk_pin">Бекіту</string>
+    <string name="vault_bulk_unpin">Бекітуді алу</string>
+    <string name="vault_bulk_favorite">Таңдаулы</string>
+    <string name="vault_bulk_unfavorite">Таңдаулыдан алу</string>
+    <string name="vault_bulk_trash">Себетке</string>
+    <string name="vault_bulk_restore">Қалпына келтіру</string>
+    <string name="vault_bulk_delete">Жою</string>
+    <string name="vault_bulk_pinned_toast">%1$d элемент бекітілді</string>
+    <string name="vault_bulk_unpinned_toast">%1$d элементтен бекіту алынды</string>
+    <string name="vault_bulk_favorited_toast">%1$d элемент таңдаулыларға қосылды</string>
+    <string name="vault_bulk_unfavorited_toast">%1$d элемент таңдаулылардан өшірілді</string>
+    <string name="vault_bulk_trashed_toast">%1$d элемент себетке жылжытылды</string>
+    <string name="vault_bulk_restored_toast">%1$d элемент себеттен қалпына келтірілді</string>
+    <string name="vault_bulk_deleted_toast">%1$d элемент біржола жойылды</string>
+    <string name="vault_bulk_delete_dialog_title">%1$d элементті біржола жою керек пе?</string>
+    <string name="vault_bulk_delete_dialog_message">Бұл %1$d шифрланған элемент осы құрылғыдан біржола өшіріледі және қалпына келтіру мүмкін болмайды.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">Қойманы экспорттау (CSV / JSON)</string>
+    <string name="vault_export_row_desc">Chrome, Bitwarden немесе JSON көшіруіне арналған офлайн ашық мәтінді экспорт</string>
+    <string name="vault_export_dialog_title">Қойма деректерін экспорттау</string>
+    <string name="vault_export_warning">Бұл экспорт шифрланбаған ашық мәтін. Оны қауіпсіз сақтаңыз, көшіргеннен кейін жойыңыз немесе орнына шифрланған .plk сақтық көшірмесін қолданыңыз.</string>
+    <string name="vault_export_format_label">Экспорт пішімін таңдаңыз</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">Стандартты браузер CSV (тек белсенді құпиясөздер)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">Кірулер, жазбалар, таңдаулылар және 2FA otpauth:// URI сілтемелері</string>
+    <string name="vault_export_fmt_json">Тасымалданатын JSON</string>
+    <string name="vault_export_fmt_json_desc">Уақыт белгілері мен жалаушалары бар толық белсенді қойма құрылымы</string>
+    <string name="vault_export_count_format">Экспорттауға дайын %1$d белсенді элемент</string>
+    <string name="vault_export_pin_label">Негізгі PIN-ді растау</string>
+    <string name="vault_export_pin_placeholder">Экспортты ашу үшін негізгі PIN енгізіңіз</string>
+    <string name="vault_export_pin_error">Негізгі PIN қате. Экспорт бұғатталды.</string>
+    <string name="vault_export_confirm_btn">Растау және экспорттау</string>
+    <string name="vault_export_success_toast">%1$d элемент офлайн экспортталды</string>
+    <string name="vault_export_error_toast">Экспорт файлын сақтау мүмкін болмады</string>
+    <string name="totp_qr_menu_action">2FA QR көрсету</string>
+    <string name="totp_qr_dialog_title">2FA тасымалдау QR коды</string>
+    <string name="totp_qr_meta_format">%1$d цифр • %2$dс • %3$s</string>
+    <string name="totp_qr_cd">%1$s 2FA құпиясына арналған QR коды</string>
+    <string name="totp_qr_privacy_note">Басқа құрылғыңызда офлайн тікелей сканерлеңіз. Скриншоттарды бөліспеңіз.</string>
+    <string name="totp_qr_copy_uri_btn">otpauth:// URI көшіру</string>
+    <string name="totp_qr_uri_copied">2FA баптау URI алмасу буферіне көшірілді</string>
+    <string name="totp_qr_close_btn">Жабу</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">Аралас • Қайта араластыру үшін түртіңіз</string>
+    <string name="lock_keypad_reshuffle_cd">PIN пернетақтасының сандарын қайта араластыру</string>
+    <string name="audit_export_dialog_title">Қауіпсіздік аудиті журналын экспорттау</string>
+    <string name="audit_export_save_csv_btn">CSV сақтау</string>
+    <string name="audit_export_success_toast">%1$d аудит оқиғасы CSV файлына сақталды</string>
+    <string name="audit_export_error_toast">Қауіпсіздік аудитінің CSV файлын сақтау мүмкін болмады</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">Құпиясөз тарихы</string>
+    <string name="pw_history_menu_action_count">Құпиясөз тарихы (%1$d)</string>
+    <string name="pw_history_dialog_title">Құпиясөз тарихы</string>
+    <string name="pw_history_subtitle_format">%1$s үшін алдыңғы шифрланған құпиялар</string>
+    <string name="pw_history_empty_state">Әзірге алдыңғы құпиялар жазылмаған. Қолмен өңдеулер мен Android Автотолтыру жаңартулары осында автоматты түрде сақталады.</string>
+    <string name="pw_history_source_manual">Қолмен өңдеу</string>
+    <string name="pw_history_source_autofill">Автотолтыру жаңартуы</string>
+    <string name="pw_history_source_rollback">Қайтару</string>
+    <string name="pw_history_restore_btn">Қалпына келтіру</string>
+    <string name="pw_history_clear_btn">Тарихты тазалау</string>
+    <string name="pw_history_copied_toast">Алдыңғы құпия алмасу буферіне көшірілді</string>
+    <string name="pw_history_restored_toast">%1$s үшін алдыңғы құпия қалпына келтірілді</string>
+    <string name="pw_history_cleared_toast">Бұл элементтің құпиясөз тарихы тазаланды</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">Сақтық көшірмені тексеру (.plk)</string>
+    <string name="backup_verify_row_desc">Ағымдағы деректерді өзгертпей құпия тіркес пен бүтіндікті оқу режимінде тексеру</string>
+    <string name="backup_verify_dialog_title">Шифрланған сақтық көшірмені тексеру</string>
+    <string name="backup_verify_dialog_desc">Мұрағатты тек жадта шифрсыздандырып тексеру үшін сақтық көшірменің құпия тіркесін енгізіңіз. Ағымдағы қоймаңыз өзгертілмейді.</string>
+    <string name="backup_verify_checking">Мұрағат бүтіндігі тексерілуде…</string>
+    <string name="backup_verify_action_btn">Тексеру</string>
+    <string name="backup_verify_status_valid">Сақтық көшірме тексерілді және бүтін</string>
+    <string name="backup_verify_status_wrong_pass">Құпия тіркес қате. Шифрсыздандыру тегі қабылданбады.</string>
+    <string name="backup_verify_status_corrupted">Мұрағат бүлінген немесе жарамды PureLock .plk сақтық көшірмесі емес.</string>
+    <string name="backup_verify_meta_date">Жасалған: %1$s • Қолданба v%2$s</string>
+    <string name="backup_verify_counts_vault">Қойма: %1$d белсенді, %2$d себетте, %3$d тарих жазбасы</string>
+    <string name="backup_verify_counts_other">Қалқан: %1$d қолданба, %2$d кесте, %3$d жеке фото</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 итерациясы</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">PureLock құпиясы</string>
+    <string name="pw_history_clipboard_label_format">%1$s (Алдыңғы)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">2FA QR кодын сканерлеу</string>
+    <string name="qr_scanner_btn_scan_or_import">QR сканерлеу / Скриншот импорттау</string>
+    <string name="qr_scanner_no_code_found">Таңдалған суреттен жарамды QR коды табылмады</string>
+    <string name="qr_scanner_perm_needed_title">Камера рұқсаты қажет</string>
+    <string name="qr_scanner_perm_needed_desc">QR кодтарын тікелей сканерлеу үшін камера рұқсаты қажет. Барлығы құрылғыңызда 100% офлайн орындалады.</string>
+    <string name="qr_scanner_btn_grant_cam">Камера рұқсатын беру</string>
+    <string name="qr_scanner_btn_from_gallery">Галереядан QR суретін импорттау</string>
+    <string name="qr_scanner_decoding_image">Сурет офлайн декодталуда…</string>
+    <string name="qr_scanner_hint_align_code">Автоматты сканерлеу үшін QR кодын жақтау ішіне туралаңыз</string>
+    <string name="qr_scanner_action_cd">QR кодын сканерлеу немесе сурет импорттау</string>
+    <string name="qr_scanner_dashboard_action_cd">2FA QR кодын сканерлеу</string>
+    <string name="cd_close_scanner">QR сканерін жабу</string>
+    <string name="cd_toggle_torch">Камера шамын қосу/өшіру</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Жазба таңдалмаған</string>
+    <string name="vault_detail_empty_desc">Шифрланған тіркелгі деректерін, ағымдағы 2FA кодтарын және құпиясөз тарихын көру үшін тізімнен жазбаны таңдаңыз.</string>
+    <string name="vault_detail_view_history_btn">Тарих</string>
+    <string name="vault_detail_created_format">Жасалды: %1$s</string>
+    <string name="vault_detail_updated_format">Жаңартылды: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Негізгі PIN расталмады. Экспорттау алдында қайталап көру үшін PureLock қолданбасын құлыптап, қайта ашыңыз.</string>
+    <string name="private_photos_load_failed">Фотосуреттің шифрын шешу мүмкін болмады</string>
+    <string name="private_photos_delete_confirm_title">Жеке фотосуретті жою керек пе?</string>
+    <string name="private_photos_delete_confirm_desc">«%1$s» файлын шифрланған қоймадан біржола жою керек пе? Бұл әрекетті болдырмау мүмкін емес.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Қолданба жаңартуларын тексеру</string>
+    <string name="in_app_update_row_desc">Google Play арқылы соңғы қауіпсіздік жақсартуларын тексеру</string>
+    <string name="in_app_update_checking">Google Play арқылы жаңартулар тексерілуде…</string>
+    <string name="in_app_update_up_to_date">PureLock соңғы нұсқада (v%1$s)</string>
+    <string name="in_app_update_available_title">Жаңарту қолжетімді</string>
+    <string name="in_app_update_available_desc">Google Play дүкенінде PureLock қолданбасының жаңа нұсқасы дайын.</string>
+    <string name="in_app_update_btn_update">Қазір жаңарту</string>
+    <string name="in_app_update_downloading">Жаңарту жүктелуде…</string>
+    <string name="in_app_update_downloading_progress">Жаңарту жүктелуде (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Жаңарту орнатуға дайын</string>
+    <string name="in_app_update_ready_desc">Қауіпсіздік жаңартуын аяқтау үшін PureLock қолданбасын қайта іске қосыңыз.</string>
+    <string name="in_app_update_btn_restart">Қайта іске қосу</string>
+    <string name="in_app_update_installing">Жаңарту орнатылуда…</string>
+    <string name="in_app_update_unavailable">Google Play жаңартулары офлайн режимінде немесе сырттан орнатылған нұсқалар үшін қолжетімсіз.</string>
+    <string name="in_app_update_failed">Қазір жаңартуларды тексеру мүмкін емес. Кейінірек қайталап көріңіз.</string>
+    <string name="in_app_update_open_play_btn">Play Store ашу</string>
 </resources>

@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">Bat-bateko astindua detektatzean larrialdiko blokeoa aktibatzen du.</string>
     <string name="snapshots">Argazkiak</string>
     <string name="trash_purge">Zakarrontzia garbitzea</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Utzi</string>
     <string name="clear_search">Garbitu bilaketa</string>
     <string name="store_first_secret">Gorde lehen ohar sekretua</string>
     <string name="category_password">Pasahitza</string>
     <string name="category_note">Ohar sekretua</string>
     <string name="category_pin">Bankuko PINa</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">Zifratze-pasaesaldia</string>
+    <string name="import_passphrase_label">Deszifratze-pasaesaldia</string>
+    <string name="export_passphrase_hint">Sartu pasaesaldi sendo bat zure ohar-fitxategia zifratzeko...</string>
+    <string name="import_passphrase_hint">Sartu fitxategia zifratzean erabilitako pasaesaldia...</string>
+    <string name="export_file_success">Zifratutako oharrak behar bezala esportatu dira hona: %1$s</string>
+    <string name="import_file_error">Deszifratzeak huts egin du. Pasaesaldi okerra edo fitxategi hondatua.</string>
     <string name="copied_clipboard_countdown">Kopiatuta! Arbela %1$d s barru garbituko da</string>
     <string name="clear_clipboard_now">Garbitu orain</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Arbela garbitzeko atzerapena</string>
     <string name="clipboard_clear_delay_desc">Kopiatutako sekretuak arbeletik automatikoki ezabatzen ditu atzeko planoko entzuketak saihesteko.</string>
     <string name="clipboard_delay_disabled">Inoiz ez (eskuz garbitu)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Lana</string>
     <string name="category_personal">Pertsonala</string>
     <string name="category_finance">Finantzak</string>
     <string name="category_passwords">Pasahitzak</string>
     <string name="category_pins">PINak</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Sarbidea baimenduta</string>
     <string name="lock_security_shield">PureLock segurtasun-ezkutua</string>
     <string name="lock_auth_success_opening">Autentifikazioa zuzena. %1$s irekitzen…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Utzi eta irten ezkututik</string>
     <string name="lock_keypad_clear">Garbitu</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Kopiatu sortutakoa</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Kutxaren estatistikak</string>
     <string name="vault_insights_subtitle">Estatistika kriptografikoak eta sendotasun-telemetria</string>
     <string name="insights_strength_breakdown">Pasahitzen sendotasun-banaketa</string>
     <string name="insights_category_distribution">Kategorien banaketa</string>
     <string name="insights_usage_frequency">Erabilera eta biltegiratze maiztasuna</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">Esportatu</string>
+    <string name="import_btn_label">Inportatu</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Zure kutxa hutsik dago</string>
     <string name="empty_notes_main_desc">Babestu pasahitzak, ohar pribatuak, bankuko PINak eta datu sentikorrak lokalean AES-256-GCM hardware-babesarekin.</string>
     <string name="empty_category_title">Ez da elementurik aurkitu %1$s kategorian</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">Baimenik gabeko norbaitek blokeatutako aplikazio bat kredentzial okerrekin irekitzen saiatzen bada, bere argazkia hemen gordeko da.</string>
     <string name="empty_trash_title">Zakarrontzia hutsik dago</string>
     <string name="empty_trash_desc">Ezabatutako oharrak eta sekretuak %1$d egunez geratzen dira zakarrontzian betiko ezabatu aurretik.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">Zakarrontziak behin-behinean ezabatutako elementuak babesten ditu. Elementuak automatikoki ezabatzen dira %1$d egun igaro ondoren.</string>
     <string name="store_first_category_secret">Gorde sekretua %1$s kategorian</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Kutxa zifratua</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Zero ezagutza</string>
     <string name="vault_clipboard_protected">Arbela babestuta</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PINak</string>
     <string name="vault_filter_favorites">Gogokoak</string>
     <string name="vault_filter_trash">Zakarrontzia</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Kutxa</string>
     <string name="nav_shield">Ezkutua</string>
     <string name="nav_intruder">Intrusoa</string>
     <string name="nav_settings">Ezarpenak</string>
     <string name="nav_audit">Ikuskaritza</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Lineaz kanpoko zero ezagutzako segurtasuna</string>
     <string name="splash_status_initializing">AES-256 kutxa abiarazten…</string>
     <string name="splash_badge_offline">100% lineaz kanpo • Zero telemetria</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d blokeatuta</string>
     <string name="shield_lock_all">Blokeatu denak</string>
     <string name="shield_unlock_all">Desblokeatu denak</string>
     <string name="shield_details_title">Babesaren xehetasunak</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Ongi etorri PureLock-era</string>
     <string name="onboarding_welcome_desc">Hodeirik gabeko lineaz kanpoko segurtasun-motorra.\nBabestu aplikazioak, argazkiak eta sekretuak maila militarreko tokiko zifratzearekin.</string>
     <string name="onboarding_setup_key_title">Konfiguratu segurtasun-gako nagusia</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Marraztu eredu nagusia behean</string>
     <string name="onboarding_selected_nodes_format">Hautatutako puntuak: %1$s</string>
     <string name="onboarding_reset_pattern">Berrezarri eredua</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Zabaldu zero ezagutzako pribatutasuna</string>
     <string name="smart_share_desc">Gustuko duzu PureLock? Partekatu pribatutasun-babes maximoa lagun eta senideekin!</string>
     <string name="smart_share_later">Geroago</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">Zure 5 izarreko balorazioak PureLock 100% doan eta hodeirik gabe mantentzen laguntzen digu!</string>
     <string name="smart_rate_not_now">Orain ez</string>
     <string name="smart_rate_btn">Baloratu</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Bilatu instalatutako aplikazioak…</string>
     <string name="shield_no_apps_found">Ez da aplikaziorik aurkitu</string>
     <string name="shield_unlocked_state">Desblokeatuta</string>
     <string name="shield_locked_state">Blokeatuta</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">Blokeo-ordutegi pertsonalizatuak</string>
+    <string name="shield_schedule_desc">Aplikatu aplikazioen blokeo-arauak denbora-tarte jakinetan bakarrik</string>
+    <string name="shield_add_schedule">Gehitu ordutegi-araua</string>
+    <string name="shield_start_time">Hasiera-ordua</string>
+    <string name="shield_end_time">Amaiera-ordua</string>
+    <string name="shield_rule_days">Egun aktiboak</string>
+    <string name="shield_delete_schedule">Ezabatu ordutegia</string>
+    <string name="shield_all_apps_locked_toast">%1$d aplikazio guztiak blokeatu dira</string>
+    <string name="shield_all_apps_unlocked_toast">Aplikazio guztiak desblokeatu dira</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Eredu-arrasto ikusezina</string>
     <string name="suite_random_keypad_title">Ausazko zenbaki-teklatua</string>
     <string name="suite_intruder_selfie_title">Intrusoaren selfie-argazkia</string>
     <string name="suite_clipboard_autoclear_format">%1$d segundo</string>
     <string name="suite_export_backup_title">AES-256 babeskopia zifratua</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">Esportatu zifratutako ohar guztiak eta blokeatutako aplikazioen konfigurazioak pasahitzez babestutako JSON babeskopia batera.</string>
+    <string name="suite_import_backup_title">Berrezarri babeskopia zifratua</string>
+    <string name="suite_import_backup_desc">Berrezarri oharrak eta konfigurazioak AES-256 babeskopia-fitxategi batetik.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Intrusoen argazki-kutxa</string>
     <string name="intruder_attempt_at">Saiakera: %1$s</string>
     <string name="intruder_attempt_app">Helburua: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Oraindik ez dago kategorien daturik.</string>
     <string name="insights_zero_cloud_title">Hodeirik gabeko hardware-babesa</string>
     <string name="insights_zero_cloud_desc">Kutxaren estatistika guztiak gailuan kalkulatzen dira sareko telemetriarik edo jarraipenik gabe.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Ertaina (35-54 bit)</string>
     <string name="insights_tier_weak">Ahula (&lt;35 bit)</string>
     <string name="insights_period_older">Zaharragoak (&gt;30 e)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Irten</string>
     <string name="lock_fake_crash_system_alert">Sistemaren alerta</string>
     <string name="lock_fake_crash_stopped">Tamalez, %1$s gelditu egin da.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Aktibatzaileak eta denbora-muga</string>
     <string name="suite_shake_title">Astindu blokeatzeko</string>
     <string name="suite_autolock_label">Autoblokeoaren denbora</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Intruso-argazkiak (%1$d)</string>
     <string name="vault_security_details_title">Kutxaren segurtasun-xehetasunak</string>
     <string name="vault_security_details_bullet1">• Intruso-harrapaketak aurreko kamera erabiltzen du automatikoki 1-3 saiakera hutsen ondoren.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Ezabatu argazkia</string>
     <string name="clear_all_snapshots_title">Argazki guztiak garbitu?</string>
     <string name="clear_all_snapshots_desc">Honek intrusoei ateratako argazki guztiak betiko ezabatuko ditu.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Kolpeak</string>
     <string name="suite_change_pattern_title">Aldatu eredu nagusia</string>
     <string name="suite_change_knock_title">Konfiguratu kolpe-kodea (4 koadrante)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Sartu zure PIN nagusiaren desberdina den amu-PIN bat:</string>
     <string name="suite_duress_pin_configured_toast">Behartze-PINa konfiguratu da</string>
     <string name="lock_unlock_biometrics">Desblokeatu biometriarekin</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock-ek ZERO internet-baimen ditu (\'android.permission.INTERNET\' ez dago).</string>
     <string name="insights_zero_cloud_bullet2">• Segurtasun-erregistro, argazki, PIN eta eredu guztiak SQLCipher AES-256 bidez zifratzen dira.</string>
     <string name="insights_zero_cloud_bullet3">• Aplikazioen blokeo-estatistikak ez dira inoiz zure gailutik ateratzen.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Ulertuta</string>
     <string name="btn_copy">Kopiatu</string>
     <string name="btn_close">Itxi</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Ohar guztiak</string>
     <string name="insights_metric_encrypted_at_rest">Zifratuta gordeta</string>
     <string name="insights_metric_health_index">Osasun-indizea</string>
     <string name="details">Xehetasunak</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$d s autoblokeoa</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Arbel sentikorra automatikoki garbitu da.</string>
     <string name="backup_overdue_notif_text">Ez da babeskopia zifraturik egin 30 egun baino gehiagoan! Sakatu orain egiteko.</string>
     <string name="backup_health_notif_title">Babeskopiaren abisua</string>
     <string name="backup_health_channel_name">Babeskopien egoera-abisuak</string>
     <string name="backup_health_channel_desc">30 egun baino gehiagoan babeskopia zifraturik egin ez denean abisatzen du.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Sinkronizatuta: desinstalatutako %1$d aplikazio kendu dira ezkututik.</string>
     <string name="shield_synced_toast">Instalatutako aplikazioak behar bezala sinkronizatu dira.</string>
     <string name="shield_sync_apps">Sinkronizatu aplikazioak</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Berehalako blokeo-egiaztapena Irisgarritasun Zerbitzuaren bidez</string>
     <string name="shield_offline_desc">Zero sare-baimen eta telemetriarik gabe</string>
     <string name="shield_decoy_desc">Kalkulagailu edo hutsegite faltsuaren mozorroak</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Itxi</string>
     <string name="export">Esportatu</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore egiaztatuta</string>
     <string name="splash_database_mounted">SQLCipher AES-256 DB muntatuta</string>
     <string name="splash_defense_armed">Defentsa aktiboa prest</string>
     <string name="splash_skip">Saltatu</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Baimenen eta konfigurazioaren gida</string>
     <string name="perm_guide_subtitle">Eman beharrezko gailu-baimenak aplikazioak babesteko</string>
     <string name="perm_guide_diagnostics">Diagnostiko eta baimenen gida</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Desblokeatze-saiakera hutsetan aurreko kamerarekin intrusoaren selfie isila ateratzea gaitzen du.</string>
     <string name="perm_guide_notif_name">Jakinarazpen-baimenak (aukerakoa)</string>
     <string name="perm_guide_notif_desc">Segurtasun-jakinarazpenak eta ezkutuaren egoera iraunkorra erakustea ahalbidetzen du.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Ez da gertaerarik erregistratu</string>
     <string name="audit_alerts_detected_format">%1$d alerta detektatu dira</string>
     <string name="audit_protection_status">Babesaren egoera</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Defentsa aktiboa</string>
     <string name="audit_timestamp_label">Data eta ordua</string>
     <string name="audit_details_label">Xehetasunak</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Pasahitzen batez besteko sendotasuna eta entropia</string>
     <string name="insights_entropy_summary_high">Batez besteko entropia %1$.1f bit da sekretuko. Zure kredentzialek erresistentzia kriptografiko handia dute indar gordinaren aurka.</string>
     <string name="insights_entropy_summary_low">Batez besteko entropia %1$.1f bit da sekretuko. Kontuan hartu karaktere bereziekin pasahitz luzeagoak erabiltzea.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Azken 24 o</string>
     <string name="insights_period_past_7d">Azken 7 e</string>
     <string name="insights_period_past_30d">Azken 30 e</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Gauerdia</string>
     <string name="theme_oled_black">OLED beltza</string>
     <string name="theme_emerald">Esmeralda</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Blokeo azkarra</string>
     <string name="tile_vault_reauth_label">Kutxa berrautent.</string>
     <string name="autofill_service_label">PureLock lineaz kanpoko autobetetzea</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Lagundu PureLock</string>
     <string name="donation_dialog_subtitle">100% lineaz kanpo • Iragarkirik gabe • Pribatutasun-software independentea</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">SHA-256 laburpena egiaztatzen…</string>
     <string name="audit_integrity_passed_format">Gaindituta • %1$d entitate egiaztatuta</string>
     <string name="audit_integrity_support_strip">Kutxa osorik egiaztatu da! Lagundu lineaz kanpoko garapen independentea.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock ezkutua</string>
     <string name="widget_title">PureLock kutxa</string>
     <string name="widget_btn_lock">BLOKEATU</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock-ek %1$s automatikoki babestu du pribatutasun handiko ezarpenetan oinarrituta.</string>
     <string name="new_app_notif_prompt_text">Nahi duzu %1$s blokeatu zure pribatutasuna babesteko?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock segurtasun biometrikoa</string>
     <string name="biometric_prompt_subtitle">Egiaztatu hatz-marka edo aurpegia jarraitzeko</string>
     <string name="biometric_prompt_negative_btn">Erabili PINa / Eredua</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">Eskaneatu hatz-marka edo Face ID desblokeatzeko</string>
     <string name="intruder_capture_badge">INTRUSO-ARGAZKIA</string>
     <string name="intruder_capture_app_format">Aplikazioa: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Finantzak</string>
     <string name="app_cat_social">Soziala</string>
     <string name="app_cat_system">Sistema</string>
     <string name="app_cat_media">Multimedia</string>
     <string name="app_cat_games">Jokoak</string>
     <string name="app_cat_other">Bestelakoak</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">24 o</string>
+    <string name="audit_range_7d">7 e</string>
+    <string name="audit_range_30d">30 e</string>
     <string name="audit_range_all">Guztiak</string>
     <string name="audit_cat_all">Guztiak</string>
     <string name="audit_cat_threats">Mehatxuak</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Berreskuratze-gakoak</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Gehitu sarrera zifratua</string>
     <string name="cd_search">Bilatu</string>
     <string name="cd_clear_search">Garbitu bilaketa</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock zero ezagutzako pribatutasuna</string>
     <string name="share_app_text_format">Babestu zure pribatutasuna PureLock-ekin! Hodeirik gabeko aplikazio-blokeoa eta kutxa zifratua. Deskargatu orain: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Partekatu PureLock honen bidez</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">Aplikazio berria detektatuta</string>
     <string name="log_action_package_uninstalled">Aplikazioa desinstalatuta</string>
     <string name="log_action_apps_synced">Aplikazioak sinkronizatuta</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">ZUZENEKO 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">Kopiatu 2FA kodea</string>
+    <string name="totp_code_copied_toast">2FA kodea kopiatu da (%1$s)</string>
+    <string name="totp_field_secret_label">2FA gako sekretua (Base32) edo otpauth:// URI *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP edo otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">Kontuaren xehetasunak automatikoki bete dira otpauth:// URI-tik</string>
+    <string name="totp_live_preview_label">Zuzeneko kodearen aurrebista</string>
+    <string name="totp_static_backup_hint">2FA berreskuratze-kode estatiko gisa gordeta</string>
+    <string name="totp_invalid_secret_hint">Sartu baliozko Base32 sekretu edo otpauth:// URI bat 30 s-ko zuzeneko kodeetarako</string>
+    <string name="totp_show_raw_secret">Erakutsi gako sekretua</string>
+    <string name="totp_hide_raw_secret">Ezkutatu gako sekretua</string>
+    <string name="vault_summary_items_label">Elementuak</string>
+    <string name="vault_summary_totp_label">Zuzeneko 2FA</string>
+    <string name="vault_summary_issues_format">%1$d konpontzeko</string>
+    <string name="vault_summary_all_clear">Osasuntsu</string>
+    <string name="vault_health_audit_title">Pasahitzen osasun-ikuskaritza</string>
+    <string name="vault_health_weak_label">Ahulak</string>
+    <string name="vault_health_reused_label">Berrerabiliak</string>
+    <string name="vault_health_stale_label">Zaharkituak</string>
+    <string name="vault_health_reused_count_format">Berrerabilia ×%1$d</string>
+    <string name="vault_health_stale_days_format">%1$d eguneko</string>
+    <string name="vault_health_fix_btn">Konpondu</string>
+    <string name="vault_health_all_clear_title">Pasahitz guztiak sendoak dira</string>
+    <string name="vault_health_all_clear_desc">Ez da kredentzial ahul, berrerabili edo zaharkiturik detektatu zure kutxa zifratuan.</string>
+    <string name="vault_health_no_passwords_desc">Gehitu pasahitz-sarrerak lineaz kanpoko berrerabilpen-, ahultasun- eta antzinatasun-egiaztapenak exekutatzeko.</string>
+    <string name="cd_more_actions">Ekintza gehiago</string>
+    <string name="vault_action_pin">Ainguratu goian</string>
+    <string name="vault_action_unpin">Desainguratu</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">Argazki pribatuak (%1$d)</string>
+    <string name="private_photos_title">Argazki-kutxa zifratua</string>
+    <string name="private_photos_subtitle">AES-256-GCM • Galeriatik ezkutatuta</string>
+    <string name="private_photos_import_btn">Inportatu argazkiak</string>
+    <string name="private_photos_empty_title">Zure argazki-kutxa pribatua hutsik dago</string>
+    <string name="private_photos_empty_desc">Inportatu argazki, NAN edo dokumentu sentikorrak Android argazki-hautatzailearen bidez biltegiratze-baimenik gabe. Fitxategiak lokalean zifratzen dira AES-256-GCM bidez eta ikusezin geratzen dira galerian.</string>
+    <string name="private_photos_imported_toast">%1$d argazki zifratu eta inportatu dira</string>
+    <string name="private_photos_import_failed_toast">Ezin izan dira hautatutako argazkiak inportatu</string>
+    <string name="private_photos_deleted_toast">Argazki pribatua betiko ezabatu da</string>
+    <string name="private_photos_exported_toast">Deszifratutako kopia segurtasunez esportatu da</string>
+    <string name="private_photos_export_failed_toast">Ezin izan da argazkia esportatu</string>
+    <string name="private_photos_btn_export">Esportatu kopia</string>
+    <string name="private_photos_btn_delete">Ezabatu argazkia</string>
+    <string name="private_photos_clear_all_title">Ezabatu argazki pribatu guztiak?</string>
+    <string name="private_photos_clear_all_desc">Zure kutxa pribatuan zifratutako %1$d argazki guztiak betiko ezabatuko dira gailu honetatik.</string>
+    <string name="private_photos_security_bullet">• Argazki pribatuak gailuan bertan zifratzen dira Android Keystore AES-256-GCM bidez eta .nomedia erabiliz ezkutatzen dira biltegiratze-baimenik gabe.</string>
+    <string name="cd_import_private_photos">Inportatu argazki pribatuak</string>
+    <string name="cd_private_photo_preview">Zifratutako argazki pribatua</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">Segurtasun-egoeraren zerrenda</string>
+    <string name="posture_score_format">%1$d/%2$d sendotuta</string>
+    <string name="posture_all_hardened_subtitle">Lineaz kanpoko babes maximoa aktibo geruza guztietan.</string>
+    <string name="posture_attention_subtitle_format">%1$d sendotze-urrats gomendatu erabilgarri.</string>
+    <string name="posture_fix_action">Konpondu</string>
+    <string name="posture_done_badge">Aktibo</string>
+    <string name="posture_check_core_title">Aplikazio-ezkutuaren oinarrizko baimenak</string>
+    <string name="posture_check_core_desc">Gaitu Irisgarritasun eta gainjartze baimenak blokeatutako aplikazioak berehala babesteko.</string>
+    <string name="posture_check_passwords_title">Pasahitzen osasuna eta bakartasuna</string>
+    <string name="posture_check_passwords_desc">Konpondu kutxako pasahitz ahul, berrerabili edo zaharkituak erresistentzia handiagoa izateko.</string>
+    <string name="posture_check_2fa_title">Zuzeneko 2FA autentifikatzailea</string>
+    <string name="posture_check_2fa_desc">Babestu kontu kritikoak lineaz kanpoko 30 segundoko TOTP kodeekin Kutxan.</string>
+    <string name="posture_check_stealth_title">Kamuflaje-amua edo behartze-PINa</string>
+    <string name="posture_check_stealth_desc">Konfiguratu Kalkulagailua/Hutsegite faltsua mozorroa edo behartze-PIN bat Ezarpenetan.</string>
+    <string name="posture_check_backup_title">Lineaz kanpoko babeskopia zifratua</string>
+    <string name="posture_check_backup_desc">Esportatu AES-256 .plk babeskopia bat gutxienez 30 egunetik behin.</string>
+    <string name="posture_check_autolock_title">Autoblokeo-denbora zorrotza</string>
+    <string name="posture_check_autolock_desc">Mantendu jarduerarik gabeko autoblokeoa 60 segundotan edo gutxiagoan esposizioa mugatzeko.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">Inportatu pasahitzak CSV-tik</string>
+    <string name="csv_import_row_desc">Lineaz kanpoko inportazioa Chrome, Bitwarden, 1Password edo CSV estandarretik</string>
+    <string name="csv_import_dialog_title">Aurreikusi CSV inportazioa</string>
+    <string name="csv_import_format_label">Detektatutako formatua: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">CSV estandarra</string>
+    <string name="csv_import_stat_logins">Saioak eta oharrak</string>
+    <string name="csv_import_stat_totp">Zuzeneko 2FA</string>
+    <string name="csv_import_stat_duplicates">Bikoiztuak saltatuta</string>
+    <string name="csv_import_preview_header">Zifratzeko prest dauden elementuak</string>
+    <string name="csv_import_more_items_format">+%1$d zifratutako elementu gehiago</string>
+    <string name="csv_import_none_new">CSV honetako sarrera guztiak dagoeneko zure kutxan daude edo ez dute inportatzeko moduko sekreturik.</string>
+    <string name="csv_import_confirm_btn">Inportatu %1$d elementu</string>
+    <string name="csv_import_success_toast">%1$d elementu zifratu eta inportatu dira CSV-tik</string>
+    <string name="csv_import_parse_error_toast">Ezin izan dira baliozko pasahitz-sarrerak irakurri CSV fitxategi horretatik</string>
+    <string name="backup_include_photos_toggle">Sartu argazki pribatuak (%1$d)</string>
+    <string name="backup_include_photos_desc">Txertatu zifratutako argazki pribatuak .plk babeskopia-fitxategian</string>
+    <string name="backup_photos_restored_toast">Babeskopia garbi berrezarri da (kutxa eta argazki pribatuak barne)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">Bilatu ezarpenak (PIN, babeskopia, CSV, amua…)</string>
+    <string name="settings_filter_all">Guztiak</string>
+    <string name="settings_filter_credentials">Blokeoa</string>
+    <string name="settings_filter_stealth">Kamuflajea</string>
+    <string name="settings_filter_autolock">Autoblokeoa</string>
+    <string name="settings_filter_backup">Babeskopia eta CSV</string>
+    <string name="settings_filter_theme">Gaia</string>
+    <string name="settings_no_matches_title">Ez dago bat datorren ezarpenik</string>
+    <string name="settings_no_matches_desc">Saiatu PIN, amua, denbora-muga, babeskopia edo CSV bilatzen.</string>
+    <string name="settings_clear_search_btn">Garbitu bilaketa</string>
+    <string name="settings_section_backup_portability">BABESKOPIA, CSV INPORTAZIOA ETA AUTOBETETZEA</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">Bankuak</string>
+    <string name="profile_social_title">Sare sozialak + Bankuak</string>
+    <string name="profile_guest_title">Gonbidatu modua</string>
+    <string name="profile_lockdown_title">Blokeo osoa</string>
+    <string name="profile_applied_banner_format">%1$s aktibo • %2$d aplikazio blokeatuta</string>
+    <string name="profile_undo_btn">Desegin</string>
+    <string name="profile_restored_toast">Aurreko aplikazio-blokeoaren hautapena berrezarri da</string>
+    <string name="shield_menu_more_actions">Ezkutuaren ekintza gehiago</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">Berrezarri %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">Atximurkatu edo sakatu birritan zoom egiteko • Pasatu hatza arakatzeko</string>
+    <string name="cd_close_lightbox">Itxi argazki-ikustailea</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">Pasahitz-sortzailea</string>
+    <string name="gen_tab_password">Pasahitza</string>
+    <string name="gen_tab_passphrase">Pasaesaldia</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">Luzera: %1$d</string>
+    <string name="gen_words_format">Hitzak: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f biteko entropia</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">Anbiguorik gabe</string>
+    <string name="gen_opt_separator">Bereizlea</string>
+    <string name="gen_sep_hyphen">Marratxoa</string>
+    <string name="gen_sep_underscore">Azpimarra</string>
+    <string name="gen_sep_dot">Puntua</string>
+    <string name="gen_sep_space">Zuriunea</string>
+    <string name="gen_opt_capitalize">Maiuskulaz</string>
+    <string name="gen_opt_append_number">Gehitu zenbakia</string>
+    <string name="gen_opt_avoid_simple">Saihestu digitu errepikatuak eta sekuentzialak</string>
+    <string name="gen_btn_regenerate">Birsortu</string>
+    <string name="gen_btn_copy">Kopiatu</string>
+    <string name="gen_btn_use_secret">Erabili sekretua</string>
+    <string name="gen_copied_toast">Sortutako sekretua arbelean kopiatu da</string>
+    <string name="gen_history_title">Saioaren historia (%1$d)</string>
+    <string name="gen_history_clear">Garbitu</string>
+    <string name="gen_history_ephemeral_note">Memorian bakarrik • Ez da inoiz diskoan gordetzen</string>
+    <string name="gen_studio_cd">Ireki pasahitz eta pasaesaldi sortzailea</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">Ezin da saio-hasiera gorde ganga zifratuan</string>
+    <string name="vault_sort_cd">Ordenatu gangako elementuak</string>
+    <string name="vault_sort_pinned_recent">Ainguratuak eta azkenak</string>
+    <string name="vault_sort_name_asc">Izena (A–Z)</string>
+    <string name="vault_sort_category">Kategoria</string>
+    <string name="vault_sort_health_issues">Osasun-arazoak lehenengo</string>
+    <string name="vault_bulk_select_btn">Hautatu</string>
+    <string name="vault_bulk_cancel_cd">Irten hautapen-modutik</string>
+    <string name="vault_bulk_selected_count">%1$d hautatuta</string>
+    <string name="vault_bulk_select_all">Hautatu denak</string>
+    <string name="vault_bulk_clear_all">Garbitu</string>
+    <string name="vault_bulk_selected_cd">Hautatuta</string>
+    <string name="vault_bulk_unselected_cd">Hautatu gabe</string>
+    <string name="vault_bulk_pin">Ainguratu</string>
+    <string name="vault_bulk_unpin">Desainguratu</string>
+    <string name="vault_bulk_favorite">Gogokoa</string>
+    <string name="vault_bulk_unfavorite">Kendu gogokoetatik</string>
+    <string name="vault_bulk_trash">Zakarrontzira</string>
+    <string name="vault_bulk_restore">Berreskuratu</string>
+    <string name="vault_bulk_delete">Ezabatu</string>
+    <string name="vault_bulk_pinned_toast">%1$d elementu ainguratu dira</string>
+    <string name="vault_bulk_unpinned_toast">%1$d elementu desainguratu dira</string>
+    <string name="vault_bulk_favorited_toast">%1$d elementu gogokoetara gehitu dira</string>
+    <string name="vault_bulk_unfavorited_toast">%1$d elementu gogokoetatik kendu dira</string>
+    <string name="vault_bulk_trashed_toast">%1$d elementu zakarrontzira eraman dira</string>
+    <string name="vault_bulk_restored_toast">%1$d elementu zakarrontzitik berreskuratu dira</string>
+    <string name="vault_bulk_deleted_toast">%1$d elementu betiko ezabatu dira</string>
+    <string name="vault_bulk_delete_dialog_title">%1$d elementu betiko ezabatu?</string>
+    <string name="vault_bulk_delete_dialog_message">Zifratutako %1$d elementu hauek betiko ezabatuko dira gailu honetatik eta ezingo dira berreskuratu.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">Esportatu ganga (CSV / JSON)</string>
+    <string name="vault_export_row_desc">Lineaz kanpoko testu lauko esportazioa Chrome, Bitwarden edo JSON migraziorako</string>
+    <string name="vault_export_dialog_title">Esportatu gangako datuak</string>
+    <string name="vault_export_warning">Esportazio hau zifratu gabeko testu laua da. Gorde seguru, ezabatu migratu ondoren, edo erabili zifratutako .plk babeskopia bat.</string>
+    <string name="vault_export_format_label">Aukeratu esportazio-formatua</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">Nabigatzaileko CSV estandarra (pasahitz aktiboak soilik)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">Saio-hasierak, oharrak, gogokoak eta 2FA otpauth:// URIak</string>
+    <string name="vault_export_fmt_json">JSON eramangarria</string>
+    <string name="vault_export_fmt_json_desc">Ganga aktiboaren egitura osoa, denbora-zigiluekin eta markekin</string>
+    <string name="vault_export_count_format">%1$d elementu aktibo esportatzeko prest</string>
+    <string name="vault_export_pin_label">Berretsi PIN nagusia</string>
+    <string name="vault_export_pin_placeholder">Idatzi PIN nagusia esportazioa desblokeatzeko</string>
+    <string name="vault_export_pin_error">PIN nagusia okerra da. Esportazioa blokeatuta.</string>
+    <string name="vault_export_confirm_btn">Berretsi eta esportatu</string>
+    <string name="vault_export_success_toast">%1$d elementu lineaz kanpo esportatu dira</string>
+    <string name="vault_export_error_toast">Ezin da esportazio-fitxategia gorde</string>
+    <string name="totp_qr_menu_action">Erakutsi 2FA QR</string>
+    <string name="totp_qr_dialog_title">2FA transferentziako QR kodea</string>
+    <string name="totp_qr_meta_format">%1$d digitu • %2$ds • %3$s</string>
+    <string name="totp_qr_cd">%1$s 2FA sekretuaren QR kodea</string>
+    <string name="totp_qr_privacy_note">Eskaneatu zuzenean zure beste gailuan lineaz kanpo. Ez partekatu pantaila-argazkirik.</string>
+    <string name="totp_qr_copy_uri_btn">Kopiatu otpauth:// URIa</string>
+    <string name="totp_qr_uri_copied">2FA konfigurazio-URIa arbelean kopiatu da</string>
+    <string name="totp_qr_close_btn">Itxi</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">Nahastuta • Sakatu berriro nahasteko</string>
+    <string name="lock_keypad_reshuffle_cd">Nahastu berriro PIN teklatuko digituak</string>
+    <string name="audit_export_dialog_title">Esportatu segurtasun-ikuskaritzako erregistroa</string>
+    <string name="audit_export_save_csv_btn">Gorde CSV</string>
+    <string name="audit_export_success_toast">Ikuskaritza-erregistroko %1$d gertaera gorde dira CSVn</string>
+    <string name="audit_export_error_toast">Ezin da segurtasun-ikuskaritzako CSV fitxategia gorde</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">Pasahitzen historia</string>
+    <string name="pw_history_menu_action_count">Pasahitzen historia (%1$d)</string>
+    <string name="pw_history_dialog_title">Pasahitzen historia</string>
+    <string name="pw_history_subtitle_format">%1$s: aurreko sekretu zifratuak</string>
+    <string name="pw_history_empty_state">Oraindik ez da aurreko sekreturik erregistratu. Eskuzko edizioen eta Android Betetze automatikoaren eguneratzeen aldaketak hemen gordetzen dira automatikoki.</string>
+    <string name="pw_history_source_manual">Eskuzko edizioa</string>
+    <string name="pw_history_source_autofill">Betetze automatikoko eguneratzea</string>
+    <string name="pw_history_source_rollback">Lehengoratzea</string>
+    <string name="pw_history_restore_btn">Berreskuratu</string>
+    <string name="pw_history_clear_btn">Garbitu historia</string>
+    <string name="pw_history_copied_toast">Aurreko sekretua arbelean kopiatu da</string>
+    <string name="pw_history_restored_toast">Aurreko sekretua berreskuratu da: %1$s</string>
+    <string name="pw_history_cleared_toast">Elementu honen pasahitz-historia garbitu da</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">Egiaztatu babeskopia (.plk)</string>
+    <string name="backup_verify_row_desc">Irakurtzeko soilik den pasaesaldi eta osotasun-egiaztapena, datu aktiboak aldatu gabe</string>
+    <string name="backup_verify_dialog_title">Egiaztatu zifratutako babeskopia</string>
+    <string name="backup_verify_dialog_desc">Idatzi zure babeskopiaren pasaesaldia artxiboa memorian soilik deszifratzeko eta ikuskatzeko. Uneko ganga ez da aldatuko.</string>
+    <string name="backup_verify_checking">Artxiboaren osotasuna egiaztatzen…</string>
+    <string name="backup_verify_action_btn">Egiaztatu</string>
+    <string name="backup_verify_status_valid">Babeskopia egiaztatuta eta osorik</string>
+    <string name="backup_verify_status_wrong_pass">Pasaesaldi okerra. Deszifratze-etiketa baztertu da.</string>
+    <string name="backup_verify_status_corrupted">Artxiboa hondatuta dago edo ez da baliozko PureLock .plk babeskopia bat.</string>
+    <string name="backup_verify_meta_date">Sortua: %1$s • Aplikazioa v%2$s</string>
+    <string name="backup_verify_counts_vault">Ganga: %1$d aktibo, %2$d zakarrontzian, %3$d historia-sarrera</string>
+    <string name="backup_verify_counts_other">Ezkutua: %1$d aplikazio, %2$d ordutegi, %3$d argazki pribatu</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterazio</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">PureLock sekretua</string>
+    <string name="pw_history_clipboard_label_format">%1$s (Aurrekoa)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Eskaneatu 2FA QR kodea</string>
+    <string name="qr_scanner_btn_scan_or_import">Eskaneatu QR / Inportatu pantaila-argazkia</string>
+    <string name="qr_scanner_no_code_found">Ez da baliozko QR koderik aurkitu hautatutako irudian</string>
+    <string name="qr_scanner_perm_needed_title">Kameraren baimena behar da</string>
+    <string name="qr_scanner_perm_needed_desc">Kamerarako sarbidea behar da QR kodeak zuzenean eskaneatzeko. Dena 100% lineaz kanpo gertatzen da zure gailuan.</string>
+    <string name="qr_scanner_btn_grant_cam">Eman kameraren baimena</string>
+    <string name="qr_scanner_btn_from_gallery">Inportatu QR irudia galeriatik</string>
+    <string name="qr_scanner_decoding_image">Irudia lineaz kanpo deskodetzen…</string>
+    <string name="qr_scanner_hint_align_code">Lerrokatu QR kodea markoaren barruan automatikoki eskaneatzeko</string>
+    <string name="qr_scanner_action_cd">Eskaneatu QR kodea edo inportatu irudia</string>
+    <string name="qr_scanner_dashboard_action_cd">Eskaneatu 2FA QR kodea</string>
+    <string name="cd_close_scanner">Itxi QR eskanerra</string>
+    <string name="cd_toggle_torch">Txandakatu kameraren linterna</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Ez da sarrerarik hautatu</string>
+    <string name="vault_detail_empty_desc">Hautatu zerrendako sarrera bat kredentzial zifratuak, zuzeneko 2FA kodeak eta pasahitzen historia ikusteko.</string>
+    <string name="vault_detail_view_history_btn">Historia</string>
+    <string name="vault_detail_created_format">Sortua: %1$s</string>
+    <string name="vault_detail_updated_format">Eguneratua: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Ezin izan da PIN nagusia egiaztatu. Blokeatu eta desblokeatu PureLock esportatu aurretik berriro saiatzeko.</string>
+    <string name="private_photos_load_failed">Ezin izan da argazkia deszifratu</string>
+    <string name="private_photos_delete_confirm_title">Argazki pribatua ezabatu?</string>
+    <string name="private_photos_delete_confirm_desc">\"%1$s\" betiko ezabatu zure kutxa zifratutik? Ekintza hau ezin da desegin.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Bilatu aplikazioaren eguneraketak</string>
+    <string name="in_app_update_row_desc">Bilatu azken segurtasun-hobekuntzak Google Play-n</string>
+    <string name="in_app_update_checking">Eguneraketak bilatzen Google Play-n…</string>
+    <string name="in_app_update_up_to_date">PureLock eguneratuta dago (v%1$s)</string>
+    <string name="in_app_update_available_title">Eguneraketa erabilgarri</string>
+    <string name="in_app_update_available_desc">PureLock-en bertsio berriago bat prest dago Google Play-n.</string>
+    <string name="in_app_update_btn_update">Eguneratu orain</string>
+    <string name="in_app_update_downloading">Eguneraketa deskargatzen…</string>
+    <string name="in_app_update_downloading_progress">Eguneraketa deskargatzen (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Eguneraketa instalatzeko prest</string>
+    <string name="in_app_update_ready_desc">Berrabiarazi PureLock segurtasun-eguneraketa osatzeko.</string>
+    <string name="in_app_update_btn_restart">Berrabiarazi</string>
+    <string name="in_app_update_installing">Eguneraketa instalatzen…</string>
+    <string name="in_app_update_unavailable">Google Play-ren eguneraketak ez daude erabilgarri lineaz kanpo edo kanpotik instalatutako bertsioetan.</string>
+    <string name="in_app_update_failed">Ezin izan dira eguneraketak bilatu une honetan. Saiatu berriro geroago.</string>
+    <string name="in_app_update_open_play_btn">Ireki Play Store</string>
 </resources>

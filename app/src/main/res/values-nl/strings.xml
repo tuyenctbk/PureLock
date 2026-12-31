@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Activeert noodvergrendeling bij het detecteren van een plotselinge schudbeweging.</string>
     <string name="snapshots">Momentopnamen</string>
     <string name="trash_purge">Automatisch opschonen</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Annuleren</string>
     <string name="clear_search">Zoekopdracht wissen</string>
     <string name="store_first_secret">Eerste geheime notitie opslaan</string>
     <string name="category_password">Wachtwoord</string>
     <string name="category_note">Geheime notitie</string>
     <string name="category_pin">Bank-PIN</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Versleutelingswachtzin</string>
     <string name="import_passphrase_label">Ontsleutelingswachtzin</string>
     <string name="export_passphrase_hint">Voer een sterke wachtzin in om het notitiebestand te versleutelen...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Ontsleuteling mislukt. Onjuiste wachtzin of beschadigd bestand.</string>
     <string name="copied_clipboard_countdown">Gekopieerd! Klembord wordt gewist over %1$ds</string>
     <string name="clear_clipboard_now">Nu wissen</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Vertraging voor automatisch wissen klembord</string>
     <string name="clipboard_clear_delay_desc">Wist gekopieerde geheimen automatisch uit het klembordgeheugen om meelezen op de achtergrond te voorkomen.</string>
     <string name="clipboard_delay_disabled">Nooit (handmatig wissen)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Werk</string>
     <string name="category_personal">Persoonlijk</string>
     <string name="category_finance">Financiën</string>
     <string name="category_passwords">Wachtwoorden</string>
     <string name="category_pins">Pincodes</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Toegang verleend</string>
     <string name="lock_security_shield">PureLock-beveiligingsschild</string>
     <string name="lock_auth_success_opening">Authenticatie geslaagd. %1$s openen…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Annuleren en schild sluiten</string>
     <string name="lock_keypad_clear">Wissen</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Gegenereerd kopiëren</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Kluisinzichten</string>
     <string name="vault_insights_subtitle">Cryptografische statistieken en sterktetelemetrie</string>
     <string name="insights_strength_breakdown">Verdeling wachtwoordsterkte</string>
     <string name="insights_category_distribution">Categorieverdeling</string>
     <string name="insights_usage_frequency">Gebruiks- en opslagfrequentie</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Exporteren</string>
     <string name="import_btn_label">Importeren</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Je kluis is leeg</string>
     <string name="empty_notes_main_desc">Bescherm je wachtwoorden, privénotities, bankpincodes en gevoelige gegevens lokaal met AES-256-GCM hardwarebeveiliging.</string>
     <string name="empty_category_title">Geen %1$s-items gevonden</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">Verwijderde notities en geheimen blijven %1$d dagen in de prullenbak voor permanente hardwareverwijdering.</string>
     <string name="trash_banner_info">De prullenbak bewaart tijdelijk verwijderde items. Items worden na %1$d dagen definitief gewist.</string>
     <string name="store_first_category_secret">Geheim opslaan in %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Versleutelde Kluis</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Zero-Knowledge</string>
     <string name="vault_clipboard_protected">Klembord beschermd</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">Pincodes</string>
     <string name="vault_filter_favorites">Favorieten</string>
     <string name="vault_filter_trash">Prullenbak</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Kluis</string>
     <string name="nav_shield">App-schild</string>
     <string name="nav_intruder">Indringer</string>
     <string name="nav_settings">Instellingen</string>
     <string name="nav_audit">Audit</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Zero-Knowledge offline beveiliging</string>
     <string name="splash_status_initializing">AES-256-kluis initialiseren…</string>
     <string name="splash_badge_offline">100% Offline • Nul telemetrie</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d vergrendeld</string>
     <string name="shield_lock_all">Alles vergrendelen</string>
     <string name="shield_unlock_all">Alles ontgrendelen</string>
     <string name="shield_details_title">Beveiligingsdetails</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Welkom bij PureLock</string>
     <string name="onboarding_welcome_desc">Offline beveiligingsengine zonder cloud.\nBescherm je apps, foto\'s en geheimen met lokale versleuteling op militair niveau.</string>
     <string name="onboarding_setup_key_title">Hoofdbeveiligingssleutel instellen</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Teken hoofdpatroon hieronder</string>
     <string name="onboarding_selected_nodes_format">Geselecteerde punten: %1$s</string>
     <string name="onboarding_reset_pattern">Patroon resetten</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Deel Zero-Knowledge Privacy</string>
     <string name="smart_share_desc">Tevreden met PureLock? Deel maximale privacybescherming met vrienden en familie!</string>
     <string name="smart_share_later">Later</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Jouw 5-sterrenbeoordeling helpt ons PureLock 100% gratis en cloudvrij voor iedereen te houden!</string>
     <string name="smart_rate_not_now">Niet nu</string>
     <string name="smart_rate_btn">Beoordeel ons</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Geïnstalleerde apps zoeken…</string>
     <string name="shield_no_apps_found">Geen apps geïnstalleerd of gevonden</string>
     <string name="shield_unlocked_state">Ontgrendeld</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Schema verwijderen</string>
     <string name="shield_all_apps_locked_toast">Alle %1$d apps vergrendeld</string>
     <string name="shield_all_apps_unlocked_toast">Alle apps ontgrendeld</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Onzichtbaar patroonspoor</string>
     <string name="suite_random_keypad_title">Willekeurige toetsenbordindeling</string>
     <string name="suite_intruder_selfie_title">Indringerselfie</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Exporteer alle versleutelde notities en app-instellingen naar een beveiligde back-up.</string>
     <string name="suite_import_backup_title">Versleutelde back-up herstellen</string>
     <string name="suite_import_backup_desc">Herstel notities en instellingen uit een AES-256-back-upbestand.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Indringerselfie-kluis</string>
     <string name="intruder_attempt_at">Poging: %1$s</string>
     <string name="intruder_attempt_app">Doel: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Nog geen categoriegegevens beschikbaar.</string>
     <string name="insights_zero_cloud_title">Hardwarebescherming zonder cloud</string>
     <string name="insights_zero_cloud_desc">Alle kluisinzichten worden op het apparaat berekend zonder enige netwerktelemetrie of tracking.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Redelijk (35-54 bits)</string>
     <string name="insights_tier_weak">Zwak (&lt;35 bits)</string>
     <string name="insights_period_older">Ouder (&gt;30d)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Afsluiten</string>
     <string name="lock_fake_crash_system_alert">Systeemwaarschuwing</string>
     <string name="lock_fake_crash_stopped">Helaas is %1$s gestopt.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Triggers en time-out</string>
     <string name="suite_shake_title">Schudden om te vergrendelen</string>
     <string name="suite_autolock_label">Time-out autovergrendeling</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Indringerfoto\'s (%1$d)</string>
     <string name="vault_security_details_title">Beveiligingsdetails kluis</string>
     <string name="vault_security_details_bullet1">• Indringeropname gebruikt de camera aan de voorzijde na 1-3 mislukte pogingen.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Momentopname verwijderen</string>
     <string name="clear_all_snapshots_title">Alle momentopnamen wissen?</string>
     <string name="clear_all_snapshots_desc">Hiermee worden alle indringerfoto\'s permanent verwijderd.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Klopcode</string>
     <string name="suite_change_pattern_title">Hoofdpatroon wijzigen</string>
     <string name="suite_change_knock_title">Klopcode instellen (4-kwadrant)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Voer een lok-pincode in die verschilt van je hoofdpincode:</string>
     <string name="suite_duress_pin_configured_toast">Dwang-pincode geconfigureerd</string>
     <string name="lock_unlock_biometrics">Ontgrendelen met biometrie</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock heeft NUL internetmachtigingen (\'android.permission.INTERNET\' ontbreekt).</string>
     <string name="insights_zero_cloud_bullet2">• Alle beveiligingslogboeken, foto\'s, pincodes en patronen zijn versleuteld met SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• App-vergrendelstatistieken verlaten je apparaat nooit.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Begrepen</string>
     <string name="btn_copy">Kopiëren</string>
     <string name="btn_close">Sluiten</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Totaal notities</string>
     <string name="insights_metric_encrypted_at_rest">Versleuteld opgeslagen</string>
     <string name="insights_metric_health_index">Gezondheidsindex</string>
     <string name="details">Details</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds auto-slot</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Gevoelig klembord automatisch gewist.</string>
     <string name="backup_overdue_notif_text">Al meer dan 30 dagen geen versleutelde back-up gemaakt! Tik om nu te back-uppen.</string>
     <string name="backup_health_notif_title">Back-up gezondheidswaarschuwing</string>
     <string name="backup_health_channel_name">Back-upstatusmeldingen</string>
     <string name="backup_health_channel_desc">Waarschuwt wanneer er meer dan 30 dagen geen versleutelde back-up is gemaakt.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Gesynchroniseerd: %1$d verwijderde apps uit schild gewist.</string>
     <string name="shield_synced_toast">Geïnstalleerde apps succesvol gesynchroniseerd.</string>
     <string name="shield_sync_apps">Geïnstalleerde apps synchroniseren</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Directe vergrendelingsverificatie via Toegankelijkheidsservice</string>
     <string name="shield_offline_desc">Nul netwerkmachtigingen en geen telemetrie</string>
     <string name="shield_decoy_desc">Camouflage als rekenmachine of nepcrash</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Sluiten</string>
     <string name="export">Exporteren</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore geverifieerd</string>
     <string name="splash_database_mounted">SQLCipher AES-256-database gekoppeld</string>
     <string name="splash_defense_armed">Actieve verdediging gereed</string>
     <string name="splash_skip">Overslaan</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Machtigingen- en installatiegids</string>
     <string name="perm_guide_subtitle">Verleen vereiste apparaatmachtigingen om app-afscherming in te schakelen</string>
     <string name="perm_guide_diagnostics">Diagnostiek- en machtigingengids</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Maakt stille frontcamera-opnamen van indringers mogelijk bij mislukte pogingen.</string>
     <string name="perm_guide_notif_name">Meldingsrechten (Optioneel)</string>
     <string name="perm_guide_notif_desc">Maakt beveiligingsmeldingen en permanente schildstatus mogelijk.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Geen gebeurtenissen vastgelegd</string>
     <string name="audit_alerts_detected_format">%1$d meldingen gedetecteerd</string>
     <string name="audit_protection_status">Beveiligingsstatus</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Actieve verdediging</string>
     <string name="audit_timestamp_label">Tijdstempel</string>
     <string name="audit_details_label">Details</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Gemiddelde wachtwoordsterkte en entropie</string>
     <string name="insights_entropy_summary_high">De gemiddelde entropie is %1$.1f bits per geheim. Je gegevens bieden hoge cryptografische weerstand tegen brute-force-aanvallen.</string>
     <string name="insights_entropy_summary_low">De gemiddelde entropie is %1$.1f bits per geheim. Overweeg langere wachtwoorden met gemengde speciale tekens.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Afgelopen 24u</string>
     <string name="insights_period_past_7d">Afgelopen 7d</string>
     <string name="insights_period_past_30d">Afgelopen 30d</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Middernacht</string>
     <string name="theme_oled_black">OLED-zwart</string>
     <string name="theme_emerald">Smaragd</string>
@@ -394,7 +470,9 @@
     <string name="suite_architecture_footer">100% Offline • Nul telemetrie • Luchtgescheiden privacy-engine</string>
     <string name="tile_quick_lockdown_label">Snelle vergrendeling</string>
     <string name="tile_vault_reauth_label">Kluis opnieuw verifiëren</string>
-    <string name="autofill_service_label">PureLock Offline Autofill</string>
+    <string name="autofill_service_label">PureLock Offline Automatisch invullen</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Steun PureLock</string>
     <string name="donation_dialog_subtitle">100% Offline • Geen advertenties • Onafhankelijke privacysoftware</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">SHA-256-digest verifiëren…</string>
     <string name="audit_integrity_passed_format">Geslaagd • %1$d entiteiten geverifieerd</string>
     <string name="audit_integrity_support_strip">Kluis intact bevonden! Steun onafhankelijke offline ontwikkeling.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock-schild</string>
     <string name="widget_title">PureLock-kluis</string>
     <string name="widget_btn_lock">VERGRENDEL</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock heeft %1$s automatisch beschermd op basis van hoge privacy-instellingen.</string>
     <string name="new_app_notif_prompt_text">Wil je %1$s vergrendelen om je privacy te beschermen?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock Biometrische beveiliging</string>
     <string name="biometric_prompt_subtitle">Verifieer je vingerafdruk of gezicht om door te gaan</string>
     <string name="biometric_prompt_negative_btn">Gebruik PIN / Patroon</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">Scan vingerafdruk of Face ID om te ontgrendelen</string>
     <string name="intruder_capture_badge">INDRINGEROPNAME</string>
     <string name="intruder_capture_app_format">App: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Financieel</string>
     <string name="app_cat_social">Sociaal</string>
     <string name="app_cat_system">Systeem</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Herstelsleutels</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Versleuteld item toevoegen</string>
     <string name="cd_search">Zoeken</string>
     <string name="cd_clear_search">Zoekopdracht wissen</string>
@@ -520,9 +606,11 @@
     <string name="cd_copy_secret">Geheim kopiëren</string>
     <string name="donation_paypal_clipboard_label">PayPal-steunlink</string>
     <string name="donation_kofi_clipboard_label">Ko-fi-steunlink</string>
-    <string name="share_app_subject">PureLock Zero-Knowledge Privacy</string>
+    <string name="share_app_subject">PureLock Zero-Knowledge-privacy</string>
     <string name="share_app_text_format">Bescherm je persoonlijke privacy met PureLock! Cloudvrije offline app-vergrendeling en versleutelde kluis. Nu downloaden: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">PureLock delen via</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,12 +651,14 @@
     <string name="log_action_new_package_detected">Nieuwe app gedetecteerd</string>
     <string name="log_action_package_uninstalled">App verwijderd</string>
     <string name="log_action_apps_synced">Apps gesynchroniseerd</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">LIVE 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
     <string name="totp_copy_live_code">2FA-code kopiëren</string>
     <string name="totp_code_copied_toast">2FA-code gekopieerd (%1$s)</string>
     <string name="totp_field_secret_label">2FA-geheime sleutel (Base32) of otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP of otpauth://totp/...</string>
     <string name="totp_uri_parsed_hint">Accountgegevens automatisch ingevuld via otpauth:// URI</string>
     <string name="totp_live_preview_label">Live codevoorbeeld</string>
     <string name="totp_static_backup_hint">Opgeslagen als statische 2FA-herstelcode</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Meer acties</string>
     <string name="vault_action_pin">Bovenaan vastzetten</string>
     <string name="vault_action_unpin">Losmaken</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Privéfoto\'s (%1$d)</string>
     <string name="private_photos_title">Versleutelde fotokluis</string>
     <string name="private_photos_subtitle">AES-256-GCM • Verborgen uit galerij</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Privéfoto\'s worden op het apparaat versleuteld met Android Keystore AES-256-GCM en verborgen via .nomedia zonder opslagrechten.</string>
     <string name="cd_import_private_photos">Privéfoto\'s importeren</string>
     <string name="cd_private_photo_preview">Versleutelde privéfoto</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Beveiligingschecklist</string>
     <string name="posture_score_format">%1$d/%2$d Beveiligd</string>
     <string name="posture_all_hardened_subtitle">Maximale offline bescherming actief op alle lagen.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Exporteer minstens elke 30 dagen een versleutelde AES-256 .plk-back-up.</string>
     <string name="posture_check_autolock_title">Strikte auto-vergrendelingstijd</string>
     <string name="posture_check_autolock_desc">Houd automatische vergrendeling bij inactiviteit op 60 seconden of korter.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Wachtwoorden importeren uit CSV</string>
     <string name="csv_import_row_desc">Offline import uit Chrome, Bitwarden, 1Password of standaard CSV</string>
     <string name="csv_import_dialog_title">CSV-import voorvertoning</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Privéfoto\'s opnemen (%1$d)</string>
     <string name="backup_include_photos_desc">Versleutelde privéfoto\'s opnemen in het .plk-back-uparchief</string>
     <string name="backup_photos_restored_toast">Back-up hersteld (inclusief kluis en privéfoto\'s)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Zoek instellingen (PIN, back-up, CSV, vermomming…)</string>
     <string name="settings_filter_all">Alles</string>
     <string name="settings_filter_credentials">Slot</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">Zoek op PIN, vermomming, time-out, back-up of CSV.</string>
     <string name="settings_clear_search_btn">Zoekopdracht wissen</string>
     <string name="settings_section_backup_portability">BACK-UP, CSV-IMPORT &amp; AUTOFILL</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Bankieren</string>
     <string name="profile_social_title">Sociaal + Bank</string>
     <string name="profile_guest_title">Gastmodus</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Ongedaan maken</string>
     <string name="profile_restored_toast">Vorige app-vergrendelingsselectie hersteld</string>
     <string name="shield_menu_more_actions">Meer schildacties</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Herstellen %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Knijp of dubbeltik om te zoomen • Veeg om te bladeren</string>
     <string name="cd_close_lightbox">Fotoweergave sluiten</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Wachtwoordgenerator</string>
     <string name="gen_tab_password">Wachtwoord</string>
     <string name="gen_tab_passphrase">Wachtzin</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Wissen</string>
     <string name="gen_history_ephemeral_note">Alleen in geheugen • Nooit opgeslagen op schijf</string>
     <string name="gen_studio_cd">Wachtwoord- en wachtzingenerator openen</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Kan inloggegevens niet opslaan in versleutelde kluis</string>
     <string name="vault_sort_cd">Kluisitems sorteren</string>
     <string name="vault_sort_pinned_recent">Vastgezet en recent</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">%1$d item(s) definitief verwijderd</string>
     <string name="vault_bulk_delete_dialog_title">%1$d item(s) definitief verwijderen?</string>
     <string name="vault_bulk_delete_dialog_message">Deze %1$d versleutelde items worden definitief van dit apparaat gewist en kunnen niet worden hersteld.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Kluis exporteren (CSV / JSON)</string>
     <string name="vault_export_row_desc">Offline platte-tekstexport voor Chrome, Bitwarden of JSON-migratie</string>
     <string name="vault_export_dialog_title">Kluisgegevens exporteren</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">otpauth:// URI kopiëren</string>
     <string name="totp_qr_uri_copied">2FA-instellings-URI gekopieerd naar klembord</string>
     <string name="totp_qr_close_btn">Sluiten</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Gehusseld • Tik om te husselen</string>
     <string name="lock_keypad_reshuffle_cd">Pintoetsen opnieuw husselen</string>
     <string name="audit_export_dialog_title">Beveiligingsauditlogboek exporteren</string>
     <string name="audit_export_save_csv_btn">CSV opslaan</string>
     <string name="audit_export_success_toast">%1$d auditgebeurtenis(sen) opgeslagen naar CSV</string>
     <string name="audit_export_error_toast">Kan beveiligingsaudit CSV-bestand niet opslaan</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Wachtwoordgeschiedenis</string>
     <string name="pw_history_menu_action_count">Wachtwoordgeschiedenis (%1$d)</string>
     <string name="pw_history_dialog_title">Wachtwoordgeschiedenis</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Vorig geheim gekopieerd naar klembord</string>
     <string name="pw_history_restored_toast">Vorig geheim hersteld voor %1$s</string>
     <string name="pw_history_cleared_toast">Wachtwoordgeschiedenis voor dit item gewist</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Back-up verifiëren (.plk)</string>
     <string name="backup_verify_row_desc">Alleen-lezen wachtzin- en integriteitscontrole zonder live gegevens te wijzigen</string>
     <string name="backup_verify_dialog_title">Versleutelde back-up verifiëren</string>
@@ -786,10 +900,13 @@
     <string name="backup_verify_counts_vault">Kluis: %1$d actief, %2$d in prullenbak, %3$d geschiedenisitems</string>
     <string name="backup_verify_counts_other">Schild: %1$d apps, %2$d schema\'s, %3$d privéfoto\'s</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2-iteraties</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dd</string>
     <string name="clipboard_secret_label">PureLock-geheim</string>
     <string name="pw_history_clipboard_label_format">%1$s (Vorig)</string>
 
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
     <string name="qr_scanner_header_title">2FA-QR-code scannen</string>
     <string name="qr_scanner_btn_scan_or_import">QR scannen / Schermafbeelding importeren</string>
     <string name="qr_scanner_no_code_found">Geen geldige QR-code gevonden in geselecteerde afbeelding</string>
@@ -803,6 +920,34 @@
     <string name="qr_scanner_dashboard_action_cd">2FA-QR-code scannen</string>
     <string name="cd_close_scanner">QR-scanner sluiten</string>
     <string name="cd_toggle_torch">Zaklamp schakelen</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
     <string name="vault_detail_empty_title">Geen item geselecteerd</string>
     <string name="vault_detail_empty_desc">Selecteer een item uit de lijst om versleutelde inloggegevens, live 2FA-codes en wachtwoordgeschiedenis te bekijken.</string>
+    <string name="vault_detail_view_history_btn">Geschiedenis</string>
+    <string name="vault_detail_created_format">Aangemaakt: %1$s</string>
+    <string name="vault_detail_updated_format">Bijgewerkt: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Hoofd-PIN kon niet worden geverifieerd. Vergrendel en ontgrendel PureLock om het opnieuw te proberen voordat je exporteert.</string>
+    <string name="private_photos_load_failed">Kan foto niet ontsleutelen</string>
+    <string name="private_photos_delete_confirm_title">Privéfoto verwijderen?</string>
+    <string name="private_photos_delete_confirm_desc">\"%1$s\" permanent verwijderen uit je versleutelde kluis? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Controleren op app-updates</string>
+    <string name="in_app_update_row_desc">Controleer Google Play op de nieuwste beveiligingsverbeteringen</string>
+    <string name="in_app_update_checking">Controleren op updates via Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock is up-to-date (v%1$s)</string>
+    <string name="in_app_update_available_title">Update beschikbaar</string>
+    <string name="in_app_update_available_desc">Er staat een nieuwere versie van PureLock klaar op Google Play.</string>
+    <string name="in_app_update_btn_update">Nu updaten</string>
+    <string name="in_app_update_downloading">Update downloaden…</string>
+    <string name="in_app_update_downloading_progress">Update downloaden (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Update klaar om te installeren</string>
+    <string name="in_app_update_ready_desc">Herstart PureLock om de beveiligingsupdate te voltooien.</string>
+    <string name="in_app_update_btn_restart">Herstarten</string>
+    <string name="in_app_update_installing">Update installeren…</string>
+    <string name="in_app_update_unavailable">Google Play-updates zijn offline of voor handmatig geïnstalleerde versies niet beschikbaar.</string>
+    <string name="in_app_update_failed">Kan momenteel niet controleren op updates. Probeer het later opnieuw.</string>
+    <string name="in_app_update_open_play_btn">Play Store openen</string>
 </resources>

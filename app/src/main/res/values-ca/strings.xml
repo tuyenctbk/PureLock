@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">Activa el bloqueig d\'emergència en detectar una sacsejada sobtada.</string>
     <string name="snapshots">Captures</string>
     <string name="trash_purge">Període d\'auto-purga</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Cancel·la</string>
     <string name="clear_search">Esborra la cerca</string>
     <string name="store_first_secret">Desa la primera nota secreta</string>
     <string name="category_password">Contrasenya</string>
     <string name="category_note">Nota secreta</string>
     <string name="category_pin">PIN bancari</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">Frase de pas de xifratge</string>
+    <string name="import_passphrase_label">Frase de pas de desxifratge</string>
+    <string name="export_passphrase_hint">Introdueix una frase de pas segura per xifrar el fitxer de notes...</string>
+    <string name="import_passphrase_hint">Introdueix la frase de pas usada en xifrar el fitxer...</string>
+    <string name="export_file_success">Notes xifrades exportades correctament a: %1$s</string>
+    <string name="import_file_error">Error en desxifrar. Frase de pas incorrecta o fitxer malmès.</string>
     <string name="copied_clipboard_countdown">Copiat! El porta-retalls es buidarà en %1$d s</string>
     <string name="clear_clipboard_now">Buida ara</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Retard d\'esborrat del porta-retalls</string>
     <string name="clipboard_clear_delay_desc">Esborra automàticament els secrets copiats del porta-retalls per evitar lectures en segon pla.</string>
     <string name="clipboard_delay_disabled">Mai (esborrat manual)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Feina</string>
     <string name="category_personal">Personal</string>
     <string name="category_finance">Finances</string>
     <string name="category_passwords">Contrasenyes</string>
     <string name="category_pins">PIN</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Accés concedit</string>
     <string name="lock_security_shield">Escut de seguretat PureLock</string>
     <string name="lock_auth_success_opening">Autenticació correcta. S\'està obrint %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Cancel·la i surt de l\'escut</string>
     <string name="lock_keypad_clear">Esborra</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Copia generada</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Estadístiques de la caixa</string>
     <string name="vault_insights_subtitle">Estadístiques criptogràfiques i telemetria de robustesa</string>
     <string name="insights_strength_breakdown">Desglossament de robustesa</string>
     <string name="insights_category_distribution">Distribució per categories</string>
     <string name="insights_usage_frequency">Freqüència d\'ús i emmagatzematge</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">Exporta</string>
+    <string name="import_btn_label">Importa</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">La caixa forta és buida</string>
     <string name="empty_notes_main_desc">Protegeix contrasenyes, notes privades, PIN bancaris i elements sensibles localment amb protecció de maquinari AES-256-GCM.</string>
     <string name="empty_category_title">No s\'ha trobat cap element a %1$s</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">Si una persona no autoritzada intenta obrir una aplicació bloquejada amb credencials errònies, la seva foto es capturarà i es mostrarà aquí.</string>
     <string name="empty_trash_title">La paperera és buida</string>
     <string name="empty_trash_desc">Les notes i secrets suprimits romanen a la paperera durant %1$d dies abans de l\'eliminació permanent.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">La paperera protegeix els elements suprimits. S\'eliminen definitivament al cap de %1$d dies.</string>
     <string name="store_first_category_secret">Desa un secret a %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Caixa xifrada</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Coneixement zero</string>
     <string name="vault_clipboard_protected">Porta-retalls protegit</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN</string>
     <string name="vault_filter_favorites">Preferits</string>
     <string name="vault_filter_trash">Paperera</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Caixa</string>
     <string name="nav_shield">Escut</string>
     <string name="nav_intruder">Intrusos</string>
     <string name="nav_settings">Configuració</string>
     <string name="nav_audit">Auditoria</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Seguretat sense connexió de coneixement zero</string>
     <string name="splash_status_initializing">S\'està inicialitzant la caixa AES-256…</string>
     <string name="splash_badge_offline">100% sense connexió • Zero telemetria</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d bloquejades</string>
     <string name="shield_lock_all">Bloqueja tot</string>
     <string name="shield_unlock_all">Desbloqueja tot</string>
     <string name="shield_details_title">Detalls de protecció</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Et donem la benvinguda a PureLock</string>
     <string name="onboarding_welcome_desc">Motor de seguretat sense connexió i sense núvol.\nProtegeix aplicacions, fotos i secrets amb xifratge local de grau militar.</string>
     <string name="onboarding_setup_key_title">Configura la clau mestra de seguretat</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Dibuixa el patró mestre a sota</string>
     <string name="onboarding_selected_nodes_format">Punts seleccionats: %1$s</string>
     <string name="onboarding_reset_pattern">Reinicia el patró</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Difon la privadesa de coneixement zero</string>
     <string name="smart_share_desc">T\'agrada PureLock? Comparteix la màxima protecció de privadesa amb amics i família!</string>
     <string name="smart_share_later">Més tard</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">La teva valoració de 5 estrelles ens ajuda a mantenir PureLock 100% gratuït i sense núvol per a tothom!</string>
     <string name="smart_rate_not_now">Ara no</string>
     <string name="smart_rate_btn">Valora\'ns</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Cerca aplicacions instal·lades…</string>
     <string name="shield_no_apps_found">No s\'ha trobat cap aplicació</string>
     <string name="shield_unlocked_state">Desbloquejada</string>
     <string name="shield_locked_state">Bloquejada</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">Horaris de bloqueig personalitzats</string>
+    <string name="shield_schedule_desc">Aplica les regles de bloqueig només en franges horàries concretes</string>
+    <string name="shield_add_schedule">Afegeix una regla d\'horari</string>
+    <string name="shield_start_time">Hora d\'inici</string>
+    <string name="shield_end_time">Hora de fi</string>
+    <string name="shield_rule_days">Dies actius</string>
+    <string name="shield_delete_schedule">Suprimeix l\'horari</string>
+    <string name="shield_all_apps_locked_toast">Totes les %1$d aplicacions bloquejades</string>
+    <string name="shield_all_apps_unlocked_toast">Totes les aplicacions desbloquejades</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Traç de patró invisible</string>
     <string name="suite_random_keypad_title">Teclat numèric aleatori</string>
     <string name="suite_intruder_selfie_title">Captura fotogràfica d\'intrús</string>
     <string name="suite_clipboard_autoclear_format">%1$d segons</string>
     <string name="suite_export_backup_title">Còpia xifrada AES-256</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">Exporta totes les notes xifrades i la configuració d\'aplicacions bloquejades a una còpia JSON protegida amb contrasenya.</string>
+    <string name="suite_import_backup_title">Restaura la còpia xifrada</string>
+    <string name="suite_import_backup_desc">Restaura notes i configuracions des d\'un fitxer de còpia AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Caixa de captures d\'intrusos</string>
     <string name="intruder_attempt_at">Intent: %1$s</string>
     <string name="intruder_attempt_app">Objectiu: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Encara no hi ha dades de categories.</string>
     <string name="insights_zero_cloud_title">Protecció de maquinari sense núvol</string>
     <string name="insights_zero_cloud_desc">Totes les estadístiques es calculen al dispositiu sense telemetria ni seguiment de xarxa.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Acceptable (35-54 bits)</string>
     <string name="insights_tier_weak">Feble (&lt;35 bits)</string>
     <string name="insights_period_older">Anteriors (&gt;30 d)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Surt</string>
     <string name="lock_fake_crash_system_alert">Alerta del sistema</string>
     <string name="lock_fake_crash_stopped">Malauradament, %1$s s\'ha aturat.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Activadors i temps d\'espera</string>
     <string name="suite_shake_title">Agita per bloquejar</string>
     <string name="suite_autolock_label">Temps d\'autobloqueig</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Fotos d\'intrusos (%1$d)</string>
     <string name="vault_security_details_title">Detalls de seguretat de la caixa</string>
     <string name="vault_security_details_bullet1">• La captura d\'intrusos fa servir la càmera frontal automàticament després d\'1-3 intents fallits.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Suprimeix la captura</string>
     <string name="clear_all_snapshots_title">Vols esborrar totes les captures?</string>
     <string name="clear_all_snapshots_desc">Això suprimirà permanentment totes les fotos d\'intrusos capturades.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Tocs</string>
     <string name="suite_change_pattern_title">Canvia el patró mestre</string>
     <string name="suite_change_knock_title">Configura el codi de tocs (4 quadrants)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Introdueix un PIN esquer diferent del teu PIN mestre:</string>
     <string name="suite_duress_pin_configured_toast">PIN de coacció configurat</string>
     <string name="lock_unlock_biometrics">Desbloqueja amb biometria</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock conté ZERO permisos d\'internet (s\'omet \'android.permission.INTERNET\').</string>
     <string name="insights_zero_cloud_bullet2">• Tots els registres, captures, PIN i patrons es xifren en repòs amb SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Les estadístiques de bloqueig mai surten del teu dispositiu.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Entesos</string>
     <string name="btn_copy">Copia</string>
     <string name="btn_close">Tanca</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Total de notes</string>
     <string name="insights_metric_encrypted_at_rest">Xifrat en repòs</string>
     <string name="insights_metric_health_index">Índex de salut</string>
     <string name="details">Detalls</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">Autobloqueig %1$d s</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Porta-retalls sensible buidat automàticament.</string>
     <string name="backup_overdue_notif_text">Fa més de 30 dies que no fas cap còpia xifrada! Toca per fer-ne una ara.</string>
     <string name="backup_health_notif_title">Avís de salut de còpia de seguretat</string>
     <string name="backup_health_channel_name">Avisos de còpia de seguretat</string>
     <string name="backup_health_channel_desc">Avisa quan fa més de 30 dies que no es fa cap còpia de seguretat xifrada.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Sincronitzat: %1$d aplicacions desinstal·lades retirades de l\'escut.</string>
     <string name="shield_synced_toast">Aplicacions instal·lades sincronitzades correctament.</string>
     <string name="shield_sync_apps">Sincronitza aplicacions</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Verificació instantània via servei d\'accessibilitat</string>
     <string name="shield_offline_desc">Zero permisos de xarxa i sense telemetria</string>
     <string name="shield_decoy_desc">Disfresses de calculadora o error fals</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Tanca</string>
     <string name="export">Exporta</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore verificat</string>
     <string name="splash_database_mounted">BD SQLCipher AES-256 muntada</string>
     <string name="splash_defense_armed">Defensa activa armada</string>
     <string name="splash_skip">Omet</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Guia de permisos i configuració</string>
     <string name="perm_guide_subtitle">Concedeix els privilegis necessaris per activar l\'escut d\'aplicacions</string>
     <string name="perm_guide_diagnostics">Diagnòstic i guia de permisos</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Permet capturar silenciosament fotos d\'intrusos amb la càmera frontal en intents fallits.</string>
     <string name="perm_guide_notif_name">Permisos de notificació (opcional)</string>
     <string name="perm_guide_notif_desc">Permet mostrar notificacions de seguretat i l\'estat persistent de l\'escut.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Cap esdeveniment registrat</string>
     <string name="audit_alerts_detected_format">%1$d alertes detectades</string>
     <string name="audit_protection_status">Estat de protecció</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Defensa activa</string>
     <string name="audit_timestamp_label">Data i hora</string>
     <string name="audit_details_label">Detalls</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Robustesa mitjana i entropia</string>
     <string name="insights_entropy_summary_high">L\'entropia mitjana és de %1$.1f bits per secret. Les teves credencials tenen alta resistència criptogràfica contra força bruta.</string>
     <string name="insights_entropy_summary_low">L\'entropia mitjana és de %1$.1f bits per secret. Considera usar contrasenyes més llargues amb caràcters especials.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Últimes 24 h</string>
     <string name="insights_period_past_7d">Últims 7 d</string>
     <string name="insights_period_past_30d">Últims 30 d</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Mitjanit</string>
     <string name="theme_oled_black">Negre OLED</string>
     <string name="theme_emerald">Maragda</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Bloqueig ràpid</string>
     <string name="tile_vault_reauth_label">Reautenticació</string>
     <string name="autofill_service_label">Emplenament automàtic sense connexió PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Dona suport a PureLock</string>
     <string name="donation_dialog_subtitle">100% sense connexió • Zero anuncis • Programari independent</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Verificant el resum SHA-256…</string>
     <string name="audit_integrity_passed_format">Superat • %1$d entitats verificades</string>
     <string name="audit_integrity_support_strip">Caixa verificada intacta! Dona suport al desenvolupament independent.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">Escut PureLock</string>
     <string name="widget_title">Caixa PureLock</string>
     <string name="widget_btn_lock">BLOQUEJA</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock ha protegit %1$s automàticament segons la configuració d\'alta privadesa.</string>
     <string name="new_app_notif_prompt_text">Vols bloquejar %1$s per protegir la teva privadesa?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">Seguretat biomètrica PureLock</string>
     <string name="biometric_prompt_subtitle">Verifica la teva empremta o rostre per continuar</string>
     <string name="biometric_prompt_negative_btn">Usa PIN / Patró</string>
@@ -479,7 +561,9 @@
     <string name="biometric_no_activity_error">Context d\'activitat no disponible per al diàleg biomètric.</string>
     <string name="lock_biometric_subtitle">Escaneja l\'empremta o Face ID per desbloquejar</string>
     <string name="intruder_capture_badge">CAPTURA D\'INTRÚS</string>
-    <string name="intruder_capture_app_format">App: %1$s</string>
+    <string name="intruder_capture_app_format">Aplicació: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Finances</string>
     <string name="app_cat_social">Social</string>
     <string name="app_cat_system">Sistema</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Claus de recuperació</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Afegeix entrada xifrada</string>
     <string name="cd_search">Cerca</string>
     <string name="cd_clear_search">Esborra la cerca</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">Privadesa de coneixement zero PureLock</string>
     <string name="share_app_text_format">Protegeix la teva privadesa amb PureLock! Bloqueig d\'apps i caixa xifrada sense connexió ni núvol. Baixa-la ara: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Comparteix PureLock mitjançant</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">Nova app detectada</string>
     <string name="log_action_package_uninstalled">App desinstal·lada</string>
     <string name="log_action_apps_synced">Apps sincronitzades</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">2FA EN DIRECTE</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">Copia el codi 2FA</string>
+    <string name="totp_code_copied_toast">Codi 2FA copiat (%1$s)</string>
+    <string name="totp_field_secret_label">Clau secreta 2FA (Base32) o URI otpauth:// *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP o otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">Dades del compte emplenades automàticament des de l\'URI otpauth://</string>
+    <string name="totp_live_preview_label">Previsualització del codi en directe</string>
+    <string name="totp_static_backup_hint">Desat com a codi estàtic de recuperació 2FA</string>
+    <string name="totp_invalid_secret_hint">Introdueix un secret Base32 vàlid o un URI otpauth:// per a codis de 30 s</string>
+    <string name="totp_show_raw_secret">Mostra la clau secreta</string>
+    <string name="totp_hide_raw_secret">Amaga la clau secreta</string>
+    <string name="vault_summary_items_label">Elements</string>
+    <string name="vault_summary_totp_label">2FA en directe</string>
+    <string name="vault_summary_issues_format">%1$d per corregir</string>
+    <string name="vault_summary_all_clear">Segur</string>
+    <string name="vault_health_audit_title">Auditoria de seguretat de contrasenyes</string>
+    <string name="vault_health_weak_label">Febles</string>
+    <string name="vault_health_reused_label">Reutilitzades</string>
+    <string name="vault_health_stale_label">Obsoletes</string>
+    <string name="vault_health_reused_count_format">Reutilitzada ×%1$d</string>
+    <string name="vault_health_stale_days_format">Fa %1$dd</string>
+    <string name="vault_health_fix_btn">Corregeix</string>
+    <string name="vault_health_all_clear_title">Totes les contrasenyes són segures</string>
+    <string name="vault_health_all_clear_desc">No s\'han detectat credencials febles, reutilitzades ni obsoletes al cofre xifrat.</string>
+    <string name="vault_health_no_passwords_desc">Afegeix contrasenyes per comprovar sense connexió si són febles, repetides o antigues.</string>
+    <string name="cd_more_actions">Més accions</string>
+    <string name="vault_action_pin">Fixa a dalt</string>
+    <string name="vault_action_unpin">Desfixa</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">Fotos privades (%1$d)</string>
+    <string name="private_photos_title">Cofre de fotos xifrat</string>
+    <string name="private_photos_subtitle">AES-256-GCM • Ocult de la galeria</string>
+    <string name="private_photos_import_btn">Importa fotos</string>
+    <string name="private_photos_empty_title">El cofre de fotos privades és buit</string>
+    <string name="private_photos_empty_desc">Importa fotos sensibles, documents d\'identitat o fitxers amb el selector de fotos d\'Android sense permisos d\'emmagatzematge. Es xifren localment amb AES-256-GCM i resten invisibles a la galeria.</string>
+    <string name="private_photos_imported_toast">S\'han xifrat i importat %1$d foto(s)</string>
+    <string name="private_photos_import_failed_toast">No s\'han pogut importar les fotos seleccionades</string>
+    <string name="private_photos_deleted_toast">Foto privada suprimida permanentment</string>
+    <string name="private_photos_exported_toast">Còpia desxifrada exportada de forma segura</string>
+    <string name="private_photos_export_failed_toast">No s\'ha pogut exportar la foto</string>
+    <string name="private_photos_btn_export">Exporta còpia</string>
+    <string name="private_photos_btn_delete">Suprimeix la foto</string>
+    <string name="private_photos_clear_all_title">Vols suprimir totes les fotos privades?</string>
+    <string name="private_photos_clear_all_desc">Totes les %1$d fotos xifrades del cofre privat se suprimiran permanentment d\'aquest dispositiu.</string>
+    <string name="private_photos_security_bullet">• Les fotos privades es xifren al dispositiu amb Android Keystore AES-256-GCM i s\'oculten amb .nomedia sense permisos d\'emmagatzematge.</string>
+    <string name="cd_import_private_photos">Importa fotos privades</string>
+    <string name="cd_private_photo_preview">Foto privada xifrada</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">Llista de verificació de seguretat</string>
+    <string name="posture_score_format">%1$d/%2$d reforçats</string>
+    <string name="posture_all_hardened_subtitle">Protecció màxima sense connexió activa a totes les capes.</string>
+    <string name="posture_attention_subtitle_format">Hi ha %1$d pas(sos) de reforç recomanat(s).</string>
+    <string name="posture_fix_action">Corregeix</string>
+    <string name="posture_done_badge">Actiu</string>
+    <string name="posture_check_core_title">Permisos bàsics del bloquejador</string>
+    <string name="posture_check_core_desc">Activa l\'accessibilitat i la superposició per protegir a l\'instant les aplicacions bloquejades.</string>
+    <string name="posture_check_passwords_title">Salut i unicitat de les contrasenyes</string>
+    <string name="posture_check_passwords_desc">Corregeix les contrasenyes febles, reutilitzades o obsoletes per augmentar la seguretat.</string>
+    <string name="posture_check_2fa_title">Autenticador 2FA en directe</string>
+    <string name="posture_check_2fa_desc">Protegeix els comptes crítics amb codis TOTP de 30 segons sense connexió al cofre.</string>
+    <string name="posture_check_stealth_title">Disfressa oculta o PIN de coacció</string>
+    <string name="posture_check_stealth_desc">Configura la disfressa de calculadora/fallada falsa o un PIN de coacció a Configuració.</string>
+    <string name="posture_check_backup_title">Còpia de seguretat xifrada sense connexió</string>
+    <string name="posture_check_backup_desc">Exporta una còpia .plk AES-256 almenys un cop cada 30 dies.</string>
+    <string name="posture_check_autolock_title">Temps d\'autobloqueig estricte</string>
+    <string name="posture_check_autolock_desc">Mantén l\'autobloqueig per inactivitat en 60 segons o menys per reduir l\'exposició.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">Importa contrasenyes des de CSV</string>
+    <string name="csv_import_row_desc">Importació sense connexió des de Chrome, Bitwarden, 1Password o CSV genèric</string>
+    <string name="csv_import_dialog_title">Previsualitza la importació CSV</string>
+    <string name="csv_import_format_label">Format detectat: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">CSV estàndard</string>
+    <string name="csv_import_stat_logins">Inicis de sessió i notes</string>
+    <string name="csv_import_stat_totp">2FA en directe</string>
+    <string name="csv_import_stat_duplicates">Duplicats omesos</string>
+    <string name="csv_import_preview_header">Elements llestos per xifrar</string>
+    <string name="csv_import_more_items_format">+%1$d elements xifrats més</string>
+    <string name="csv_import_none_new">Totes les entrades d\'aquest CSV ja existeixen al cofre o no contenen secrets importables.</string>
+    <string name="csv_import_confirm_btn">Importa %1$d elements</string>
+    <string name="csv_import_success_toast">S\'han xifrat i importat %1$d element(s) del CSV</string>
+    <string name="csv_import_parse_error_toast">No s\'han pogut llegir entrades de contrasenya vàlides d\'aquest fitxer CSV</string>
+    <string name="backup_include_photos_toggle">Inclou les fotos privades (%1$d)</string>
+    <string name="backup_include_photos_desc">Inclou les fotos privades xifrades dins l\'arxiu de còpia .plk</string>
+    <string name="backup_photos_restored_toast">Còpia restaurada correctament (inclòs el cofre i les fotos privades)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">Cerca ajustos (PIN, còpia, CSV, esquer…)</string>
+    <string name="settings_filter_all">Tot</string>
+    <string name="settings_filter_credentials">Bloqueig</string>
+    <string name="settings_filter_stealth">Ocultació</string>
+    <string name="settings_filter_autolock">Autobloqueig</string>
+    <string name="settings_filter_backup">Còpia i CSV</string>
+    <string name="settings_filter_theme">Tema</string>
+    <string name="settings_no_matches_title">Cap ajust coincident</string>
+    <string name="settings_no_matches_desc">Prova de cercar PIN, esquer, temps d\'espera, còpia o CSV.</string>
+    <string name="settings_clear_search_btn">Esborra la cerca</string>
+    <string name="settings_section_backup_portability">CÒPIA, IMPORTACIÓ CSV I EMPLENAMENT AUTOMÀTIC</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">Banca</string>
+    <string name="profile_social_title">Social + Banca</string>
+    <string name="profile_guest_title">Mode convidat</string>
+    <string name="profile_lockdown_title">Bloqueig total</string>
+    <string name="profile_applied_banner_format">%1$s actiu • %2$d apps bloquejades</string>
+    <string name="profile_undo_btn">Desfés</string>
+    <string name="profile_restored_toast">S\'ha restaurat la selecció de bloqueig d\'apps anterior</string>
+    <string name="shield_menu_more_actions">Més accions de l\'escut</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">Restableix %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">Pessiga o toca dues vegades per ampliar • Llisca per navegar</string>
+    <string name="cd_close_lightbox">Tanca el visor de fotos</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">Generador de contrasenyes</string>
+    <string name="gen_tab_password">Contrasenya</string>
+    <string name="gen_tab_passphrase">Frase de pas</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">Longitud: %1$d</string>
+    <string name="gen_words_format">Paraules: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f bits d\'entropia</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">Sense ambigüitats</string>
+    <string name="gen_opt_separator">Separador</string>
+    <string name="gen_sep_hyphen">Guionet</string>
+    <string name="gen_sep_underscore">Guió baix</string>
+    <string name="gen_sep_dot">Punt</string>
+    <string name="gen_sep_space">Espai</string>
+    <string name="gen_opt_capitalize">Majúscula inicial</string>
+    <string name="gen_opt_append_number">Afegeix un número</string>
+    <string name="gen_opt_avoid_simple">Evita dígits repetits i seqüencials</string>
+    <string name="gen_btn_regenerate">Regenera</string>
+    <string name="gen_btn_copy">Copia</string>
+    <string name="gen_btn_use_secret">Usa el secret</string>
+    <string name="gen_copied_toast">Secret generat copiat al porta-retalls</string>
+    <string name="gen_history_title">Historial de la sessió (%1$d)</string>
+    <string name="gen_history_clear">Esborra</string>
+    <string name="gen_history_ephemeral_note">Només en memòria • Mai es desa al disc</string>
+    <string name="gen_studio_cd">Obre el generador de contrasenyes i frases de pas</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">No s\'ha pogut desar l\'inici de sessió al cofre xifrat</string>
+    <string name="vault_sort_cd">Ordena els elements del cofre</string>
+    <string name="vault_sort_pinned_recent">Fixats i recents</string>
+    <string name="vault_sort_name_asc">Nom (A–Z)</string>
+    <string name="vault_sort_category">Categoria</string>
+    <string name="vault_sort_health_issues">Problemes de seguretat primer</string>
+    <string name="vault_bulk_select_btn">Selecciona</string>
+    <string name="vault_bulk_cancel_cd">Surt del mode de selecció</string>
+    <string name="vault_bulk_selected_count">%1$d seleccionats</string>
+    <string name="vault_bulk_select_all">Selecciona-ho tot</string>
+    <string name="vault_bulk_clear_all">Neteja</string>
+    <string name="vault_bulk_selected_cd">Seleccionat</string>
+    <string name="vault_bulk_unselected_cd">No seleccionat</string>
+    <string name="vault_bulk_pin">Fixa</string>
+    <string name="vault_bulk_unpin">Desfixa</string>
+    <string name="vault_bulk_favorite">Preferit</string>
+    <string name="vault_bulk_unfavorite">Treu de preferits</string>
+    <string name="vault_bulk_trash">Paperera</string>
+    <string name="vault_bulk_restore">Restaura</string>
+    <string name="vault_bulk_delete">Elimina</string>
+    <string name="vault_bulk_pinned_toast">S\'han fixat %1$d element(s)</string>
+    <string name="vault_bulk_unpinned_toast">S\'han desfixat %1$d element(s)</string>
+    <string name="vault_bulk_favorited_toast">S\'han afegit %1$d element(s) als preferits</string>
+    <string name="vault_bulk_unfavorited_toast">S\'han tret %1$d element(s) dels preferits</string>
+    <string name="vault_bulk_trashed_toast">S\'han mogut %1$d element(s) a la paperera</string>
+    <string name="vault_bulk_restored_toast">S\'han restaurat %1$d element(s) de la paperera</string>
+    <string name="vault_bulk_deleted_toast">S\'han eliminat permanentment %1$d element(s)</string>
+    <string name="vault_bulk_delete_dialog_title">Vols eliminar %1$d element(s) per sempre?</string>
+    <string name="vault_bulk_delete_dialog_message">Aquests %1$d elements xifrats s\'esborraran permanentment d\'aquest dispositiu i no es podran recuperar.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">Exporta el cofre (CSV / JSON)</string>
+    <string name="vault_export_row_desc">Exportació sense connexió en text pla per a Chrome, Bitwarden o migració JSON</string>
+    <string name="vault_export_dialog_title">Exporta les dades del cofre</string>
+    <string name="vault_export_warning">Aquesta exportació és text pla sense xifrar. Desa-la en un lloc segur, elimina-la després de migrar o utilitza una còpia de seguretat .plk xifrada.</string>
+    <string name="vault_export_format_label">Tria el format d\'exportació</string>
+    <string name="vault_export_fmt_chrome">CSV de Chrome / Edge / Brave</string>
+    <string name="vault_export_fmt_chrome_desc">CSV estàndard de navegador (només contrasenyes actives)</string>
+    <string name="vault_export_fmt_bitwarden">CSV de Bitwarden</string>
+    <string name="vault_export_fmt_bitwarden_desc">Inicis de sessió, notes, preferits i URI otpauth:// de 2FA</string>
+    <string name="vault_export_fmt_json">JSON portàtil</string>
+    <string name="vault_export_fmt_json_desc">Estructura completa del cofre actiu amb marques de temps i indicadors</string>
+    <string name="vault_export_count_format">%1$d element(s) actiu(s) llest(os) per exportar</string>
+    <string name="vault_export_pin_label">Confirma el PIN mestre</string>
+    <string name="vault_export_pin_placeholder">Introdueix el PIN mestre per desbloquejar l\'exportació</string>
+    <string name="vault_export_pin_error">PIN mestre incorrecte. Exportació bloquejada.</string>
+    <string name="vault_export_confirm_btn">Confirma i exporta</string>
+    <string name="vault_export_success_toast">S\'han exportat %1$d element(s) sense connexió</string>
+    <string name="vault_export_error_toast">No s\'ha pogut desar el fitxer d\'exportació</string>
+    <string name="totp_qr_menu_action">Mostra el QR de 2FA</string>
+    <string name="totp_qr_dialog_title">Codi QR de transferència 2FA</string>
+    <string name="totp_qr_meta_format">%1$d dígits • %2$ds • %3$s</string>
+    <string name="totp_qr_cd">Codi QR per al secret 2FA de %1$s</string>
+    <string name="totp_qr_privacy_note">Escaneja\'l directament a l\'altre dispositiu sense connexió. No comparteixis captures de pantalla.</string>
+    <string name="totp_qr_copy_uri_btn">Copia l\'URI otpauth://</string>
+    <string name="totp_qr_uri_copied">URI de configuració 2FA copiat al porta-retalls</string>
+    <string name="totp_qr_close_btn">Tanca</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">Aleatori • Toca per barrejar</string>
+    <string name="lock_keypad_reshuffle_cd">Torna a barrejar els dígits del teclat PIN</string>
+    <string name="audit_export_dialog_title">Exporta el registre d\'auditoria de seguretat</string>
+    <string name="audit_export_save_csv_btn">Desa el CSV</string>
+    <string name="audit_export_success_toast">S\'han desat %1$d esdeveniment(s) d\'auditoria en CSV</string>
+    <string name="audit_export_error_toast">No s\'ha pogut desar el fitxer CSV d\'auditoria de seguretat</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">Historial de contrasenyes</string>
+    <string name="pw_history_menu_action_count">Historial de contrasenyes (%1$d)</string>
+    <string name="pw_history_dialog_title">Historial de contrasenyes</string>
+    <string name="pw_history_subtitle_format">Secrets xifrats anteriors per a %1$s</string>
+    <string name="pw_history_empty_state">Encara no hi ha secrets anteriors registrats. Els canvis d\'edicions manuals i actualitzacions d\'emplenament automàtic d\'Android es desen aquí automàticament.</string>
+    <string name="pw_history_source_manual">Edició manual</string>
+    <string name="pw_history_source_autofill">Actualització d\'emplenament</string>
+    <string name="pw_history_source_rollback">Reversió</string>
+    <string name="pw_history_restore_btn">Restaura</string>
+    <string name="pw_history_clear_btn">Esborra l\'historial</string>
+    <string name="pw_history_copied_toast">Secret anterior copiat al porta-retalls</string>
+    <string name="pw_history_restored_toast">S\'ha restaurat el secret anterior per a %1$s</string>
+    <string name="pw_history_cleared_toast">S\'ha esborrat l\'historial de contrasenyes d\'aquest element</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">Verifica la còpia de seguretat (.plk)</string>
+    <string name="backup_verify_row_desc">Comprovació de només lectura de frase de pas i integritat sense alterar les dades actuals</string>
+    <string name="backup_verify_dialog_title">Verifica la còpia de seguretat xifrada</string>
+    <string name="backup_verify_dialog_desc">Introdueix la frase de pas de la còpia de seguretat per desxifrar i inspeccionar l\'arxiu estrictament en memòria. El teu cofre actual no es modificarà.</string>
+    <string name="backup_verify_checking">S\'està verificant la integritat de l\'arxiu…</string>
+    <string name="backup_verify_action_btn">Verifica</string>
+    <string name="backup_verify_status_valid">Còpia de seguretat verificada i intacta</string>
+    <string name="backup_verify_status_wrong_pass">Frase de pas incorrecta. Etiqueta de desxifrat rebutjada.</string>
+    <string name="backup_verify_status_corrupted">L\'arxiu està malmès o no és una còpia de seguretat .plk de PureLock vàlida.</string>
+    <string name="backup_verify_meta_date">Creat: %1$s • App v%2$s</string>
+    <string name="backup_verify_counts_vault">Cofre: %1$d actius, %2$d a la paperera, %3$d entrades d\'historial</string>
+    <string name="backup_verify_counts_other">Escut: %1$d apps, %2$d horaris, %3$d fotos privades</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d iteracions PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">Secret de PureLock</string>
+    <string name="pw_history_clipboard_label_format">%1$s (Anterior)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Escaneja el codi QR de 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Escaneja QR / Importa captura</string>
+    <string name="qr_scanner_no_code_found">No s\'ha trobat cap codi QR vàlid a la imatge seleccionada</string>
+    <string name="qr_scanner_perm_needed_title">Cal permís de càmera</string>
+    <string name="qr_scanner_perm_needed_desc">Cal accés a la càmera per escanejar codis QR en directe. Tot passa 100% sense connexió al teu dispositiu.</string>
+    <string name="qr_scanner_btn_grant_cam">Concedeix el permís de càmera</string>
+    <string name="qr_scanner_btn_from_gallery">Importa imatge QR de la galeria</string>
+    <string name="qr_scanner_decoding_image">Descodificant la imatge sense connexió…</string>
+    <string name="qr_scanner_hint_align_code">Alinea el codi QR dins del marc per escanejar-lo automàticament</string>
+    <string name="qr_scanner_action_cd">Escaneja un codi QR o importa una imatge</string>
+    <string name="qr_scanner_dashboard_action_cd">Escaneja un codi QR de 2FA</string>
+    <string name="cd_close_scanner">Tanca l\'escàner QR</string>
+    <string name="cd_toggle_torch">Commuta el flaix de la càmera</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Cap entrada seleccionada</string>
+    <string name="vault_detail_empty_desc">Selecciona una entrada de la llista per veure les credencials xifrades, els codis 2FA en temps real i l\'historial de contrasenyes.</string>
+    <string name="vault_detail_view_history_btn">Historial</string>
+    <string name="vault_detail_created_format">Creat: %1$s</string>
+    <string name="vault_detail_updated_format">Actualitzat: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">No s\'ha pogut verificar el PIN mestre. Bloqueja i desbloqueja PureLock per tornar-ho a intentar abans d\'exportar.</string>
+    <string name="private_photos_load_failed">No s\'ha pogut desxifrar la foto</string>
+    <string name="private_photos_delete_confirm_title">Vols suprimir la foto privada?</string>
+    <string name="private_photos_delete_confirm_desc">Vols suprimir permanentment \"%1$s\" del teu cofre xifrat? Aquesta acció no es pot desfer.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Cerca actualitzacions de l\'aplicació</string>
+    <string name="in_app_update_row_desc">Cerca les darreres millores de seguretat a Google Play</string>
+    <string name="in_app_update_checking">Cercant actualitzacions a Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock està actualitzat (v%1$s)</string>
+    <string name="in_app_update_available_title">Actualització disponible</string>
+    <string name="in_app_update_available_desc">Hi ha una versió més recent de PureLock disponible a Google Play.</string>
+    <string name="in_app_update_btn_update">Actualitza ara</string>
+    <string name="in_app_update_downloading">Baixant l\'actualització…</string>
+    <string name="in_app_update_downloading_progress">Baixant l\'actualització (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Actualització a punt per instal·lar</string>
+    <string name="in_app_update_ready_desc">Reinicia PureLock per completar l\'actualització de seguretat.</string>
+    <string name="in_app_update_btn_restart">Reinicia</string>
+    <string name="in_app_update_installing">Instal·lant l\'actualització…</string>
+    <string name="in_app_update_unavailable">Les actualitzacions de Google Play no estan disponibles sense connexió ni en compilacions instal·lades manualment.</string>
+    <string name="in_app_update_failed">No s\'han pogut cercar actualitzacions ara mateix. Torna-ho a intentar més tard.</string>
+    <string name="in_app_update_open_play_btn">Obre Play Store</string>
 </resources>

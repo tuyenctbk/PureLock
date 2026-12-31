@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">هنگام تشخیص تکان ناگهانی، قفل اضطراری را فعال می‌کند.</string>
     <string name="snapshots">تصاویر ثبت‌شده</string>
     <string name="trash_purge">پاکسازی خودکار سطل</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">لغو</string>
     <string name="clear_search">پاک کردن جستجو</string>
     <string name="store_first_secret">ذخیره اولین یادداشت محرمانه</string>
     <string name="category_password">رمز عبور</string>
     <string name="category_note">یادداشت محرمانه</string>
     <string name="category_pin">PIN بانکی</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">عبارت عبور رمزگذاری</string>
+    <string name="import_passphrase_label">عبارت عبور رمزگشایی</string>
+    <string name="export_passphrase_hint">برای رمزگذاری فایل یادداشت‌ها یک عبارت عبور قوی وارد کنید...</string>
+    <string name="import_passphrase_hint">عبارت عبوری که هنگام رمزگذاری فایل استفاده شده را وارد کنید...</string>
+    <string name="export_file_success">یادداشت‌های رمزگذاری‌شده با موفقیت برون‌ریزی شد: %1$s</string>
+    <string name="import_file_error">رمزگشایی ناموفق بود. عبارت عبور نادرست یا فایل خراب است.</string>
     <string name="copied_clipboard_countdown">کپی شد! کلیپ‌بورد تا %1$d ثانیه دیگر پاک می‌شود</string>
     <string name="clear_clipboard_now">پاک کردن فوری</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">تأخیر پاک‌سازی خودکار کلیپ‌بورد</string>
     <string name="clipboard_clear_delay_desc">موارد کپی‌شده محرمانه را به‌صورت خودکار از حافظه کلیپ‌بورد پاک می‌کند تا از شنود در پس‌زمینه جلوگیری شود.</string>
     <string name="clipboard_delay_disabled">هرگز (پاک‌سازی دستی)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">کاری</string>
     <string name="category_personal">شخصی</string>
     <string name="category_finance">مالی</string>
     <string name="category_passwords">رمزهای عبور</string>
     <string name="category_pins">PINها</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">دسترسی مجاز شد</string>
     <string name="lock_security_shield">سپر امنیتی PureLock</string>
     <string name="lock_auth_success_opening">احراز هویت موفق. در حال باز کردن %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">لغو و خروج از سپر</string>
     <string name="lock_keypad_clear">پاک کردن</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">کپی رمز تولیدشده</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">آمار گاوصندوق</string>
     <string name="vault_insights_subtitle">آمار رمزنگاری و سنجش قدرت رمزها</string>
     <string name="insights_strength_breakdown">تفکیک قدرت رمزهای عبور</string>
     <string name="insights_category_distribution">توزیع دسته‌بندی‌ها</string>
     <string name="insights_usage_frequency">بسامد استفاده و ذخیره‌سازی</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">برون‌ریزی</string>
+    <string name="import_btn_label">درون‌ریزی</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">گاوصندوق شما خالی است</string>
     <string name="empty_notes_main_desc">رمزهای عبور، یادداشت‌های خصوصی، PINهای بانکی و موارد حساس را به‌صورت محلی با حفاظت سخت‌افزاری AES-256-GCM ایمن نگه دارید.</string>
     <string name="empty_category_title">موردی در %1$s یافت نشد</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">اگر فردی غیرمجاز با اطلاعات اشتباه سعی در باز کردن برنامه قفل‌شده کند، عکس او ثبت شده و اینجا نمایش داده می‌شود.</string>
     <string name="empty_trash_title">سطل زباله خالی است</string>
     <string name="empty_trash_desc">یادداشت‌ها و اسرار حذف‌شده به مدت %1$d روز پیش از حذف دائمی در سطل زباله باقی می‌مانند.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">سطل زباله از موارد حذف‌شده موقت محافظت می‌کند. موارد پس از %1$d روز به‌طور خودکار پاک می‌شوند.</string>
     <string name="store_first_category_secret">ذخیره مورد در %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">گاوصندوق رمزنگاری‌شده</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • دانش صفر</string>
     <string name="vault_clipboard_protected">کلیپ‌بورد محافظت‌شده</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PINها</string>
     <string name="vault_filter_favorites">برگزیده‌ها</string>
     <string name="vault_filter_trash">سطل زباله</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">گاوصندوق</string>
     <string name="nav_shield">سپر برنامه</string>
     <string name="nav_intruder">نفوذگر</string>
     <string name="nav_settings">تنظیمات</string>
     <string name="nav_audit">ممیزی</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">امنیت آفلاین با معماری دانش صفر</string>
     <string name="splash_status_initializing">در حال راه‌اندازی گاوصندوق AES-256…</string>
     <string name="splash_badge_offline">۱۰۰٪ آفلاین • بدون تله‌متری</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d قفل‌شده</string>
     <string name="shield_lock_all">قفل همه</string>
     <string name="shield_unlock_all">باز کردن همه</string>
     <string name="shield_details_title">جزئیات حفاظت</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">به PureLock خوش آمدید</string>
     <string name="onboarding_welcome_desc">موتور امنیتی آفلاین بدون نیاز به فضای ابری.\nاز برنامه‌ها، عکس‌ها و اسرار خود با رمزنگاری محلی در سطح نظامی محافظت کنید.</string>
     <string name="onboarding_setup_key_title">تنظیم کلید امنیتی اصلی</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">الگوی اصلی را در زیر رسم کنید</string>
     <string name="onboarding_selected_nodes_format">نقاط انتخاب‌شده: %1$s</string>
     <string name="onboarding_reset_pattern">بازنشانی الگو</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">حریم خصوصی دانش صفر را گسترش دهید</string>
     <string name="smart_share_desc">از PureLock راضی هستید؟ حداکثر حفاظت از حریم خصوصی را با دوستان و خانواده به اشتراک بگذارید!</string>
     <string name="smart_share_later">بعداً</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">امتیاز ۵ ستاره شما کمک می‌کند PureLock را برای همه کاملاً رایگان و بدون فضای ابری نگه داریم!</string>
     <string name="smart_rate_not_now">فعلاً نه</string>
     <string name="smart_rate_btn">امتیاز به ما</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">جستجوی برنامه‌های نصب‌شده…</string>
     <string name="shield_no_apps_found">برنامه‌ای نصب یا پیدا نشد</string>
     <string name="shield_unlocked_state">باز</string>
     <string name="shield_locked_state">قفل‌شده</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">زمان‌بندی‌های سفارشی قفل</string>
+    <string name="shield_schedule_desc">اعمال قوانین قفل برنامه فقط در بازه‌های زمانی مشخص</string>
+    <string name="shield_add_schedule">افزودن قانون زمان‌بندی</string>
+    <string name="shield_start_time">زمان شروع</string>
+    <string name="shield_end_time">زمان پایان</string>
+    <string name="shield_rule_days">روزهای فعال</string>
+    <string name="shield_delete_schedule">حذف زمان‌بندی</string>
+    <string name="shield_all_apps_locked_toast">همه %1$d برنامه قفل شد</string>
+    <string name="shield_all_apps_unlocked_toast">قفل همه برنامه‌ها باز شد</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">خط الگوی نامرئی</string>
     <string name="suite_random_keypad_title">صفحه‌کلید تصادفی</string>
     <string name="suite_intruder_selfie_title">عکس سلفی از نفوذگر</string>
     <string name="suite_clipboard_autoclear_format">%1$d ثانیه</string>
     <string name="suite_export_backup_title">پشتیبان رمزنگاری‌شده AES-256</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">برون‌ریزی همه یادداشت‌های رمزگذاری‌شده و تنظیمات برنامه‌های قفل‌شده در یک پشتیبان JSON محافظت‌شده با رمز.</string>
+    <string name="suite_import_backup_title">بازیابی پشتیبان رمزگذاری‌شده</string>
+    <string name="suite_import_backup_desc">بازیابی یادداشت‌ها و تنظیمات از فایل پشتیبان AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">گاوصندوق تصاویر نفوذگر</string>
     <string name="intruder_attempt_at">تلاش: %1$s</string>
     <string name="intruder_attempt_app">هدف: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">هنوز داده‌ای برای دسته‌بندی‌ها موجود نیست.</string>
     <string name="insights_zero_cloud_title">حفاظت سخت‌افزاری بدون ابر</string>
     <string name="insights_zero_cloud_desc">تمام آمارهای گاوصندوق بدون هیچ‌گونه تله‌متری یا ردیابی شبکه‌ای روی دستگاه محاسبه می‌شوند.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">متوسط (35-54 بیت)</string>
     <string name="insights_tier_weak">ضعیف (&lt;35 بیت)</string>
     <string name="insights_period_older">قدیمی‌تر (&gt;30 روز)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">خروج</string>
     <string name="lock_fake_crash_system_alert">هشدار سیستم</string>
     <string name="lock_fake_crash_stopped">متأسفانه %1$s متوقف شد.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">محرک‌ها و زمان‌سنج</string>
     <string name="suite_shake_title">تکان دادن برای قفل</string>
     <string name="suite_autolock_label">مهلت قفل خودکار</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">عکس‌های نفوذگر (%1$d)</string>
     <string name="vault_security_details_title">جزئیات امنیت گاوصندوق</string>
     <string name="vault_security_details_bullet1">• ثبت نفوذگر پس از ۱ تا ۳ تلاش ناموفق به‌طور خودکار با دوربین جلو عکس می‌گیرد.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">حذف تصویر</string>
     <string name="clear_all_snapshots_title">حذف همه تصاویر ثبت‌شده؟</string>
     <string name="clear_all_snapshots_desc">این کار تمام عکس‌های ثبت‌شده از نفوذگران را برای همیشه حذف می‌کند.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">ضربه‌ای</string>
     <string name="suite_change_pattern_title">تغییر الگوی اصلی</string>
     <string name="suite_change_knock_title">تنظیم کد ضربه‌ای (۴ بخشی)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">یک PIN طعمه متفاوت از PIN اصلی خود وارد کنید:</string>
     <string name="suite_duress_pin_configured_toast">PIN اضطرار تنظیم شد</string>
     <string name="lock_unlock_biometrics">باز کردن با بیومتریک</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock دارای صفر مجوز اینترنت است (\'android.permission.INTERNET\' حذف شده است).</string>
     <string name="insights_zero_cloud_bullet2">• تمام گزارش‌های امنیتی، تصاویر، PINها و الگوها در حالت ذخیره با SQLCipher AES-256 رمزنگاری می‌شوند.</string>
     <string name="insights_zero_cloud_bullet3">• آمار قفل برنامه‌ها هرگز از دستگاه شما خارج نمی‌شود.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">متوجه شدم</string>
     <string name="btn_copy">کپی</string>
     <string name="btn_close">بستن</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">کل یادداشت‌ها</string>
     <string name="insights_metric_encrypted_at_rest">رمزنگاری در دیسک</string>
     <string name="insights_metric_health_index">شاخص سلامت</string>
     <string name="details">جزئیات</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">قفل خودکار %1$d ثانیه</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">کلیپ‌بورد حساس به‌طور خودکار پاک شد.</string>
     <string name="backup_overdue_notif_text">بیش از ۳۰ روز است نسخه پشتیبان رمزنگاری‌شده تهیه نشده! برای پشتیبان‌گیری لمس کنید.</string>
     <string name="backup_health_notif_title">هشدار سلامت پشتیبان</string>
     <string name="backup_health_channel_name">هشدارهای سلامت پشتیبان</string>
     <string name="backup_health_channel_desc">هنگامی که بیش از ۳۰ روز نسخه پشتیبان رمزنگاری‌شده تهیه نشده باشد هشدار می‌دهد.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">همگام‌سازی شد: %1$d برنامه حذف‌نصب‌شده از سپر برداشته شد.</string>
     <string name="shield_synced_toast">برنامه‌های نصب‌شده با موفقیت همگام‌سازی شدند.</string>
     <string name="shield_sync_apps">همگام‌سازی برنامه‌ها</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">بررسی فوری قفل از طریق سرویس دسترس‌پذیری</string>
     <string name="shield_offline_desc">بدون مجوز شبکه و بدون تله‌متری</string>
     <string name="shield_decoy_desc">پوشش ماشین‌حساب مخفی یا خطای جعلی</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">بستن</string>
     <string name="export">خروجی</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore تأیید شد</string>
     <string name="splash_database_mounted">پایگاه داده SQLCipher AES-256 متصل شد</string>
     <string name="splash_defense_armed">دفاع فعال آماده شد</string>
     <string name="splash_skip">رد کردن</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">راهنمای مجوزها و راه‌اندازی</string>
     <string name="perm_guide_subtitle">برای فعال‌سازی سپر برنامه، مجوزهای لازم دستگاه را اعطا کنید</string>
     <string name="perm_guide_diagnostics">راهنمای عیب‌یابی و مجوزها</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">امکان ثبت بی‌صدای عکس نفوذگر با دوربین جلو در تلاش‌های ناموفق را فعال می‌کند.</string>
     <string name="perm_guide_notif_name">مجوزهای اعلان (اختیاری)</string>
     <string name="perm_guide_notif_desc">اجازه ارسال اعلان‌های امنیتی و نمایش وضعیت پایدار سپر را می‌دهد.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">رویدادی ثبت نشده است</string>
     <string name="audit_alerts_detected_format">%1$d هشدار شناسایی شد</string>
     <string name="audit_protection_status">وضعیت حفاظت</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">دفاع فعال</string>
     <string name="audit_timestamp_label">زمان ثبت</string>
     <string name="audit_details_label">جزئیات</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">میانگین قدرت و آنتروپی رمز عبور</string>
     <string name="insights_entropy_summary_high">میانگین آنتروپی %1$.1f بیت برای هر راز است. اعتبارنامه‌های شما مقاومت رمزنگاری بالایی در برابر حملات جستجوی فراگیر دارند.</string>
     <string name="insights_entropy_summary_low">میانگین آنتروپی %1$.1f بیت برای هر راز است. استفاده از رمزهای طولانی‌تر همراه با کاراکترهای ویژه را در نظر بگیرید.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">۲۴ ساعت گذشته</string>
     <string name="insights_period_past_7d">۷ روز گذشته</string>
     <string name="insights_period_past_30d">۳۰ روز گذشته</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">نیمه‌شب</string>
     <string name="theme_oled_black">مشکی OLED</string>
     <string name="theme_emerald">زمردی</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">قفل فوری</string>
     <string name="tile_vault_reauth_label">احراز مجدد</string>
     <string name="autofill_service_label">تکمیل خودکار آفلاین PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">حمایت از PureLock</string>
     <string name="donation_dialog_subtitle">۱۰۰٪ آفلاین • بدون تبلیغات • نرم‌افزار مستقل حریم خصوصی</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">در حال بررسی خلاصه SHA-256…</string>
     <string name="audit_integrity_passed_format">تأیید شد • %1$d مورد راستی‌آزمایی شد</string>
     <string name="audit_integrity_support_strip">یکپارچگی گاوصندوق تأیید شد! از توسعه آفلاین مستقل حمایت کنید.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">سپر PureLock</string>
     <string name="widget_title">گاوصندوق PureLock</string>
     <string name="widget_btn_lock">قفل</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock بر اساس تنظیمات حریم خصوصی بالا، %1$s را به‌طور خودکار محافظت کرد.</string>
     <string name="new_app_notif_prompt_text">آیا مایلید برای حفظ حریم خصوصی خود، %1$s را قفل کنید؟</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">امنیت بیومتریک PureLock</string>
     <string name="biometric_prompt_subtitle">برای ادامه اثر انگشت یا چهره خود را تأیید کنید</string>
     <string name="biometric_prompt_negative_btn">استفاده از PIN / الگو</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">برای باز کردن، اثر انگشت یا Face ID را اسکن کنید</string>
     <string name="intruder_capture_badge">ثبت نفوذگر</string>
     <string name="intruder_capture_app_format">برنامه: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">مالی</string>
     <string name="app_cat_social">اجتماعی</string>
     <string name="app_cat_system">سیستمی</string>
     <string name="app_cat_media">رسانه</string>
     <string name="app_cat_games">بازی‌ها</string>
     <string name="app_cat_other">سایر</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">۲۴ ساعت</string>
+    <string name="audit_range_7d">۷ روز</string>
+    <string name="audit_range_30d">۳۰ روز</string>
     <string name="audit_range_all">همه</string>
     <string name="audit_cat_all">همه</string>
     <string name="audit_cat_threats">تهدیدها</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">کلیدهای بازیابی</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">افزودن ورودی رمزنگاری‌شده</string>
     <string name="cd_search">جستجو</string>
     <string name="cd_clear_search">پاک کردن جستجو</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">حریم خصوصی دانش صفر PureLock</string>
     <string name="share_app_text_format">با PureLock از حریم خصوصی خود محافظت کنید! قفل برنامه آفلاین و گاوصندوق رمزنگاری‌شده بدون ابر. همین حالا دریافت کنید: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">اشتراک‌گذاری PureLock با</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">برنامه جدید شناسایی شد</string>
     <string name="log_action_package_uninstalled">برنامه حذف‌نصب شد</string>
     <string name="log_action_apps_synced">برنامه‌ها همگام‌سازی شدند</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">2FA زنده</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">کپی کد 2FA</string>
+    <string name="totp_code_copied_toast">کد 2FA کپی شد (%1$s)</string>
+    <string name="totp_field_secret_label">کلید محرمانه 2FA (Base32) یا نشانی otpauth:// *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP یا otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">جزئیات حساب به‌صورت خودکار از نشانی otpauth:// پر شد</string>
+    <string name="totp_live_preview_label">پیش‌نمایش کد زنده</string>
+    <string name="totp_static_backup_hint">به‌عنوان کد بازیابی ثابت 2FA ذخیره شد</string>
+    <string name="totp_invalid_secret_hint">برای دریافت کدهای زنده ۳۰ ثانیه‌ای، یک کلید Base32 معتبر یا نشانی otpauth:// وارد کنید</string>
+    <string name="totp_show_raw_secret">نمایش کلید محرمانه</string>
+    <string name="totp_hide_raw_secret">پنهان کردن کلید محرمانه</string>
+    <string name="vault_summary_items_label">موارد</string>
+    <string name="vault_summary_totp_label">2FA زنده</string>
+    <string name="vault_summary_issues_format">%1$d مورد نیازمند اصلاح</string>
+    <string name="vault_summary_all_clear">سالم</string>
+    <string name="vault_health_audit_title">بررسی سلامت گذرواژه‌ها</string>
+    <string name="vault_health_weak_label">ضعیف</string>
+    <string name="vault_health_reused_label">تکراری</string>
+    <string name="vault_health_stale_label">قدیمی</string>
+    <string name="vault_health_reused_count_format">تکراری ×%1$d</string>
+    <string name="vault_health_stale_days_format">%1$d روزه</string>
+    <string name="vault_health_fix_btn">اصلاح</string>
+    <string name="vault_health_all_clear_title">همه گذرواژه‌ها قوی هستند</string>
+    <string name="vault_health_all_clear_desc">هیچ گذرواژه ضعیف، تکراری یا قدیمی در گاوصندوق رمزگذاری‌شده شما یافت نشد.</string>
+    <string name="vault_health_no_passwords_desc">برای بررسی آفلاین تکرار، ضعف و قدمت، گذرواژه‌های خود را اضافه کنید.</string>
+    <string name="cd_more_actions">اقدامات بیشتر</string>
+    <string name="vault_action_pin">سنجاق به بالا</string>
+    <string name="vault_action_unpin">برداشتن سنجاق</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">عکس‌های خصوصی (%1$d)</string>
+    <string name="private_photos_title">گاوصندوق رمزگذاری‌شده عکس</string>
+    <string name="private_photos_subtitle">AES-256-GCM • پنهان از گالری</string>
+    <string name="private_photos_import_btn">درون‌ریزی عکس‌ها</string>
+    <string name="private_photos_empty_title">گاوصندوق عکس‌های خصوصی خالی است</string>
+    <string name="private_photos_empty_desc">عکس‌ها، مدارک شناسایی یا اسناد حساس را بدون هیچ مجوز حافظه‌ای از طریق انتخابگر عکس اندروید درون‌ریزی کنید. فایل‌ها به‌صورت محلی با AES-256-GCM رمزگذاری شده و در گالری پنهان می‌مانند.</string>
+    <string name="private_photos_imported_toast">%1$d عکس رمزگذاری و درون‌ریزی شد</string>
+    <string name="private_photos_import_failed_toast">درون‌ریزی عکس‌های انتخاب‌شده ناموفق بود</string>
+    <string name="private_photos_deleted_toast">عکس خصوصی برای همیشه پاک شد</string>
+    <string name="private_photos_exported_toast">نسخه رمزگشایی‌شده با موفقیت برون‌ریزی شد</string>
+    <string name="private_photos_export_failed_toast">برون‌ریزی عکس ناموفق بود</string>
+    <string name="private_photos_btn_export">برون‌ریزی نسخه</string>
+    <string name="private_photos_btn_delete">حذف عکس</string>
+    <string name="private_photos_clear_all_title">پاک کردن همه عکس‌های خصوصی؟</string>
+    <string name="private_photos_clear_all_desc">همه %1$d عکس رمزگذاری‌شده در گاوصندوق خصوصی شما برای همیشه از این دستگاه حذف خواهند شد.</string>
+    <string name="private_photos_security_bullet">• عکس‌های خصوصی روی دستگاه با Android Keystore AES-256-GCM رمزگذاری و بدون مجوز حافظه با فایل .nomedia پنهان می‌شوند.</string>
+    <string name="cd_import_private_photos">درون‌ریزی عکس‌های خصوصی</string>
+    <string name="cd_private_photo_preview">عکس خصوصی رمزگذاری‌شده</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">چک‌لیست وضعیت امنیتی</string>
+    <string name="posture_score_format">%1$d از %2$d ایمن‌شده</string>
+    <string name="posture_all_hardened_subtitle">حداکثر حفاظت آفلاین در همه لایه‌ها فعال است.</string>
+    <string name="posture_attention_subtitle_format">%1$d اقدام پیشنهادی برای ایمن‌سازی موجود است.</string>
+    <string name="posture_fix_action">اصلاح</string>
+    <string name="posture_done_badge">فعال</string>
+    <string name="posture_check_core_title">مجوزهای اصلی سپر برنامه</string>
+    <string name="posture_check_core_desc">دسترس‌پذیری و نمایش روی برنامه‌ها را فعال کنید تا برنامه‌های قفل‌شده فوراً محافظت شوند.</string>
+    <string name="posture_check_passwords_title">سلامت و یکتایی گذرواژه‌ها</string>
+    <string name="posture_check_passwords_desc">برای مقاومت بیشتر، گذرواژه‌های ضعیف، تکراری یا قدیمی گاوصندوق را اصلاح کنید.</string>
+    <string name="posture_check_2fa_title">احراز هویت 2FA زنده</string>
+    <string name="posture_check_2fa_desc">از حساب‌های مهم با کدهای آفلاین ۳۰ ثانیه‌ای TOTP در گاوصندوق محافظت کنید.</string>
+    <string name="posture_check_stealth_title">حالت فریب مخفی یا PIN اضطراری</string>
+    <string name="posture_check_stealth_desc">پوشش ماشین‌حساب/خطای جعلی یا PIN اضطراری را در تنظیمات پیکربندی کنید.</string>
+    <string name="posture_check_backup_title">پشتیبان آفلاین رمزگذاری‌شده</string>
+    <string name="posture_check_backup_desc">حداقل هر ۳۰ روز یک‌بار پشتیبان AES-256 با فرمت .plk تهیه کنید.</string>
+    <string name="posture_check_autolock_title">زمان قفل خودکار سخت‌گیرانه</string>
+    <string name="posture_check_autolock_desc">قفل خودکار عدم فعالیت را روی ۶۰ ثانیه یا کمتر نگه دارید تا خطر دسترسی محدود شود.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">درون‌ریزی گذرواژه‌ها از CSV</string>
+    <string name="csv_import_row_desc">درون‌ریزی آفلاین از Chrome، Bitwarden، 1Password یا CSV عمومی</string>
+    <string name="csv_import_dialog_title">پیش‌نمایش درون‌ریزی CSV</string>
+    <string name="csv_import_format_label">فرمت شناسایی‌شده: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">CSV استاندارد</string>
+    <string name="csv_import_stat_logins">ورودها و یادداشت‌ها</string>
+    <string name="csv_import_stat_totp">2FA زنده</string>
+    <string name="csv_import_stat_duplicates">تکراری‌های ردشده</string>
+    <string name="csv_import_preview_header">موارد آماده رمزگذاری</string>
+    <string name="csv_import_more_items_format">+%1$d مورد رمزگذاری‌شده دیگر</string>
+    <string name="csv_import_none_new">همه موارد این فایل CSV از قبل در گاوصندوق شما وجود دارند یا داده قابل درون‌ریزی ندارند.</string>
+    <string name="csv_import_confirm_btn">درون‌ریزی %1$d مورد</string>
+    <string name="csv_import_success_toast">%1$d مورد از CSV رمزگذاری و درون‌ریزی شد</string>
+    <string name="csv_import_parse_error_toast">خواندن گذرواژه‌های معتبر از این فایل CSV ممکن نشد</string>
+    <string name="backup_include_photos_toggle">افزودن عکس‌های خصوصی (%1$d)</string>
+    <string name="backup_include_photos_desc">گنجاندن عکس‌های خصوصی رمزگذاری‌شده در فایل پشتیبان .plk</string>
+    <string name="backup_photos_restored_toast">پشتیبان به‌طور کامل بازیابی شد (شامل گاوصندوق و عکس‌های خصوصی)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">جستجو در تنظیمات (PIN، پشتیبان، CSV، فریب…)</string>
+    <string name="settings_filter_all">همه</string>
+    <string name="settings_filter_credentials">قفل</string>
+    <string name="settings_filter_stealth">مخفی</string>
+    <string name="settings_filter_autolock">قفل خودکار</string>
+    <string name="settings_filter_backup">پشتیبان و CSV</string>
+    <string name="settings_filter_theme">پوسته</string>
+    <string name="settings_no_matches_title">تنظیماتی یافت نشد</string>
+    <string name="settings_no_matches_desc">عباراتی مانند PIN، فریب، زمان قفل، پشتیبان یا CSV را جستجو کنید.</string>
+    <string name="settings_clear_search_btn">پاک کردن جستجو</string>
+    <string name="settings_section_backup_portability">پشتیبان‌گیری، درون‌ریزی CSV و پر کردن خودکار</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">بانکی</string>
+    <string name="profile_social_title">شبکه‌های اجتماعی + بانک</string>
+    <string name="profile_guest_title">حالت مهمان</string>
+    <string name="profile_lockdown_title">قفل سراسری</string>
+    <string name="profile_applied_banner_format">%1$s فعال • %2$d برنامه قفل شد</string>
+    <string name="profile_undo_btn">بازگردانی</string>
+    <string name="profile_restored_toast">انتخاب قبلی قفل برنامه‌ها بازیابی شد</string>
+    <string name="shield_menu_more_actions">اقدامات بیشتر سپر</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">بازنشانی %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">با دو انگشت یا دو ضربه بزرگ‌نمایی کنید • برای مرور بکشید</string>
+    <string name="cd_close_lightbox">بستن نمایشگر عکس</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">تولیدکننده رمز عبور</string>
+    <string name="gen_tab_password">رمز عبور</string>
+    <string name="gen_tab_passphrase">عبارت عبور</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">طول: %1$d</string>
+    <string name="gen_words_format">کلمات: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f بیت آنتروپی</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">بدون نویسه‌های مبهم</string>
+    <string name="gen_opt_separator">جداکننده</string>
+    <string name="gen_sep_hyphen">خط تیره</string>
+    <string name="gen_sep_underscore">زیرخط</string>
+    <string name="gen_sep_dot">نقطه</string>
+    <string name="gen_sep_space">فاصله</string>
+    <string name="gen_opt_capitalize">بزرگ‌نویسی حرف اول</string>
+    <string name="gen_opt_append_number">افزودن عدد</string>
+    <string name="gen_opt_avoid_simple">پرهیز از ارقام تکراری و متوالی</string>
+    <string name="gen_btn_regenerate">تولید مجدد</string>
+    <string name="gen_btn_copy">کپی</string>
+    <string name="gen_btn_use_secret">استفاده از رمز</string>
+    <string name="gen_copied_toast">رمز تولیدشده در کلیپ‌بورد کپی شد</string>
+    <string name="gen_history_title">تاریخچه نشست (%1$d)</string>
+    <string name="gen_history_clear">پاک کردن</string>
+    <string name="gen_history_ephemeral_note">فقط در حافظه • هرگز روی دیسک ذخیره نمی‌شود</string>
+    <string name="gen_studio_cd">باز کردن تولیدکننده رمز و عبارت عبور</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">امکان ذخیره اطلاعات ورود در گاوصندوق رمزگذاری‌شده وجود ندارد</string>
+    <string name="vault_sort_cd">مرتب‌سازی موارد گاوصندوق</string>
+    <string name="vault_sort_pinned_recent">سنجاق‌شده و اخیر</string>
+    <string name="vault_sort_name_asc">نام (A–Z)</string>
+    <string name="vault_sort_category">دسته‌بندی</string>
+    <string name="vault_sort_health_issues">ابتدا مشکلات امنیتی</string>
+    <string name="vault_bulk_select_btn">انتخاب</string>
+    <string name="vault_bulk_cancel_cd">خروج از حالت انتخاب</string>
+    <string name="vault_bulk_selected_count">%1$d مورد انتخاب شد</string>
+    <string name="vault_bulk_select_all">انتخاب همه</string>
+    <string name="vault_bulk_clear_all">پاک کردن</string>
+    <string name="vault_bulk_selected_cd">انتخاب‌شده</string>
+    <string name="vault_bulk_unselected_cd">انتخاب‌نشده</string>
+    <string name="vault_bulk_pin">سنجاق</string>
+    <string name="vault_bulk_unpin">برداشتن سنجاق</string>
+    <string name="vault_bulk_favorite">برگزیده</string>
+    <string name="vault_bulk_unfavorite">حذف از برگزیده‌ها</string>
+    <string name="vault_bulk_trash">سطل زباله</string>
+    <string name="vault_bulk_restore">بازیابی</string>
+    <string name="vault_bulk_delete">حذف</string>
+    <string name="vault_bulk_pinned_toast">%1$d مورد سنجاق شد</string>
+    <string name="vault_bulk_unpinned_toast">سنجاق %1$d مورد برداشته شد</string>
+    <string name="vault_bulk_favorited_toast">%1$d مورد به برگزیده‌ها اضافه شد</string>
+    <string name="vault_bulk_unfavorited_toast">%1$d مورد از برگزیده‌ها حذف شد</string>
+    <string name="vault_bulk_trashed_toast">%1$d مورد به سطل زباله منتقل شد</string>
+    <string name="vault_bulk_restored_toast">%1$d مورد از سطل زباله بازیابی شد</string>
+    <string name="vault_bulk_deleted_toast">%1$d مورد برای همیشه حذف شد</string>
+    <string name="vault_bulk_delete_dialog_title">حذف همیشگی %1$d مورد؟</string>
+    <string name="vault_bulk_delete_dialog_message">این %1$d مورد رمزگذاری‌شده برای همیشه از این دستگاه پاک می‌شوند و قابل بازیابی نخواهند بود.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">خروجی گرفتن از گاوصندوق (CSV / JSON)</string>
+    <string name="vault_export_row_desc">خروجی متنی آفلاین برای انتقال به Chrome، Bitwarden یا JSON</string>
+    <string name="vault_export_dialog_title">خروجی داده‌های گاوصندوق</string>
+    <string name="vault_export_warning">این خروجی به‌صورت متن ساده و بدون رمزگذاری است. آن را در جای امنی نگه دارید، پس از انتقال حذف کنید، یا به‌جای آن از پشتیبان رمزگذاری‌شده .plk استفاده کنید.</string>
+    <string name="vault_export_format_label">انتخاب قالب خروجی</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">CSV استاندارد مرورگر (فقط رمزهای فعال)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">اطلاعات ورود، یادداشت‌ها، برگزیده‌ها و نشانی‌های 2FA otpauth://</string>
+    <string name="vault_export_fmt_json">JSON قابل حمل</string>
+    <string name="vault_export_fmt_json_desc">ساختار کامل گاوصندوق فعال همراه با برچسب‌های زمانی و نشانگرها</string>
+    <string name="vault_export_count_format">%1$d مورد فعال آماده خروجی گرفتن</string>
+    <string name="vault_export_pin_label">تأیید PIN اصلی</string>
+    <string name="vault_export_pin_placeholder">برای باز کردن قفل خروجی، PIN اصلی را وارد کنید</string>
+    <string name="vault_export_pin_error">PIN اصلی نادرست است. خروجی مسدود شد.</string>
+    <string name="vault_export_confirm_btn">تأیید و خروجی</string>
+    <string name="vault_export_success_toast">از %1$d مورد به‌صورت آفلاین خروجی گرفته شد</string>
+    <string name="vault_export_error_toast">امکان ذخیره فایل خروجی وجود ندارد</string>
+    <string name="totp_qr_menu_action">نمایش QR برای 2FA</string>
+    <string name="totp_qr_dialog_title">کد QR انتقال 2FA</string>
+    <string name="totp_qr_meta_format">%1$d رقم • %2$d ثانیه • %3$s</string>
+    <string name="totp_qr_cd">کد QR برای کلید محرمانه 2FA مربوط به %1$s</string>
+    <string name="totp_qr_privacy_note">به‌صورت مستقیم و آفلاین با دستگاه دیگر خود اسکن کنید. از اشتراک‌گذاری اسکرین‌شات خودداری کنید.</string>
+    <string name="totp_qr_copy_uri_btn">کپی نشانی otpauth://</string>
+    <string name="totp_qr_uri_copied">نشانی راه‌اندازی 2FA در کلیپ‌بورد کپی شد</string>
+    <string name="totp_qr_close_btn">بستن</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">درهم‌ریخته • برای چیدمان دوباره ضربه بزنید</string>
+    <string name="lock_keypad_reshuffle_cd">چیدمان دوباره ارقام صفحه‌کلید PIN</string>
+    <string name="audit_export_dialog_title">خروجی گزارش ممیزی امنیتی</string>
+    <string name="audit_export_save_csv_btn">ذخیره CSV</string>
+    <string name="audit_export_success_toast">%1$d رویداد گزارش ممیزی در CSV ذخیره شد</string>
+    <string name="audit_export_error_toast">امکان ذخیره فایل CSV ممیزی امنیتی وجود ندارد</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">تاریخچه رمز عبور</string>
+    <string name="pw_history_menu_action_count">تاریخچه رمز عبور (%1$d)</string>
+    <string name="pw_history_dialog_title">تاریخچه رمز عبور</string>
+    <string name="pw_history_subtitle_format">رمزهای رمزگذاری‌شده قبلی برای %1$s</string>
+    <string name="pw_history_empty_state">هنوز رمز قبلی ثبت نشده است. تغییرات ناشی از ویرایش دستی و به‌روزرسانی‌های تکمیل خودکار اندروید به‌طور خودکار اینجا ذخیره می‌شوند.</string>
+    <string name="pw_history_source_manual">ویرایش دستی</string>
+    <string name="pw_history_source_autofill">به‌روزرسانی تکمیل خودکار</string>
+    <string name="pw_history_source_rollback">بازگردانی</string>
+    <string name="pw_history_restore_btn">بازیابی</string>
+    <string name="pw_history_clear_btn">پاک کردن تاریخچه</string>
+    <string name="pw_history_copied_toast">رمز قبلی در کلیپ‌بورد کپی شد</string>
+    <string name="pw_history_restored_toast">رمز قبلی برای %1$s بازیابی شد</string>
+    <string name="pw_history_cleared_toast">تاریخچه رمز عبور برای این مورد پاک شد</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">بررسی اعتبار پشتیبان (.plk)</string>
+    <string name="backup_verify_row_desc">بررسی فقط‌خواندنی عبارت عبور و یکپارچگی فایل بدون تغییر داده‌های فعلی</string>
+    <string name="backup_verify_dialog_title">بررسی پشتیبان رمزگذاری‌شده</string>
+    <string name="backup_verify_dialog_desc">عبارت عبور پشتیبان خود را وارد کنید تا بایگانی فقط در حافظه رمزگشایی و بررسی شود. گاوصندوق فعلی شما تغییر نخواهد کرد.</string>
+    <string name="backup_verify_checking">در حال بررسی یکپارچگی بایگانی…</string>
+    <string name="backup_verify_action_btn">بررسی اعتبار</string>
+    <string name="backup_verify_status_valid">پشتیبان تأیید شد و سالم است</string>
+    <string name="backup_verify_status_wrong_pass">عبارت عبور اشتباه است. برچسب رمزگشایی رد شد.</string>
+    <string name="backup_verify_status_corrupted">بایگانی خراب است یا یک پشتیبان معتبر PureLock .plk نیست.</string>
+    <string name="backup_verify_meta_date">ایجاد: %1$s • نسخه برنامه %2$s</string>
+    <string name="backup_verify_counts_vault">گاوصندوق: %1$d فعال، %2$d در سطل زباله، %3$d رکورد تاریخچه</string>
+    <string name="backup_verify_counts_other">سپر محافظ: %1$d برنامه، %2$d زمان‌بندی، %3$d عکس خصوصی</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d تکرار PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">رمز PureLock</string>
+    <string name="pw_history_clipboard_label_format">%1$s (قبلی)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">اسکن کد QR برای 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">اسکن QR / وارد کردن اسکرین‌شات</string>
+    <string name="qr_scanner_no_code_found">هیچ کد QR معتبری در تصویر انتخاب‌شده پیدا نشد</string>
+    <string name="qr_scanner_perm_needed_title">مجوز دوربین لازم است</string>
+    <string name="qr_scanner_perm_needed_desc">برای اسکن زنده کدهای QR به دسترسی دوربین نیاز است. همه چیز ۱۰۰٪ آفلاین روی دستگاه شما انجام می‌شود.</string>
+    <string name="qr_scanner_btn_grant_cam">اعطای مجوز دوربین</string>
+    <string name="qr_scanner_btn_from_gallery">وارد کردن تصویر QR از گالری</string>
+    <string name="qr_scanner_decoding_image">در حال رمزگشایی آفلاین تصویر…</string>
+    <string name="qr_scanner_hint_align_code">کد QR را برای اسکن خودکار در کادر قرار دهید</string>
+    <string name="qr_scanner_action_cd">اسکن کد QR یا وارد کردن تصویر</string>
+    <string name="qr_scanner_dashboard_action_cd">اسکن کد QR احراز هویت 2FA</string>
+    <string name="cd_close_scanner">بستن اسکنر QR</string>
+    <string name="cd_toggle_torch">روشن/خاموش کردن چراغ‌قوه دوربین</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">موردی انتخاب نشده است</string>
+    <string name="vault_detail_empty_desc">برای مشاهده اطلاعات ورود رمزنگاری‌شده، کدهای زنده 2FA و تاریخچه رمز عبور، یک مورد را از فهرست انتخاب کنید.</string>
+    <string name="vault_detail_view_history_btn">تاریخچه</string>
+    <string name="vault_detail_created_format">ایجاد: %1$s</string>
+    <string name="vault_detail_updated_format">به‌روزرسانی: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">PIN اصلی تأیید نشد. پیش از خروجی گرفتن، برای تلاش مجدد PureLock را قفل و دوباره باز کنید.</string>
+    <string name="private_photos_load_failed">امکان رمزگشایی عکس وجود ندارد</string>
+    <string name="private_photos_delete_confirm_title">حذف عکس خصوصی؟</string>
+    <string name="private_photos_delete_confirm_desc">آیا «%1$s» برای همیشه از گاوصندوق رمزنگاری‌شده شما حذف شود؟ این عمل قابل بازگشت نیست.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">بررسی به‌روزرسانی برنامه</string>
+    <string name="in_app_update_row_desc">بررسی Google Play برای دریافت آخرین بهبودهای امنیتی</string>
+    <string name="in_app_update_checking">در حال بررسی به‌روزرسانی در Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock به‌روز است (نسخه %1$s)</string>
+    <string name="in_app_update_available_title">به‌روزرسانی موجود است</string>
+    <string name="in_app_update_available_desc">نسخه جدیدتری از PureLock در Google Play آماده است.</string>
+    <string name="in_app_update_btn_update">به‌روزرسانی فوری</string>
+    <string name="in_app_update_downloading">در حال دانلود به‌روزرسانی…</string>
+    <string name="in_app_update_downloading_progress">در حال دانلود به‌روزرسانی (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">به‌روزرسانی آماده نصب است</string>
+    <string name="in_app_update_ready_desc">برای تکمیل به‌روزرسانی امنیتی، PureLock را راه‌اندازی مجدد کنید.</string>
+    <string name="in_app_update_btn_restart">راه‌اندازی مجدد</string>
+    <string name="in_app_update_installing">در حال نصب به‌روزرسانی…</string>
+    <string name="in_app_update_unavailable">به‌روزرسانی‌های Google Play به‌صورت آفلاین یا برای نسخه‌های نصب‌شده از خارج از فروشگاه در دسترس نیست.</string>
+    <string name="in_app_update_failed">اکنون امکان بررسی به‌روزرسانی وجود ندارد. لطفاً بعداً دوباره تلاش کنید.</string>
+    <string name="in_app_update_open_play_btn">باز کردن فروشگاه Play</string>
 </resources>

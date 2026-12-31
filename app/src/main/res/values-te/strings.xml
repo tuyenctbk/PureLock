@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">అకస్మాత్తుగా ఫోన్ ఊపినప్పుడు అత్యవసర లాక్‌డౌన్‌ను ప్రారంభిస్తుంది.</string>
     <string name="snapshots">స్నాప్‌షాట్‌లు</string>
     <string name="trash_purge">ఆటో-క్లీనింగ్</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">రద్దు చేయి</string>
     <string name="clear_search">శోధన క్లియర్ చేయి</string>
     <string name="store_first_secret">మొదటి రహస్య నోట్ సేవ్ చేయండి</string>
     <string name="category_password">పాస్‌వర్డ్</string>
     <string name="category_note">రహస్య నోట్</string>
     <string name="category_pin">బ్యాంక్ PIN</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">ఎన్‌క్రిప్షన్ పాస్‌ఫ్రేజ్</string>
+    <string name="import_passphrase_label">డిక్రిప్షన్ పాస్‌ఫ్రేజ్</string>
+    <string name="export_passphrase_hint">మీ నోట్స్ ఫైల్‌ను ఎన్‌క్రిప్ట్ చేయడానికి బలమైన పాస్‌ఫ్రేజ్‌ను నమోదు చేయండి...</string>
+    <string name="import_passphrase_hint">ఫైల్‌ను ఎన్‌క్రిప్ట్ చేసినప్పుడు ఉపయోగించిన పాస్‌ఫ్రేజ్‌ను నమోదు చేయండి...</string>
+    <string name="export_file_success">ఎన్‌క్రిప్ట్ చేసిన నోట్స్ విజయవంతంగా ఇక్కడికి ఎగుమతి చేయబడ్డాయి: %1$s</string>
+    <string name="import_file_error">డిక్రిప్షన్ విఫలమైంది. తప్పు పాస్‌ఫ్రేజ్ లేదా పాడైన ఫైల్.</string>
     <string name="copied_clipboard_countdown">కాపీ అయింది! క్లిప్‌బోర్డ్ %1$d సె.లో క్లియర్ అవుతుంది</string>
     <string name="clear_clipboard_now">ఇప్పుడే క్లియర్ చేయి</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">క్లిప్‌బోర్డ్ ఆటో-క్లియర్ వ్యవధి</string>
     <string name="clipboard_clear_delay_desc">బ్యాక్‌గ్రౌండ్ గూఢచర్యాన్ని నివారించడానికి కాపీ చేసిన రహస్యాలను క్లిప్‌బోర్డ్ మెమరీ నుండి ఆటోమేటిక్‌గా తొలగిస్తుంది.</string>
     <string name="clipboard_delay_disabled">ఎప్పటికీ కాదు (మాన్యువల్ క్లియర్)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">పని</string>
     <string name="category_personal">వ్యక్తిగతం</string>
     <string name="category_finance">ఆర్థికం</string>
     <string name="category_passwords">పాస్‌వర్డ్‌లు</string>
     <string name="category_pins">PINలు</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">యాక్సెస్ అనుమతించబడింది</string>
     <string name="lock_security_shield">PureLock భద్రతా షీల్డ్</string>
     <string name="lock_auth_success_opening">ధృవీకరణ విజయవంతమైంది. %1$s తెరుస్తోంది…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">రద్దు చేసి షీల్డ్ నుండి నిష్క్రమించు</string>
     <string name="lock_keypad_clear">క్లియర్</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">రూపొందించినది కాపీ చేయి</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">వాల్ట్ విశ్లేషణ</string>
     <string name="vault_insights_subtitle">క్రిప్టోగ్రాఫిక్ గణాంకాలు మరియు బలం టెలిమెట్రీ</string>
     <string name="insights_strength_breakdown">పాస్‌వర్డ్ బలం విభజన</string>
     <string name="insights_category_distribution">వర్గాల వారీ పంపిణీ</string>
     <string name="insights_usage_frequency">వినియోగం &amp; నిల్వ ఫ్రీక్వెన్సీ</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">ఎగుమతి</string>
+    <string name="import_btn_label">దిగుమతి</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">మీ వాల్ట్ ఖాళీగా ఉంది</string>
     <string name="empty_notes_main_desc">AES-256-GCM హార్డ్‌వేర్ రక్షణతో మీ పాస్‌వర్డ్‌లు, ప్రైవేట్ నోట్స్, బ్యాంక్ PINలు మరియు సున్నిత అంశాలను పరికరంలోనే భద్రపరచండి.</string>
     <string name="empty_category_title">%1$s అంశాలు లేవు</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">అనధికార వ్యక్తి తప్పు వివరాలతో లాక్ చేసిన యాప్ తెరవడానికి ప్రయత్నిస్తే, వారి చొరబాటు సెల్ఫీ స్నాప్‌షాట్ తీయబడి ఇక్కడ చూపబడుతుంది.</string>
     <string name="empty_trash_title">ట్రాష్ ఖాళీగా ఉంది</string>
     <string name="empty_trash_desc">తొలగించిన నోట్స్ మరియు రహస్యాలు శాశ్వతంగా తొలగించబడే ముందు %1$d రోజుల పాటు ట్రాష్‌లో ఉంటాయి.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">ట్రాష్ బిన్ తొలగించిన అంశాలను తాత్కాలికంగా భద్రపరుస్తుంది. %1$d రోజుల తర్వాత అంశాలు శాశ్వతంగా తొలగించబడతాయి.</string>
     <string name="store_first_category_secret">%1$sలో రహస్యం సేవ్ చేయండి</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">ఎన్‌క్రిప్ట్ చేసిన వాల్ట్</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • జీరో-నాలెడ్జ్</string>
     <string name="vault_clipboard_protected">క్లిప్‌బోర్డ్ రక్షించబడింది</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PINలు</string>
     <string name="vault_filter_favorites">ఇష్టమైనవి</string>
     <string name="vault_filter_trash">ట్రాష్</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">వాల్ట్</string>
     <string name="nav_shield">యాప్ షీల్డ్</string>
     <string name="nav_intruder">చొరబాటు</string>
     <string name="nav_settings">సెట్టింగ్‌లు</string>
     <string name="nav_audit">ఆడిట్</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">జీరో-నాలెడ్జ్ ఆఫ్‌లైన్ భద్రత</string>
     <string name="splash_status_initializing">AES-256 వాల్ట్ ప్రారంభమవుతోంది…</string>
     <string name="splash_badge_offline">100% ఆఫ్‌లైన్ • జీరో టెలిమెట్రీ</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d లాక్ అయ్యాయి</string>
     <string name="shield_lock_all">అన్నీ లాక్ చేయి</string>
     <string name="shield_unlock_all">అన్నీ అన్‌లాక్ చేయి</string>
     <string name="shield_details_title">రక్షణ వివరాలు</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">PureLockకు స్వాగతం</string>
     <string name="onboarding_welcome_desc">జీరో-క్లౌడ్ ఆఫ్‌లైన్ భద్రతా ఇంజిన్.\nసైనిక-స్థాయి లోకల్ ఎన్‌క్రిప్షన్‌తో మీ యాప్‌లు, ఫోటోలు, రహస్యాలను రక్షించుకోండి.</string>
     <string name="onboarding_setup_key_title">మాస్టర్ భద్రతా కీని సెట్ చేయండి</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">దిగువ మాస్టర్ ప్యాటర్న్ గీయండి</string>
     <string name="onboarding_selected_nodes_format">ఎంచుకున్న చుక్కలు: %1$s</string>
     <string name="onboarding_reset_pattern">ప్యాటర్న్ రీసెట్</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">జీరో-నాలెడ్జ్ గోప్యతను పంచండి</string>
     <string name="smart_share_desc">PureLock నచ్చిందా? మీ స్నేహితులు మరియు కుటుంబ సభ్యులతో గరిష్ట గోప్యతా రక్షణను షేర్ చేయండి!</string>
     <string name="smart_share_later">తర్వాత</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">మీ 5-స్టార్ రివ్యూ PureLockను అందరికీ 100% ఉచితంగా మరియు జీరో-క్లౌడ్ ప్రైవేట్‌గా ఉంచడంలో మాకు సహాయపడుతుంది!</string>
     <string name="smart_rate_not_now">ఇప్పుడు కాదు</string>
     <string name="smart_rate_btn">రేటింగ్ ఇవ్వండి</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">ఇన్‌స్టాల్ చేసిన యాప్‌లు వెతకండి…</string>
     <string name="shield_no_apps_found">యాప్‌లు ఇన్‌స్టాల్ కాలేదు లేదా కనుగొనబడలేదు</string>
     <string name="shield_unlocked_state">అన్‌లాక్</string>
     <string name="shield_locked_state">లాక్</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">కస్టమ్ లాక్ షెడ్యూల్‌లు</string>
+    <string name="shield_schedule_desc">నిర్దిష్ట సమయ వ్యవధుల్లో మాత్రమే యాప్ లాక్ నియమాలను అమలు చేయండి</string>
+    <string name="shield_add_schedule">షెడ్యూల్ నియమాన్ని జోడించు</string>
+    <string name="shield_start_time">ప్రారంభ సమయం</string>
+    <string name="shield_end_time">ముగింపు సమయం</string>
+    <string name="shield_rule_days">క్రియాశీల రోజులు</string>
+    <string name="shield_delete_schedule">షెడ్యూల్‌ను తొలగించు</string>
+    <string name="shield_all_apps_locked_toast">మొత్తం %1$d యాప్‌లు లాక్ చేయబడ్డాయి</string>
+    <string name="shield_all_apps_unlocked_toast">అన్ని యాప్‌లు అన్‌లాక్ చేయబడ్డాయి</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">అదృశ్య ప్యాటర్న్ గీత</string>
     <string name="suite_random_keypad_title">యాదృచ్ఛిక కీప్యాడ్ క్రమం</string>
     <string name="suite_intruder_selfie_title">చొరబాటుదారు సెల్ఫీ స్నాప్‌షాట్</string>
     <string name="suite_clipboard_autoclear_format">%1$d సెకన్లు</string>
     <string name="suite_export_backup_title">AES-256 ఎన్‌క్రిప్ట్ బ్యాకప్</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">అన్ని ఎన్‌క్రిప్ట్ చేసిన నోట్స్ మరియు లాక్ చేసిన యాప్ సెట్టింగ్‌లను పాస్‌వర్డ్-రక్షిత JSON బ్యాకప్‌కు ఎగుమతి చేయండి.</string>
+    <string name="suite_import_backup_title">ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్‌ను పునరుద్ధరించు</string>
+    <string name="suite_import_backup_desc">AES-256 బ్యాకప్ ఫైల్ నుండి నోట్స్ మరియు సెట్టింగ్‌లను పునరుద్ధరించండి.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">చొరబాటు స్నాప్‌షాట్ వాల్ట్</string>
     <string name="intruder_attempt_at">ప్రయత్నం: %1$s</string>
     <string name="intruder_attempt_app">లక్ష్యం: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">వర్గ డేటా ఇంకా అందుబాటులో లేదు.</string>
     <string name="insights_zero_cloud_title">జీరో-క్లౌడ్ హార్డ్‌వేర్ రక్షణ</string>
     <string name="insights_zero_cloud_desc">అన్ని వాల్ట్ విశ్లేషణలు నెట్‌వర్క్ టెలిమెట్రీ లేదా ట్రాకింగ్ లేకుండా పరికరంలోనే లెక్కించబడతాయి.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">మధ్యస్థం (35-54 బిట్స్)</string>
     <string name="insights_tier_weak">బలహీనమైనది (&lt;35 బిట్స్)</string>
     <string name="insights_period_older">పాతవి (&gt;30రో)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">నిష్క్రమించు</string>
     <string name="lock_fake_crash_system_alert">సిస్టమ్ హెచ్చరిక</string>
     <string name="lock_fake_crash_stopped">దురదృష్టవశాత్తూ, %1$s ఆగిపోయింది.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">ట్రిగ్గర్లు &amp; గడువు</string>
     <string name="suite_shake_title">లాక్ చేయడానికి షేక్</string>
     <string name="suite_autolock_label">ఆటో-లాక్ గడువు</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">చొరబాటు ఫోటోలు (%1$d)</string>
     <string name="vault_security_details_title">వాల్ట్ భద్రతా వివరాలు</string>
     <string name="vault_security_details_bullet1">• 1-3 విఫల ప్రయత్నాల తర్వాత ఫ్రంట్ కెమెరాతో ఆటోమేటిక్‌గా చొరబాటుదారు ఫోటోలు తీయబడతాయి.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">స్నాప్‌షాట్ తొలగించు</string>
     <string name="clear_all_snapshots_title">అన్ని స్నాప్‌షాట్‌లను క్లియర్ చేయాలా?</string>
     <string name="clear_all_snapshots_desc">ఇది అన్ని చొరబాటు ఫోటోలను శాశ్వతంగా తొలగిస్తుంది.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">నాక్</string>
     <string name="suite_change_pattern_title">మాస్టర్ ప్యాటర్న్ మార్చండి</string>
     <string name="suite_change_knock_title">నాక్ కోడ్ కాన్ఫిగర్ చేయండి (4-భాగాలు)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">మీ మాస్టర్ PIN కంటే భిన్నమైన మభ్యపెట్టే PIN నమోదు చేయండి:</string>
     <string name="suite_duress_pin_configured_toast">ఒత్తిడి PIN కాన్ఫిగర్ చేయబడింది</string>
     <string name="lock_unlock_biometrics">బయోమెట్రిక్స్‌తో అన్‌లాక్ చేయండి</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLockలో ఇంటర్నెట్ అనుమతులు సున్నా (\'android.permission.INTERNET\' చేర్చబడలేదు).</string>
     <string name="insights_zero_cloud_bullet2">• అన్ని భద్రతా లాగ్‌లు, స్నాప్‌షాట్‌లు, PINలు మరియు ప్యాటర్న్‌లు SQLCipher AES-256తో ఎన్‌క్రిప్ట్ చేయబడ్డాయి.</string>
     <string name="insights_zero_cloud_bullet3">• యాప్ లాక్ గణాంకాలు ఎప్పటికీ మీ పరికరాన్ని దాటి బయటకు వెళ్ళవు.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">అర్థమైంది</string>
     <string name="btn_copy">కాపీ చేయి</string>
     <string name="btn_close">మూసివేయి</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">మొత్తం నోట్స్</string>
     <string name="insights_metric_encrypted_at_rest">నిల్వలో ఎన్‌క్రిప్ట్</string>
     <string name="insights_metric_health_index">భద్రతా సూచిక</string>
     <string name="details">వివరాలు</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$d సె. ఆటో-లాక్</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">సున్నిత క్లిప్‌బోర్డ్ ఆటోమేటిక్‌గా క్లియర్ చేయబడింది.</string>
     <string name="backup_overdue_notif_text">30 రోజులకు పైగా ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్ చేయలేదు! ఇప్పుడే బ్యాకప్ చేయడానికి నొక్కండి.</string>
     <string name="backup_health_notif_title">బ్యాకప్ స్థితి హెచ్చరిక</string>
     <string name="backup_health_channel_name">బ్యాకప్ స్థితి హెచ్చరికలు</string>
     <string name="backup_health_channel_desc">30 రోజులకు పైగా ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్ చేయనప్పుడు హెచ్చరిస్తుంది.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">సమకాలీకరించబడింది: అన్‌ఇన్‌స్టాల్ చేసిన %1$d యాప్‌లు షీల్డ్ నుండి తీసివేయబడ్డాయి.</string>
     <string name="shield_synced_toast">ఇన్‌స్టాల్ చేసిన యాప్‌లు విజయవంతంగా సమకాలీకరించబడ్డాయి.</string>
     <string name="shield_sync_apps">ఇన్‌స్టాల్ చేసిన యాప్‌లు సమకాలీకరించు</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">యాక్సెసిబిలిటీ సేవ ద్వారా తక్షణ లాక్ ధృవీకరణ</string>
     <string name="shield_offline_desc">నెట్‌వర్క్ అనుమతులు సున్నా మరియు టెలిమెట్రీ లేదు</string>
     <string name="shield_decoy_desc">రహస్య కాలిక్యులేటర్ లేదా నకిలీ క్రాష్ మభ్యపెట్టే స్క్రీన్‌లు</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">మూసివేయి</string>
     <string name="export">ఎగుమతి</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore ధృవీకరించబడింది</string>
     <string name="splash_database_mounted">SQLCipher AES-256 DB మౌంట్ అయింది</string>
     <string name="splash_defense_armed">సక్రియ రక్షణ సిద్ధం</string>
     <string name="splash_skip">దాటవేయి</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">అనుమతులు &amp; సెటప్ గైడ్</string>
     <string name="perm_guide_subtitle">యాప్ రక్షణను ప్రారంభించడానికి అవసరమైన పరికర అధికారాలు ఇవ్వండి</string>
     <string name="perm_guide_diagnostics">నిర్ధారణ &amp; అనుమతుల గైడ్</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">విఫల అన్‌లాక్ ప్రయత్నాలపై ఫ్రంట్ కెమెరాతో నిశ్శబ్ద చొరబాటు సెల్ఫీని అనుమతిస్తుంది.</string>
     <string name="perm_guide_notif_name">నోటిఫికేషన్ అధికారాలు (ఐచ్ఛికం)</string>
     <string name="perm_guide_notif_desc">భద్రతా నోటిఫికేషన్లు మరియు స్థిరమైన షీల్డ్ స్థితిని చూపించడానికి అనుమతిస్తుంది.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">ఈవెంట్‌లు ఏవీ నమోదు కాలేదు</string>
     <string name="audit_alerts_detected_format">%1$d హెచ్చరికలు గుర్తించబడ్డాయి</string>
     <string name="audit_protection_status">రక్షణ స్థితి</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">సక్రియ రక్షణ</string>
     <string name="audit_timestamp_label">సమయ ముద్ర</string>
     <string name="audit_details_label">వివరాలు</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">సగటు పాస్‌వర్డ్ బలం &amp; ఎంట్రోపీ</string>
     <string name="insights_entropy_summary_high">ప్రతి రహస్యానికి సగటు ఎంట్రోపీ %1$.1f బిట్స్. మీ ఆధారాలకు బ్రూట్-ఫోర్స్ దాడులను తట్టుకునే అధిక క్రిప్టోగ్రాఫిక్ బలం ఉంది.</string>
     <string name="insights_entropy_summary_low">ప్రతి రహస్యానికి సగటు ఎంట్రోపీ %1$.1f బిట్స్. ప్రత్యేక అక్షరాలతో కూడిన పొడవైన పాస్‌వర్డ్‌లను ఉపయోగించండి.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">గత 24గం</string>
     <string name="insights_period_past_7d">గత 7రో</string>
     <string name="insights_period_past_30d">గత 30రో</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">మిడ్‌నైట్</string>
     <string name="theme_oled_black">OLED బ్లాక్</string>
     <string name="theme_emerald">ఎమరాల్డ్</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">త్వరిత లాక్‌డౌన్</string>
     <string name="tile_vault_reauth_label">వాల్ట్ రీ-ఆథ్</string>
     <string name="autofill_service_label">PureLock ఆఫ్‌లైన్ ఆటోఫిల్</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">PureLockకు మద్దతు ఇవ్వండి</string>
     <string name="donation_dialog_subtitle">100% ఆఫ్‌లైన్ • ప్రకటనలు లేవు • స్వతంత్ర గోప్యతా సాఫ్ట్‌వేర్</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">SHA-256 డైజెస్ట్ ధృవీకరిస్తోంది…</string>
     <string name="audit_integrity_passed_format">ఉత్తీర్ణం • %1$d ఎంటిటీలు ధృవీకరించబడ్డాయి</string>
     <string name="audit_integrity_support_strip">వాల్ట్ చెక్కుచెదరలేదని ధృవీకరించబడింది! స్వతంత్ర ఆఫ్‌లైన్ అభివృద్ధికి మద్దతు ఇవ్వండి.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock షీల్డ్</string>
     <string name="widget_title">PureLock వాల్ట్</string>
     <string name="widget_btn_lock">లాక్</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">అధిక-గోప్యతా సెట్టింగ్‌ల ఆధారంగా PureLock %1$sను ఆటోమేటిక్‌గా రక్షించింది.</string>
     <string name="new_app_notif_prompt_text">మీ గోప్యతను భద్రపరచడానికి %1$sను లాక్ చేయాలనుకుంటున్నారా?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock బయోమెట్రిక్ భద్రత</string>
     <string name="biometric_prompt_subtitle">కొనసాగడానికి మీ వేలిముద్ర లేదా ముఖాన్ని ధృవీకరించండి</string>
     <string name="biometric_prompt_negative_btn">PIN / ప్యాటర్న్ ఉపయోగించు</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">అన్‌లాక్ చేయడానికి వేలిముద్ర లేదా Face ID స్కాన్ చేయండి</string>
     <string name="intruder_capture_badge">చొరబాటు క్యాప్చర్</string>
     <string name="intruder_capture_app_format">యాప్: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">ఆర్థికం</string>
     <string name="app_cat_social">సోషల్</string>
     <string name="app_cat_system">సిస్టమ్</string>
     <string name="app_cat_media">మీడియా</string>
     <string name="app_cat_games">గేమ్‌లు</string>
     <string name="app_cat_other">ఇతరం</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">24గం</string>
+    <string name="audit_range_7d">7రో</string>
+    <string name="audit_range_30d">30రో</string>
     <string name="audit_range_all">అన్నీ</string>
     <string name="audit_cat_all">అన్నీ</string>
     <string name="audit_cat_threats">ముప్పులు</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">రికవరీ కీలు</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">ఎన్‌క్రిప్ట్ ఎంట్రీ జోడించు</string>
     <string name="cd_search">వెతుకు</string>
     <string name="cd_clear_search">శోధన క్లియర్ చేయి</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock జీరో-నాలెడ్జ్ గోప్యత</string>
     <string name="share_app_text_format">PureLockతో మీ వ్యక్తిగత గోప్యతను రక్షించుకోండి! జీరో-క్లౌడ్ ఆఫ్‌లైన్ యాప్ లాక్ &amp; ఎన్‌క్రిప్ట్ వాల్ట్. ఇప్పుడే డౌన్‌లోడ్ చేయండి: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">PureLockను దీని ద్వారా షేర్ చేయండి</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">కొత్త యాప్ గుర్తించబడింది</string>
     <string name="log_action_package_uninstalled">యాప్ అన్‌ఇన్‌స్టాల్ అయింది</string>
     <string name="log_action_apps_synced">యాప్‌లు సమకాలీకరించబడ్డాయి</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">లైవ్ 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">2FA కోడ్ కాపీ చేయి</string>
+    <string name="totp_code_copied_toast">2FA కోడ్ కాపీ చేయబడింది (%1$s)</string>
+    <string name="totp_field_secret_label">2FA సీక్రెట్ కీ (Base32) లేదా otpauth:// URI *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP లేదా otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">otpauth:// URI నుండి ఖాతా వివరాలు స్వయంచాలకంగా పూరించబడ్డాయి</string>
+    <string name="totp_live_preview_label">లైవ్ కోడ్ ప్రివ్యూ</string>
+    <string name="totp_static_backup_hint">స్థిర 2FA రికవరీ కోడ్‌గా నిల్వ చేయబడింది</string>
+    <string name="totp_invalid_secret_hint">లైవ్ 30సె కోడ్‌ల కోసం చెల్లుబాటు అయ్యే Base32 సీక్రెట్ లేదా otpauth:// URI నమోదు చేయండి</string>
+    <string name="totp_show_raw_secret">సీక్రెట్ కీని చూపు</string>
+    <string name="totp_hide_raw_secret">సీక్రెట్ కీని దాచు</string>
+    <string name="vault_summary_items_label">అంశాలు</string>
+    <string name="vault_summary_totp_label">లైవ్ 2FA</string>
+    <string name="vault_summary_issues_format">సరిచేయవలసినవి %1$d</string>
+    <string name="vault_summary_all_clear">సురక్షితం</string>
+    <string name="vault_health_audit_title">పాస్‌వర్డ్ భద్రతా తనిఖీ</string>
+    <string name="vault_health_weak_label">బలహీనం</string>
+    <string name="vault_health_reused_label">పునరుపయోగం</string>
+    <string name="vault_health_stale_label">పాతది</string>
+    <string name="vault_health_reused_count_format">పునరుపయోగం ×%1$d</string>
+    <string name="vault_health_stale_days_format">%1$dరో పాతది</string>
+    <string name="vault_health_fix_btn">సరిచేయి</string>
+    <string name="vault_health_all_clear_title">అన్ని పాస్‌వర్డ్‌లు బలంగా ఉన్నాయి</string>
+    <string name="vault_health_all_clear_desc">మీ ఎన్‌క్రిప్ట్ చేసిన వాల్ట్‌లో బలహీనమైన, పునరుపయోగించిన లేదా పాత వివరాలు ఏవీ గుర్తించబడలేదు.</string>
+    <string name="vault_health_no_passwords_desc">ఆఫ్‌లైన్ పునరుపయోగం, బలహీనత మరియు పాతదనం తనిఖీలను నిర్వహించడానికి పాస్‌వర్డ్ ఎంట్రీలను జోడించండి.</string>
+    <string name="cd_more_actions">మరిన్ని చర్యలు</string>
+    <string name="vault_action_pin">పైన పిన్ చేయి</string>
+    <string name="vault_action_unpin">అన్‌పిన్ చేయి</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">ప్రైవేట్ ఫోటోలు (%1$d)</string>
+    <string name="private_photos_title">ఎన్‌క్రిప్ట్ చేసిన ఫోటో వాల్ట్</string>
+    <string name="private_photos_subtitle">AES-256-GCM • గ్యాలరీ నుండి దాచబడింది</string>
+    <string name="private_photos_import_btn">ఫోటోలను దిగుమతి చేయి</string>
+    <string name="private_photos_empty_title">మీ ప్రైవేట్ ఫోటో వాల్ట్ ఖాళీగా ఉంది</string>
+    <string name="private_photos_empty_desc">ఎలాంటి స్టోరేజ్ అనుమతులు లేకుండా Android Photo Picker ద్వారా సున్నితమైన ఫోటోలు, IDలు లేదా పత్రాలను దిగుమతి చేయండి. ఫైల్‌లు AES-256-GCM తో పరికరంలోనే ఎన్‌క్రిప్ట్ చేయబడి, మీ గ్యాలరీకి కనిపించకుండా ఉంటాయి.</string>
+    <string name="private_photos_imported_toast">%1$d ఫోటో(లు) ఎన్‌క్రిప్ట్ చేసి దిగుమతి చేయబడ్డాయి</string>
+    <string name="private_photos_import_failed_toast">ఎంచుకున్న ఫోటో(ల)ను దిగుమతి చేయడం సాధ్యం కాలేదు</string>
+    <string name="private_photos_deleted_toast">ప్రైవేట్ ఫోటో శాశ్వతంగా తొలగించబడింది</string>
+    <string name="private_photos_exported_toast">డిక్రిప్ట్ చేసిన కాపీ సురక్షితంగా ఎగుమతి చేయబడింది</string>
+    <string name="private_photos_export_failed_toast">ఫోటోను ఎగుమతి చేయడం సాధ్యం కాలేదు</string>
+    <string name="private_photos_btn_export">కాపీ ఎగుమతి</string>
+    <string name="private_photos_btn_delete">ఫోటో తొలగించు</string>
+    <string name="private_photos_clear_all_title">అన్ని ప్రైవేట్ ఫోటోలను తొలగించాలా?</string>
+    <string name="private_photos_clear_all_desc">మీ ప్రైవేట్ వాల్ట్‌లోని మొత్తం %1$d ఎన్‌క్రిప్ట్ చేసిన ఫోటోలు ఈ పరికరం నుండి శాశ్వతంగా తొలగించబడతాయి.</string>
+    <string name="private_photos_security_bullet">• ప్రైవేట్ ఫోటోలు Android Keystore AES-256-GCM తో పరికరంలోనే ఎన్‌క్రిప్ట్ చేయబడతాయి మరియు ఎలాంటి స్టోరేజ్ అనుమతులు లేకుండా .nomedia ద్వారా దాచబడతాయి.</string>
+    <string name="cd_import_private_photos">ప్రైవేట్ ఫోటోలను దిగుమతి చేయి</string>
+    <string name="cd_private_photo_preview">ఎన్‌క్రిప్ట్ చేసిన ప్రైవేట్ ఫోటో</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">భద్రతా స్థితి చెక్‌లిస్ట్</string>
+    <string name="posture_score_format">%1$d/%2$d సురక్షితం</string>
+    <string name="posture_all_hardened_subtitle">అన్ని స్థాయిలలో గరిష్ట ఆఫ్‌లైన్ రక్షణ సక్రియంగా ఉంది.</string>
+    <string name="posture_attention_subtitle_format">సిఫార్సు చేసిన %1$d భద్రతా దశ(లు) అందుబాటులో ఉన్నాయి.</string>
+    <string name="posture_fix_action">సరిచేయి</string>
+    <string name="posture_done_badge">సక్రియం</string>
+    <string name="posture_check_core_title">యాప్ షీల్డ్ ప్రధాన అనుమతులు</string>
+    <string name="posture_check_core_desc">లాక్ చేసిన యాప్‌లకు వెంటనే రక్షణ కల్పించడానికి యాక్సెసిబిలిటీ మరియు ఓవర్‌లే అనుమతులను ప్రారంభించండి.</string>
+    <string name="posture_check_passwords_title">పాస్‌వర్డ్ భద్రత &amp; ప్రత్యేకత</string>
+    <string name="posture_check_passwords_desc">బలమైన రక్షణ కోసం వాల్ట్‌లోని బలహీన, పునరుపయోగించిన లేదా పాత పాస్‌వర్డ్‌లను సరిచేయండి.</string>
+    <string name="posture_check_2fa_title">లైవ్ 2FA ఆథెంటికేటర్</string>
+    <string name="posture_check_2fa_desc">వాల్ట్‌లోని ఆఫ్‌లైన్ 30-సెకన్ల TOTP కోడ్‌లతో ముఖ్యమైన ఖాతాలను రక్షించండి.</string>
+    <string name="posture_check_stealth_title">స్టెల్త్ డెకాయ్ లేదా డ్యురెస్ PIN</string>
+    <string name="posture_check_stealth_desc">సెట్టింగ్‌లలో కాలిక్యులేటర్/నకిలీ క్రాష్ మారువేషం లేదా డ్యురెస్ PIN ను కాన్ఫిగర్ చేయండి.</string>
+    <string name="posture_check_backup_title">ఎన్‌క్రిప్ట్ చేసిన ఆఫ్‌లైన్ బ్యాకప్</string>
+    <string name="posture_check_backup_desc">కనీసం ప్రతి 30 రోజులకు ఒకసారి AES-256 .plk బ్యాకప్‌ను ఎగుమతి చేయండి.</string>
+    <string name="posture_check_autolock_title">కఠినమైన ఆటో-లాక్ సమయం</string>
+    <string name="posture_check_autolock_desc">ప్రమాదాన్ని తగ్గించడానికి నిష్క్రియాత్మక ఆటో-లాక్‌ను 60 సెకన్లు లేదా అంతకంటే తక్కువగా ఉంచండి.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">CSV నుండి పాస్‌వర్డ్‌లను దిగుమతి చేయి</string>
+    <string name="csv_import_row_desc">Chrome, Bitwarden, 1Password లేదా సాధారణ CSV నుండి ఆఫ్‌లైన్ దిగుమతి</string>
+    <string name="csv_import_dialog_title">CSV దిగుమతి ప్రివ్యూ</string>
+    <string name="csv_import_format_label">గుర్తించిన ఫార్మాట్: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">ప్రామాణిక CSV</string>
+    <string name="csv_import_stat_logins">లాగిన్‌లు &amp; నోట్స్</string>
+    <string name="csv_import_stat_totp">లైవ్ 2FA</string>
+    <string name="csv_import_stat_duplicates">వదిలివేసిన నకిలీలు</string>
+    <string name="csv_import_preview_header">ఎన్‌క్రిప్ట్ చేయడానికి సిద్ధంగా ఉన్న అంశాలు</string>
+    <string name="csv_import_more_items_format">+%1$d అదనపు ఎన్‌క్రిప్ట్ చేసిన అంశాలు</string>
+    <string name="csv_import_none_new">ఈ CSV లోని అన్ని ఎంట్రీలు ఇప్పటికే మీ వాల్ట్‌లో ఉన్నాయి లేదా దిగుమతి చేయదగిన సీక్రెట్‌లు ఏవీ లేవు.</string>
+    <string name="csv_import_confirm_btn">%1$d అంశాలను దిగుమతి చేయి</string>
+    <string name="csv_import_success_toast">CSV నుండి %1$d అంశం(లు) ఎన్‌క్రిప్ట్ చేసి దిగుమతి చేయబడ్డాయి</string>
+    <string name="csv_import_parse_error_toast">ఆ CSV ఫైల్ నుండి చెల్లుబాటు అయ్యే పాస్‌వర్డ్ ఎంట్రీలను చదవడం సాధ్యం కాలేదు</string>
+    <string name="backup_include_photos_toggle">ప్రైవేట్ ఫోటోలను చేర్చు (%1$d)</string>
+    <string name="backup_include_photos_desc">ఎన్‌క్రిప్ట్ చేసిన ప్రైవేట్ ఫోటోలను .plk బ్యాకప్ ఆర్కైవ్ లోపల చేర్చండి</string>
+    <string name="backup_photos_restored_toast">బ్యాకప్ సజావుగా పునరుద్ధరించబడింది (వాల్ట్ &amp; ప్రైవేట్ ఫోటోలతో సహా)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">సెట్టింగ్‌లలో వెతకండి (PIN, బ్యాకప్, CSV, డెకాయ్…)</string>
+    <string name="settings_filter_all">అన్నీ</string>
+    <string name="settings_filter_credentials">లాక్</string>
+    <string name="settings_filter_stealth">స్టెల్త్</string>
+    <string name="settings_filter_autolock">ఆటో-లాక్</string>
+    <string name="settings_filter_backup">బ్యాకప్ &amp; CSV</string>
+    <string name="settings_filter_theme">థీమ్</string>
+    <string name="settings_no_matches_title">సరిపోలే సెట్టింగ్‌లు లేవు</string>
+    <string name="settings_no_matches_desc">PIN, డెకాయ్, సమయ ముగింపు, బ్యాకప్ లేదా CSV కోసం వెతకడానికి ప్రయత్నించండి.</string>
+    <string name="settings_clear_search_btn">శోధనను క్లియర్ చేయి</string>
+    <string name="settings_section_backup_portability">బ్యాకప్, CSV దిగుమతి &amp; ఆటోఫిల్</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">బ్యాంకింగ్</string>
+    <string name="profile_social_title">సోషల్ + బ్యాంక్</string>
+    <string name="profile_guest_title">గెస్ట్ మోడ్</string>
+    <string name="profile_lockdown_title">లాక్‌డౌన్</string>
+    <string name="profile_applied_banner_format">%1$s సక్రియం • %2$d యాప్‌లు లాక్ చేయబడ్డాయి</string>
+    <string name="profile_undo_btn">రద్దు చేయి</string>
+    <string name="profile_restored_toast">మునుపటి యాప్ లాక్ ఎంపిక పునరుద్ధరించబడింది</string>
+    <string name="shield_menu_more_actions">మరిన్ని షీల్డ్ చర్యలు</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">రీసెట్ %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">జూమ్ చేయడానికి పించ్ చేయండి లేదా రెండుసార్లు ట్యాప్ చేయండి • బ్రౌజ్ చేయడానికి స్వైప్ చేయండి</string>
+    <string name="cd_close_lightbox">ఫోటో వ్యూయర్‌ను మూసివేయండి</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">పాస్‌వర్డ్ జనరేటర్</string>
+    <string name="gen_tab_password">పాస్‌వర్డ్</string>
+    <string name="gen_tab_passphrase">పాస్‌ఫ్రేజ్</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">పొడవు: %1$d</string>
+    <string name="gen_words_format">పదాలు: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f బిట్ల ఎంట్రోపీ</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">సందిగ్ధ అక్షరాలు వద్దు</string>
+    <string name="gen_opt_separator">విభజకం</string>
+    <string name="gen_sep_hyphen">హైఫన్</string>
+    <string name="gen_sep_underscore">అండర్‌స్కోర్</string>
+    <string name="gen_sep_dot">చుక్క</string>
+    <string name="gen_sep_space">ఖాళీ</string>
+    <string name="gen_opt_capitalize">మొదటి అక్షరం పెద్దది</string>
+    <string name="gen_opt_append_number">సంఖ్యను జోడించు</string>
+    <string name="gen_opt_avoid_simple">పునరావృత &amp; వరుస అంకెలను నివారించు</string>
+    <string name="gen_btn_regenerate">మళ్లీ రూపొందించు</string>
+    <string name="gen_btn_copy">కాపీ చేయి</string>
+    <string name="gen_btn_use_secret">రహస్యాన్ని ఉపయోగించు</string>
+    <string name="gen_copied_toast">రూపొందించిన రహస్యం క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది</string>
+    <string name="gen_history_title">సెషన్ చరిత్ర (%1$d)</string>
+    <string name="gen_history_clear">క్లియర్ చేయి</string>
+    <string name="gen_history_ephemeral_note">మెమరీలో మాత్రమే • డిస్క్‌లో ఎప్పుడూ సేవ్ చేయబడదు</string>
+    <string name="gen_studio_cd">పాస్‌వర్డ్ &amp; పాస్‌ఫ్రేజ్ జనరేటర్‌ను తెరువు</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">ఎన్‌క్రిప్ట్ చేసిన వాల్ట్‌లో లాగిన్‌ను సేవ్ చేయడం సాధ్యం కాలేదు</string>
+    <string name="vault_sort_cd">వాల్ట్ అంశాలను క్రమబద్ధీకరించు</string>
+    <string name="vault_sort_pinned_recent">పిన్ చేసినవి &amp; ఇటీవలివి</string>
+    <string name="vault_sort_name_asc">పేరు (A–Z)</string>
+    <string name="vault_sort_category">వర్గం</string>
+    <string name="vault_sort_health_issues">భద్రతా సమస్యలు ముందుగా</string>
+    <string name="vault_bulk_select_btn">ఎంచుకో</string>
+    <string name="vault_bulk_cancel_cd">ఎంపిక మోడ్ నుండి నిష్క్రమించు</string>
+    <string name="vault_bulk_selected_count">%1$d ఎంచుకోబడ్డాయి</string>
+    <string name="vault_bulk_select_all">అన్నీ ఎంచుకో</string>
+    <string name="vault_bulk_clear_all">క్లియర్ చేయి</string>
+    <string name="vault_bulk_selected_cd">ఎంచుకోబడింది</string>
+    <string name="vault_bulk_unselected_cd">ఎంచుకోబడలేదు</string>
+    <string name="vault_bulk_pin">పిన్ చేయి</string>
+    <string name="vault_bulk_unpin">అన్‌పిన్ చేయి</string>
+    <string name="vault_bulk_favorite">ఇష్టమైనది</string>
+    <string name="vault_bulk_unfavorite">ఇష్టమైన వాటి నుండి తీసివేయి</string>
+    <string name="vault_bulk_trash">ట్రాష్</string>
+    <string name="vault_bulk_restore">పునరుద్ధరించు</string>
+    <string name="vault_bulk_delete">తొలగించు</string>
+    <string name="vault_bulk_pinned_toast">%1$d అంశం(లు) పిన్ చేయబడ్డాయి</string>
+    <string name="vault_bulk_unpinned_toast">%1$d అంశం(లు) అన్‌పిన్ చేయబడ్డాయి</string>
+    <string name="vault_bulk_favorited_toast">%1$d అంశం(లు) ఇష్టమైన వాటికి జోడించబడ్డాయి</string>
+    <string name="vault_bulk_unfavorited_toast">%1$d అంశం(లు) ఇష్టమైన వాటి నుండి తీసివేయబడ్డాయి</string>
+    <string name="vault_bulk_trashed_toast">%1$d అంశం(లు) ట్రాష్‌కు తరలించబడ్డాయి</string>
+    <string name="vault_bulk_restored_toast">%1$d అంశం(లు) ట్రాష్ నుండి పునరుద్ధరించబడ్డాయి</string>
+    <string name="vault_bulk_deleted_toast">%1$d అంశం(లు) శాశ్వతంగా తొలగించబడ్డాయి</string>
+    <string name="vault_bulk_delete_dialog_title">%1$d అంశం(లు) శాశ్వతంగా తొలగించాలా?</string>
+    <string name="vault_bulk_delete_dialog_message">ఈ %1$d ఎన్‌క్రిప్ట్ చేసిన అంశాలు ఈ పరికరం నుండి శాశ్వతంగా తొలగించబడతాయి మరియు తిరిగి పొందలేరు.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">వాల్ట్‌ను ఎగుమతి చేయి (CSV / JSON)</string>
+    <string name="vault_export_row_desc">Chrome, Bitwarden లేదా JSON మైగ్రేషన్ కోసం ఆఫ్‌లైన్ ప్లెయిన్‌టెక్స్ట్ ఎగుమతి</string>
+    <string name="vault_export_dialog_title">వాల్ట్ డేటాను ఎగుమతి చేయి</string>
+    <string name="vault_export_warning">ఈ ఎగుమతి ఎన్‌క్రిప్ట్ చేయని ప్లెయిన్‌టెక్స్ట్. దీన్ని సురక్షితంగా భద్రపరచండి, మైగ్రేట్ చేసిన తర్వాత తొలగించండి లేదా బదులుగా ఎన్‌క్రిప్ట్ చేసిన .plk బ్యాకప్‌ను ఉపయోగించండి.</string>
+    <string name="vault_export_format_label">ఎగుమతి ఫార్మాట్‌ను ఎంచుకోండి</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">ప్రామాణిక బ్రౌజర్ CSV (సక్రియ పాస్‌వర్డ్‌లు మాత్రమే)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">లాగిన్‌లు, నోట్స్, ఇష్టమైనవి మరియు 2FA otpauth:// URIలు</string>
+    <string name="vault_export_fmt_json">పోర్టబుల్ JSON</string>
+    <string name="vault_export_fmt_json_desc">టైమ్‌స్టాంప్‌లు మరియు ఫ్లాగ్‌లతో పూర్తి సక్రియ వాల్ట్ నిర్మాణం</string>
+    <string name="vault_export_count_format">%1$d సక్రియ అంశం(లు) ఎగుమతికి సిద్ధంగా ఉన్నాయి</string>
+    <string name="vault_export_pin_label">మాస్టర్ PINని నిర్ధారించండి</string>
+    <string name="vault_export_pin_placeholder">ఎగుమతిని అన్‌లాక్ చేయడానికి మాస్టర్ PINని నమోదు చేయండి</string>
+    <string name="vault_export_pin_error">మాస్టర్ PIN తప్పు. ఎగుమతి నిరోధించబడింది.</string>
+    <string name="vault_export_confirm_btn">నిర్ధారించి ఎగుమతి చేయి</string>
+    <string name="vault_export_success_toast">%1$d అంశం(లు) ఆఫ్‌లైన్‌లో ఎగుమతి చేయబడ్డాయి</string>
+    <string name="vault_export_error_toast">ఎగుమతి ఫైల్‌ను సేవ్ చేయడం సాధ్యం కాలేదు</string>
+    <string name="totp_qr_menu_action">2FA QR చూపు</string>
+    <string name="totp_qr_dialog_title">2FA బదిలీ QR కోడ్</string>
+    <string name="totp_qr_meta_format">%1$d అంకెలు • %2$d సె • %3$s</string>
+    <string name="totp_qr_cd">%1$s 2FA రహస్యం కోసం QR కోడ్</string>
+    <string name="totp_qr_privacy_note">మీ ఇతర పరికరంలో నేరుగా ఆఫ్‌లైన్‌లో స్కాన్ చేయండి. స్క్రీన్‌షాట్‌లను షేర్ చేయవద్దు.</string>
+    <string name="totp_qr_copy_uri_btn">otpauth:// URI కాపీ చేయి</string>
+    <string name="totp_qr_uri_copied">2FA సెటప్ URI క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది</string>
+    <string name="totp_qr_close_btn">మూసివేయి</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">కీలు మార్చబడ్డాయి • మళ్లీ కలపడానికి ట్యాప్ చేయండి</string>
+    <string name="lock_keypad_reshuffle_cd">PIN కీప్యాడ్ అంకెలను మళ్లీ మార్చు</string>
+    <string name="audit_export_dialog_title">భద్రతా ఆడిట్ లాగ్‌ను ఎగుమతి చేయి</string>
+    <string name="audit_export_save_csv_btn">CSV సేవ్ చేయి</string>
+    <string name="audit_export_success_toast">%1$d ఆడిట్ లాగ్ ఈవెంట్(లు) CSVలో సేవ్ చేయబడ్డాయి</string>
+    <string name="audit_export_error_toast">భద్రతా ఆడిట్ CSV ఫైల్‌ను సేవ్ చేయడం సాధ్యం కాలేదు</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">పాస్‌వర్డ్ చరిత్ర</string>
+    <string name="pw_history_menu_action_count">పాస్‌వర్డ్ చరిత్ర (%1$d)</string>
+    <string name="pw_history_dialog_title">పాస్‌వర్డ్ చరిత్ర</string>
+    <string name="pw_history_subtitle_format">%1$s కోసం మునుపటి ఎన్‌క్రిప్ట్ చేసిన రహస్యాలు</string>
+    <string name="pw_history_empty_state">ఇంకా మునుపటి రహస్యాలు ఏవీ నమోదు కాలేదు. మాన్యువల్ సవరణలు మరియు Android ఆటోఫిల్ అప్‌డేట్‌ల మార్పులు ఇక్కడ స్వయంచాలకంగా సేవ్ అవుతాయి.</string>
+    <string name="pw_history_source_manual">మాన్యువల్ సవరణ</string>
+    <string name="pw_history_source_autofill">ఆటోఫిల్ అప్‌డేట్</string>
+    <string name="pw_history_source_rollback">రోల్‌బ్యాక్</string>
+    <string name="pw_history_restore_btn">పునరుద్ధరించు</string>
+    <string name="pw_history_clear_btn">చరిత్రను క్లియర్ చేయి</string>
+    <string name="pw_history_copied_toast">మునుపటి రహస్యం క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది</string>
+    <string name="pw_history_restored_toast">%1$s కోసం మునుపటి రహస్యం పునరుద్ధరించబడింది</string>
+    <string name="pw_history_cleared_toast">ఈ అంశానికి పాస్‌వర్డ్ చరిత్ర క్లియర్ చేయబడింది</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">బ్యాకప్‌ను ధృవీకరించు (.plk)</string>
+    <string name="backup_verify_row_desc">లైవ్ డేటాను మార్చకుండా కేవలం పాస్‌ఫ్రేజ్ &amp; సమగ్రత తనిఖీ</string>
+    <string name="backup_verify_dialog_title">ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్‌ను ధృవీకరించండి</string>
+    <string name="backup_verify_dialog_desc">ఆర్కైవ్‌ను మెమరీలో మాత్రమే డిక్రిప్ట్ చేసి తనిఖీ చేయడానికి మీ బ్యాకప్ పాస్‌ఫ్రేజ్‌ను నమోదు చేయండి. మీ ప్రస్తుత వాల్ట్ మార్చబడదు.</string>
+    <string name="backup_verify_checking">ఆర్కైవ్ సమగ్రతను ధృవీకరిస్తోంది…</string>
+    <string name="backup_verify_action_btn">ధృవీకరించు</string>
+    <string name="backup_verify_status_valid">బ్యాకప్ ధృవీకరించబడింది &amp; సురక్షితంగా ఉంది</string>
+    <string name="backup_verify_status_wrong_pass">తప్పు పాస్‌ఫ్రేజ్. డిక్రిప్షన్ ట్యాగ్ తిరస్కరించబడింది.</string>
+    <string name="backup_verify_status_corrupted">ఆర్కైవ్ పాడైపోయింది లేదా చెల్లుబాటు అయ్యే PureLock .plk బ్యాకప్ కాదు.</string>
+    <string name="backup_verify_meta_date">సృష్టించబడింది: %1$s • యాప్ v%2$s</string>
+    <string name="backup_verify_counts_vault">వాల్ట్: %1$d సక్రియం, %2$d ట్రాష్‌లో, %3$d చరిత్ర ఎంట్రీలు</string>
+    <string name="backup_verify_counts_other">షీల్డ్: %1$d యాప్‌లు, %2$d షెడ్యూల్‌లు, %3$d ప్రైవేట్ ఫోటోలు</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 ఇటరేషన్‌లు</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">PureLock రహస్యం</string>
+    <string name="pw_history_clipboard_label_format">%1$s (మునుపటిది)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">2FA QR కోడ్‌ను స్కాన్ చేయండి</string>
+    <string name="qr_scanner_btn_scan_or_import">QR స్కాన్ / స్క్రీన్‌షాట్ దిగుమతి</string>
+    <string name="qr_scanner_no_code_found">ఎంచుకున్న చిత్రంలో చెల్లుబాటు అయ్యే QR కోడ్ కనుగొనబడలేదు</string>
+    <string name="qr_scanner_perm_needed_title">కెమెరా అనుమతి అవసరం</string>
+    <string name="qr_scanner_perm_needed_desc">QR కోడ్‌లను లైవ్‌లో స్కాన్ చేయడానికి కెమెరా యాక్సెస్ అవసరం. అంతా మీ పరికరంలో 100% ఆఫ్‌లైన్‌లో జరుగుతుంది.</string>
+    <string name="qr_scanner_btn_grant_cam">కెమెరా అనుమతి ఇవ్వండి</string>
+    <string name="qr_scanner_btn_from_gallery">గ్యాలరీ నుండి QR చిత్రాన్ని దిగుమతి చేయి</string>
+    <string name="qr_scanner_decoding_image">చిత్రాన్ని ఆఫ్‌లైన్‌లో డీకోడ్ చేస్తోంది…</string>
+    <string name="qr_scanner_hint_align_code">స్వయంచాలకంగా స్కాన్ చేయడానికి ఫ్రేమ్ లోపల QR కోడ్‌ను సరిగ్గా ఉంచండి</string>
+    <string name="qr_scanner_action_cd">QR కోడ్‌ను స్కాన్ చేయండి లేదా చిత్రాన్ని దిగుమతి చేయండి</string>
+    <string name="qr_scanner_dashboard_action_cd">2FA QR కోడ్ స్కాన్ చేయండి</string>
+    <string name="cd_close_scanner">QR స్కానర్ మూసివేయండి</string>
+    <string name="cd_toggle_torch">కెమెరా ఫ్లాష్‌లైట్ ఆన్/ఆఫ్ చేయండి</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">ఎంట్రీ ఎంచుకోలేదు</string>
+    <string name="vault_detail_empty_desc">ఎన్‌క్రిప్ట్ చేసిన ఆధారాలు, లైవ్ 2FA కోడ్‌లు మరియు పాస్‌వర్డ్ చరిత్రను చూడటానికి జాబితా నుండి ఒక ఎంట్రీని ఎంచుకోండి.</string>
+    <string name="vault_detail_view_history_btn">చరిత్ర</string>
+    <string name="vault_detail_created_format">సృష్టించబడింది: %1$s</string>
+    <string name="vault_detail_updated_format">నవీకరించబడింది: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">మాస్టర్ PIN ధృవీకరించబడలేదు. ఎగుమతి చేయడానికి ముందు మళ్ళీ ప్రయత్నించడానికి PureLock ను లాక్ చేసి అన్‌లాక్ చేయండి.</string>
+    <string name="private_photos_load_failed">ఫోటోను డీక్రిప్ట్ చేయడం సాధ్యం కాలేదు</string>
+    <string name="private_photos_delete_confirm_title">ప్రైవేట్ ఫోటోను తొలగించాలా?</string>
+    <string name="private_photos_delete_confirm_desc">మీ ఎన్‌క్రిప్ట్ చేసిన వాల్ట్ నుండి \"%1$s\" ను శాశ్వతంగా తొలగించాలా? ఈ చర్యను రద్దు చేయలేరు.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">యాప్ అప్‌డేట్‌ల కోసం తనిఖీ చేయండి</string>
+    <string name="in_app_update_row_desc">తాజా భద్రతా మెరుగుదలల కోసం Google Play లో తనిఖీ చేయండి</string>
+    <string name="in_app_update_checking">అప్‌డేట్‌ల కోసం Google Play లో తనిఖీ చేస్తోంది…</string>
+    <string name="in_app_update_up_to_date">PureLock తాజాగా ఉంది (v%1$s)</string>
+    <string name="in_app_update_available_title">అప్‌డేట్ అందుబాటులో ఉంది</string>
+    <string name="in_app_update_available_desc">Google Play లో PureLock కొత్త వెర్షన్ సిద్ధంగా ఉంది.</string>
+    <string name="in_app_update_btn_update">ఇప్పుడే అప్‌డేట్ చేయండి</string>
+    <string name="in_app_update_downloading">అప్‌డేట్ డౌన్‌లోడ్ అవుతోంది…</string>
+    <string name="in_app_update_downloading_progress">అప్‌డేట్ డౌన్‌లోడ్ అవుతోంది (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">అప్‌డేట్ ఇన్‌స్టాల్ చేయడానికి సిద్ధంగా ఉంది</string>
+    <string name="in_app_update_ready_desc">భద్రతా అప్‌డేట్‌ను పూర్తి చేయడానికి PureLock ను రీస్టార్ట్ చేయండి.</string>
+    <string name="in_app_update_btn_restart">రీస్టార్ట్ చేయండి</string>
+    <string name="in_app_update_installing">అప్‌డేట్ ఇన్‌స్టాల్ అవుతోంది…</string>
+    <string name="in_app_update_unavailable">ఆఫ్‌లైన్‌లో లేదా సైడ్‌లోడ్ చేసిన బిల్డ్‌లకు Google Play అప్‌డేట్‌లు అందుబాటులో లేవు.</string>
+    <string name="in_app_update_failed">ప్రస్తుతం అప్‌డేట్‌ల కోసం తనిఖీ చేయడం సాధ్యం కాలేదు. దయచేసి తర్వాత మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="in_app_update_open_play_btn">Play Store తెరవండి</string>
 </resources>

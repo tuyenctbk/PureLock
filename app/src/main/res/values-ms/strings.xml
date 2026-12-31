@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Mencetuskan kuncian kecemasan apabila gerakan goncangan mengejut dikesan.</string>
     <string name="snapshots">Foto Penceroboh</string>
     <string name="trash_purge">Tempoh Padam Automatik</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Batal</string>
     <string name="clear_search">Kosongkan Carian</string>
     <string name="store_first_secret">Simpan Nota Rahsia Pertama</string>
     <string name="category_password">Kata Laluan</string>
     <string name="category_note">Nota Rahsia</string>
     <string name="category_pin">PIN Bank</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Frasa Laluan Penyulitan</string>
     <string name="import_passphrase_label">Frasa Laluan Penyahsulitan</string>
     <string name="export_passphrase_hint">Masukkan frasa laluan kukuh untuk menyulitkan fail nota...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Penyahsulitan gagal. Frasa laluan salah atau fail rosak.</string>
     <string name="copied_clipboard_countdown">Disalin! Papan klip dikosongkan dalam %1$ds</string>
     <string name="clear_clipboard_now">Kosongkan Sekarang</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Lengah Auto-Kosong Papan Klip</string>
     <string name="clipboard_clear_delay_desc">Memadamkan rahsia yang disalin secara automatik daripada memori papan klip bagi mengelakkan intipan latar belakang.</string>
     <string name="clipboard_delay_disabled">Tidak Pernah (Padam Manual)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Kerja</string>
     <string name="category_personal">Peribadi</string>
     <string name="category_finance">Kewangan</string>
     <string name="category_passwords">Kata Laluan</string>
     <string name="category_pins">PIN</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Akses Dibenarkan</string>
     <string name="lock_security_shield">Perisai Keselamatan PureLock</string>
     <string name="lock_auth_success_opening">Pengesahan berjaya. Membuka %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Batal &amp; Keluar Perisai</string>
     <string name="lock_keypad_clear">Kosongkan</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Salin Dijana</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Statistik Bilik Kebal</string>
     <string name="vault_insights_subtitle">Statistik kriptografi dan telemetri kekuatan</string>
     <string name="insights_strength_breakdown">Pecahan Kekuatan Kata Laluan</string>
     <string name="insights_category_distribution">Taburan Kategori</string>
     <string name="insights_usage_frequency">Kekerapan Penggunaan &amp; Storan</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Eksport</string>
     <string name="import_btn_label">Import</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Bilik Kebal Anda Kosong</string>
     <string name="empty_notes_main_desc">Lindungi kata laluan, nota peribadi, PIN bank dan item sensitif anda secara setempat dengan perlindungan perkakasan AES-256-GCM.</string>
     <string name="empty_category_title">Tiada Item %1$s Ditemui</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">Nota dan rahsia yang dipadamkan kekal di dalam tong sampah selama %1$d hari sebelum dipadamkan secara kekal daripada perkakasan.</string>
     <string name="trash_banner_info">Tong Sampah melindungi item dipadam. Item dipadam kekal selepas %1$d hari.</string>
     <string name="store_first_category_secret">Simpan Rahsia dalam %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Bilik Kebal Disulitkan</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Sifar Pengetahuan</string>
     <string name="vault_clipboard_protected">Papan Klip Dilindungi</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN</string>
     <string name="vault_filter_favorites">Kegemaran</string>
     <string name="vault_filter_trash">Sampah</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Peti Besi</string>
     <string name="nav_shield">Perisai App</string>
     <string name="nav_intruder">Penceroboh</string>
     <string name="nav_settings">Tetapan</string>
     <string name="nav_audit">Audit</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Keselamatan Luar Talian Sifar-Pengetahuan</string>
     <string name="splash_status_initializing">Memulakan Bilik Kebal AES-256…</string>
     <string name="splash_badge_offline">100% Luar Talian • Sifar Telemetri</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d Dikunci</string>
     <string name="shield_lock_all">Kunci Semua</string>
     <string name="shield_unlock_all">Buka Semua</string>
     <string name="shield_details_title">Butiran Perlindungan</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Selamat Datang ke PureLock</string>
     <string name="onboarding_welcome_desc">Enjin Keselamatan Luar Talian Sifar-Awan.\nLindungi aplikasi, foto dan rahsia anda dengan Penyulitan Setempat Gred Tentera.</string>
     <string name="onboarding_setup_key_title">Sediakan Kunci Keselamatan Induk</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Lukis Corak Induk di Bawah</string>
     <string name="onboarding_selected_nodes_format">Titik Dipilih: %1$s</string>
     <string name="onboarding_reset_pattern">Set Semula Corak</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Sebarkan Privasi Sifar-Pengetahuan</string>
     <string name="smart_share_desc">Suka PureLock? Kongsi perlindungan privasi maksimum dengan rakan dan keluarga anda!</string>
     <string name="smart_share_later">Kemudian</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Ulasan 5 bintang anda membantu kami memastikan PureLock 100% percuma dan peribadi sifar-awan untuk semua!</string>
     <string name="smart_rate_not_now">Bukan Sekarang</string>
     <string name="smart_rate_btn">Nilai Kami</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Cari aplikasi terpasang…</string>
     <string name="shield_no_apps_found">Tiada aplikasi terpasang atau ditemui</string>
     <string name="shield_unlocked_state">Dibuka</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Padam Jadual</string>
     <string name="shield_all_apps_locked_toast">Semua %1$d aplikasi dikunci</string>
     <string name="shield_all_apps_unlocked_toast">Semua aplikasi dibuka kuncinya</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Jejak Corak Halimunan</string>
     <string name="suite_random_keypad_title">Pad Kekunci Rawak</string>
     <string name="suite_intruder_selfie_title">Swafoto Penceroboh</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Eksport semua nota disulitkan dan tetapan kunci aplikasi ke sandaran dilindungi kata laluan.</string>
     <string name="suite_import_backup_title">Pulihkan Sandaran Disulitkan</string>
     <string name="suite_import_backup_desc">Pulihkan nota dan konfigurasi daripada fail sandaran AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Bilik Kebal Foto Penceroboh</string>
     <string name="intruder_attempt_at">Percubaan: %1$s</string>
     <string name="intruder_attempt_app">Sasaran: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Tiada data kategori tersedia lagi.</string>
     <string name="insights_zero_cloud_title">Perlindungan Perkakasan Sifar-Awan</string>
     <string name="insights_zero_cloud_desc">Semua statistik bilik kebal dikira pada peranti tanpa sebarang telemetri rangkaian atau penjejakan.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Sederhana (35-54 bit)</string>
     <string name="insights_tier_weak">Lemah (&lt;35 bit)</string>
     <string name="insights_period_older">Lebih Lama (&gt;30h)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Keluar</string>
     <string name="lock_fake_crash_system_alert">Makluman sistem</string>
     <string name="lock_fake_crash_stopped">Malangnya, %1$s telah terhenti.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Pencetus &amp; Tamat Masa</string>
     <string name="suite_shake_title">Goncang untuk Kunci</string>
     <string name="suite_autolock_label">Tamat Masa Auto-Kunci</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Foto Penceroboh (%1$d)</string>
     <string name="vault_security_details_title">Butiran Keselamatan Bilik Kebal</string>
     <string name="vault_security_details_bullet1">• Tangkapan Penceroboh menggunakan kamera hadapan untuk mengambil foto secara automatik selepas 1-3 percubaan gagal.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Padam Foto</string>
     <string name="clear_all_snapshots_title">Kosongkan Semua Foto?</string>
     <string name="clear_all_snapshots_desc">Ini akan memadamkan semua foto tangkapan penceroboh secara kekal.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Ketukan</string>
     <string name="suite_change_pattern_title">Tukar Corak Induk</string>
     <string name="suite_change_knock_title">Konfigurasi Kod Ketukan (4-Kuadran)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Masukkan PIN umpan yang berbeza daripada PIN induk anda:</string>
     <string name="suite_duress_pin_configured_toast">PIN Paksaan dikonfigurasikan</string>
     <string name="lock_unlock_biometrics">Buka dengan Biometrik</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock mengandungi SIFAR kebenaran internet (\'android.permission.INTERNET\' dikecualikan).</string>
     <string name="insights_zero_cloud_bullet2">• Semua log keselamatan, foto penceroboh, PIN dan corak disulitkan semasa disimpan dengan SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Statistik kunci aplikasi tidak pernah meninggalkan peranti anda.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Faham</string>
     <string name="btn_copy">Salin</string>
     <string name="btn_close">Tutup</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Jumlah Nota</string>
     <string name="insights_metric_encrypted_at_rest">Disulitkan Storan</string>
     <string name="insights_metric_health_index">Indeks Kesihatan</string>
     <string name="details">Butiran</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">Kunci Auto %1$ds</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Papan klip sensitif dikosongkan secara automatik.</string>
     <string name="backup_overdue_notif_text">Tiada sandaran disulitkan dibuat melebihi 30 hari! Ketik untuk sandar sekarang.</string>
     <string name="backup_health_notif_title">Amaran Kesihatan Sandaran</string>
     <string name="backup_health_channel_name">Amaran Kesihatan Sandaran</string>
     <string name="backup_health_channel_desc">Memberi amaran apabila tiada sandaran disulitkan dilakukan melebihi 30 hari.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Disegerakkan: %1$d aplikasi dinyahpasang dibuang daripada perisai.</string>
     <string name="shield_synced_toast">Aplikasi terpasang berjaya disegerakkan.</string>
     <string name="shield_sync_apps">Segerak Aplikasi Terpasang</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Pengesahan kunci segera melalui Perkhidmatan Kebolehcapaian</string>
     <string name="shield_offline_desc">Sifar kebenaran rangkaian dan tiada telemetri</string>
     <string name="shield_decoy_desc">Penyamaran kalkulator rahsia atau ranap palsu</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Tutup</string>
     <string name="export">Eksport</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore Disahkan</string>
     <string name="splash_database_mounted">DB SQLCipher AES-256 Dipasang</string>
     <string name="splash_defense_armed">Pertahanan Aktif Diaktifkan</string>
     <string name="splash_skip">Langkau</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Panduan Kebenaran &amp; Persediaan</string>
     <string name="perm_guide_subtitle">Berikan keistimewaan peranti yang diperlukan untuk mendayakan perisai aplikasi</string>
     <string name="perm_guide_diagnostics">Panduan Diagnostik &amp; Kebenaran</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Mendayakan tangkapan swafoto penceroboh kamera hadapan secara senyap apabila cubaan buka kunci gagal.</string>
     <string name="perm_guide_notif_name">Keistimewaan Pemberitahuan (Pilihan)</string>
     <string name="perm_guide_notif_desc">Membolehkan paparan pemberitahuan keselamatan dan status perisai berterusan.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Tiada Peristiwa Direkodkan</string>
     <string name="audit_alerts_detected_format">%1$d Amaran Dikesan</string>
     <string name="audit_protection_status">Status Perlindungan</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Pertahanan Aktif</string>
     <string name="audit_timestamp_label">Cap Masa</string>
     <string name="audit_details_label">Butiran</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Purata Kekuatan &amp; Entropi Kata Laluan</string>
     <string name="insights_entropy_summary_high">Purata entropi ialah %1$.1f bit setiap rahsia. Kelayakan anda mempunyai ketahanan kriptografi yang tinggi terhadap serangan kekerasan.</string>
     <string name="insights_entropy_summary_low">Purata entropi ialah %1$.1f bit setiap rahsia. Pertimbangkan untuk menggunakan kata laluan lebih panjang dengan aksara khas campuran.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">24j Lepas</string>
     <string name="insights_period_past_7d">7h Lepas</string>
     <string name="insights_period_past_30d">30h Lepas</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Tengah Malam</string>
     <string name="theme_oled_black">Hitam OLED</string>
     <string name="theme_emerald">Zamrud</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Kuncian Pantas</string>
     <string name="tile_vault_reauth_label">Sahkan Semula Bilik Kebal</string>
     <string name="autofill_service_label">Autoisi Luar Talian PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Sokong PureLock</string>
     <string name="donation_dialog_subtitle">100% Luar Talian • Sifar Iklan • Perisian Privasi Bebas</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Mengesahkan Ringkasan SHA-256…</string>
     <string name="audit_integrity_passed_format">Lulus • %1$d entiti disahkan</string>
     <string name="audit_integrity_support_strip">Bilik kebal disahkan utuh! Sokong pembangunan luar talian bebas.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">Perisai PureLock</string>
     <string name="widget_title">Peti Besi PureLock</string>
     <string name="widget_btn_lock">KUNCI</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock melindungi %1$s secara automatik berdasarkan tetapan privasi tinggi.</string>
     <string name="new_app_notif_prompt_text">Adakah anda mahu mengunci %1$s untuk melindungi privasi anda?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">Keselamatan Biometrik PureLock</string>
     <string name="biometric_prompt_subtitle">Sahkan cap jari atau wajah anda untuk meneruskan</string>
     <string name="biometric_prompt_negative_btn">Guna PIN / Corak</string>
@@ -479,7 +561,9 @@
     <string name="biometric_no_activity_error">Konteks aktiviti tidak tersedia untuk gesaan biometrik.</string>
     <string name="lock_biometric_subtitle">Imbas Cap Jari atau Face ID untuk Membuka</string>
     <string name="intruder_capture_badge">TANGKAPAN PENCEROBOH</string>
-    <string name="intruder_capture_app_format">App: %1$s</string>
+    <string name="intruder_capture_app_format">Apl: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Kewangan</string>
     <string name="app_cat_social">Sosial</string>
     <string name="app_cat_system">Sistem</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Kunci Pemulihan</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Tambah Entri Disulitkan</string>
     <string name="cd_search">Cari</string>
     <string name="cd_clear_search">Kosongkan carian</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Privasi Sifar Pengetahuan</string>
     <string name="share_app_text_format">Lindungi privasi peribadi anda dengan PureLock! Kunci aplikasi luar talian sifar-awan &amp; bilik kebal disulitkan. Muat turun sekarang: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Kongsi PureLock melalui</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">Aplikasi Baharu Dikesan</string>
     <string name="log_action_package_uninstalled">Aplikasi Dinyahpasang</string>
     <string name="log_action_apps_synced">Aplikasi Disegerakkan</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">2FA LANGSUNG</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
     <string name="totp_copy_live_code">Salin Kod 2FA</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Lagi tindakan</string>
     <string name="vault_action_pin">Sematkan di Atas</string>
     <string name="vault_action_unpin">Nyahsemat</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Foto Peribadi (%1$d)</string>
     <string name="private_photos_title">Peti Besi Foto Disulitkan</string>
     <string name="private_photos_subtitle">AES-256-GCM • Tersembunyi daripada Galeri</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Foto peribadi disulitkan pada peranti dengan Android Keystore AES-256-GCM dan disembunyikan melalui .nomedia tanpa kebenaran storan.</string>
     <string name="cd_import_private_photos">Import Foto Peribadi</string>
     <string name="cd_private_photo_preview">Foto peribadi disulitkan</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Senarai Semak Keselamatan</string>
     <string name="posture_score_format">%1$d/%2$d Diperkukuh</string>
     <string name="posture_all_hardened_subtitle">Perlindungan luar talian maksimum aktif merentas semua lapisan.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Eksport sandaran AES-256 .plk sekurang-kurangnya sekali setiap 30 hari.</string>
     <string name="posture_check_autolock_title">Had Masa Kunci Auto Ketat</string>
     <string name="posture_check_autolock_desc">Tetapkan kunci auto tidak aktif pada 60 saat atau lebih pendek.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Import Kata Laluan daripada CSV</string>
     <string name="csv_import_row_desc">Import luar talian daripada Chrome, Bitwarden, 1Password atau CSV biasa</string>
     <string name="csv_import_dialog_title">Pratonton Import CSV</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Sertakan Foto Peribadi (%1$d)</string>
     <string name="backup_include_photos_desc">Benamkan foto peribadi disulitkan ke dalam arkib sandaran .plk</string>
     <string name="backup_photos_restored_toast">Sandaran berjaya dipulihkan (termasuk peti besi &amp; foto peribadi)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Cari tetapan (PIN, sandaran, CSV, samaran…)</string>
     <string name="settings_filter_all">Semua</string>
     <string name="settings_filter_credentials">Kunci</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">Cuba cari PIN, samaran, had masa, sandaran atau CSV.</string>
     <string name="settings_clear_search_btn">Kosongkan Carian</string>
     <string name="settings_section_backup_portability">SANDARAN, IMPORT CSV &amp; AUTOISI</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Perbankan</string>
     <string name="profile_social_title">Sosial + Bank</string>
     <string name="profile_guest_title">Mod Tetamu</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Buat Asal</string>
     <string name="profile_restored_toast">Pilihan kunci aplikasi sebelumnya dipulihkan</string>
     <string name="shield_menu_more_actions">Lagi tindakan perisai</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Set semula %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Cubit atau ketik dua kali untuk zum • Leret untuk semak imbas</string>
     <string name="cd_close_lightbox">Tutup pemapar foto</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Penjana Kata Laluan</string>
     <string name="gen_tab_password">Kata Laluan</string>
     <string name="gen_tab_passphrase">Frasa Laluan</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Kosongkan</string>
     <string name="gen_history_ephemeral_note">Memori sahaja • Tidak pernah disimpan ke cakera</string>
     <string name="gen_studio_cd">Buka Penjana Kata Laluan &amp; Frasa Laluan</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Tidak dapat menyimpan log masuk ke peti besi disulitkan</string>
     <string name="vault_sort_cd">Isih item peti besi</string>
     <string name="vault_sort_pinned_recent">Disematkan &amp; Terkini</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">Memadam kekal %1$d item</string>
     <string name="vault_bulk_delete_dialog_title">Padam %1$d Item Selama-lamanya?</string>
     <string name="vault_bulk_delete_dialog_message">%1$d item disulitkan ini akan dipadamkan secara kekal dari peranti ini dan tidak dapat dipulihkan.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Eksport Peti Besi (CSV / JSON)</string>
     <string name="vault_export_row_desc">Eksport teks biasa luar talian untuk migrasi Chrome, Bitwarden atau JSON</string>
     <string name="vault_export_dialog_title">Eksport Data Peti Besi</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">Salin otpauth:// URI</string>
     <string name="totp_qr_uri_copied">URI persediaan 2FA disalin ke papan keratan</string>
     <string name="totp_qr_close_btn">Tutup</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Dirawak • Ketik untuk kocok semula</string>
     <string name="lock_keypad_reshuffle_cd">Kocok semula digit pad PIN</string>
     <string name="audit_export_dialog_title">Eksport Log Audit Keselamatan</string>
     <string name="audit_export_save_csv_btn">Simpan CSV</string>
     <string name="audit_export_success_toast">Menyimpan %1$d peristiwa log audit ke CSV</string>
     <string name="audit_export_error_toast">Tidak dapat menyimpan fail CSV audit keselamatan</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Sejarah Kata Laluan</string>
     <string name="pw_history_menu_action_count">Sejarah Kata Laluan (%1$d)</string>
     <string name="pw_history_dialog_title">Sejarah Kata Laluan</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Rahsia terdahulu disalin ke papan keratan</string>
     <string name="pw_history_restored_toast">Memulihkan rahsia terdahulu untuk %1$s</string>
     <string name="pw_history_cleared_toast">Sejarah kata laluan dikosongkan untuk item ini</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Sahkan Sandaran (.plk)</string>
     <string name="backup_verify_row_desc">Semakan frasa laluan &amp; integriti baca sahaja tanpa mengubah data langsung</string>
     <string name="backup_verify_dialog_title">Sahkan Sandaran Disulitkan</string>
@@ -786,23 +900,54 @@
     <string name="backup_verify_counts_vault">Peti Besi: %1$d aktif, %2$d sampah, %3$d sejarah</string>
     <string name="backup_verify_counts_other">Perisai: %1$d app, %2$d jadual, %3$d foto peribadi</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d lelaran PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dh</string>
     <string name="clipboard_secret_label">Rahsia PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Terdahulu)</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Imbas Kod QR 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Imbas QR / Import Tangkapan Skrin</string>
+    <string name="qr_scanner_no_code_found">Tiada kod QR yang sah ditemui dalam imej yang dipilih</string>
+    <string name="qr_scanner_perm_needed_title">Kebenaran Kamera Diperlukan</string>
+    <string name="qr_scanner_perm_needed_desc">Akses kamera diperlukan untuk mengimbas kod QR secara langsung. Semuanya berlaku 100% luar talian pada peranti anda.</string>
+    <string name="qr_scanner_btn_grant_cam">Beri Kebenaran Kamera</string>
+    <string name="qr_scanner_btn_from_gallery">Import Imej QR dari Galeri</string>
+    <string name="qr_scanner_decoding_image">Menyahkod imej secara luar talian…</string>
+    <string name="qr_scanner_hint_align_code">Jajarkan kod QR di dalam bingkai untuk mengimbas secara automatik</string>
+    <string name="qr_scanner_action_cd">Imbas Kod QR atau Import Imej</string>
+    <string name="qr_scanner_dashboard_action_cd">Imbas Kod QR 2FA</string>
+    <string name="cd_close_scanner">Tutup pengimbas QR</string>
+    <string name="cd_toggle_torch">Togol lampu suluh kamera</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Tiada Entri Dipilih</string>
+    <string name="vault_detail_empty_desc">Pilih entri daripada senarai untuk melihat bukti kelayakan disulitkan, kod 2FA langsung dan sejarah kata laluan.</string>
+    <string name="vault_detail_view_history_btn">Sejarah</string>
+    <string name="vault_detail_created_format">Dicipta: %1$s</string>
+    <string name="vault_detail_updated_format">Dikemas kini: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">PIN Induk tidak dapat disahkan. Kunci dan buka kunci PureLock untuk mencuba semula sebelum mengeksport.</string>
+    <string name="private_photos_load_failed">Tidak dapat menyahsulit foto</string>
+    <string name="private_photos_delete_confirm_title">Padam Foto Peribadi?</string>
+    <string name="private_photos_delete_confirm_desc">Padam \"%1$s\" secara kekal daripada peti besi disulitkan anda? Tindakan ini tidak boleh dibuat asal.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Semak Kemas Kini Apl</string>
+    <string name="in_app_update_row_desc">Semak Google Play untuk penambahbaikan keselamatan terkini</string>
+    <string name="in_app_update_checking">Menyemak kemas kini di Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock adalah terkini (v%1$s)</string>
+    <string name="in_app_update_available_title">Kemas Kini Tersedia</string>
+    <string name="in_app_update_available_desc">Versi baharu PureLock tersedia di Google Play.</string>
+    <string name="in_app_update_btn_update">Kemas Kini Sekarang</string>
+    <string name="in_app_update_downloading">Memuat turun kemas kini…</string>
+    <string name="in_app_update_downloading_progress">Memuat turun kemas kini (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Kemas Kini Sedia Dipasang</string>
+    <string name="in_app_update_ready_desc">Mulakan semula PureLock untuk melengkapkan kemas kini keselamatan.</string>
+    <string name="in_app_update_btn_restart">Mulakan Semula</string>
+    <string name="in_app_update_installing">Memasang kemas kini…</string>
+    <string name="in_app_update_unavailable">Kemas kini Google Play tidak tersedia semasa luar talian atau untuk binaan yang dipasang secara sisi.</string>
+    <string name="in_app_update_failed">Tidak dapat menyemak kemas kini buat masa ini. Sila cuba lagi nanti.</string>
+    <string name="in_app_update_open_play_btn">Buka Play Store</string>
 </resources>

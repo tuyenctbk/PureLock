@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">Suaktyvina skubų užrakinimą aptikus staigų papurtymo judesį.</string>
     <string name="snapshots">Nuotraukos</string>
     <string name="trash_purge">Automatinis šiukšlinės valymas</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Atšaukti</string>
     <string name="clear_search">Išvalyti paiešką</string>
     <string name="store_first_secret">Išsaugoti pirmą slaptą užrašą</string>
     <string name="category_password">Slaptažodis</string>
     <string name="category_note">Slaptas užrašas</string>
     <string name="category_pin">Banko PIN</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">Šifravimo slaptafrazė</string>
+    <string name="import_passphrase_label">Iššifravimo slaptafrazė</string>
+    <string name="export_passphrase_hint">Įveskite stiprią slaptafrazę užrašų failui užšifruoti...</string>
+    <string name="import_passphrase_hint">Įveskite slaptafrazę, naudotą šifruojant failą...</string>
+    <string name="export_file_success">Užšifruoti užrašai sėkmingai eksportuoti į: %1$s</string>
+    <string name="import_file_error">Iššifruoti nepavyko. Neteisinga slaptafrazė arba sugadintas failas.</string>
     <string name="copied_clipboard_countdown">Nukopijuota! Iškarpinė išvaloma po %1$d s</string>
     <string name="clear_clipboard_now">Išvalyti dabar</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Automatinio iškarpinės valymo delsa</string>
     <string name="clipboard_clear_delay_desc">Automatiškai ištrina nukopijuotas paslaptis iš iškarpinės atminties, kad būtų išvengta pasiklausymo fone.</string>
     <string name="clipboard_delay_disabled">Niekada (valyti rankiniu būdu)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Darbas</string>
     <string name="category_personal">Asmeniniai</string>
     <string name="category_finance">Finansai</string>
     <string name="category_passwords">Slaptažodžiai</string>
     <string name="category_pins">PIN kodai</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Prieiga suteikta</string>
     <string name="lock_security_shield">PureLock saugumo skydas</string>
     <string name="lock_auth_success_opening">Autentifikavimas sėkmingas. Atidaroma %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Atšaukti ir išeiti</string>
     <string name="lock_keypad_clear">Valyti</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Kopijuoti sugeneruotą</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Saugyklos įžvalgos</string>
     <string name="vault_insights_subtitle">Kriptografinė statistika ir stiprumo telemetrija</string>
     <string name="insights_strength_breakdown">Slaptažodžių stiprumo analizė</string>
     <string name="insights_category_distribution">Kategorijų pasiskirstymas</string>
     <string name="insights_usage_frequency">Naudojimo ir saugojimo dažnumas</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">Eksportuoti</string>
+    <string name="import_btn_label">Importuoti</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Jūsų saugykla tuščia</string>
     <string name="empty_notes_main_desc">Saugokite savo slaptažodžius, privačius užrašus, banko PIN kodus ir jautrius duomenis įrenginyje su AES-256-GCM aparatine apsauga.</string>
     <string name="empty_category_title">Kategorijoje „%1$s“ įrašų nerasta</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">Jei pašalinis asmuo bandys atidaryti užrakintą programėlę su neteisingais duomenimis, čia bus išsaugota ir parodyta įsibrovėlio asmenukė.</string>
     <string name="empty_trash_title">Šiukšlinė tuščia</string>
     <string name="empty_trash_desc">Ištrinti užrašai ir paslaptys lieka šiukšlinėje %1$d d. prieš visam laikui pašalinant iš įrenginio.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">Šiukšlinėje saugomi laikinai ištrinti elementai. Jie automatiškai išvalomi po %1$d d.</string>
     <string name="store_first_category_secret">Išsaugoti paslaptį kategorijoje %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Šifruota saugykla</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Nulinės žinios</string>
     <string name="vault_clipboard_protected">Iškarpinė apsaugota</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN kodai</string>
     <string name="vault_filter_favorites">Mėgstami</string>
     <string name="vault_filter_trash">Šiukšlinė</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Saugykla</string>
     <string name="nav_shield">Skydas</string>
     <string name="nav_intruder">Įsibrovėliai</string>
     <string name="nav_settings">Nustatymai</string>
     <string name="nav_audit">Auditas</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Nulinių žinių apsauga be interneto</string>
     <string name="splash_status_initializing">Paleidžiama AES-256 saugykla…</string>
     <string name="splash_badge_offline">100 % neprisijungus • Be telemetrijos</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">Užrakinta: %1$d/%2$d</string>
     <string name="shield_lock_all">Užrakinti visas</string>
     <string name="shield_unlock_all">Atrakinti visas</string>
     <string name="shield_details_title">Apsaugos detalės</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Sveiki atvykę į PureLock</string>
     <string name="onboarding_welcome_desc">Saugumo sistema be debesies ir be interneto.\nApsaugokite programėles, nuotraukas ir paslaptis karinio lygio vietiniu šifravimu.</string>
     <string name="onboarding_setup_key_title">Nustatykite pagrindinį saugumo raktą</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Žemiau nubrėžkite pagrindinį grafinį raktą</string>
     <string name="onboarding_selected_nodes_format">Pasirinkti taškai: %1$s</string>
     <string name="onboarding_reset_pattern">Atstatyti raktą</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Skleiskite nulinių žinių privatumą</string>
     <string name="smart_share_desc">Patinka PureLock? Pasidalykite maksimalia privatumo apsauga su draugais ir šeima!</string>
     <string name="smart_share_later">Vėliau</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">Jūsų 5 žvaigždučių įvertinimas padeda išlaikyti PureLock 100 % nemokamą ir privatų be debesies visiems!</string>
     <string name="smart_rate_not_now">Ne dabar</string>
     <string name="smart_rate_btn">Įvertinti</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Ieškoti įdiegtų programėlių…</string>
     <string name="shield_no_apps_found">Įdiegtų programėlių nerasta</string>
     <string name="shield_unlocked_state">Atrakinta</string>
     <string name="shield_locked_state">Užrakinta</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">Pasirinktiniai užrakto tvarkaraščiai</string>
+    <string name="shield_schedule_desc">Taikyti programėlių užrakto taisykles tik nurodytais laiko intervalais</string>
+    <string name="shield_add_schedule">Pridėti tvarkaraščio taisyklę</string>
+    <string name="shield_start_time">Pradžios laikas</string>
+    <string name="shield_end_time">Pabaigos laikas</string>
+    <string name="shield_rule_days">Aktyvios dienos</string>
+    <string name="shield_delete_schedule">Ištrinti tvarkaraštį</string>
+    <string name="shield_all_apps_locked_toast">Užrakintos visos programėlės (%1$d)</string>
+    <string name="shield_all_apps_unlocked_toast">Visos programėlės atrakintos</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Nematoma grafinio rakto linija</string>
     <string name="suite_random_keypad_title">Atsitiktinė klaviatūros tvarka</string>
     <string name="suite_intruder_selfie_title">Įsibrovėlio asmenukės nuotrauka</string>
     <string name="suite_clipboard_autoclear_format">%1$d sek.</string>
     <string name="suite_export_backup_title">AES-256 šifruota atsarginė kopija</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">Eksportuokite visus užšifruotus užrašus ir užrakintų programėlių nustatymus į slaptažodžiu apsaugotą JSON atsarginę kopiją.</string>
+    <string name="suite_import_backup_title">Atkurti užšifruotą atsarginę kopiją</string>
+    <string name="suite_import_backup_desc">Atkurkite užrašus ir nustatymus iš AES-256 atsarginės kopijos failo.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Įsibrovėlių nuotraukų saugykla</string>
     <string name="intruder_attempt_at">Bandymas: %1$s</string>
     <string name="intruder_attempt_app">Tikslas: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Kategorijų duomenų dar nėra.</string>
     <string name="insights_zero_cloud_title">Aparatinė apsauga be debesies</string>
     <string name="insights_zero_cloud_desc">Visos saugyklos įžvalgos apskaičiuojamos įrenginyje be jokios tinklo telemetrijos ar sekimo.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Vidutinis (35-54 bitai)</string>
     <string name="insights_tier_weak">Silpnas (&lt;35 bitų)</string>
     <string name="insights_period_older">Seniau (&gt;30 d.)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Išeiti</string>
     <string name="lock_fake_crash_system_alert">Sistemos įspėjimas</string>
     <string name="lock_fake_crash_stopped">Deja, %1$s nustojo veikti.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Aktyvikliai ir laiko limitas</string>
     <string name="suite_shake_title">Užrakinti papurčius</string>
     <string name="suite_autolock_label">Automatinio užrakto laikas</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Įsibrovėliai (%1$d)</string>
     <string name="vault_security_details_title">Saugyklos saugumo detalės</string>
     <string name="vault_security_details_bullet1">• Įsibrovėlių fiksavimas naudoja priekinę kamerą ir automatiškai nufotografuoja po 1–3 nesėkmingų bandymų.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Ištrinti nuotrauką</string>
     <string name="clear_all_snapshots_title">Išvalyti visas nuotraukas?</string>
     <string name="clear_all_snapshots_desc">Tai visam laikui ištrins visas užfiksuotas įsibrovėlių nuotraukas.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Beldimas</string>
     <string name="suite_change_pattern_title">Keisti pagrindinį grafinį raktą</string>
     <string name="suite_change_knock_title">Konfigūruoti beldimo kodą (4 kvadrantai)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Įveskite netikrą PIN, besiskiriantį nuo pagrindinio PIN:</string>
     <string name="suite_duress_pin_configured_toast">Prievartos PIN sukonfigūruotas</string>
     <string name="lock_unlock_biometrics">Atrakinti biometrija</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock neturi JOKIŲ interneto leidimų („android.permission.INTERNET“ nenaudojamas).</string>
     <string name="insights_zero_cloud_bullet2">• Visi saugumo žurnalai, nuotraukos, PIN kodai ir grafiniai raktai šifruojami su SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Programėlių užrakinimo statistika niekada nepalieka jūsų įrenginio.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Supratau</string>
     <string name="btn_copy">Kopijuoti</string>
     <string name="btn_close">Uždaryti</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Iš viso užrašų</string>
     <string name="insights_metric_encrypted_at_rest">Šifruota saugykloje</string>
     <string name="insights_metric_health_index">Sveikatos indeksas</string>
     <string name="details">Detalės</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$d s autom. užraktas</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Jautrūs duomenys automatiškai išvalyti iš iškarpinės.</string>
     <string name="backup_overdue_notif_text">Daugiau nei 30 dienų neatlikta šifruota atsarginė kopija! Bakstelėkite, kad sukurtumėte dabar.</string>
     <string name="backup_health_notif_title">Atsarginės kopijos įspėjimas</string>
     <string name="backup_health_channel_name">Atsarginės kopijos būklės įspėjimai</string>
     <string name="backup_health_channel_desc">Įspėja, kai šifruota atsarginė kopija neatlikta ilgiau nei 30 dienų.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Sinchronizuota: pašalintos %1$d išdiegtos programėlės iš skydo.</string>
     <string name="shield_synced_toast">Įdiegtos programėlės sėkmingai sinchronizuotos.</string>
     <string name="shield_sync_apps">Sinchronizuoti įdiegtas programėles</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Momentinis užrakto tikrinimas per prieinamumo paslaugą</string>
     <string name="shield_offline_desc">Jokių tinklo leidimų ir jokios telemetrijos</string>
     <string name="shield_decoy_desc">Slapto skaičiuotuvo arba netikros klaidos maskuotė</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Uždaryti</string>
     <string name="export">Eksportuoti</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore patvirtinta</string>
     <string name="splash_database_mounted">SQLCipher AES-256 DB prijungta</string>
     <string name="splash_defense_armed">Aktyvi gynyba paruošta</string>
     <string name="splash_skip">Praleisti</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Leidimų ir sąrankos vadovas</string>
     <string name="perm_guide_subtitle">Suteikite būtinus įrenginio leidimus programėlių apsaugai įjungti</string>
     <string name="perm_guide_diagnostics">Diagnostikos ir leidimų vadovas</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Įjungia tylų priekinės kameros įsibrovėlio fotografavimą po nesėkmingų atrakinimo bandymų.</string>
     <string name="perm_guide_notif_name">Pranešimų teisės (nebūtina)</string>
     <string name="perm_guide_notif_desc">Leidžia rodyti saugumo pranešimus ir nuolatinę skydo būseną.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Įvykių neužfiksuota</string>
     <string name="audit_alerts_detected_format">Aptikta įspėjimų: %1$d</string>
     <string name="audit_protection_status">Apsaugos būsena</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Aktyvi gynyba</string>
     <string name="audit_timestamp_label">Laiko žyma</string>
     <string name="audit_details_label">Detalės</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Vidutinis slaptažodžių stiprumas ir entropija</string>
     <string name="insights_entropy_summary_high">Vidutinė entropija yra %1$.1f bito vienai paslapčiai. Jūsų duomenys pasižymi dideliu kriptografiniu atsparumu brutalios jėgos atakoms.</string>
     <string name="insights_entropy_summary_low">Vidutinė entropija yra %1$.1f bito vienai paslapčiai. Apsvarstykite galimybę naudoti ilgesnius slaptažodžius su specialiaisiais simboliais.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Per 24 val.</string>
     <string name="insights_period_past_7d">Per 7 d.</string>
     <string name="insights_period_past_30d">Per 30 d.</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Vidurnaktis</string>
     <string name="theme_oled_black">OLED juoda</string>
     <string name="theme_emerald">Smaragdas</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Greitas užrakinimas</string>
     <string name="tile_vault_reauth_label">Saugyklos patikra</string>
     <string name="autofill_service_label">PureLock automatinis pildymas be interneto</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Paremkite PureLock</string>
     <string name="donation_dialog_subtitle">100 % neprisijungus • Be reklamų • Nepriklausoma privatumo programa</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Tikrinama SHA-256 santrauka…</string>
     <string name="audit_integrity_passed_format">Sėkminga • Patikrinti %1$d objektai</string>
     <string name="audit_integrity_support_strip">Saugyklos vientisumas patvirtintas! Paremkite nepriklausomą kūrimą.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock skydas</string>
     <string name="widget_title">PureLock saugykla</string>
     <string name="widget_btn_lock">UŽRAKINTI</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock automatiškai apsaugojo %1$s pagal aukšto privatumo nustatymus.</string>
     <string name="new_app_notif_prompt_text">Ar norite užrakinti %1$s, kad apsaugotumėte savo privatumą?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock biometrinė apsauga</string>
     <string name="biometric_prompt_subtitle">Norėdami tęsti, patvirtinkite piršto atspaudą arba veidą</string>
     <string name="biometric_prompt_negative_btn">Naudoti PIN / grafinį raktą</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">Nuskaitykite piršto atspaudą arba Face ID atrakinimui</string>
     <string name="intruder_capture_badge">ĮSIBROVĖLIO FIKSAVIMAS</string>
     <string name="intruder_capture_app_format">Programa: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Finansai</string>
     <string name="app_cat_social">Socialiniai</string>
     <string name="app_cat_system">Sistema</string>
     <string name="app_cat_media">Medija</string>
     <string name="app_cat_games">Žaidimai</string>
     <string name="app_cat_other">Kita</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">24 val.</string>
+    <string name="audit_range_7d">7 d.</string>
+    <string name="audit_range_30d">30 d.</string>
     <string name="audit_range_all">Visi</string>
     <string name="audit_cat_all">Visi</string>
     <string name="audit_cat_threats">Grėsmės</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Atkūrimo raktai</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Pridėti šifruotą įrašą</string>
     <string name="cd_search">Ieškoti</string>
     <string name="cd_clear_search">Išvalyti paiešką</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock nulinių žinių privatumas</string>
     <string name="share_app_text_format">Apsaugokite asmeninį privatumą su PureLock! Užraktas ir šifruota saugykla be debesies ir interneto. Atsisiųskite dabar: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Bendrinti PureLock per</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">Aptikta nauja programa</string>
     <string name="log_action_package_uninstalled">Programa išdiegta</string>
     <string name="log_action_apps_synced">Programos sinchronizuotos</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">DINAMINIS 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">Kopijuoti 2FA kodą</string>
+    <string name="totp_code_copied_toast">2FA kodas nukopijuotas (%1$s)</string>
+    <string name="totp_field_secret_label">2FA slaptasis raktas (Base32) arba otpauth:// URI *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP arba otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">Paskyros duomenys automatiškai užpildyti iš otpauth:// URI</string>
+    <string name="totp_live_preview_label">Tiesioginė kodo peržiūra</string>
+    <string name="totp_static_backup_hint">Išsaugota kaip statinis 2FA atkūrimo kodas</string>
+    <string name="totp_invalid_secret_hint">Įveskite galiojantį Base32 slaptąjį raktą arba otpauth:// URI 30 s kodams</string>
+    <string name="totp_show_raw_secret">Rodyti slaptąjį raktą</string>
+    <string name="totp_hide_raw_secret">Slėpti slaptąjį raktą</string>
+    <string name="vault_summary_items_label">Įrašai</string>
+    <string name="vault_summary_totp_label">Dinaminis 2FA</string>
+    <string name="vault_summary_issues_format">Reikia taisyti: %1$d</string>
+    <string name="vault_summary_all_clear">Tvarkinga</string>
+    <string name="vault_health_audit_title">Slaptažodžių saugumo auditas</string>
+    <string name="vault_health_weak_label">Silpni</string>
+    <string name="vault_health_reused_label">Pasikartojantys</string>
+    <string name="vault_health_stale_label">Pasenę</string>
+    <string name="vault_health_reused_count_format">Kartojasi ×%1$d</string>
+    <string name="vault_health_stale_days_format">%1$d d. senumo</string>
+    <string name="vault_health_fix_btn">Taisyti</string>
+    <string name="vault_health_all_clear_title">Visi slaptažodžiai stiprūs</string>
+    <string name="vault_health_all_clear_desc">Jūsų užšifruotoje saugykloje neaptikta silpnų, pasikartojančių ar pasenusių slaptažodžių.</string>
+    <string name="vault_health_no_passwords_desc">Pridėkite slaptažodžių įrašų, kad galėtumėte neprisijungę patikrinti jų pasikartojimą, stiprumą ir amžių.</string>
+    <string name="cd_more_actions">Daugiau veiksmų</string>
+    <string name="vault_action_pin">Prisegti viršuje</string>
+    <string name="vault_action_unpin">Atsegti</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">Privačios nuotraukos (%1$d)</string>
+    <string name="private_photos_title">Užšifruota nuotraukų saugykla</string>
+    <string name="private_photos_subtitle">AES-256-GCM • Paslėpta nuo galerijos</string>
+    <string name="private_photos_import_btn">Importuoti nuotraukas</string>
+    <string name="private_photos_empty_title">Jūsų privačių nuotraukų saugykla tuščia</string>
+    <string name="private_photos_empty_desc">Importuokite jautrias nuotraukas, dokumentus ar asmens tapatybės korteles per Android nuotraukų parinkiklį be jokių saugyklos leidimų. Failai užšifruojami lokaliai naudojant AES-256-GCM ir lieka nematomi galerijoje.</string>
+    <string name="private_photos_imported_toast">Užšifruota ir importuota nuotraukų: %1$d</string>
+    <string name="private_photos_import_failed_toast">Nepavyko importuoti pasirinktų nuotraukų</string>
+    <string name="private_photos_deleted_toast">Privati nuotrauka negrįžtamai ištrinta</string>
+    <string name="private_photos_exported_toast">Iššifruota kopija saugiai eksportuota</string>
+    <string name="private_photos_export_failed_toast">Nepavyko eksportuoti nuotraukos</string>
+    <string name="private_photos_btn_export">Eksportuoti kopiją</string>
+    <string name="private_photos_btn_delete">Ištrinti nuotrauką</string>
+    <string name="private_photos_clear_all_title">Ištrinti visas privačias nuotraukas?</string>
+    <string name="private_photos_clear_all_desc">Visos užšifruotos nuotraukos (%1$d) jūsų privačioje saugykloje bus negrįžtamai ištrintos iš šio įrenginio.</string>
+    <string name="private_photos_security_bullet">• Privačios nuotraukos šifruojamos įrenginyje naudojant Android Keystore AES-256-GCM ir paslepiamos per .nomedia be jokių saugyklos leidimų.</string>
+    <string name="cd_import_private_photos">Importuoti privačias nuotraukas</string>
+    <string name="cd_private_photo_preview">Užšifruota privati nuotrauka</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">Saugumo būklės sąrašas</string>
+    <string name="posture_score_format">Sustiprinta: %1$d/%2$d</string>
+    <string name="posture_all_hardened_subtitle">Maksimali neprisijungus veikianti apsauga aktyvi visuose sluoksniuose.</string>
+    <string name="posture_attention_subtitle_format">Rekomenduojamų saugumo sustiprinimo veiksmų: %1$d.</string>
+    <string name="posture_fix_action">Taisyti</string>
+    <string name="posture_done_badge">Aktyvu</string>
+    <string name="posture_check_core_title">Pagrindiniai programėlių skydo leidimai</string>
+    <string name="posture_check_core_desc">Įjunkite pritaikymo neįgaliesiems ir rodymo virš kitų programų leidimus, kad užrakintos programėlės būtų apsaugotos akimirksniu.</string>
+    <string name="posture_check_passwords_title">Slaptažodžių būklė ir unikalumas</string>
+    <string name="posture_check_passwords_desc">Pakeiskite silpnus, pasikartojančius ar pasenusius saugyklos slaptažodžius, kad sustiprintumėte apsaugą.</string>
+    <string name="posture_check_2fa_title">Dinaminis 2FA autentifikatorius</string>
+    <string name="posture_check_2fa_desc">Apsaugokite svarbias paskyras neprisijungus generuojamais 30 sek. TOTP kodais saugykloje.</string>
+    <string name="posture_check_stealth_title">Slapta maskuotė arba prievartos PIN</string>
+    <string name="posture_check_stealth_desc">Nustatykite skaičiuotuvo / netikro strigimo maskuotę arba prievartos PIN nustatymuose.</string>
+    <string name="posture_check_backup_title">Užšifruota atsarginė kopija neprisijungus</string>
+    <string name="posture_check_backup_desc">Eksportuokite AES-256 .plk atsarginę kopiją bent kartą per 30 dienų.</string>
+    <string name="posture_check_autolock_title">Griežtas automatinio užrakto laikas</string>
+    <string name="posture_check_autolock_desc">Nustatykite neveiklumo automatinį užraktą ne ilgesnį nei 60 sekundžių, kad sumažintumėte riziką.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">Importuoti slaptažodžius iš CSV</string>
+    <string name="csv_import_row_desc">Importavimas neprisijungus iš Chrome, Bitwarden, 1Password ar bendrojo CSV</string>
+    <string name="csv_import_dialog_title">CSV importavimo peržiūra</string>
+    <string name="csv_import_format_label">Aptiktas formatas: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">Standartinis CSV</string>
+    <string name="csv_import_stat_logins">Prisijungimai ir užrašai</string>
+    <string name="csv_import_stat_totp">Dinaminis 2FA</string>
+    <string name="csv_import_stat_duplicates">Praleisti dublikatai</string>
+    <string name="csv_import_preview_header">Įrašai, paruošti šifruoti</string>
+    <string name="csv_import_more_items_format">Dar +%1$d užšifruotų įrašų</string>
+    <string name="csv_import_none_new">Visi šio CSV įrašai jau yra jūsų saugykloje arba jame nėra importuotinų paslapčių.</string>
+    <string name="csv_import_confirm_btn">Importuoti %1$d įr.</string>
+    <string name="csv_import_success_toast">Iš CSV užšifruota ir importuota įrašų: %1$d</string>
+    <string name="csv_import_parse_error_toast">Nepavyko nuskaityti tinkamų slaptažodžių įrašų iš šio CSV failo</string>
+    <string name="backup_include_photos_toggle">Įtraukti privačias nuotraukas (%1$d)</string>
+    <string name="backup_include_photos_desc">Įterpti užšifruotas privačias nuotraukas į .plk atsarginės kopijos archyvą</string>
+    <string name="backup_photos_restored_toast">Atsarginė kopija sėkmingai atkurta (įskaitant saugyklą ir privačias nuotraukas)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">Ieškoti nustatymuose (PIN, kopija, CSV, maskuotė…)</string>
+    <string name="settings_filter_all">Visi</string>
+    <string name="settings_filter_credentials">Užraktas</string>
+    <string name="settings_filter_stealth">Maskuotė</string>
+    <string name="settings_filter_autolock">Autoužraktas</string>
+    <string name="settings_filter_backup">Kopijos ir CSV</string>
+    <string name="settings_filter_theme">Tema</string>
+    <string name="settings_no_matches_title">Atitinkančių nustatymų nerasta</string>
+    <string name="settings_no_matches_desc">Pabandykite ieškoti pagal PIN, maskuotė, laikas, kopija arba CSV.</string>
+    <string name="settings_clear_search_btn">Išvalyti paiešką</string>
+    <string name="settings_section_backup_portability">ATSARGINĖS KOPIJOS, CSV IMPORTAS IR AUTOM. PILDYMAS</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">Bankininkystė</string>
+    <string name="profile_social_title">Socialiniai + Bankas</string>
+    <string name="profile_guest_title">Svečio režimas</string>
+    <string name="profile_lockdown_title">Visiškas užraktas</string>
+    <string name="profile_applied_banner_format">%1$s aktyvu • Užrakinta programėlių: %2$d</string>
+    <string name="profile_undo_btn">Atšaukti</string>
+    <string name="profile_restored_toast">Ankstesnis programėlių užrakto pasirinkimas atkurtas</string>
+    <string name="shield_menu_more_actions">Daugiau skydo veiksmų</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">Atstatyti %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">Suimkite ar dukart bakstelėkite priartinti • Braukite naršyti</string>
+    <string name="cd_close_lightbox">Uždaryti nuotraukų peržiūrą</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">Slaptažodžių generatorius</string>
+    <string name="gen_tab_password">Slaptažodis</string>
+    <string name="gen_tab_passphrase">Slaptafrazė</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">Ilgis: %1$d</string>
+    <string name="gen_words_format">Žodžiai: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f bitų entropija</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">Be dviprasmių</string>
+    <string name="gen_opt_separator">Skyriklis</string>
+    <string name="gen_sep_hyphen">Brūkšnelis</string>
+    <string name="gen_sep_underscore">Pabraukimas</string>
+    <string name="gen_sep_dot">Taškas</string>
+    <string name="gen_sep_space">Tarpas</string>
+    <string name="gen_opt_capitalize">Didžiąja raide</string>
+    <string name="gen_opt_append_number">Pridėti skaičių</string>
+    <string name="gen_opt_avoid_simple">Vengti pasikartojančių ir nuoseklių skaitmenų</string>
+    <string name="gen_btn_regenerate">Generuoti iš naujo</string>
+    <string name="gen_btn_copy">Kopijuoti</string>
+    <string name="gen_btn_use_secret">Naudoti paslaptį</string>
+    <string name="gen_copied_toast">Sugeneruota paslaptis nukopijuota į iškarpinę</string>
+    <string name="gen_history_title">Seanso istorija (%1$d)</string>
+    <string name="gen_history_clear">Išvalyti</string>
+    <string name="gen_history_ephemeral_note">Tik atmintyje • Niekada neįrašoma į diską</string>
+    <string name="gen_studio_cd">Atidaryti slaptažodžių ir slaptafrazių generatorių</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">Nepavyko išsaugoti prisijungimo užšifruotoje saugykloje</string>
+    <string name="vault_sort_cd">Rūšiuoti saugyklos elementus</string>
+    <string name="vault_sort_pinned_recent">Prisegti ir naujausi</string>
+    <string name="vault_sort_name_asc">Pavadinimas (A–Ž)</string>
+    <string name="vault_sort_category">Kategorija</string>
+    <string name="vault_sort_health_issues">Pirmiausia saugumo problemos</string>
+    <string name="vault_bulk_select_btn">Pasirinkti</string>
+    <string name="vault_bulk_cancel_cd">Išeiti iš pasirinkimo režimo</string>
+    <string name="vault_bulk_selected_count">Pasirinkta: %1$d</string>
+    <string name="vault_bulk_select_all">Pasirinkti viską</string>
+    <string name="vault_bulk_clear_all">Išvalyti</string>
+    <string name="vault_bulk_selected_cd">Pasirinkta</string>
+    <string name="vault_bulk_unselected_cd">Nepasirinkta</string>
+    <string name="vault_bulk_pin">Prisegti</string>
+    <string name="vault_bulk_unpin">Atsegti</string>
+    <string name="vault_bulk_favorite">Į mėgstamus</string>
+    <string name="vault_bulk_unfavorite">Iš mėgstamų</string>
+    <string name="vault_bulk_trash">Į šiukšlinę</string>
+    <string name="vault_bulk_restore">Atkurti</string>
+    <string name="vault_bulk_delete">Ištrinti</string>
+    <string name="vault_bulk_pinned_toast">Prisegta elementų: %1$d</string>
+    <string name="vault_bulk_unpinned_toast">Atsegta elementų: %1$d</string>
+    <string name="vault_bulk_favorited_toast">Į mėgstamus įtraukta elementų: %1$d</string>
+    <string name="vault_bulk_unfavorited_toast">Iš mėgstamų pašalinta elementų: %1$d</string>
+    <string name="vault_bulk_trashed_toast">Į šiukšlinę perkelta elementų: %1$d</string>
+    <string name="vault_bulk_restored_toast">Iš šiukšlinės atkurta elementų: %1$d</string>
+    <string name="vault_bulk_deleted_toast">Visam laikui ištrinta elementų: %1$d</string>
+    <string name="vault_bulk_delete_dialog_title">Ištrinti visam laikui (%1$d)?</string>
+    <string name="vault_bulk_delete_dialog_message">Šie užšifruoti elementai (%1$d) bus negrįžtamai ištrinti iš šio įrenginio ir jų nebus galima atkurti.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">Eksportuoti saugyklą (CSV / JSON)</string>
+    <string name="vault_export_row_desc">Eksportas neprisijungus paprastuoju tekstu į Chrome, Bitwarden arba JSON</string>
+    <string name="vault_export_dialog_title">Eksportuoti saugyklos duomenis</string>
+    <string name="vault_export_warning">Šis eksportas yra nešifruotas paprastasis tekstas. Saugokite jį, ištrinkite po perkėlimo arba vietoj to naudokite šifruotą .plk atsarginę kopiją.</string>
+    <string name="vault_export_format_label">Pasirinkite eksporto formatą</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">Standartinis naršyklės CSV (tik aktyvūs slaptažodžiai)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">Prisijungimai, užrašai, mėgstami ir 2FA otpauth:// URI</string>
+    <string name="vault_export_fmt_json">Perkeliamas JSON</string>
+    <string name="vault_export_fmt_json_desc">Visa aktyvios saugyklos struktūra su laiko žymomis ir požymiais</string>
+    <string name="vault_export_count_format">Paruošta eksportuoti aktyvių elementų: %1$d</string>
+    <string name="vault_export_pin_label">Patvirtinkite pagrindinį PIN</string>
+    <string name="vault_export_pin_placeholder">Įveskite pagrindinį PIN eksportui atrakinti</string>
+    <string name="vault_export_pin_error">Neteisingas pagrindinis PIN. Eksportas užblokuotas.</string>
+    <string name="vault_export_confirm_btn">Patvirtinti ir eksportuoti</string>
+    <string name="vault_export_success_toast">Neprisijungus eksportuota elementų: %1$d</string>
+    <string name="vault_export_error_toast">Nepavyko išsaugoti eksporto failo</string>
+    <string name="totp_qr_menu_action">Rodyti 2FA QR</string>
+    <string name="totp_qr_dialog_title">2FA perkėlimo QR kodas</string>
+    <string name="totp_qr_meta_format">%1$d skaitm. • %2$ds • %3$s</string>
+    <string name="totp_qr_cd">%1$s 2FA paslapties QR kodas</string>
+    <string name="totp_qr_privacy_note">Nuskaitykite tiesiogiai kitame įrenginyje neprisijungę. Nesidalykite ekrano kopijomis.</string>
+    <string name="totp_qr_copy_uri_btn">Kopijuoti otpauth:// URI</string>
+    <string name="totp_qr_uri_copied">2FA sąrankos URI nukopijuotas į iškarpinę</string>
+    <string name="totp_qr_close_btn">Uždaryti</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">Sumaišyta • Bakstelėkite permaišyti</string>
+    <string name="lock_keypad_reshuffle_cd">Permaišyti PIN klaviatūros skaitmenis</string>
+    <string name="audit_export_dialog_title">Eksportuoti saugumo audito žurnalą</string>
+    <string name="audit_export_save_csv_btn">Išsaugoti CSV</string>
+    <string name="audit_export_success_toast">Į CSV išsaugota audito įvykių: %1$d</string>
+    <string name="audit_export_error_toast">Nepavyko išsaugoti saugumo audito CSV failo</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">Slaptažodžių istorija</string>
+    <string name="pw_history_menu_action_count">Slaptažodžių istorija (%1$d)</string>
+    <string name="pw_history_dialog_title">Slaptažodžių istorija</string>
+    <string name="pw_history_subtitle_format">Ankstesnės užšifruotos %1$s paslaptys</string>
+    <string name="pw_history_empty_state">Ankstesnių paslapčių dar neįrašyta. Rankinių pakeitimų ir Android automatinio pildymo atnaujinimai čia išsaugomi automatiškai.</string>
+    <string name="pw_history_source_manual">Rankinis keitimas</string>
+    <string name="pw_history_source_autofill">Automatinis pildymas</string>
+    <string name="pw_history_source_rollback">Atstatymas</string>
+    <string name="pw_history_restore_btn">Atkurti</string>
+    <string name="pw_history_clear_btn">Išvalyti istoriją</string>
+    <string name="pw_history_copied_toast">Ankstesnė paslaptis nukopijuota į iškarpinę</string>
+    <string name="pw_history_restored_toast">Atkurta ankstesnė %1$s paslaptis</string>
+    <string name="pw_history_cleared_toast">Šio elemento slaptažodžių istorija išvalyta</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">Patikrinti kopiją (.plk)</string>
+    <string name="backup_verify_row_desc">Tik skaitymo slaptafrazės ir vientisumo patikra nekeičiant aktyvių duomenų</string>
+    <string name="backup_verify_dialog_title">Patikrinti šifruotą atsarginę kopiją</string>
+    <string name="backup_verify_dialog_desc">Įveskite atsarginės kopijos slaptafrazę, kad iššifruotumėte ir patikrintumėte archyvą tik atmintyje. Dabartinė saugykla nebus pakeista.</string>
+    <string name="backup_verify_checking">Tikrinamas archyvo vientisumas…</string>
+    <string name="backup_verify_action_btn">Patikrinti</string>
+    <string name="backup_verify_status_valid">Kopija patvirtinta ir nepažeista</string>
+    <string name="backup_verify_status_wrong_pass">Neteisinga slaptafrazė. Iššifravimo žyma atmesta.</string>
+    <string name="backup_verify_status_corrupted">Archyvas sugadintas arba tai nėra tinkama PureLock .plk atsarginė kopija.</string>
+    <string name="backup_verify_meta_date">Sukurta: %1$s • Programa v%2$s</string>
+    <string name="backup_verify_counts_vault">Saugykla: %1$d aktyv., %2$d šiukšlinėje, %3$d istorijos įrašų</string>
+    <string name="backup_verify_counts_other">Apsauga: %1$d progr., %2$d tvarkaraščiai, %3$d privačios nuotraukos</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iteracijų</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">PureLock paslaptis</string>
+    <string name="pw_history_clipboard_label_format">%1$s (Ankstesnis)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Nuskaityti 2FA QR kodą</string>
+    <string name="qr_scanner_btn_scan_or_import">Nuskaityti QR / Importuoti nuotrauką</string>
+    <string name="qr_scanner_no_code_found">Pasirinktame vaizde nerasta tinkamo QR kodo</string>
+    <string name="qr_scanner_perm_needed_title">Reikalingas kameros leidimas</string>
+    <string name="qr_scanner_perm_needed_desc">Kameros prieiga reikalinga QR kodams nuskaityti tiesiogiai. Viskas vyksta 100% neprisijungus jūsų įrenginyje.</string>
+    <string name="qr_scanner_btn_grant_cam">Suteikti kameros leidimą</string>
+    <string name="qr_scanner_btn_from_gallery">Importuoti QR vaizdą iš galerijos</string>
+    <string name="qr_scanner_decoding_image">Vaizdas dekoduojamas neprisijungus…</string>
+    <string name="qr_scanner_hint_align_code">Lygiuokite QR kodą rėmelyje, kad nuskaitytų automatiškai</string>
+    <string name="qr_scanner_action_cd">Nuskaityti QR kodą arba importuoti vaizdą</string>
+    <string name="qr_scanner_dashboard_action_cd">Nuskaityti 2FA QR kodą</string>
+    <string name="cd_close_scanner">Uždaryti QR skaitytuvą</string>
+    <string name="cd_toggle_torch">Perjungti kameros žibintuvėlį</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Įrašas nepasirinktas</string>
+    <string name="vault_detail_empty_desc">Pasirinkite įrašą iš sąrašo, kad peržiūrėtumėte šifruotus prisijungimo duomenis, tiesioginius 2FA kodus ir slaptažodžių istoriją.</string>
+    <string name="vault_detail_view_history_btn">Istorija</string>
+    <string name="vault_detail_created_format">Sukurta: %1$s</string>
+    <string name="vault_detail_updated_format">Atnaujinta: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Nepavyko patvirtinti pagrindinio PIN. Prieš eksportuodami užrakinkite ir atrakinkite PureLock, kad bandytumėte dar kartą.</string>
+    <string name="private_photos_load_failed">Nepavyko iššifruoti nuotraukos</string>
+    <string name="private_photos_delete_confirm_title">Ištrinti privačią nuotrauką?</string>
+    <string name="private_photos_delete_confirm_desc">Visam laikui ištrinti „%1$s“ iš šifruotos saugyklos? Šio veiksmo atšaukti negalima.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Tikrinti programėlės naujinimus</string>
+    <string name="in_app_update_row_desc">Patikrinti Google Play dėl naujausių saugumo patobulinimų</string>
+    <string name="in_app_update_checking">Tikrinami naujinimai Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock yra naujausios versijos (v%1$s)</string>
+    <string name="in_app_update_available_title">Galimas naujinimas</string>
+    <string name="in_app_update_available_desc">Google Play paruošta naujesnė PureLock versija.</string>
+    <string name="in_app_update_btn_update">Atnaujinti dabar</string>
+    <string name="in_app_update_downloading">Atsisiunčiamas naujinimas…</string>
+    <string name="in_app_update_downloading_progress">Atsisiunčiamas naujinimas (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Naujinimas paruoštas įdiegti</string>
+    <string name="in_app_update_ready_desc">Paleiskite PureLock iš naujo, kad užbaigtumėte saugumo naujinimą.</string>
+    <string name="in_app_update_btn_restart">Paleisti iš naujo</string>
+    <string name="in_app_update_installing">Diegiamas naujinimas…</string>
+    <string name="in_app_update_unavailable">Google Play naujinimai nepasiekiami neprisijungus arba rankiniu būdu įdiegtoms versijoms.</string>
+    <string name="in_app_update_failed">Šiuo metu nepavyko patikrinti, ar yra naujinimų. Bandykite dar kartą vėliau.</string>
+    <string name="in_app_update_open_play_btn">Atidaryti Play parduotuvę</string>
 </resources>

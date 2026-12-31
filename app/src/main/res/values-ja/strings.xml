@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">急な揺れを検知した際に緊急ロックを実行します。</string>
     <string name="snapshots">スナップショット</string>
     <string name="trash_purge">ゴミ箱の自動削除</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">キャンセル</string>
     <string name="clear_search">検索をクリア</string>
     <string name="store_first_secret">最初の秘密メモを保存</string>
     <string name="category_password">パスワード</string>
     <string name="category_note">秘密のメモ</string>
     <string name="category_pin">銀行PIN</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">暗号化パスフレーズ</string>
     <string name="import_passphrase_label">復号パスフレーズ</string>
     <string name="export_passphrase_hint">ファイルを暗号化する強力なパスフレーズを入力...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">復号に失敗しました。パスフレーズ誤りまたはファイル破損です。</string>
     <string name="copied_clipboard_countdown">コピーしました！%1$d秒後に消去</string>
     <string name="clear_clipboard_now">今すぐ消去</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">クリップボード自動消去</string>
     <string name="clipboard_clear_delay_desc">コピーした秘密情報をクリップボードから自動消去し、盗み見を防ぎます。</string>
     <string name="clipboard_delay_disabled">しない（手動消去）</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">仕事</string>
     <string name="category_personal">個人</string>
     <string name="category_finance">金融</string>
     <string name="category_passwords">パスワード</string>
     <string name="category_pins">PIN</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">アクセス許可</string>
     <string name="lock_security_shield">PureLock セキュリティシールド</string>
     <string name="lock_auth_success_opening">認証成功。%1$s を開いています…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">キャンセルして終了</string>
     <string name="lock_keypad_clear">クリア</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">生成結果をコピー</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">保管庫インサイト</string>
     <string name="vault_insights_subtitle">暗号化統計およびパスワード強度分析</string>
     <string name="insights_strength_breakdown">パスワード強度の内訳</string>
     <string name="insights_category_distribution">カテゴリ分布</string>
     <string name="insights_usage_frequency">使用・保存頻度</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">エクスポート</string>
     <string name="import_btn_label">インポート</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">保管庫は空です</string>
     <string name="empty_notes_main_desc">AES-256-GCMハードウェア暗号化でパスワード、秘密メモ、銀行PINを端末内に保護します。</string>
     <string name="empty_category_title">%1$s の項目がありません</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">削除したメモや秘密は完全消去まで%1$d日間ゴミ箱に保持されます。</string>
     <string name="trash_banner_info">ゴミ箱は削除項目を一時保護し、%1$d日後に自動完全消去します。</string>
     <string name="store_first_category_secret">%1$s に秘密を保存</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">暗号化保管庫</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • ゼロ知識暗号化</string>
     <string name="vault_clipboard_protected">クリップボード保護中</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN</string>
     <string name="vault_filter_favorites">お気に入り</string>
     <string name="vault_filter_trash">ゴミ箱</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">保管庫</string>
     <string name="nav_shield">アプリ保護</string>
     <string name="nav_intruder">侵入者</string>
     <string name="nav_settings">設定</string>
     <string name="nav_audit">監査</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">ゼロ知識オフラインセキュリティ</string>
     <string name="splash_status_initializing">AES-256保管庫を初期化中…</string>
     <string name="splash_badge_offline">100% オフライン • テレメトリなし</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d ロック中</string>
     <string name="shield_lock_all">すべてロック</string>
     <string name="shield_unlock_all">すべて解除</string>
     <string name="shield_details_title">保護の詳細</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">PureLockへようこそ</string>
     <string name="onboarding_welcome_desc">ゼロクラウド・オフラインセキュリティエンジン。\n軍用グレードのローカル暗号化でアプリ、写真、秘密を守ります。</string>
     <string name="onboarding_setup_key_title">マスターキーを設定</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">下にマスターパターンを描画</string>
     <string name="onboarding_selected_nodes_format">選択ノード: %1$s</string>
     <string name="onboarding_reset_pattern">パターンをリセット</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">ゼロ知識プライバシーを広めよう</string>
     <string name="smart_share_desc">PureLockを気に入りましたか？家族や友人にも最高のプライバシー保護を共有しましょう！</string>
     <string name="smart_share_later">後で</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">5つ星のレビューが、完全無料・クラウドなしのPureLock継続を支えます！</string>
     <string name="smart_rate_not_now">今はしない</string>
     <string name="smart_rate_btn">評価する</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">インストール済みアプリを検索…</string>
     <string name="shield_no_apps_found">アプリが見つかりません</string>
     <string name="shield_unlocked_state">解除済み</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">スケジュールを削除</string>
     <string name="shield_all_apps_locked_toast">%1$d 件すべてのアプリをロックしました</string>
     <string name="shield_all_apps_unlocked_toast">すべてのアプリのロックを解除しました</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">パターン軌跡を非表示</string>
     <string name="suite_random_keypad_title">ランダムキーパッド配列</string>
     <string name="suite_intruder_selfie_title">侵入者セルフィー撮影</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">暗号化メモとアプリロック設定をパスワード保護ファイルへ書き出します。</string>
     <string name="suite_import_backup_title">暗号化バックアップを復元</string>
     <string name="suite_import_backup_desc">AES-256バックアップファイルからメモと設定を復元します。</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">侵入者スナップショット保管庫</string>
     <string name="intruder_attempt_at">試行時刻: %1$s</string>
     <string name="intruder_attempt_app">対象アプリ: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">カテゴリデータはまだありません。</string>
     <string name="insights_zero_cloud_title">ゼロクラウド・ハードウェア保護</string>
     <string name="insights_zero_cloud_desc">すべての分析は端末内で完結し、通信や追跡は一切ありません。</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">普通 (35-54 bits)</string>
     <string name="insights_tier_weak">脆弱 (&lt;35 bits)</string>
     <string name="insights_period_older">30日以前</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">終了</string>
     <string name="lock_fake_crash_system_alert">システム警告</string>
     <string name="lock_fake_crash_stopped">問題が発生したため、%1$s を終了します。</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">トリガーとタイムアウト</string>
     <string name="suite_shake_title">シェイクでロック</string>
     <string name="suite_autolock_label">自動ロック時間</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">侵入者写真 (%1$d)</string>
     <string name="vault_security_details_title">保管庫セキュリティ詳細</string>
     <string name="vault_security_details_bullet1">• 侵入者撮影は1〜3回の失敗後に前面カメラで自動撮影します。</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">スナップショットを削除</string>
     <string name="clear_all_snapshots_title">すべてのスナップショットを削除しますか？</string>
     <string name="clear_all_snapshots_desc">これにより侵入者の写真がすべて完全に削除されます。</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">ノックコード</string>
     <string name="suite_change_pattern_title">マスターパターンを変更</string>
     <string name="suite_change_knock_title">ノックコード設定（4分割）</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">マスターPINと異なるおとりPINを入力:</string>
     <string name="suite_duress_pin_configured_toast">緊急PINが設定されました</string>
     <string name="lock_unlock_biometrics">生体認証でロック解除</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLockにはインターネット権限（INTERNET）が一切含まれていません。</string>
     <string name="insights_zero_cloud_bullet2">• すべてのログ、写真、PIN、パターンはSQLCipher AES-256で暗号化されます。</string>
     <string name="insights_zero_cloud_bullet3">• アプリロック統計が端末外へ出ることはありません。</string>
@@ -299,17 +357,23 @@
     <string name="got_it">了解</string>
     <string name="btn_copy">コピー</string>
     <string name="btn_close">閉じる</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">メモ総数</string>
     <string name="insights_metric_encrypted_at_rest">暗号化保存</string>
     <string name="insights_metric_health_index">健全性指数</string>
     <string name="details">詳細</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds 自動ロック</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">機密クリップボードが自動的に消去されました。</string>
     <string name="backup_overdue_notif_text">30日以上暗号化バックアップが行われていません。タップして今すぐバックアップ。</string>
     <string name="backup_health_notif_title">バックアップ健全性警告</string>
     <string name="backup_health_channel_name">バックアップ状態の警告</string>
     <string name="backup_health_channel_desc">30日以上バックアップが行われていない場合に通知します。</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">同期完了: アンインストール済み%1$d件を解除。</string>
     <string name="shield_synced_toast">インストール済みアプリを同期しました。</string>
     <string name="shield_sync_apps">アプリを同期</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">ユーザー補助サービスによる即時ロック判定</string>
     <string name="shield_offline_desc">ネットワーク権限なし・テレメトリなし</string>
     <string name="shield_decoy_desc">電卓や偽クラッシュによる偽装</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">閉じる</string>
     <string name="export">エクスポート</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore 検証済み</string>
     <string name="splash_database_mounted">SQLCipher AES-256 DB 準備完了</string>
     <string name="splash_defense_armed">アクティブ防御待機中</string>
     <string name="splash_skip">スキップ</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">権限とセットアップガイド</string>
     <string name="perm_guide_subtitle">アプリ保護を有効にするため必要な権限を許可してください</string>
     <string name="perm_guide_diagnostics">診断と権限ガイド</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">解除失敗時に前面カメラで侵入者を無音撮影します。</string>
     <string name="perm_guide_notif_name">通知権限（任意）</string>
     <string name="perm_guide_notif_desc">セキュリティ通知や保護ステータス表示に必要です。</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">記録されたイベントなし</string>
     <string name="audit_alerts_detected_format">%1$d件のアラートを検出</string>
     <string name="audit_protection_status">保護ステータス</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">アクティブ防御</string>
     <string name="audit_timestamp_label">日時</string>
     <string name="audit_details_label">詳細</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">平均パスワード強度とエントロピー</string>
     <string name="insights_entropy_summary_high">平均エントロピーは %1$.1f ビットです。総当たり攻撃に対し高い暗号強度を備えています。</string>
     <string name="insights_entropy_summary_low">平均エントロピーは %1$.1f ビットです。記号を含む長いパスワードをご検討ください。</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">過去24時間</string>
     <string name="insights_period_past_7d">過去7日</string>
     <string name="insights_period_past_30d">過去30日</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">ミッドナイト</string>
     <string name="theme_oled_black">OLEDブラック</string>
     <string name="theme_emerald">エメラルド</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">クイックロック</string>
     <string name="tile_vault_reauth_label">保管庫再認証</string>
     <string name="autofill_service_label">PureLock オフライン自動入力</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">PureLock を応援</string>
     <string name="donation_dialog_subtitle">100% オフライン • 広告なし • 独立プライバシーアプリ</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">SHA-256 を検証中…</string>
     <string name="audit_integrity_passed_format">合格 • %1$d 件検証済み</string>
     <string name="audit_integrity_support_strip">保管庫の整合性を確認済み！個人開発を応援しませんか。</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock シールド</string>
     <string name="widget_title">PureLock 保管庫</string>
     <string name="widget_btn_lock">ロック</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">高いプライバシー設定に基づき %1$s を自動保護しました。</string>
     <string name="new_app_notif_prompt_text">プライバシー保護のため %1$s をロックしますか？</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock 生体認証セキュリティ</string>
     <string name="biometric_prompt_subtitle">続行するには指紋または顔認証を行ってください</string>
     <string name="biometric_prompt_negative_btn">PIN / パターンを使う</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">指紋またはFace IDをスキャンして解除</string>
     <string name="intruder_capture_badge">侵入者撮影</string>
     <string name="intruder_capture_app_format">アプリ: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">金融</string>
     <string name="app_cat_social">SNS</string>
     <string name="app_cat_system">システム</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">回復キー</string>
     <string name="duration_sec_short">%1$d秒</string>
     <string name="duration_min_short">%1$d分</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">暗号化項目を追加</string>
     <string name="cd_search">検索</string>
     <string name="cd_clear_search">検索をクリア</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock ゼロ知識プライバシー</string>
     <string name="share_app_text_format">PureLockでプライバシーを守ろう！オフラインアプリロック＆暗号化保管庫: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">PureLockを共有</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">新しいアプリを検出</string>
     <string name="log_action_package_uninstalled">アプリをアンインストール</string>
     <string name="log_action_apps_synced">アプリを同期</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">ライブ 2FA</string>
     <string name="totp_refreshing_in_format">%1$d秒</string>
     <string name="totp_copy_live_code">2FA コードをコピー</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">その他の操作</string>
     <string name="vault_action_pin">上部に固定</string>
     <string name="vault_action_unpin">固定を解除</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">プライベート写真（%1$d）</string>
     <string name="private_photos_title">暗号化写真保管庫</string>
     <string name="private_photos_subtitle">AES-256-GCM • ギャラリーから非表示</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• プライベート写真は Android Keystore の AES-256-GCM で端末内に暗号化され、ストレージ権限なしで .nomedia により隠されます。</string>
     <string name="cd_import_private_photos">プライベート写真をインポート</string>
     <string name="cd_private_photo_preview">暗号化されたプライベート写真</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">セキュリティ態勢チェックリスト</string>
     <string name="posture_score_format">%1$d/%2$d 強化済み</string>
     <string name="posture_all_hardened_subtitle">すべてのレイヤーで最大限のオフライン保護が有効です。</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">少なくとも 30 日ごとに AES-256 .plk バックアップをエクスポートしてください。</string>
     <string name="posture_check_autolock_title">厳格な自動ロック時間</string>
     <string name="posture_check_autolock_desc">リスクを抑えるため、無操作時の自動ロックを 60 秒以内に設定してください。</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">CSV からパスワードをインポート</string>
     <string name="csv_import_row_desc">Chrome、Bitwarden、1Password、汎用 CSV からオフラインでインポート</string>
     <string name="csv_import_dialog_title">CSV インポートのプレビュー</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">プライベート写真を含める（%1$d）</string>
     <string name="backup_include_photos_desc">暗号化されたプライベート写真を .plk バックアップに同梱します</string>
     <string name="backup_photos_restored_toast">バックアップを復元しました（保管庫とプライベート写真を含む）</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">設定を検索（PIN、バックアップ、CSV、偽装…）</string>
     <string name="settings_filter_all">すべて</string>
     <string name="settings_filter_credentials">ロック</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">PIN、偽装、タイムアウト、バックアップ、または CSV で検索してください。</string>
     <string name="settings_clear_search_btn">検索をクリア</string>
     <string name="settings_section_backup_portability">バックアップ・CSV インポート・自動入力</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">銀行</string>
     <string name="profile_social_title">SNS + 銀行</string>
     <string name="profile_guest_title">ゲストモード</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">元に戻す</string>
     <string name="profile_restored_toast">以前のアプリロック選択を復元しました</string>
     <string name="shield_menu_more_actions">その他のシールド操作</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">リセット %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">ピンチまたはダブルタップで拡大 • スワイプで切り替え</string>
     <string name="cd_close_lightbox">写真ビューアを閉じる</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">パスワード生成器</string>
     <string name="gen_tab_password">パスワード</string>
     <string name="gen_tab_passphrase">パスフレーズ</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">消去</string>
     <string name="gen_history_ephemeral_note">メモリ内のみ • ディスクには保存されません</string>
     <string name="gen_studio_cd">パスワード・パスフレーズ生成器を開く</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">暗号化保管庫にログイン情報を保存できませんでした</string>
     <string name="vault_sort_cd">保管庫の項目を並べ替え</string>
     <string name="vault_sort_pinned_recent">固定と更新順</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">%1$d 件を完全に削除しました</string>
     <string name="vault_bulk_delete_dialog_title">%1$d 件を完全に削除しますか？</string>
     <string name="vault_bulk_delete_dialog_message">選択した暗号化項目 %1$d 件はこの端末から完全に消去され、復元できません。</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">保管庫をエクスポート（CSV / JSON）</string>
     <string name="vault_export_row_desc">Chrome、Bitwarden、JSON 移行用のオフライン平文エクスポート</string>
     <string name="vault_export_dialog_title">保管庫データをエクスポート</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">otpauth:// URI をコピー</string>
     <string name="totp_qr_uri_copied">2FA 設定 URI をクリップボードにコピーしました</string>
     <string name="totp_qr_close_btn">閉じる</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">ランダム配置 • タップで再配置</string>
     <string name="lock_keypad_reshuffle_cd">PINキーパッドの数字を再配置</string>
     <string name="audit_export_dialog_title">セキュリティ監査ログをエクスポート</string>
     <string name="audit_export_save_csv_btn">CSVを保存</string>
     <string name="audit_export_success_toast">%1$d 件の監査ログをCSVに保存しました</string>
     <string name="audit_export_error_toast">監査ログCSVファイルを保存できませんでした</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">パスワード履歴</string>
     <string name="pw_history_menu_action_count">パスワード履歴 (%1$d)</string>
     <string name="pw_history_dialog_title">パスワード履歴</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">以前のシークレットをコピーしました</string>
     <string name="pw_history_restored_toast">%1$s の以前のシークレットを復元しました</string>
     <string name="pw_history_cleared_toast">この項目のパスワード履歴を消去しました</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">バックアップを検証 (.plk)</string>
     <string name="backup_verify_row_desc">現在のデータを変更せずパスフレーズと整合性を読み取り専用で確認</string>
     <string name="backup_verify_dialog_title">暗号化バックアップを検証</string>
@@ -786,10 +900,13 @@
     <string name="backup_verify_counts_vault">保管庫: 有効 %1$d・ゴミ箱 %2$d・履歴 %3$d</string>
     <string name="backup_verify_counts_other">保護: アプリ %1$d・スケジュール %2$d・非公開写真 %3$d</string>
     <string name="backup_verify_crypto_meta">%1$s • PBKDF2 %2$d 回反復</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$d日</string>
     <string name="clipboard_secret_label">PureLock シークレット</string>
     <string name="pw_history_clipboard_label_format">%1$s (以前)</string>
 
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
     <string name="qr_scanner_header_title">2FA QRコードをスキャン</string>
     <string name="qr_scanner_btn_scan_or_import">QRスキャン / 画像インポート</string>
     <string name="qr_scanner_no_code_found">選択した画像に有効なQRコードが見つかりません</string>
@@ -803,6 +920,34 @@
     <string name="qr_scanner_dashboard_action_cd">2FA QRコードをスキャン</string>
     <string name="cd_close_scanner">QRスキャナーを閉じる</string>
     <string name="cd_toggle_torch">フラッシュライトの切り替え</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
     <string name="vault_detail_empty_title">アイテムが選択されていません</string>
     <string name="vault_detail_empty_desc">リストから項目を選択すると、暗号化された認証情報、リアルタイム2FAコード、パスワード履歴を確認できます。</string>
+    <string name="vault_detail_view_history_btn">履歴</string>
+    <string name="vault_detail_created_format">作成: %1$s</string>
+    <string name="vault_detail_updated_format">更新: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">マスターPINを確認できませんでした。PureLockを一度ロックして解除してから、再度エクスポートをお試しください。</string>
+    <string name="private_photos_load_failed">写真を復号できません</string>
+    <string name="private_photos_delete_confirm_title">非公開写真を削除しますか？</string>
+    <string name="private_photos_delete_confirm_desc">暗号化保管庫から「%1$s」を完全に削除しますか？この操作は取り消せません。</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">アプリのアップデートを確認</string>
+    <string name="in_app_update_row_desc">Google Playで最新のセキュリティ改善を確認</string>
+    <string name="in_app_update_checking">Google Playでアップデートを確認中…</string>
+    <string name="in_app_update_up_to_date">PureLockは最新です (v%1$s)</string>
+    <string name="in_app_update_available_title">アップデートがあります</string>
+    <string name="in_app_update_available_desc">Google PlayでPureLockの新しいバージョンが利用可能です。</string>
+    <string name="in_app_update_btn_update">今すぐ更新</string>
+    <string name="in_app_update_downloading">アップデートをダウンロード中…</string>
+    <string name="in_app_update_downloading_progress">アップデートをダウンロード中 (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">アップデートのインストール準備完了</string>
+    <string name="in_app_update_ready_desc">セキュリティアップデートを完了するには、PureLockを再起動してください。</string>
+    <string name="in_app_update_btn_restart">再起動</string>
+    <string name="in_app_update_installing">アップデートをインストール中…</string>
+    <string name="in_app_update_unavailable">オフライン時またはサイドロードされたビルドではGoogle Playのアップデートは利用できません。</string>
+    <string name="in_app_update_failed">現在アップデートを確認できません。しばらくしてからもう一度お試しください。</string>
+    <string name="in_app_update_open_play_btn">Play ストアを開く</string>
 </resources>

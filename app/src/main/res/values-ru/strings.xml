@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Мгновенная экстренная блокировка при резком встряхивании устройства.</string>
     <string name="snapshots">Снимки</string>
     <string name="trash_purge">Очистка корзины</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Отмена</string>
     <string name="clear_search">Очистить поиск</string>
     <string name="store_first_secret">Сохранить первую заметку</string>
     <string name="category_password">Пароль</string>
     <string name="category_note">Секретная заметка</string>
     <string name="category_pin">ПИН карты</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Парольная фраза шифрования</string>
     <string name="import_passphrase_label">Парольная фраза расшифровки</string>
     <string name="export_passphrase_hint">Введите надёжную фразу для шифрования заметок...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Ошибка расшифровки. Неверная фраза или повреждённый файл.</string>
     <string name="copied_clipboard_countdown">Скопировано! Очистка буфера через %1$d с</string>
     <string name="clear_clipboard_now">Очистить</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Автоочистка буфера обмена</string>
     <string name="clipboard_clear_delay_desc">Автоматически удаляет скопированные секреты из буфера обмена для защиты от перехвата.</string>
     <string name="clipboard_delay_disabled">Никогда (Вручную)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Работа</string>
     <string name="category_personal">Личное</string>
     <string name="category_finance">Финансы</string>
     <string name="category_passwords">Пароли</string>
     <string name="category_pins">PIN-коды</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Доступ разрешён</string>
     <string name="lock_security_shield">Щит безопасности PureLock</string>
     <string name="lock_auth_success_opening">Успешно. Открытие %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Отмена и выход</string>
     <string name="lock_keypad_clear">Сброс</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Копировать</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Аналитика сейфа</string>
     <string name="vault_insights_subtitle">Криптографическая статистика и стойкость паролей</string>
     <string name="insights_strength_breakdown">Надёжность паролей</string>
     <string name="insights_category_distribution">Распределение по категориям</string>
     <string name="insights_usage_frequency">Частота использования и хранения</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Экспорт</string>
     <string name="import_btn_label">Импорт</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Ваш сейф пуст</string>
     <string name="empty_notes_main_desc">Защитите пароли, личные заметки и банковские PIN-коды локально с аппаратным шифрованием AES-256-GCM.</string>
     <string name="empty_category_title">В «%1$s» пусто</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">Удалённые заметки и секреты хранятся в корзине %1$d дн. перед полным удалением.</string>
     <string name="trash_banner_info">Корзина хранит удалённые записи. Полное удаление через %1$d дн.</string>
     <string name="store_first_category_secret">Сохранить в %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Шифрованный сейф</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Нулевое разглашение</string>
     <string name="vault_clipboard_protected">Буфер защищён</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN-ы</string>
     <string name="vault_filter_favorites">Избранное</string>
     <string name="vault_filter_trash">Корзина</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Сейф</string>
     <string name="nav_shield">Защита</string>
     <string name="nav_intruder">Взломщик</string>
     <string name="nav_settings">Настройки</string>
     <string name="nav_audit">Аудит</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Автономная защита без облака</string>
     <string name="splash_status_initializing">Инициализация сейфа AES-256…</string>
     <string name="splash_badge_offline">100% Офлайн • Без телеметрии</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d защищено</string>
     <string name="shield_lock_all">Закрыть все</string>
     <string name="shield_unlock_all">Открыть все</string>
     <string name="shield_details_title">Детали защиты</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Добро пожаловать в PureLock</string>
     <string name="onboarding_welcome_desc">Автономная система безопасности без облака.\nЗащитите приложения, фото и секреты локальным шифрованием.</string>
     <string name="onboarding_setup_key_title">Настройка мастер-ключа</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Нарисуйте мастер-ключ ниже</string>
     <string name="onboarding_selected_nodes_format">Выбрано точек: %1$s</string>
     <string name="onboarding_reset_pattern">Сбросить ключ</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Поделитесь приватностью</string>
     <string name="smart_share_desc">Нравится PureLock? Расскажите друзьям и близким о защите без облака!</string>
     <string name="smart_share_later">Позже</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Ваша оценка 5 звёзд помогает сохранять PureLock бесплатным и приватным для всех!</string>
     <string name="smart_rate_not_now">Не сейчас</string>
     <string name="smart_rate_btn">Оценить</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Поиск установленных приложений…</string>
     <string name="shield_no_apps_found">Приложения не найдены</string>
     <string name="shield_unlocked_state">Открыто</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Удалить расписание</string>
     <string name="shield_all_apps_locked_toast">Заблокированы все %1$d прилож.</string>
     <string name="shield_all_apps_unlocked_toast">Все приложения разблокированы</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Скрытый графический ключ</string>
     <string name="suite_random_keypad_title">Случайная клавиатура</string>
     <string name="suite_intruder_selfie_title">Фото взломщика</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Экспорт всех зашифрованных заметок и правил блокировки в защищённую паролем копию.</string>
     <string name="suite_import_backup_title">Восстановить шифрованную копию</string>
     <string name="suite_import_backup_desc">Восстановите заметки и настройки из резервной копии AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Архив фото нарушителей</string>
     <string name="intruder_attempt_at">Попытка: %1$s</string>
     <string name="intruder_attempt_app">Цель: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Нет данных по категориям.</string>
     <string name="insights_zero_cloud_title">Аппаратная защита без облака</string>
     <string name="insights_zero_cloud_desc">Вся статистика рассчитывается локально без телеметрии и слежки.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Средние (35-54 бит)</string>
     <string name="insights_tier_weak">Слабые (&lt;35 бит)</string>
     <string name="insights_period_older">Старше 30 дн.</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Выход</string>
     <string name="lock_fake_crash_system_alert">Системное сообщение</string>
     <string name="lock_fake_crash_stopped">К сожалению, приложение «%1$s» остановлено.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Триггеры и таймаут</string>
     <string name="suite_shake_title">Встряхнуть для блокировки</string>
     <string name="suite_autolock_label">Таймаут автоблокировки</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Фото нарушителей (%1$d)</string>
     <string name="vault_security_details_title">О безопасности сейфа</string>
     <string name="vault_security_details_bullet1">• Фронтальная камера делает снимок после 1–3 неверных попыток.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Удалить снимок</string>
     <string name="clear_all_snapshots_title">Удалить все снимки?</string>
     <string name="clear_all_snapshots_desc">Это навсегда удалит все снимки нарушителей.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Стук-код</string>
     <string name="suite_change_pattern_title">Сменить графический ключ</string>
     <string name="suite_change_knock_title">Настроить стук-код (4 сектора)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Введите ложный PIN, отличный от основного:</string>
     <string name="suite_duress_pin_configured_toast">PIN принуждения настроен</string>
     <string name="lock_unlock_biometrics">Разблокировать по биометрии</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• У PureLock НЕТ разрешения на доступ в Интернет (\'android.permission.INTERNET\' исключено).</string>
     <string name="insights_zero_cloud_bullet2">• Все журналы, фото, PIN-коды и ключи зашифрованы SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Статистика никогда не покидает ваше устройство.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Понятно</string>
     <string name="btn_copy">Копировать</string>
     <string name="btn_close">Закрыть</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Всего заметок</string>
     <string name="insights_metric_encrypted_at_rest">Зашифровано</string>
     <string name="insights_metric_health_index">Индекс защиты</string>
     <string name="details">Подробности</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds автоблокировка</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Конфиденциальный буфер обмена очищен автоматически.</string>
     <string name="backup_overdue_notif_text">Зашифрованная резервная копия не создавалась более 30 дней! Нажмите для резервного копирования.</string>
     <string name="backup_health_notif_title">Предупреждение о резервном копировании</string>
     <string name="backup_health_channel_name">Оповещения о резервном копировании</string>
     <string name="backup_health_channel_desc">Оповещает, если резервная копия не создавалась более 30 дней.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Синхронизация: удалено %1$d удалённых приложений.</string>
     <string name="shield_synced_toast">Список приложений обновлён.</string>
     <string name="shield_sync_apps">Обновить приложения</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Мгновенная проверка через службу спец. возможностей</string>
     <string name="shield_offline_desc">Без доступа в сеть и без телеметрии</string>
     <string name="shield_decoy_desc">Маскировка калькулятором или сбоем</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Закрыть</string>
     <string name="export">Экспорт</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore проверен</string>
     <string name="splash_database_mounted">База SQLCipher AES-256 готова</string>
     <string name="splash_defense_armed">Активная защита включена</string>
     <string name="splash_skip">Пропустить</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Разрешения и настройка</string>
     <string name="perm_guide_subtitle">Выдайте права для защиты приложений</string>
     <string name="perm_guide_diagnostics">Диагностика и руководство</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Тихая съёмка нарушителя на фронтальную камеру.</string>
     <string name="perm_guide_notif_name">Уведомления (Необязательно)</string>
     <string name="perm_guide_notif_desc">Показывает предупреждения безопасности и статус защиты.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Событий нет</string>
     <string name="audit_alerts_detected_format">Обнаружено угроз: %1$d</string>
     <string name="audit_protection_status">Статус защиты</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Активная защита</string>
     <string name="audit_timestamp_label">Время</string>
     <string name="audit_details_label">Детали</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Средняя надёжность и энтропия</string>
     <string name="insights_entropy_summary_high">Средняя энтропия: %1$.1f бит. Высокая криптостойкость ко взлому.</string>
     <string name="insights_entropy_summary_low">Средняя энтропия: %1$.1f бит. Рекомендуем более длинные пароли со спецсимволами.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">24 ч</string>
     <string name="insights_period_past_7d">7 дн.</string>
     <string name="insights_period_past_30d">30 дн.</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Полночь</string>
     <string name="theme_oled_black">OLED Чёрный</string>
     <string name="theme_emerald">Изумруд</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Быстрый замок</string>
     <string name="tile_vault_reauth_label">Вход в сейф</string>
     <string name="autofill_service_label">Офлайн-автозаполнение PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Поддержать PureLock</string>
     <string name="donation_dialog_subtitle">100% Офлайн • Без рекламы • Независимый проект</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Проверка SHA-256…</string>
     <string name="audit_integrity_passed_format">Пройдено • %1$d объектов</string>
     <string name="audit_integrity_support_strip">Целостность подтверждена! Поддержите проект.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">Щит PureLock</string>
     <string name="widget_title">Сейф PureLock</string>
     <string name="widget_btn_lock">ЗАКРЫТЬ</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock автоматически защитил %1$s.</string>
     <string name="new_app_notif_prompt_text">Заблокировать %1$s для защиты приватности?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">Биометрия PureLock</string>
     <string name="biometric_prompt_subtitle">Подтвердите отпечаток или лицо</string>
     <string name="biometric_prompt_negative_btn">PIN / Ключ</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">Сканируйте отпечаток или лицо</string>
     <string name="intruder_capture_badge">СНИМОК ВЗЛОМЩИКА</string>
     <string name="intruder_capture_app_format">Приложение: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Финансы</string>
     <string name="app_cat_social">Соцсети</string>
     <string name="app_cat_system">Система</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Ключи восстановления</string>
     <string name="duration_sec_short">%1$d с</string>
     <string name="duration_min_short">%1$d м</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Добавить запись</string>
     <string name="cd_search">Поиск</string>
     <string name="cd_clear_search">Очистить поиск</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Приватность без облака</string>
     <string name="share_app_text_format">Защитите приватность с PureLock! Офлайн-блокировка и шифрованный сейф. Скачать: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Поделиться PureLock</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">Обнаружено новое приложение</string>
     <string name="log_action_package_uninstalled">Приложение удалено</string>
     <string name="log_action_apps_synced">Приложения синхронизированы</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">2FA ОНЛАЙН</string>
     <string name="totp_refreshing_in_format">%1$d с</string>
     <string name="totp_copy_live_code">Копировать код 2FA</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Другие действия</string>
     <string name="vault_action_pin">Закрепить сверху</string>
     <string name="vault_action_unpin">Открепить</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Личные фото (%1$d)</string>
     <string name="private_photos_title">Шифрованное хранилище фото</string>
     <string name="private_photos_subtitle">AES-256-GCM • Скрыто из галереи</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Личные фото шифруются на устройстве с помощью Android Keystore AES-256-GCM и скрываются через .nomedia без доступа к хранилищу.</string>
     <string name="cd_import_private_photos">Импортировать личные фото</string>
     <string name="cd_private_photo_preview">Зашифрованное личное фото</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Чек-лист безопасности</string>
     <string name="posture_score_format">Защищено %1$d/%2$d</string>
     <string name="posture_all_hardened_subtitle">Максимальная офлайн-защита активна на всех уровнях.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Экспортируйте резервную копию AES-256 (.plk) не реже одного раза в 30 дней.</string>
     <string name="posture_check_autolock_title">Строгий таймаут автоблокировки</string>
     <string name="posture_check_autolock_desc">Удерживайте автоблокировку не более 60 секунд для снижения рисков.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Импорт паролей из CSV</string>
     <string name="csv_import_row_desc">Офлайн-импорт из Chrome, Bitwarden, 1Password или обычного CSV</string>
     <string name="csv_import_dialog_title">Предпросмотр импорта CSV</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Включить личные фото (%1$d)</string>
     <string name="backup_include_photos_desc">Встроить зашифрованные личные фото в архив резервной копии .plk</string>
     <string name="backup_photos_restored_toast">Резервная копия восстановлена (хранилище и личные фото)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Поиск настроек (PIN, копия, CSV, маскировка…)</string>
     <string name="settings_filter_all">Все</string>
     <string name="settings_filter_credentials">Замок</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">Попробуйте поискать: PIN, маскировка, таймаут, копия или CSV.</string>
     <string name="settings_clear_search_btn">Сбросить поиск</string>
     <string name="settings_section_backup_portability">КОПИИ, ИМПОРТ CSV И АВТОЗАПОЛНЕНИЕ</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Банки</string>
     <string name="profile_social_title">Соцсети + Банки</string>
     <string name="profile_guest_title">Гостевой режим</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Отменить</string>
     <string name="profile_restored_toast">Предыдущий список заблокированных приложений восстановлен</string>
     <string name="shield_menu_more_actions">Другие действия защиты</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Сброс %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Сведите пальцы или дважды нажмите для зума • Свайп для листания</string>
     <string name="cd_close_lightbox">Закрыть просмотрщик фото</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Генератор паролей</string>
     <string name="gen_tab_password">Пароль</string>
     <string name="gen_tab_passphrase">Фраза</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Очистить</string>
     <string name="gen_history_ephemeral_note">Только в памяти • Никогда не сохраняется на диск</string>
     <string name="gen_studio_cd">Открыть генератор паролей и фраз</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Не удалось сохранить логин в зашифрованное хранилище</string>
     <string name="vault_sort_cd">Сортировать записи хранилища</string>
     <string name="vault_sort_pinned_recent">Закреплённые и новые</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">Удалено навсегда: %1$d</string>
     <string name="vault_bulk_delete_dialog_title">Удалить навсегда (%1$d)?</string>
     <string name="vault_bulk_delete_dialog_message">Эти зашифрованные записи (%1$d) будут безвозвратно удалены с устройства без возможности восстановления.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Экспорт хранилища (CSV / JSON)</string>
     <string name="vault_export_row_desc">Офлайн-экспорт открытым текстом для Chrome, Bitwarden или JSON</string>
     <string name="vault_export_dialog_title">Экспорт данных хранилища</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">Копировать otpauth:// URI</string>
     <string name="totp_qr_uri_copied">URI настройки 2FA скопирован в буфер обмена</string>
     <string name="totp_qr_close_btn">Закрыть</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Перемешано • Нажмите для смены</string>
     <string name="lock_keypad_reshuffle_cd">Перемешать цифры PIN-клавиатуры</string>
     <string name="audit_export_dialog_title">Экспорт журнала аудита</string>
     <string name="audit_export_save_csv_btn">Сохранить CSV</string>
     <string name="audit_export_success_toast">Сохранено событий аудита в CSV: %1$d</string>
     <string name="audit_export_error_toast">Не удалось сохранить CSV-файл аудита</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">История паролей</string>
     <string name="pw_history_menu_action_count">История паролей (%1$d)</string>
     <string name="pw_history_dialog_title">История паролей</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Предыдущий секрет скопирован</string>
     <string name="pw_history_restored_toast">Предыдущий секрет восстановлен для %1$s</string>
     <string name="pw_history_cleared_toast">История паролей для этой записи очищена</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Проверить копию (.plk)</string>
     <string name="backup_verify_row_desc">Проверка пароля и целостности без изменения текущих данных</string>
     <string name="backup_verify_dialog_title">Проверка шифрованной копии</string>
@@ -786,10 +900,13 @@
     <string name="backup_verify_counts_vault">Сейф: %1$d активн., %2$d в корзине, %3$d в истории</string>
     <string name="backup_verify_counts_other">Защита: %1$d прилож., %2$d распис., %3$d личных фото</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d итераций PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dд</string>
     <string name="clipboard_secret_label">Секрет PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (предыдущий)</string>
 
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
     <string name="qr_scanner_header_title">Сканировать QR-код 2FA</string>
     <string name="qr_scanner_btn_scan_or_import">Сканировать QR / Импорт скриншота</string>
     <string name="qr_scanner_no_code_found">В выбранном изображении не найден QR-код</string>
@@ -803,6 +920,34 @@
     <string name="qr_scanner_dashboard_action_cd">Сканировать QR-код 2FA</string>
     <string name="cd_close_scanner">Закрыть сканер QR</string>
     <string name="cd_toggle_torch">Переключить фонарик камеры</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
     <string name="vault_detail_empty_title">Запись не выбрана</string>
     <string name="vault_detail_empty_desc">Выберите запись из списка для просмотра зашифрованных данных, кодов 2FA и истории паролей.</string>
+    <string name="vault_detail_view_history_btn">История</string>
+    <string name="vault_detail_created_format">Создано: %1$s</string>
+    <string name="vault_detail_updated_format">Обновлено: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Не удалось проверить мастер-PIN. Заблокируйте и разблокируйте PureLock, чтобы повторить попытку перед экспортом.</string>
+    <string name="private_photos_load_failed">Не удалось расшифровать фото</string>
+    <string name="private_photos_delete_confirm_title">Удалить личное фото?</string>
+    <string name="private_photos_delete_confirm_desc">Безвозвратно удалить «%1$s» из зашифрованного хранилища? Это действие нельзя отменить.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Проверить обновления приложения</string>
+    <string name="in_app_update_row_desc">Проверить наличие последних улучшений безопасности в Google Play</string>
+    <string name="in_app_update_checking">Проверка обновлений в Google Play…</string>
+    <string name="in_app_update_up_to_date">Установлена актуальная версия PureLock (v%1$s)</string>
+    <string name="in_app_update_available_title">Доступно обновление</string>
+    <string name="in_app_update_available_desc">Новая версия PureLock доступна в Google Play.</string>
+    <string name="in_app_update_btn_update">Обновить сейчас</string>
+    <string name="in_app_update_downloading">Загрузка обновления…</string>
+    <string name="in_app_update_downloading_progress">Загрузка обновления (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Обновление готово к установке</string>
+    <string name="in_app_update_ready_desc">Перезапустите PureLock, чтобы завершить обновление безопасности.</string>
+    <string name="in_app_update_btn_restart">Перезапустить</string>
+    <string name="in_app_update_installing">Установка обновления…</string>
+    <string name="in_app_update_unavailable">Обновления Google Play недоступны офлайн или для сборок, установленных вручную.</string>
+    <string name="in_app_update_failed">Не удалось проверить наличие обновлений. Повторите попытку позже.</string>
+    <string name="in_app_update_open_play_btn">Открыть Google Play</string>
 </resources>

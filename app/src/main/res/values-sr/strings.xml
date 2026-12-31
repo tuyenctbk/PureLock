@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">Активира хитно закључавање при наглом протресању уређаја.</string>
     <string name="snapshots">Снимци</string>
     <string name="trash_purge">Аутоматско чишћење</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Откажи</string>
     <string name="clear_search">Очисти претрагу</string>
     <string name="store_first_secret">Сачувај прву тајну белешку</string>
     <string name="category_password">Лозинка</string>
     <string name="category_note">Тајна белешка</string>
     <string name="category_pin">Банковни PIN</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">Приступна фраза за шифровање</string>
+    <string name="import_passphrase_label">Приступна фраза за дешифровање</string>
+    <string name="export_passphrase_hint">Унесите јаку приступну фразу за шифровање датотеке са белешкама...</string>
+    <string name="import_passphrase_hint">Унесите приступну фразу коришћену приликом шифровања датотеке...</string>
+    <string name="export_file_success">Шифроване белешке су успешно извезене у: %1$s</string>
+    <string name="import_file_error">Дешифровање није успело. Погрешна приступна фраза или оштећена датотека.</string>
     <string name="copied_clipboard_countdown">Копирано! Привремена меморија се брише за %1$ds</string>
     <string name="clear_clipboard_now">Очисти одмах</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Одлагање аутоматског чишћења привремене меморије</string>
     <string name="clipboard_clear_delay_desc">Аутоматски брише копиране тајне из привремене меморије да би спречио прислушкивање у позадини.</string>
     <string name="clipboard_delay_disabled">Никад (ручно чишћење)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Посао</string>
     <string name="category_personal">Лично</string>
     <string name="category_finance">Финансије</string>
     <string name="category_passwords">Лозинке</string>
     <string name="category_pins">PIN кодови</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Приступ одобрен</string>
     <string name="lock_security_shield">PureLock сигурносни штит</string>
     <string name="lock_auth_success_opening">Провера аутентичности успешна. Отварање %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Откажи и затвори штит</string>
     <string name="lock_keypad_clear">Очисти</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Копирај генерисано</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Увиди у трезор</string>
     <string name="vault_insights_subtitle">Криптографска статистика и телеметрија јачине</string>
     <string name="insights_strength_breakdown">Преглед јачине лозинки</string>
     <string name="insights_category_distribution">Расподела по категоријама</string>
     <string name="insights_usage_frequency">Учесталост коришћења и чувања</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">Извези</string>
+    <string name="import_btn_label">Увези</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Ваш трезор је празан</string>
     <string name="empty_notes_main_desc">Заштитите своје лозинке, приватне белешке, банковне PIN кодове и осетљиве ставке локално уз AES-256-GCM хардверску заштиту.</string>
     <string name="empty_category_title">Нема ставки у категорији %1$s</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">Ако неовлашћена особа покуша да отвори закључану апликацију са погрешним подацима, овде ће бити приказан њен снимак.</string>
     <string name="empty_trash_title">Корпа за отпатке је празна</string>
     <string name="empty_trash_desc">Обрисане белешке и тајне остају у корпи за отпатке %1$d дана пре трајног хардверског уклањања.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">Корпа за отпатке чува привремено обрисане ставке. Ставке се аутоматски трајно бришу након %1$d дана.</string>
     <string name="store_first_category_secret">Сачувај тајну у %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Шифровани трезор</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Без знања о подацима</string>
     <string name="vault_clipboard_protected">Привремена меморија заштићена</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN кодови</string>
     <string name="vault_filter_favorites">Омиљено</string>
     <string name="vault_filter_trash">Корпа</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Трезор</string>
     <string name="nav_shield">Заштита</string>
     <string name="nav_intruder">Уљез</string>
     <string name="nav_settings">Подешавања</string>
     <string name="nav_audit">Провера</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Офлајн безбедност без прикупљања података</string>
     <string name="splash_status_initializing">Покретање AES-256 трезора…</string>
     <string name="splash_badge_offline">100% офлајн • Без телеметрије</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d закључано</string>
     <string name="shield_lock_all">Закључај све</string>
     <string name="shield_unlock_all">Откључај све</string>
     <string name="shield_details_title">Детаљи заштите</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Добро дошли у PureLock</string>
     <string name="onboarding_welcome_desc">Офлајн безбедносни систем без облака.\nЗаштитите своје апликације, фотографије и тајне локалним шифровањем војног нивоа.</string>
     <string name="onboarding_setup_key_title">Подесите главни сигурносни кључ</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Нацртајте главни шаблон испод</string>
     <string name="onboarding_selected_nodes_format">Изабране тачке: %1$s</string>
     <string name="onboarding_reset_pattern">Ресетуј шаблон</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Ширите приватност без облака</string>
     <string name="smart_share_desc">Допада вам се PureLock? Поделите максималну заштиту приватности са пријатељима и породицом!</string>
     <string name="smart_share_later">Касније</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">Ваша оцена са 5 звездица помаже нам да PureLock остане 100% бесплатан и без облака за све!</string>
     <string name="smart_rate_not_now">Не сада</string>
     <string name="smart_rate_btn">Оцените нас</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Претражи инсталиране апликације…</string>
     <string name="shield_no_apps_found">Нема инсталираних или пронађених апликација</string>
     <string name="shield_unlocked_state">Откључано</string>
     <string name="shield_locked_state">Закључано</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">Прилагођени распореди закључавања</string>
+    <string name="shield_schedule_desc">Примењуј правила закључавања апликација само у одређеним временским интервалима</string>
+    <string name="shield_add_schedule">Додај правило распореда</string>
+    <string name="shield_start_time">Почетно време</string>
+    <string name="shield_end_time">Завршно време</string>
+    <string name="shield_rule_days">Активни дани</string>
+    <string name="shield_delete_schedule">Обриши распоред</string>
+    <string name="shield_all_apps_locked_toast">Све апликације (%1$d) су закључане</string>
+    <string name="shield_all_apps_unlocked_toast">Све апликације су откључане</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Невидљиви траг шаблона</string>
     <string name="suite_random_keypad_title">Насумичан распоред тастатуре</string>
     <string name="suite_intruder_selfie_title">Снимак уљеза</string>
     <string name="suite_clipboard_autoclear_format">%1$d секунди</string>
     <string name="suite_export_backup_title">AES-256 шифрована резервна копија</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">Извезите све шифроване белешке и подешавања закључаних апликација у JSON резервну копију заштићену лозинком.</string>
+    <string name="suite_import_backup_title">Врати шифровану резервну копију</string>
+    <string name="suite_import_backup_desc">Вратите белешке и подешавања из AES-256 датотеке резервне копије.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Трезор снимака уљеза</string>
     <string name="intruder_attempt_at">Покушај: %1$s</string>
     <string name="intruder_attempt_app">Циљ: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Подаци о категоријама још нису доступни.</string>
     <string name="insights_zero_cloud_title">Хардверска заштита без облака</string>
     <string name="insights_zero_cloud_desc">Сви увиди у трезор рачунају се на уређају без мрежне телеметрије или праћења.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Средња (35-54 бита)</string>
     <string name="insights_tier_weak">Слаба (&lt;35 бита)</string>
     <string name="insights_period_older">Старије (&gt;30д)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Излаз</string>
     <string name="lock_fake_crash_system_alert">Системско упозорење</string>
     <string name="lock_fake_crash_stopped">Нажалост, апликација %1$s је престала са радом.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Окидачи и временско ограничење</string>
     <string name="suite_shake_title">Протресите за закључавање</string>
     <string name="suite_autolock_label">Време аутоматског закључавања</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Фотографије уљеза (%1$d)</string>
     <string name="vault_security_details_title">Детаљи безбедности трезора</string>
     <string name="vault_security_details_bullet1">• Хватање уљеза користи предњу камеру за аутоматско снимање након 1–3 неуспела покушаја.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Обриши снимак</string>
     <string name="clear_all_snapshots_title">Обрисати све снимке?</string>
     <string name="clear_all_snapshots_desc">Ово ће трајно обрисати све снимке уљеза.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Куцање</string>
     <string name="suite_change_pattern_title">Промени главни шаблон</string>
     <string name="suite_change_knock_title">Подеси шифру куцања (4 квадранта)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Унесите мамац PIN различит од главног PIN кода:</string>
     <string name="suite_duress_pin_configured_toast">PIN за принуду подешен</string>
     <string name="lock_unlock_biometrics">Откључај биометријом</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock не садржи НИЈЕДНУ дозволу за интернет (\'android.permission.INTERNET\' је изостављена).</string>
     <string name="insights_zero_cloud_bullet2">• Сви безбедносни дневници, снимци, PIN кодови и шаблони шифровани су у мировању помоћу SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Статистика закључавања апликација никада не напушта ваш уређај.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Разумем</string>
     <string name="btn_copy">Копирај</string>
     <string name="btn_close">Затвори</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Укупно белешки</string>
     <string name="insights_metric_encrypted_at_rest">Шифровано у мировању</string>
     <string name="insights_metric_health_index">Индекс здравља</string>
     <string name="details">Детаљи</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">Ауто-закљ. %1$ds</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Осетљива привремена меморија аутоматски очишћена.</string>
     <string name="backup_overdue_notif_text">Шифрована резервна копија није направљена више од 30 дана! Додирните да направите копију.</string>
     <string name="backup_health_notif_title">Упозорење о резервној копији</string>
     <string name="backup_health_channel_name">Упозорења о резервној копији</string>
     <string name="backup_health_channel_desc">Обавештава када шифрована резервна копија није направљена дуже од 30 дана.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Синхронизовано: %1$d деинсталираних апликација уклоњено из заштите.</string>
     <string name="shield_synced_toast">Инсталиране апликације успешно синхронизоване.</string>
     <string name="shield_sync_apps">Синхронизуј инсталиране апликације</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Тренутна провера закључавања путем услуге приступачности</string>
     <string name="shield_offline_desc">Без мрежних дозвола и без телеметрије</string>
     <string name="shield_decoy_desc">Скривене маске калкулатора или лажног пада</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Затвори</string>
     <string name="export">Извези</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore потврђен</string>
     <string name="splash_database_mounted">SQLCipher AES-256 база монтирана</string>
     <string name="splash_defense_armed">Активна одбрана спремна</string>
     <string name="splash_skip">Прескочи</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Дозволе и водич за подешавање</string>
     <string name="perm_guide_subtitle">Одобрите потребне системске привилегије да омогућите заштиту апликација</string>
     <string name="perm_guide_diagnostics">Водич за дијагностику и дозволе</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Омогућава тихо снимање уљеза предњом камером при неуспелим покушајима откључавања.</string>
     <string name="perm_guide_notif_name">Дозволе за обавештења (опционо)</string>
     <string name="perm_guide_notif_desc">Омогућава приказивање безбедносних обавештења и сталног статуса заштите.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Нема забележених догађаја</string>
     <string name="audit_alerts_detected_format">Откривених упозорења: %1$d</string>
     <string name="audit_protection_status">Статус заштите</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Активна одбрана</string>
     <string name="audit_timestamp_label">Временска ознака</string>
     <string name="audit_details_label">Детаљи</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Просечна јачина лозинке и ентропија</string>
     <string name="insights_entropy_summary_high">Просечна ентропија је %1$.1f бита по тајни. Ваши акредитиви имају високу криптографску отпорност на нападе грубом силом.</string>
     <string name="insights_entropy_summary_low">Просечна ентропија је %1$.1f бита по тајни. Размислите о дужим лозинкама са мешаним специјалним знаковима.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Последња 24ч</string>
     <string name="insights_period_past_7d">Последњих 7д</string>
     <string name="insights_period_past_30d">Последњих 30д</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Поноћна</string>
     <string name="theme_oled_black">OLED црна</string>
     <string name="theme_emerald">Смарагдна</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Брзо закључавање</string>
     <string name="tile_vault_reauth_label">Поновна провера трезора</string>
     <string name="autofill_service_label">PureLock офлајн аутоматско попуњавање</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Подржите PureLock</string>
     <string name="donation_dialog_subtitle">100% офлајн • Без огласа • Независни софтвер за приватност</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Проверавање SHA-256 сажетка…</string>
     <string name="audit_integrity_passed_format">Успешно • %1$d проверених ставки</string>
     <string name="audit_integrity_support_strip">Трезор је потврђено нетакнут! Подржите независни офлајн развој.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock штит</string>
     <string name="widget_title">PureLock трезор</string>
     <string name="widget_btn_lock">ЗАКЉУЧАЈ</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock је аутоматски заштитио %1$s на основу подешавања високе приватности.</string>
     <string name="new_app_notif_prompt_text">Да ли желите да закључате %1$s ради заштите приватности?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock биометријска заштита</string>
     <string name="biometric_prompt_subtitle">Потврдите отисак прста или лице да наставите</string>
     <string name="biometric_prompt_negative_btn">Користи PIN / шаблон</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">Скенирајте отисак прста или Face ID за откључавање</string>
     <string name="intruder_capture_badge">СНИМАК УЉЕЗА</string>
     <string name="intruder_capture_app_format">Апликација: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Финансије</string>
     <string name="app_cat_social">Друштвене</string>
     <string name="app_cat_system">Систем</string>
     <string name="app_cat_media">Медији</string>
     <string name="app_cat_games">Игре</string>
     <string name="app_cat_other">Остало</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">24ч</string>
+    <string name="audit_range_7d">7д</string>
+    <string name="audit_range_30d">30д</string>
     <string name="audit_range_all">Све</string>
     <string name="audit_cat_all">Све</string>
     <string name="audit_cat_threats">Претње</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Кључеви за опоравак</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Додај шифровани унос</string>
     <string name="cd_search">Претрага</string>
     <string name="cd_clear_search">Очисти претрагу</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock приватност без облака</string>
     <string name="share_app_text_format">Заштитите своју личну приватност уз PureLock! Офлајн закључавање апликација и шифровани трезор без облака. Преузмите одмах: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Подели PureLock преко</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">Откривена нова апликација</string>
     <string name="log_action_package_uninstalled">Апликација деинсталирана</string>
     <string name="log_action_apps_synced">Апликације синхронизоване</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">2FA УЖИВО</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">Копирај 2FA код</string>
+    <string name="totp_code_copied_toast">2FA код је копиран (%1$s)</string>
+    <string name="totp_field_secret_label">2FA тајни кључ (Base32) или otpauth:// URI *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP или otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">Подаци налога су аутоматски попуњени из otpauth:// URI-ја</string>
+    <string name="totp_live_preview_label">Преглед кода уживо</string>
+    <string name="totp_static_backup_hint">Сачувано као статични 2FA код за опоравак</string>
+    <string name="totp_invalid_secret_hint">Унесите важећи Base32 тајни кључ или otpauth:// URI за кодове од 30 с уживо</string>
+    <string name="totp_show_raw_secret">Прикажи тајни кључ</string>
+    <string name="totp_hide_raw_secret">Сакриј тајни кључ</string>
+    <string name="vault_summary_items_label">Ставке</string>
+    <string name="vault_summary_totp_label">2FA уживо</string>
+    <string name="vault_summary_issues_format">%1$d за поправку</string>
+    <string name="vault_summary_all_clear">Безбедно</string>
+    <string name="vault_health_audit_title">Провера безбедности лозинки</string>
+    <string name="vault_health_weak_label">Слабе</string>
+    <string name="vault_health_reused_label">Поновљене</string>
+    <string name="vault_health_stale_label">Застареле</string>
+    <string name="vault_health_reused_count_format">Поновљена ×%1$d</string>
+    <string name="vault_health_stale_days_format">Стара %1$dд</string>
+    <string name="vault_health_fix_btn">Поправи</string>
+    <string name="vault_health_all_clear_title">Све лозинке су јаке</string>
+    <string name="vault_health_all_clear_desc">У вашем шифрованом сефу нису пронађене слабе, поновљене ни застареле лозинке.</string>
+    <string name="vault_health_no_passwords_desc">Додајте лозинке да бисте покренули офлајн проверу слабости, понављања и старости.</string>
+    <string name="cd_more_actions">Још радњи</string>
+    <string name="vault_action_pin">Закачи на врх</string>
+    <string name="vault_action_unpin">Откачи</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">Приватне фотографије (%1$d)</string>
+    <string name="private_photos_title">Шифровани сеф за фотографије</string>
+    <string name="private_photos_subtitle">AES-256-GCM • Скривено из Галерије</string>
+    <string name="private_photos_import_btn">Увези фотографије</string>
+    <string name="private_photos_empty_title">Ваш приватни сеф за фотографије је празан</string>
+    <string name="private_photos_empty_desc">Увезите осетљиве фотографије, личне документе или слике преко Android бирача фотографија без икаквих дозвола за складиште. Датотеке се локално шифрују помоћу AES-256-GCM и остају невидљиве за вашу галерију.</string>
+    <string name="private_photos_imported_toast">Шифровано и увезено фотографија: %1$d</string>
+    <string name="private_photos_import_failed_toast">Није могуће увести изабране фотографије</string>
+    <string name="private_photos_deleted_toast">Приватна фотографија је трајно обрисана</string>
+    <string name="private_photos_exported_toast">Дешифрована копија је безбедно извезена</string>
+    <string name="private_photos_export_failed_toast">Није могуће извести фотографију</string>
+    <string name="private_photos_btn_export">Извези копију</string>
+    <string name="private_photos_btn_delete">Обриши фотографију</string>
+    <string name="private_photos_clear_all_title">Обрисати све приватне фотографије?</string>
+    <string name="private_photos_clear_all_desc">Све шифроване фотографије (%1$d) у вашем приватном сефу биће трајно обрисане са овог уређаја.</string>
+    <string name="private_photos_security_bullet">• Приватне фотографије се шифрују на уређају помоћу Android Keystore AES-256-GCM и скривају преко .nomedia без дозвола за приступ складишту.</string>
+    <string name="cd_import_private_photos">Увези приватне фотографије</string>
+    <string name="cd_private_photo_preview">Шифрована приватна фотографија</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">Контролна листа безбедности</string>
+    <string name="posture_score_format">%1$d/%2$d заштићено</string>
+    <string name="posture_all_hardened_subtitle">Максимална офлајн заштита је активна на свим нивоима.</string>
+    <string name="posture_attention_subtitle_format">Доступно препоручених корака заштите: %1$d.</string>
+    <string name="posture_fix_action">Поправи</string>
+    <string name="posture_done_badge">Активно</string>
+    <string name="posture_check_core_title">Основне дозволе за штит апликација</string>
+    <string name="posture_check_core_desc">Омогућите Приступачност и Приказ преко других апликација да би закључане апликације биле одмах заштићене.</string>
+    <string name="posture_check_passwords_title">Јачина и јединственост лозинки</string>
+    <string name="posture_check_passwords_desc">Замените слабе, поновљене или застареле лозинке у сефу ради веће отпорности.</string>
+    <string name="posture_check_2fa_title">2FA аутентикатор уживо</string>
+    <string name="posture_check_2fa_desc">Заштитите кључне налоге офлајн TOTP кодовима од 30 секунди у Сефу.</string>
+    <string name="posture_check_stealth_title">Скривена маска или PIN за принуду</string>
+    <string name="posture_check_stealth_desc">Подесите маску Калкулатора/Лажног пада или PIN за принуду у Подешавањима.</string>
+    <string name="posture_check_backup_title">Шифрована офлајн резервна копија</string>
+    <string name="posture_check_backup_desc">Извозите AES-256 .plk резервну копију барем једном на сваких 30 дана.</string>
+    <string name="posture_check_autolock_title">Строго време аутоматског закључавања</string>
+    <string name="posture_check_autolock_desc">Подесите аутоматско закључавање при неактивности на 60 секунди или краће да смањите ризик.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">Увези лозинке из CSV-а</string>
+    <string name="csv_import_row_desc">Офлајн увоз из Chrome, Bitwarden, 1Password или стандардног CSV-а</string>
+    <string name="csv_import_dialog_title">Преглед CSV увоза</string>
+    <string name="csv_import_format_label">Препознати формат: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">Стандардни CSV</string>
+    <string name="csv_import_stat_logins">Пријаве и белешке</string>
+    <string name="csv_import_stat_totp">2FA уживо</string>
+    <string name="csv_import_stat_duplicates">Прескочени дупликати</string>
+    <string name="csv_import_preview_header">Ставке спремне за шифровање</string>
+    <string name="csv_import_more_items_format">Још +%1$d шифрованих ставки</string>
+    <string name="csv_import_none_new">Сви уноси у овој CSV датотеци већ постоје у вашем сефу или не садрже тајне за увоз.</string>
+    <string name="csv_import_confirm_btn">Увези %1$d ставки</string>
+    <string name="csv_import_success_toast">Шифровано и увезено ставки из CSV-а: %1$d</string>
+    <string name="csv_import_parse_error_toast">Није могуће прочитати важеће уносе лозинки из те CSV датотеке</string>
+    <string name="backup_include_photos_toggle">Укључи приватне фотографије (%1$d)</string>
+    <string name="backup_include_photos_desc">Угради шифроване приватне фотографије у .plk архиву резервне копије</string>
+    <string name="backup_photos_restored_toast">Резервна копија је успешно враћена (укључујући сеф и приватне фотографије)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">Претрага подешавања (PIN, резервна копија, CSV, маска…)</string>
+    <string name="settings_filter_all">Све</string>
+    <string name="settings_filter_credentials">Закључавање</string>
+    <string name="settings_filter_stealth">Скривање</string>
+    <string name="settings_filter_autolock">Ауто-закључавање</string>
+    <string name="settings_filter_backup">Копија и CSV</string>
+    <string name="settings_filter_theme">Тема</string>
+    <string name="settings_no_matches_title">Нема одговарајућих подешавања</string>
+    <string name="settings_no_matches_desc">Покушајте да претражите PIN, маску, време, резервну копију или CSV.</string>
+    <string name="settings_clear_search_btn">Обриши претрагу</string>
+    <string name="settings_section_backup_portability">РЕЗЕРВНА КОПИЈА, CSV УВОЗ И АУТОПОПУЊАВАЊЕ</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">Банкарство</string>
+    <string name="profile_social_title">Друштвене + Банка</string>
+    <string name="profile_guest_title">Режим за госта</string>
+    <string name="profile_lockdown_title">Блокада</string>
+    <string name="profile_applied_banner_format">%1$s активно • закључано апликација: %2$d</string>
+    <string name="profile_undo_btn">Опозови</string>
+    <string name="profile_restored_toast">Претходни избор закључаних апликација је враћен</string>
+    <string name="shield_menu_more_actions">Још радњи штита</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">Ресетуј %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">Зумирајте прстима или двоструким додиром • Превуците за преглед</string>
+    <string name="cd_close_lightbox">Затвори прегледач фотографија</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">Генератор лозинки</string>
+    <string name="gen_tab_password">Лозинка</string>
+    <string name="gen_tab_passphrase">Приступна фраза</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">Дужина: %1$d</string>
+    <string name="gen_words_format">Речи: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f бита ентропије</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">Без двосмислених</string>
+    <string name="gen_opt_separator">Раздвајач</string>
+    <string name="gen_sep_hyphen">Цртица</string>
+    <string name="gen_sep_underscore">Доња црта</string>
+    <string name="gen_sep_dot">Тачка</string>
+    <string name="gen_sep_space">Размак</string>
+    <string name="gen_opt_capitalize">Велика почетна слова</string>
+    <string name="gen_opt_append_number">Додај број</string>
+    <string name="gen_opt_avoid_simple">Избегавај поновљене и узастопне цифре</string>
+    <string name="gen_btn_regenerate">Генериши поново</string>
+    <string name="gen_btn_copy">Копирај</string>
+    <string name="gen_btn_use_secret">Употреби тајну</string>
+    <string name="gen_copied_toast">Генерисана тајна је копирана у привремену меморију</string>
+    <string name="gen_history_title">Историја сесије (%1$d)</string>
+    <string name="gen_history_clear">Очисти</string>
+    <string name="gen_history_ephemeral_note">Само у меморији • Никада на диску</string>
+    <string name="gen_studio_cd">Отвори генератор лозинки и приступних фраза</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">Није могуће сачувати пријаву у шифровани трезор</string>
+    <string name="vault_sort_cd">Сортирај ставке трезора</string>
+    <string name="vault_sort_pinned_recent">Закачено и недавно</string>
+    <string name="vault_sort_name_asc">Назив (А–Ш)</string>
+    <string name="vault_sort_category">Категорија</string>
+    <string name="vault_sort_health_issues">Прво безбедносни проблеми</string>
+    <string name="vault_bulk_select_btn">Изабери</string>
+    <string name="vault_bulk_cancel_cd">Изађи из режима избора</string>
+    <string name="vault_bulk_selected_count">Изабрано: %1$d</string>
+    <string name="vault_bulk_select_all">Изабери све</string>
+    <string name="vault_bulk_clear_all">Очисти</string>
+    <string name="vault_bulk_selected_cd">Изабрано</string>
+    <string name="vault_bulk_unselected_cd">Није изабрано</string>
+    <string name="vault_bulk_pin">Закачи</string>
+    <string name="vault_bulk_unpin">Откачи</string>
+    <string name="vault_bulk_favorite">У омиљене</string>
+    <string name="vault_bulk_unfavorite">Из омиљених</string>
+    <string name="vault_bulk_trash">У корпу</string>
+    <string name="vault_bulk_restore">Врати</string>
+    <string name="vault_bulk_delete">Обриши</string>
+    <string name="vault_bulk_pinned_toast">Закачено ставки: %1$d</string>
+    <string name="vault_bulk_unpinned_toast">Откачено ставки: %1$d</string>
+    <string name="vault_bulk_favorited_toast">У омиљене је додато ставки: %1$d</string>
+    <string name="vault_bulk_unfavorited_toast">Из омиљених је уклоњено ставки: %1$d</string>
+    <string name="vault_bulk_trashed_toast">У корпу је премештено ставки: %1$d</string>
+    <string name="vault_bulk_restored_toast">Из корпе је враћено ставки: %1$d</string>
+    <string name="vault_bulk_deleted_toast">Трајно је обрисано ставки: %1$d</string>
+    <string name="vault_bulk_delete_dialog_title">Трајно обрисати ставке (%1$d)?</string>
+    <string name="vault_bulk_delete_dialog_message">Ове шифроване ставке (укупно: %1$d) биће трајно обрисане са овог уређаја и неће моћи да се врате.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">Извоз трезора (CSV / JSON)</string>
+    <string name="vault_export_row_desc">Офлајн извоз у обичном тексту за Chrome, Bitwarden или JSON миграцију</string>
+    <string name="vault_export_dialog_title">Извоз података трезора</string>
+    <string name="vault_export_warning">Овај извоз је нешифровани обичан текст. Чувајте га безбедно, обришите након преноса или уместо тога користите шифровану .plk резервну копију.</string>
+    <string name="vault_export_format_label">Изаберите формат извоза</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">Стандардни CSV за прегледаче (само активне лозинке)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">Пријаве, белешке, омиљене ставке и 2FA otpauth:// URI-ји</string>
+    <string name="vault_export_fmt_json">Преносиви JSON</string>
+    <string name="vault_export_fmt_json_desc">Комплетна структура активног трезора са временским ознакама и атрибутима</string>
+    <string name="vault_export_count_format">Активних ставки спремних за извоз: %1$d</string>
+    <string name="vault_export_pin_label">Потврдите главни PIN</string>
+    <string name="vault_export_pin_placeholder">Унесите главни PIN да откључате извоз</string>
+    <string name="vault_export_pin_error">Нетачан главни PIN. Извоз је блокиран.</string>
+    <string name="vault_export_confirm_btn">Потврди и извези</string>
+    <string name="vault_export_success_toast">Офлајн је извезено ставки: %1$d</string>
+    <string name="vault_export_error_toast">Није могуће сачувати датотеку за извоз</string>
+    <string name="totp_qr_menu_action">Прикажи 2FA QR</string>
+    <string name="totp_qr_dialog_title">2FA QR код за пренос</string>
+    <string name="totp_qr_meta_format">%1$d циф. • %2$d с • %3$s</string>
+    <string name="totp_qr_cd">QR код за 2FA тајну: %1$s</string>
+    <string name="totp_qr_privacy_note">Скенирајте директно другим уређајем офлајн. Не делите снимке екрана.</string>
+    <string name="totp_qr_copy_uri_btn">Копирај otpauth:// URI</string>
+    <string name="totp_qr_uri_copied">2FA URI за подешавање је копиран у привремену меморију</string>
+    <string name="totp_qr_close_btn">Затвори</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">Измешано • Додирните за ново мешање</string>
+    <string name="lock_keypad_reshuffle_cd">Поново измешај цифре PIN тастатуре</string>
+    <string name="audit_export_dialog_title">Извоз безбедносног дневника</string>
+    <string name="audit_export_save_csv_btn">Сачувај CSV</string>
+    <string name="audit_export_success_toast">У CSV је сачувано догађаја дневника: %1$d</string>
+    <string name="audit_export_error_toast">Није могуће сачувати CSV датотеку безбедносног дневника</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">Историја лозинки</string>
+    <string name="pw_history_menu_action_count">Историја лозинки (%1$d)</string>
+    <string name="pw_history_dialog_title">Историја лозинки</string>
+    <string name="pw_history_subtitle_format">Претходне шифроване тајне за %1$s</string>
+    <string name="pw_history_empty_state">Још нема забележених претходних тајни. Измене из ручног уређивања и ажурирања Android аутоматског попуњавања чувају се овде аутоматски.</string>
+    <string name="pw_history_source_manual">Ручна измена</string>
+    <string name="pw_history_source_autofill">Ажурирање аутопопуњавања</string>
+    <string name="pw_history_source_rollback">Враћање верзије</string>
+    <string name="pw_history_restore_btn">Врати</string>
+    <string name="pw_history_clear_btn">Очисти историју</string>
+    <string name="pw_history_copied_toast">Претходна тајна је копирана у привремену меморију</string>
+    <string name="pw_history_restored_toast">Враћена је претходна тајна за %1$s</string>
+    <string name="pw_history_cleared_toast">Историја лозинки је очишћена за ову ставку</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">Провери резервну копију (.plk)</string>
+    <string name="backup_verify_row_desc">Провера приступне фразе и интегритета само за читање, без измене постојећих података</string>
+    <string name="backup_verify_dialog_title">Провера шифроване резервне копије</string>
+    <string name="backup_verify_dialog_desc">Унесите приступну фразу резервне копије да бисте дешифровали и прегледали архиву искључиво у меморији. Ваш тренутни трезор неће бити измењен.</string>
+    <string name="backup_verify_checking">Провера интегритета архиве…</string>
+    <string name="backup_verify_action_btn">Провери</string>
+    <string name="backup_verify_status_valid">Резервна копија је проверена и исправна</string>
+    <string name="backup_verify_status_wrong_pass">Погрешна приступна фраза. Ознака за дешифровање је одбијена.</string>
+    <string name="backup_verify_status_corrupted">Архива је оштећена или није важећа PureLock .plk резервна копија.</string>
+    <string name="backup_verify_meta_date">Направљено: %1$s • Апликација v%2$s</string>
+    <string name="backup_verify_counts_vault">Трезор: активних %1$d, у корпи %2$d, у историји %3$d</string>
+    <string name="backup_verify_counts_other">Заштита: апликација %1$d, распореда %2$d, приватних фотографија %3$d</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 итерација</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">PureLock тајна</string>
+    <string name="pw_history_clipboard_label_format">%1$s (претходна)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Скенирај 2FA QR код</string>
+    <string name="qr_scanner_btn_scan_or_import">Скенирај QR / Увези снимак екрана</string>
+    <string name="qr_scanner_no_code_found">На изабраној слици није пронађен важећи QR код</string>
+    <string name="qr_scanner_perm_needed_title">Потребна је дозвола за камеру</string>
+    <string name="qr_scanner_perm_needed_desc">Приступ камери је потребан за скенирање QR кодова уживо. Све се одвија 100% офлајн на вашем уређају.</string>
+    <string name="qr_scanner_btn_grant_cam">Дозволи приступ камери</string>
+    <string name="qr_scanner_btn_from_gallery">Увези QR слику из галерије</string>
+    <string name="qr_scanner_decoding_image">Декодирање слике офлајн…</string>
+    <string name="qr_scanner_hint_align_code">Поравнајте QR код унутар оквира за аутоматско скенирање</string>
+    <string name="qr_scanner_action_cd">Скенирај QR код или увези слику</string>
+    <string name="qr_scanner_dashboard_action_cd">Скенирај 2FA QR код</string>
+    <string name="cd_close_scanner">Затвори QR скенер</string>
+    <string name="cd_toggle_torch">Укључи/искључи блиц камере</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Ниједна ставка није изабрана</string>
+    <string name="vault_detail_empty_desc">Изаберите ставку са листе да бисте видели шифроване податке за пријаву, активне 2FA кодове и историју лозинки.</string>
+    <string name="vault_detail_view_history_btn">Историја</string>
+    <string name="vault_detail_created_format">Креирано: %1$s</string>
+    <string name="vault_detail_updated_format">Ажурирано: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Није могуће проверити главни PIN. Закључајте и откључајте PureLock па покушајте поново пре извоза.</string>
+    <string name="private_photos_load_failed">Није могуће дешифровати фотографију</string>
+    <string name="private_photos_delete_confirm_title">Обрисати приватну фотографију?</string>
+    <string name="private_photos_delete_confirm_desc">Трајно обрисати \"%1$s\" из шифрованог трезора? Ова радња се не може опозвати.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Провери ажурирања апликације</string>
+    <string name="in_app_update_row_desc">Проверите Google Play за најновија безбедносна побољшања</string>
+    <string name="in_app_update_checking">Провера ажурирања на Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock је ажуриран (v%1$s)</string>
+    <string name="in_app_update_available_title">Доступно је ажурирање</string>
+    <string name="in_app_update_available_desc">Новија верзија апликације PureLock је спремна на Google Play.</string>
+    <string name="in_app_update_btn_update">Ажурирај одмах</string>
+    <string name="in_app_update_downloading">Преузимање ажурирања…</string>
+    <string name="in_app_update_downloading_progress">Преузимање ажурирања (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Ажурирање је спремно за инсталацију</string>
+    <string name="in_app_update_ready_desc">Поново покрените PureLock да бисте довршили безбедносно ажурирање.</string>
+    <string name="in_app_update_btn_restart">Поново покрени</string>
+    <string name="in_app_update_installing">Инсталирање ажурирања…</string>
+    <string name="in_app_update_unavailable">Google Play ажурирања нису доступна офлајн или за ручно инсталиране верзије.</string>
+    <string name="in_app_update_failed">Тренутно није могуће проверити ажурирања. Покушајте поново касније.</string>
+    <string name="in_app_update_open_play_btn">Отвори Play Store</string>
 </resources>

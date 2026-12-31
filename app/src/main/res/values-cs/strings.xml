@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Při detekci náhlého zatřesení spustí nouzové uzamčení.</string>
     <string name="snapshots">Snímky</string>
     <string name="trash_purge">Období automatického mazání</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Zrušit</string>
     <string name="clear_search">Vymazat hledání</string>
     <string name="store_first_secret">Uložit první tajnou poznámku</string>
     <string name="category_password">Heslo</string>
     <string name="category_note">Tajná poznámka</string>
     <string name="category_pin">Bankovní PIN</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Šifrovací heslo</string>
     <string name="import_passphrase_label">Dešifrovací heslo</string>
     <string name="export_passphrase_hint">Zadejte silné heslo pro zašifrování poznámek...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Dešifrování selhalo. Nesprávné heslo nebo poškozený soubor.</string>
     <string name="copied_clipboard_countdown">Zkopírováno! Schránka se vymaže za %1$d s</string>
     <string name="clear_clipboard_now">Vymazat nyní</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Zpoždění automatického vymazání schránky</string>
     <string name="clipboard_clear_delay_desc">Automaticky vymaže zkopírovaná tajemství ze schránky, aby zabránil odposlechu na pozadí.</string>
     <string name="clipboard_delay_disabled">Nikdy (ruční vymazání)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Práce</string>
     <string name="category_personal">Osobní</string>
     <string name="category_finance">Finance</string>
     <string name="category_passwords">Hesla</string>
     <string name="category_pins">PINy</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Přístup povolen</string>
     <string name="lock_security_shield">Bezpečnostní štít PureLock</string>
     <string name="lock_auth_success_opening">Ověření úspěšné. Otevírání %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Zrušit a ukončit štít</string>
     <string name="lock_keypad_clear">Vymazat</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Kopírovat vygenerované</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Přehledy trezoru</string>
     <string name="vault_insights_subtitle">Kryptografické statistiky a telemetrie síly hesel</string>
     <string name="insights_strength_breakdown">Rozdělení síly hesel</string>
     <string name="insights_category_distribution">Rozdělení kategorií</string>
     <string name="insights_usage_frequency">Četnost použití a uložení</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Exportovat</string>
     <string name="import_btn_label">Importovat</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Váš trezor je prázdný</string>
     <string name="empty_notes_main_desc">Chraňte svá hesla, soukromé poznámky, bankovní PINy a citlivé položky lokálně pomocí hardwarové ochrany AES-256-GCM.</string>
     <string name="empty_category_title">Nebyly nalezeny žádné položky %1$s</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">Smazané poznámky a tajemství zůstávají v koši %1$d dní před trvalým odstraněním.</string>
     <string name="trash_banner_info">Koš chrání smazané položky. Po %1$d dnech se trvale vymažou.</string>
     <string name="store_first_category_secret">Uložit tajemství do %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Šifrovaný trezor</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Zero-Knowledge</string>
     <string name="vault_clipboard_protected">Schránka chráněna</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PINy</string>
     <string name="vault_filter_favorites">Oblíbené</string>
     <string name="vault_filter_trash">Koš</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Trezor</string>
     <string name="nav_shield">Štít aplikací</string>
     <string name="nav_intruder">Narušitel</string>
     <string name="nav_settings">Nastavení</string>
     <string name="nav_audit">Audit</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Offline zabezpečení Zero-Knowledge</string>
     <string name="splash_status_initializing">Inicializace trezoru AES-256…</string>
     <string name="splash_badge_offline">100% Offline • Nulová telemetrie</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">Zamčeno %1$d/%2$d</string>
     <string name="shield_lock_all">Zamknout vše</string>
     <string name="shield_unlock_all">Odemknout vše</string>
     <string name="shield_details_title">Podrobnosti ochrany</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Vítejte v PureLock</string>
     <string name="onboarding_welcome_desc">Offline bezpečnostní engine bez cloudu.\nChraňte své aplikace, fotky a tajemství místním šifrováním vojenské úrovně.</string>
     <string name="onboarding_setup_key_title">Nastavit hlavní bezpečnostní klíč</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Nakreslete hlavní gesto níže</string>
     <string name="onboarding_selected_nodes_format">Vybrané body: %1$s</string>
     <string name="onboarding_reset_pattern">Resetovat gesto</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Sdílejte soukromí Zero-Knowledge</string>
     <string name="smart_share_desc">Líbí se vám PureLock? Sdílejte maximální ochranu soukromí s přáteli a rodinou!</string>
     <string name="smart_share_later">Později</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Vaše 5hvězdičková recenze nám pomáhá udržet PureLock 100% zdarma a bez cloudu pro každého!</string>
     <string name="smart_rate_not_now">Teď ne</string>
     <string name="smart_rate_btn">Ohodnotit</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Hledat nainstalované aplikace…</string>
     <string name="shield_no_apps_found">Nebyly nalezeny žádné aplikace</string>
     <string name="shield_unlocked_state">Odemčeno</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Smazat rozvrh</string>
     <string name="shield_all_apps_locked_toast">Všech %1$d aplikací uzamčeno</string>
     <string name="shield_all_apps_unlocked_toast">Všechny aplikace odemčeny</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Neviditelná stopa gesta</string>
     <string name="suite_random_keypad_title">Náhodné zamíchání klávesnice</string>
     <string name="suite_intruder_selfie_title">Snímek narušitele</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Exportujte všechny šifrované poznámky a nastavení aplikací do zálohy chráněné heslem.</string>
     <string name="suite_import_backup_title">Obnovit šifrovanou zálohu</string>
     <string name="suite_import_backup_desc">Obnovte poznámky a nastavení ze záložního souboru AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Trezor snímků narušitelů</string>
     <string name="intruder_attempt_at">Pokus: %1$s</string>
     <string name="intruder_attempt_app">Cíl: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Zatím nejsou k dispozici žádná data kategorií.</string>
     <string name="insights_zero_cloud_title">Hardwarová ochrana bez cloudu</string>
     <string name="insights_zero_cloud_desc">Všechny přehledy trezoru se počítají přímo v zařízení bez jakékoli síťové telemetrie nebo sledování.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Střední (35-54 bitů)</string>
     <string name="insights_tier_weak">Slabé (&lt;35 bitů)</string>
     <string name="insights_period_older">Starší (&gt;30d)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Ukončit</string>
     <string name="lock_fake_crash_system_alert">Systémové upozornění</string>
     <string name="lock_fake_crash_stopped">Aplikace %1$s bohužel přestala pracovat.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Spouštěče a časový limit</string>
     <string name="suite_shake_title">Zatřesením zamknout</string>
     <string name="suite_autolock_label">Limit automatického uzamčení</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Fotky narušitelů (%1$d)</string>
     <string name="vault_security_details_title">Podrobnosti zabezpečení trezoru</string>
     <string name="vault_security_details_bullet1">• Zachycení narušitele pořídí snímek přední kamerou automaticky po 1-3 chybných pokusech.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Smazat snímek</string>
     <string name="clear_all_snapshots_title">Vymazat všechny snímky?</string>
     <string name="clear_all_snapshots_desc">Tím trvale smažete všechny fotky narušitelů.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Kód klepnutí</string>
     <string name="suite_change_pattern_title">Změnit hlavní gesto</string>
     <string name="suite_change_knock_title">Nastavit kód klepnutí (4 kvadranty)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Zadejte falešný PIN odlišný od hlavního PINu:</string>
     <string name="suite_duress_pin_configured_toast">Tísňový PIN nastaven</string>
     <string name="lock_unlock_biometrics">Odemknout biometrií</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock nemá ŽÁDNÁ oprávnění k internetu („android.permission.INTERNET“ chybí).</string>
     <string name="insights_zero_cloud_bullet2">• Všechny protokoly, snímky, PINy a gesta jsou šifrovány pomocí SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Statistiky zamykání aplikací nikdy neopustí vaše zařízení.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Rozumím</string>
     <string name="btn_copy">Kopírovat</string>
     <string name="btn_close">Zavřít</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Celkem poznámek</string>
     <string name="insights_metric_encrypted_at_rest">Šifrováno lokálně</string>
     <string name="insights_metric_health_index">Index zdraví</string>
     <string name="details">Podrobnosti</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">Autozámek %1$ds</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Citlivá schránka byla automaticky vymazána.</string>
     <string name="backup_overdue_notif_text">Více než 30 dní nebyla provedena šifrovaná záloha! Klepnutím zálohujte nyní.</string>
     <string name="backup_health_notif_title">Upozornění na stav zálohování</string>
     <string name="backup_health_channel_name">Upozornění zálohování</string>
     <string name="backup_health_channel_desc">Upozorní, pokud nebyla provedena šifrovaná záloha déle než 30 dní.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Synchronizováno: %1$d odinstalovaných aplikací odebráno ze štítu.</string>
     <string name="shield_synced_toast">Nainstalované aplikace úspěšně synchronizovány.</string>
     <string name="shield_sync_apps">Synchronizovat aplikace</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Okamžité ověření zámku přes Službu usnadnění</string>
     <string name="shield_offline_desc">Nulová síťová oprávnění a žádná telemetrie</string>
     <string name="shield_decoy_desc">Maskování kalkulačkou nebo falešným pádem</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Zavřít</string>
     <string name="export">Exportovat</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore ověřen</string>
     <string name="splash_database_mounted">Databáze SQLCipher AES-256 připojena</string>
     <string name="splash_defense_armed">Aktivní obrana připravena</string>
     <string name="splash_skip">Přeskočit</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Průvodce oprávněními a nastavením</string>
     <string name="perm_guide_subtitle">Udělte potřebná oprávnění zařízení pro zapnutí štítu aplikací</string>
     <string name="perm_guide_diagnostics">Diagnostika a průvodce oprávněními</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Umožňuje tiché pořízení selfie přední kamerou při chybných pokusech o odemčení.</string>
     <string name="perm_guide_notif_name">Oprávnění oznámení (Volitelné)</string>
     <string name="perm_guide_notif_desc">Umožňuje zobrazovat bezpečnostní oznámení a trvalý stav štítu.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Zatím žádné zaznamenané události</string>
     <string name="audit_alerts_detected_format">Zjištěno %1$d výstrah</string>
     <string name="audit_protection_status">Stav ochrany</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Aktivní obrana</string>
     <string name="audit_timestamp_label">Časové razítko</string>
     <string name="audit_details_label">Podrobnosti</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Průměrná síla a entropie hesel</string>
     <string name="insights_entropy_summary_high">Průměrná entropie je %1$.1f bitů na tajemství. Vaše údaje mají vysokou kryptografickou odolnost vůči útokům hrubou silou.</string>
     <string name="insights_entropy_summary_low">Průměrná entropie je %1$.1f bitů na tajemství. Zvažte delší hesla se speciálními znaky.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Posledních 24 h</string>
     <string name="insights_period_past_7d">Posledních 7 d</string>
     <string name="insights_period_past_30d">Posledních 30 d</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Půlnoc</string>
     <string name="theme_oled_black">OLED Černá</string>
     <string name="theme_emerald">Smaragd</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Rychlé uzamčení</string>
     <string name="tile_vault_reauth_label">Opětovné ověření trezoru</string>
     <string name="autofill_service_label">Offline automatické vyplňování PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Podpořit PureLock</string>
     <string name="donation_dialog_subtitle">100% Offline • Bez reklam • Nezávislý software pro soukromí</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Ověřování součtu SHA-256…</string>
     <string name="audit_integrity_passed_format">Úspěch • Ověřeno %1$d entit</string>
     <string name="audit_integrity_support_strip">Trezor ověřen jako neporušený! Podpořte nezávislý offline vývoj.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">Štít PureLock</string>
     <string name="widget_title">Trezor PureLock</string>
     <string name="widget_btn_lock">ZAMKNOUT</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock automaticky ochránil %1$s podle nastavení vysokého soukromí.</string>
     <string name="new_app_notif_prompt_text">Chcete aplikaci %1$s uzamknout pro ochranu soukromí?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">Biometrické zabezpečení PureLock</string>
     <string name="biometric_prompt_subtitle">Pro pokračování ověřte otisk prstu nebo obličej</string>
     <string name="biometric_prompt_negative_btn">Použít PIN / Gesto</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">Naskenujte otisk nebo Face ID pro odemčení</string>
     <string name="intruder_capture_badge">ZÁCHYT NARUŠITELE</string>
     <string name="intruder_capture_app_format">Aplikace: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Finance</string>
     <string name="app_cat_social">Sociální</string>
     <string name="app_cat_system">Systém</string>
     <string name="app_cat_media">Média</string>
     <string name="app_cat_games">Hry</string>
     <string name="app_cat_other">Ostatní</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">24 h</string>
+    <string name="audit_range_7d">7 dní</string>
+    <string name="audit_range_30d">30 dní</string>
     <string name="audit_range_all">Vše</string>
     <string name="audit_cat_all">Vše</string>
     <string name="audit_cat_threats">Hrozby</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Klíče obnovení</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Přidat šifrovaný záznam</string>
     <string name="cd_search">Hledat</string>
     <string name="cd_clear_search">Vymazat hledání</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Soukromí bez cloudu</string>
     <string name="share_app_text_format">Chraňte své osobní soukromí s PureLock! Offline zámek aplikací bez cloudu a šifrovaný trezor. Stáhnout nyní: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Sdílet PureLock přes</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,12 +651,14 @@
     <string name="log_action_new_package_detected">Detekována nová aplikace</string>
     <string name="log_action_package_uninstalled">Aplikace odinstalována</string>
     <string name="log_action_apps_synced">Aplikace synchronizovány</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">ŽIVÉ 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
     <string name="totp_copy_live_code">Kopírovat 2FA kód</string>
     <string name="totp_code_copied_toast">2FA kód zkopírován (%1$s)</string>
     <string name="totp_field_secret_label">Tajný klíč 2FA (Base32) nebo otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP nebo otpauth://totp/...</string>
     <string name="totp_uri_parsed_hint">Údaje účtu automaticky vyplněny z otpauth:// URI</string>
     <string name="totp_live_preview_label">Živý náhled kódu</string>
     <string name="totp_static_backup_hint">Uloženo jako statický záložní kód 2FA</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Další akce</string>
     <string name="vault_action_pin">Připnout nahoru</string>
     <string name="vault_action_unpin">Odepnout</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Soukromé fotky (%1$d)</string>
     <string name="private_photos_title">Šifrovaný trezor fotek</string>
     <string name="private_photos_subtitle">AES-256-GCM • Skryté před galerií</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Soukromé fotky jsou šifrovány v zařízení pomocí Android Keystore AES-256-GCM a skryty souborem .nomedia bez oprávnění úložiště.</string>
     <string name="cd_import_private_photos">Importovat soukromé fotky</string>
     <string name="cd_private_photo_preview">Šifrovaná soukromá fotka</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Kontrolní seznam zabezpečení</string>
     <string name="posture_score_format">Zabezpečeno %1$d/%2$d</string>
     <string name="posture_all_hardened_subtitle">Maximální offline ochrana aktivní ve všech vrstvách.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Exportujte AES-256 .plk zálohu alespoň jednou za 30 dní.</string>
     <string name="posture_check_autolock_title">Přísný čas automatického zámku</string>
     <string name="posture_check_autolock_desc">Udržujte limit nečinnosti na 60 sekundách nebo méně.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Importovat hesla z CSV</string>
     <string name="csv_import_row_desc">Offline import z Chrome, Bitwarden, 1Password nebo obecného CSV</string>
     <string name="csv_import_dialog_title">Náhled importu CSV</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Zahrnout soukromé fotky (%1$d)</string>
     <string name="backup_include_photos_desc">Vložit šifrované soukromé fotky do záložního archivu .plk</string>
     <string name="backup_photos_restored_toast">Záloha obnovena (včetně trezoru a soukromých fotek)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Hledat v nastavení (PIN, záloha, CSV, maskování…)</string>
     <string name="settings_filter_all">Vše</string>
     <string name="settings_filter_credentials">Zámek</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">Zkuste hledat PIN, maskování, časový limit, zálohu nebo CSV.</string>
     <string name="settings_clear_search_btn">Vymazat hledání</string>
     <string name="settings_section_backup_portability">ZÁLOHA, IMPORT CSV A AUTOFILL</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Bankovnictví</string>
     <string name="profile_social_title">Sociální + Banka</string>
     <string name="profile_guest_title">Režim hosta</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Zpět</string>
     <string name="profile_restored_toast">Předchozí výběr zámku aplikací obnoven</string>
     <string name="shield_menu_more_actions">Další akce štítu</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Obnovit %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Přiblížení sevřením nebo poklepáním • Listování přejetím</string>
     <string name="cd_close_lightbox">Zavřít prohlížeč fotek</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Generátor hesel</string>
     <string name="gen_tab_password">Heslo</string>
     <string name="gen_tab_passphrase">Heslová fráze</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Vymazat</string>
     <string name="gen_history_ephemeral_note">Pouze v paměti • Nikdy se neukládá na disk</string>
     <string name="gen_studio_cd">Otevřít generátor hesel a frází</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Nepodařilo se uložit přihlášení do šifrovaného trezoru</string>
     <string name="vault_sort_cd">Seřadit položky trezoru</string>
     <string name="vault_sort_pinned_recent">Připnuté a nedávné</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">Trvale smazáno %1$d položek</string>
     <string name="vault_bulk_delete_dialog_title">Smazat %1$d položek navždy?</string>
     <string name="vault_bulk_delete_dialog_message">Těchto %1$d šifrovaných položek bude trvale vymazáno z tohoto zařízení a nelze je obnovit.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Exportovat trezor (CSV / JSON)</string>
     <string name="vault_export_row_desc">Offline export prostého textu pro Chrome, Bitwarden nebo JSON migraci</string>
     <string name="vault_export_dialog_title">Exportovat data trezoru</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">Kopírovat otpauth:// URI</string>
     <string name="totp_qr_uri_copied">URI nastavení 2FA zkopírováno do schránky</string>
     <string name="totp_qr_close_btn">Zavřít</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Zamícháno • Klepněte pro promíchání</string>
     <string name="lock_keypad_reshuffle_cd">Znovu promíchat číslice klávesnice PIN</string>
     <string name="audit_export_dialog_title">Exportovat protokol bezpečnostního auditu</string>
     <string name="audit_export_save_csv_btn">Uložit CSV</string>
     <string name="audit_export_success_toast">Uloženo %1$d událostí auditu do CSV</string>
     <string name="audit_export_error_toast">Soubor CSV bezpečnostního auditu nelze uložit</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Historie hesel</string>
     <string name="pw_history_menu_action_count">Historie hesel (%1$d)</string>
     <string name="pw_history_dialog_title">Historie hesel</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Předchozí tajemství zkopírováno do schránky</string>
     <string name="pw_history_restored_toast">Obnoveno předchozí tajemství pro %1$s</string>
     <string name="pw_history_cleared_toast">Historie hesel pro tuto položku vymazána</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Ověřit zálohu (.plk)</string>
     <string name="backup_verify_row_desc">Kontrola hesla a integrity pouze pro čtení beze změny živých dat</string>
     <string name="backup_verify_dialog_title">Ověřit šifrovanou zálohu</string>
@@ -786,23 +900,54 @@
     <string name="backup_verify_counts_vault">Trezor: %1$d aktivních, %2$d v koši, %3$d v historii</string>
     <string name="backup_verify_counts_other">Štít: %1$d aplikací, %2$d rozvrhů, %3$d soukromých fotek</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d iterací PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dd</string>
     <string name="clipboard_secret_label">Tajemství PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Předchozí)</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Naskenovat 2FA QR kód</string>
+    <string name="qr_scanner_btn_scan_or_import">Naskenovat QR / Importovat snímek</string>
+    <string name="qr_scanner_no_code_found">Ve vybraném obrázku nebyl nalezen platný QR kód</string>
+    <string name="qr_scanner_perm_needed_title">Vyžadováno oprávnění fotoaparátu</string>
+    <string name="qr_scanner_perm_needed_desc">Pro skenování QR kódů je nutný přístup k fotoaparátu. Vše probíhá 100% offline ve vašem zařízení.</string>
+    <string name="qr_scanner_btn_grant_cam">Udělit oprávnění fotoaparátu</string>
+    <string name="qr_scanner_btn_from_gallery">Importovat QR z galerie</string>
+    <string name="qr_scanner_decoding_image">Dekódování obrázku offline…</string>
+    <string name="qr_scanner_hint_align_code">Zarovnejte QR kód do rámečku pro automatické skenování</string>
+    <string name="qr_scanner_action_cd">Naskenovat QR kód nebo importovat obrázek</string>
+    <string name="qr_scanner_dashboard_action_cd">Naskenovat 2FA QR kód</string>
+    <string name="cd_close_scanner">Zavřít skener QR kódů</string>
+    <string name="cd_toggle_torch">Přepnout svítilnu fotoaparátu</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Není vybrána žádná položka</string>
+    <string name="vault_detail_empty_desc">Vyberte položku ze seznamu pro zobrazení šifrovaných údajů, živých 2FA kódů a historie hesel.</string>
+    <string name="vault_detail_view_history_btn">Historie</string>
+    <string name="vault_detail_created_format">Vytvořeno: %1$s</string>
+    <string name="vault_detail_updated_format">Aktualizováno: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Hlavní PIN se nepodařilo ověřit. Před exportem PureLock uzamkněte, znovu odemkněte a akci opakujte.</string>
+    <string name="private_photos_load_failed">Fotografii nelze dešifrovat</string>
+    <string name="private_photos_delete_confirm_title">Smazat soukromou fotografii?</string>
+    <string name="private_photos_delete_confirm_desc">Trvale smazat „%1$s“ ze šifrovaného trezoru? Tuto akci nelze vrátit zpět.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Zkontrolovat aktualizace aplikace</string>
+    <string name="in_app_update_row_desc">Zkontrolovat nejnovější bezpečnostní vylepšení na Google Play</string>
+    <string name="in_app_update_checking">Kontrola aktualizací na Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock je aktuální (v%1$s)</string>
+    <string name="in_app_update_available_title">Je dostupná aktualizace</string>
+    <string name="in_app_update_available_desc">Na Google Play je připravena novější verze aplikace PureLock.</string>
+    <string name="in_app_update_btn_update">Aktualizovat</string>
+    <string name="in_app_update_downloading">Stahování aktualizace…</string>
+    <string name="in_app_update_downloading_progress">Stahování aktualizace (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Aktualizace je připravena k instalaci</string>
+    <string name="in_app_update_ready_desc">Restartujte PureLock pro dokončení bezpečnostní aktualizace.</string>
+    <string name="in_app_update_btn_restart">Restartovat</string>
+    <string name="in_app_update_installing">Instalace aktualizace…</string>
+    <string name="in_app_update_unavailable">Aktualizace přes Google Play nejsou dostupné offline ani u ručně nainstalovaných verzí.</string>
+    <string name="in_app_update_failed">Aktualizace nelze nyní zkontrolovat. Zkuste to prosím později.</string>
+    <string name="in_app_update_open_play_btn">Otevřít Obchod Play</string>
 </resources>

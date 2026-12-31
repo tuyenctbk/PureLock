@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">เปิดใช้งานการล็อกฉุกเฉินเมื่อตรวจพบการเขย่าอย่างกะทันหัน</string>
     <string name="snapshots">ภาพถ่าย</string>
     <string name="trash_purge">ระยะเวลาลบถาวรอัตโนมัติ</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">ยกเลิก</string>
     <string name="clear_search">ล้างการค้นหา</string>
     <string name="store_first_secret">บันทึกข้อความลับแรก</string>
     <string name="category_password">รหัสผ่าน</string>
     <string name="category_note">บันทึกความลับ</string>
     <string name="category_pin">รหัส PIN ธนาคาร</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">วลีรหัสผ่านสำหรับเข้ารหัส</string>
     <string name="import_passphrase_label">วลีรหัสผ่านสำหรับถอดรหัส</string>
     <string name="export_passphrase_hint">ป้อนวลีรหัสผ่านที่รัดกุมเพื่อเข้ารหัสไฟล์โน้ต...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">ถอดรหัสไม่สำเร็จ วลีรหัสผ่านไม่ถูกต้องหรือไฟล์เสียหาย</string>
     <string name="copied_clipboard_countdown">คัดลอกแล้ว! คลิปบอร์ดจะถูกล้างใน %1$d วิ</string>
     <string name="clear_clipboard_now">ล้างทันที</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">หน่วงเวลาการล้างคลิปบอร์ดอัตโนมัติ</string>
     <string name="clipboard_clear_delay_desc">ล้างข้อมูลลับที่คัดลอกจากหน่วยความจำคลิปบอร์ดโดยอัตโนมัติเพื่อป้องกันการดักอ่านในเบื้องหลัง</string>
     <string name="clipboard_delay_disabled">ไม่เลย (ล้างด้วยตนเอง)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">งาน</string>
     <string name="category_personal">ส่วนตัว</string>
     <string name="category_finance">การเงิน</string>
     <string name="category_passwords">รหัสผ่าน</string>
     <string name="category_pins">PIN</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">อนุญาตการเข้าถึงแล้ว</string>
     <string name="lock_security_shield">เกราะความปลอดภัย PureLock</string>
     <string name="lock_auth_success_opening">ยืนยันตัวตนสำเร็จ กำลังเปิด %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">ยกเลิกและออกจากเกราะป้องกัน</string>
     <string name="lock_keypad_clear">ล้าง</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">คัดลอกที่สร้าง</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">ข้อมูลเชิงลึกห้องนิรภัย</string>
     <string name="vault_insights_subtitle">สถิติการเข้ารหัสและการวัดความแข็งแกร่ง</string>
     <string name="insights_strength_breakdown">รายละเอียดความแข็งแกร่งของรหัสผ่าน</string>
     <string name="insights_category_distribution">การกระจายตามหมวดหมู่</string>
     <string name="insights_usage_frequency">ความถี่ในการใช้งานและการจัดเก็บ</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">ส่งออก</string>
     <string name="import_btn_label">นำเข้า</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">ห้องนิรภัยของคุณว่างเปล่า</string>
     <string name="empty_notes_main_desc">ปกป้องรหัสผ่าน บันทึกส่วนตัว รหัส PIN ธนาคาร และข้อมูลสำคัญไว้ในเครื่องด้วยการเข้ารหัสฮาร์ดแวร์ AES-256-GCM</string>
     <string name="empty_category_title">ไม่พบรายการ %1$s</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">บันทึกและความลับที่ลบจะอยู่ในถังขยะเป็นเวลา %1$d วันก่อนที่จะถูกลบออกจากฮาร์ดแวร์อย่างถาวร</string>
     <string name="trash_banner_info">ถังขยะช่วยเก็บรักษารายการที่ลบไว้ชั่วคราว และจะถูกลบถาวรอัตโนมัติหลัง %1$d วัน</string>
     <string name="store_first_category_secret">เก็บความลับใน %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">ห้องนิรภัยเข้ารหัส</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • ไม่เก็บความรู้รหัสผ่าน</string>
     <string name="vault_clipboard_protected">คลิปบอร์ดได้รับการปกป้อง</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN</string>
     <string name="vault_filter_favorites">รายการโปรด</string>
     <string name="vault_filter_trash">ถังขยะ</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">ห้องนิรภัย</string>
     <string name="nav_shield">ล็อกแอป</string>
     <string name="nav_intruder">ผู้บุกรุก</string>
     <string name="nav_settings">การตั้งค่า</string>
     <string name="nav_audit">ตรวจสอบ</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">ความปลอดภัยออฟไลน์แบบ Zero-Knowledge</string>
     <string name="splash_status_initializing">กำลังเริ่มต้นห้องนิรภัย AES-256…</string>
     <string name="splash_badge_offline">ออฟไลน์ 100% • ไม่มีการเก็บข้อมูล</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">ล็อกแล้ว %1$d/%2$d</string>
     <string name="shield_lock_all">ล็อกทั้งหมด</string>
     <string name="shield_unlock_all">ปลดล็อกทั้งหมด</string>
     <string name="shield_details_title">รายละเอียดการป้องกัน</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">ยินดีต้อนรับสู่ PureLock</string>
     <string name="onboarding_welcome_desc">กลไกความปลอดภัยออฟไลน์ไร้คลาวด์\nปกป้องแอป รูปภาพ และความลับของคุณด้วยการเข้ารหัสระดับทหารในเครื่อง</string>
     <string name="onboarding_setup_key_title">ตั้งค่ากุญแจความปลอดภัยหลัก</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">วาดรูปแบบหลักด้านล่าง</string>
     <string name="onboarding_selected_nodes_format">จุดที่เลือก: %1$s</string>
     <string name="onboarding_reset_pattern">รีเซ็ตรูปแบบ</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">แบ่งปันความเป็นส่วนตัว Zero-Knowledge</string>
     <string name="smart_share_desc">ชอบ PureLock ไหม? แบ่งปันการปกป้องความเป็นส่วนตัวขั้นสูงสุดให้กับเพื่อนและครอบครัวของคุณ!</string>
     <string name="smart_share_later">ภายหลัง</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">รีวิว 5 ดาวของคุณช่วยให้เราพัฒนา PureLock ให้ฟรี 100% และเป็นส่วนตัวไร้คลาวด์สำหรับทุกคน!</string>
     <string name="smart_rate_not_now">ไม่ใช่ตอนนี้</string>
     <string name="smart_rate_btn">ให้คะแนนเรา</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">ค้นหาแอปที่ติดตั้ง…</string>
     <string name="shield_no_apps_found">ไม่พบแอปที่ติดตั้ง</string>
     <string name="shield_unlocked_state">ปลดล็อกแล้ว</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">ลบกำหนดการ</string>
     <string name="shield_all_apps_locked_toast">ล็อกทั้งหมด %1$d แอปแล้ว</string>
     <string name="shield_all_apps_unlocked_toast">ปลดล็อกแอปทั้งหมดแล้ว</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">เส้นทางรูปแบบล่องหน</string>
     <string name="suite_random_keypad_title">สลับตำแหน่งแป้นตัวเลขแบบสุ่ม</string>
     <string name="suite_intruder_selfie_title">ภาพถ่ายผู้บุกรุก</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">ส่งออกโน้ตเข้ารหัสและการตั้งค่าแอปที่ล็อกทั้งหมดเป็นไฟล์สำรองที่ป้องกันด้วยรหัสผ่าน</string>
     <string name="suite_import_backup_title">กู้คืนไฟล์สำรองที่เข้ารหัส</string>
     <string name="suite_import_backup_desc">กู้คืนโน้ตและการตั้งค่าจากไฟล์สำรอง AES-256</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">ห้องนิรภัยภาพผู้บุกรุก</string>
     <string name="intruder_attempt_at">ความพยายาม: %1$s</string>
     <string name="intruder_attempt_app">เป้าหมาย: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">ยังไม่มีข้อมูลหมวดหมู่</string>
     <string name="insights_zero_cloud_title">การป้องกันระดับฮาร์ดแวร์ไร้คลาวด์</string>
     <string name="insights_zero_cloud_desc">สถิติห้องนิรภัยทั้งหมดคำนวณบนอุปกรณ์โดยไม่มีการส่งข้อมูลหรือติดตามทางเครือข่าย</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">ปานกลาง (35-54 บิต)</string>
     <string name="insights_tier_weak">อ่อน (&lt;35 บิต)</string>
     <string name="insights_period_older">เก่ากว่า (&gt;30 วัน)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">ออก</string>
     <string name="lock_fake_crash_system_alert">แจ้งเตือนระบบ</string>
     <string name="lock_fake_crash_stopped">ขออภัย %1$s หยุดทำงานแล้ว</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">ทริกเกอร์และหมดเวลา</string>
     <string name="suite_shake_title">เขย่าเพื่อล็อก</string>
     <string name="suite_autolock_label">เวลาล็อกอัตโนมัติ</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">ภาพผู้บุกรุก (%1$d)</string>
     <string name="vault_security_details_title">รายละเอียดความปลอดภัยห้องนิรภัย</string>
     <string name="vault_security_details_bullet1">• การจับภาพผู้บุกรุกใช้กล้องหน้าเพื่อถ่ายภาพอัตโนมัติหลังพยายามผิด 1-3 ครั้ง</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">ลบภาพถ่าย</string>
     <string name="clear_all_snapshots_title">ล้างภาพถ่ายทั้งหมดหรือไม่?</string>
     <string name="clear_all_snapshots_desc">การดำเนินการนี้จะลบภาพถ่ายผู้บุกรุกทั้งหมดอย่างถาวร</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">รหัสเคาะ</string>
     <string name="suite_change_pattern_title">เปลี่ยนรูปแบบหลัก</string>
     <string name="suite_change_knock_title">ตั้งค่ารหัสเคาะ (4 ส่วน)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">กรอก PIN หลอกที่ต่างจาก PIN หลักของคุณ:</string>
     <string name="suite_duress_pin_configured_toast">ตั้งค่า PIN ฉุกเฉินแล้ว</string>
     <string name="lock_unlock_biometrics">ปลดล็อกด้วยไบโอเมตริกซ์</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock ไม่มีสิทธิ์อินเทอร์เน็ตใดๆ (ไม่มี \'android.permission.INTERNET\')</string>
     <string name="insights_zero_cloud_bullet2">• บันทึกความปลอดภัย ภาพถ่าย PIN และรูปแบบทั้งหมดเข้ารหัสด้วย SQLCipher AES-256</string>
     <string name="insights_zero_cloud_bullet3">• สถิติการล็อกแอปจะไม่ออกจากอุปกรณ์ของคุณ</string>
@@ -299,17 +357,23 @@
     <string name="got_it">เข้าใจแล้ว</string>
     <string name="btn_copy">คัดลอก</string>
     <string name="btn_close">ปิด</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">บันทึกทั้งหมด</string>
     <string name="insights_metric_encrypted_at_rest">เข้ารหัสในเครื่อง</string>
     <string name="insights_metric_health_index">ดัชนีความปลอดภัย</string>
     <string name="details">รายละเอียด</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">ล็อกอัตโนมัติ %1$d วินาที</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">ล้างคลิปบอร์ดที่มีข้อมูลสำคัญโดยอัตโนมัติแล้ว</string>
     <string name="backup_overdue_notif_text">ไม่มีการสำรองข้อมูลเข้ารหัสมานานกว่า 30 วัน! แตะเพื่อสำรองข้อมูลตอนนี้</string>
     <string name="backup_health_notif_title">คำเตือนสถานะการสำรองข้อมูล</string>
     <string name="backup_health_channel_name">คำเตือนสถานะการสำรองข้อมูล</string>
     <string name="backup_health_channel_desc">แจ้งเตือนเมื่อไม่มีการสำรองข้อมูลเข้ารหัสเกิน 30 วัน</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">ซิงค์แล้ว: ลบ %1$d แอปที่ถอนการติดตั้งออกจากเกราะป้องกันแล้ว</string>
     <string name="shield_synced_toast">ซิงค์แอปที่ติดตั้งสำเร็จแล้ว</string>
     <string name="shield_sync_apps">ซิงค์แอปที่ติดตั้ง</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">ตรวจสอบการล็อกทันทีผ่านบริการการช่วยการเข้าถึง</string>
     <string name="shield_offline_desc">ไม่มีสิทธิ์เครือข่ายและไม่มีการติดตาม</string>
     <string name="shield_decoy_desc">พรางตัวเป็นเครื่องคิดเลขหรือแครชปลอม</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">ปิด</string>
     <string name="export">ส่งออก</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">ยืนยัน Android Keystore แล้ว</string>
     <string name="splash_database_mounted">เชื่อมต่อฐานข้อมูล SQLCipher AES-256 แล้ว</string>
     <string name="splash_defense_armed">การป้องกันเชิงรุกพร้อมใช้งาน</string>
     <string name="splash_skip">ข้าม</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">คู่มือสิทธิ์และการตั้งค่า</string>
     <string name="perm_guide_subtitle">ให้สิทธิ์อุปกรณ์ที่จำเป็นเพื่อเปิดใช้งานการปกป้องแอป</string>
     <string name="perm_guide_diagnostics">คู่มือการวินิจฉัยและสิทธิ์</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">เปิดใช้งานการถ่ายภาพเซลฟี่ผู้บุกรุกด้วยกล้องหน้าอย่างเงียบๆ เมื่อปลดล็อกผิด</string>
     <string name="perm_guide_notif_name">สิทธิ์การแจ้งเตือน (ทางเลือก)</string>
     <string name="perm_guide_notif_desc">อนุญาตให้แสดงการแจ้งเตือนความปลอดภัยและสถานะเกราะป้องกันแบบถาวร</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">ยังไม่มีเหตุการณ์ที่บันทึกไว้</string>
     <string name="audit_alerts_detected_format">ตรวจพบ %1$d การแจ้งเตือน</string>
     <string name="audit_protection_status">สถานะการป้องกัน</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">การป้องกันเชิงรุก</string>
     <string name="audit_timestamp_label">เวลา</string>
     <string name="audit_details_label">รายละเอียด</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">ความแข็งแกร่งและเอนโทรปีรหัสผ่านเฉลี่ย</string>
     <string name="insights_entropy_summary_high">เอนโทรปีเฉลี่ยคือ %1$.1f บิตต่อความลับ ข้อมูลรับรองของคุณมีความต้านทานเชิงรหัสลับสูงต่อการโจมตีแบบ Brute-force</string>
     <string name="insights_entropy_summary_low">เอนโทรปีเฉลี่ยคือ %1$.1f บิตต่อความลับ ควรใช้รหัสผ่านที่ยาวขึ้นพร้อมอักขระพิเศษผสมกัน</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">24 ชม. ที่ผ่านมา</string>
     <string name="insights_period_past_7d">7 วัน ที่ผ่านมา</string>
     <string name="insights_period_past_30d">30 วัน ที่ผ่านมา</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">มิดไนท์</string>
     <string name="theme_oled_black">ดำสนิท OLED</string>
     <string name="theme_emerald">มรกต</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">ล็อกด่วน</string>
     <string name="tile_vault_reauth_label">ยืนยันตัวตนห้องนิรภัยซ้ำ</string>
     <string name="autofill_service_label">กรอกอัตโนมัติออฟไลน์ PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">สนับสนุน PureLock</string>
     <string name="donation_dialog_subtitle">ออฟไลน์ 100% • ไม่มีโฆษณา • ซอฟต์แวร์ความเป็นส่วนตัวอิสระ</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">กำลังตรวจสอบค่า SHA-256…</string>
     <string name="audit_integrity_passed_format">ผ่าน • ตรวจสอบแล้ว %1$d รายการ</string>
     <string name="audit_integrity_support_strip">ตรวจสอบแล้วห้องนิรภัยสมบูรณ์! สนับสนุนการพัฒนาออฟไลน์อิสระ</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">เกราะ PureLock</string>
     <string name="widget_title">ห้องนิรภัย PureLock</string>
     <string name="widget_btn_lock">ล็อก</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock ป้องกัน %1$s โดยอัตโนมัติตามการตั้งค่าความเป็นส่วนตัวสูง</string>
     <string name="new_app_notif_prompt_text">คุณต้องการล็อก %1$s เพื่อปกป้องความเป็นส่วนตัวของคุณหรือไม่?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">ความปลอดภัยชีวมิติ PureLock</string>
     <string name="biometric_prompt_subtitle">ยืนยันลายนิ้วมือหรือใบหน้าของคุณเพื่อดำเนินการต่อ</string>
     <string name="biometric_prompt_negative_btn">ใช้ PIN / รูปแบบ</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">สแกนลายนิ้วมือหรือ Face ID เพื่อปลดล็อก</string>
     <string name="intruder_capture_badge">ภาพผู้บุกรุก</string>
     <string name="intruder_capture_app_format">แอป: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">การเงิน</string>
     <string name="app_cat_social">โซเชียล</string>
     <string name="app_cat_system">ระบบ</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">คีย์กู้คืน</string>
     <string name="duration_sec_short">%1$dวิ</string>
     <string name="duration_min_short">%1$dน.</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">เพิ่มรายการเข้ารหัส</string>
     <string name="cd_search">ค้นหา</string>
     <string name="cd_clear_search">ล้างการค้นหา</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock ความเป็นส่วนตัวแบบออฟไลน์</string>
     <string name="share_app_text_format">ปกป้องความเป็นส่วนตัวของคุณด้วย PureLock! ตัวล็อกแอปออฟไลน์ไร้คลาวด์และห้องนิรภัยเข้ารหัส ดาวน์โหลดเลย: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">แชร์ PureLock ผ่าน</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">ตรวจพบแอปใหม่</string>
     <string name="log_action_package_uninstalled">ถอนการติดตั้งแอปแล้ว</string>
     <string name="log_action_apps_synced">ซิงค์แอปแล้ว</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">2FA สด</string>
     <string name="totp_refreshing_in_format">%1$dวิ</string>
     <string name="totp_copy_live_code">คัดลอกรหัส 2FA</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">ตัวเลือกเพิ่มเติม</string>
     <string name="vault_action_pin">ปักหมุดไว้บนสุด</string>
     <string name="vault_action_unpin">เลิกปักหมุด</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">รูปภาพส่วนตัว (%1$d)</string>
     <string name="private_photos_title">ห้องนิรภัยรูปภาพเข้ารหัส</string>
     <string name="private_photos_subtitle">AES-256-GCM • ซ่อนจากแกลเลอรี</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• รูปภาพส่วนตัวถูกเข้ารหัสบนอุปกรณ์ด้วย Android Keystore AES-256-GCM และซ่อนด้วย .nomedia โดยไม่ต้องขอสิทธิ์พื้นที่เก็บข้อมูล</string>
     <string name="cd_import_private_photos">นำเข้ารูปภาพส่วนตัว</string>
     <string name="cd_private_photo_preview">รูปภาพส่วนตัวที่เข้ารหัส</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">รายการตรวจสอบความปลอดภัย</string>
     <string name="posture_score_format">ป้องกันแล้ว %1$d/%2$d</string>
     <string name="posture_all_hardened_subtitle">เปิดใช้งานการป้องกันแบบออฟไลน์ขั้นสูงสุดครบทุกชั้นแล้ว</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">ส่งออกไฟล์สำรอง .plk แบบ AES-256 อย่างน้อยทุกๆ 30 วัน</string>
     <string name="posture_check_autolock_title">เวลาล็อกอัตโนมัติที่เข้มงวด</string>
     <string name="posture_check_autolock_desc">ตั้งเวลาล็อกอัตโนมัติเมื่อไม่ใช้งานไว้ที่ 60 วินาทีหรือน้อยกว่า</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">นำเข้ารหัสผ่านจาก CSV</string>
     <string name="csv_import_row_desc">นำเข้าแบบออฟไลน์จาก Chrome, Bitwarden, 1Password หรือ CSV ทั่วไป</string>
     <string name="csv_import_dialog_title">ตัวอย่างการนำเข้า CSV</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">รวมรูปภาพส่วนตัว (%1$d)</string>
     <string name="backup_include_photos_desc">ฝังรูปภาพส่วนตัวที่เข้ารหัสไว้ภายในไฟล์สำรอง .plk</string>
     <string name="backup_photos_restored_toast">กู้คืนข้อมูลสำรองเรียบร้อยแล้ว (รวมห้องนิรภัยและรูปภาพส่วนตัว)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">ค้นหาการตั้งค่า (PIN, สำรอง, CSV, พรางตัว…)</string>
     <string name="settings_filter_all">ทั้งหมด</string>
     <string name="settings_filter_credentials">ล็อก</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">ลองค้นหา PIN, พรางตัว, หมดเวลา, สำรองข้อมูล หรือ CSV</string>
     <string name="settings_clear_search_btn">ล้างการค้นหา</string>
     <string name="settings_section_backup_portability">การสำรองข้อมูล, นำเข้า CSV และกรอกอัตโนมัติ</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">ธนาคาร</string>
     <string name="profile_social_title">โซเชียล + ธนาคาร</string>
     <string name="profile_guest_title">โหมดผู้เยี่ยมชม</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">เลิกทำ</string>
     <string name="profile_restored_toast">กู้คืนการเลือกล็อกแอปก่อนหน้าแล้ว</string>
     <string name="shield_menu_more_actions">ตัวเลือกเกราะเพิ่มเติม</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">รีเซ็ต %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">บีบหรือแตะสองครั้งเพื่อซูม • ปัดเพื่อเลื่อนดู</string>
     <string name="cd_close_lightbox">ปิดตัวดูรูปภาพ</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">ตัวสร้างรหัสผ่าน</string>
     <string name="gen_tab_password">รหัสผ่าน</string>
     <string name="gen_tab_passphrase">วลีรหัสผ่าน</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">ล้าง</string>
     <string name="gen_history_ephemeral_note">ในหน่วยความจำเท่านั้น • ไม่บันทึกลงดิสก์</string>
     <string name="gen_studio_cd">เปิดตัวสร้างรหัสผ่านและวลีรหัสผ่าน</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">ไม่สามารถบันทึกการเข้าสู่ระบบลงห้องนิรภัยที่เข้ารหัสได้</string>
     <string name="vault_sort_cd">เรียงลำดับรายการในห้องนิรภัย</string>
     <string name="vault_sort_pinned_recent">ปักหมุดและล่าสุด</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">ลบ %1$d รายการถาวรแล้ว</string>
     <string name="vault_bulk_delete_dialog_title">ลบ %1$d รายการถาวรหรือไม่?</string>
     <string name="vault_bulk_delete_dialog_message">รายการที่เข้ารหัสทั้ง %1$d รายการนี้จะถูกลบออกจากอุปกรณ์นี้อย่างถาวรและไม่สามารถกู้คืนได้</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">ส่งออกห้องนิรภัย (CSV / JSON)</string>
     <string name="vault_export_row_desc">ส่งออกข้อความธรรมดาแบบออฟไลน์สำหรับย้ายไป Chrome, Bitwarden หรือ JSON</string>
     <string name="vault_export_dialog_title">ส่งออกข้อมูลห้องนิรภัย</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">คัดลอก otpauth:// URI</string>
     <string name="totp_qr_uri_copied">คัดลอกลิงก์ตั้งค่า 2FA ไปยังคลิปบอร์ดแล้ว</string>
     <string name="totp_qr_close_btn">ปิด</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">สุ่มปุ่ม • แตะเพื่อสับใหม่</string>
     <string name="lock_keypad_reshuffle_cd">สับลำดับตัวเลขแป้น PIN ใหม่</string>
     <string name="audit_export_dialog_title">ส่งออกบันทึกตรวจสอบความปลอดภัย</string>
     <string name="audit_export_save_csv_btn">บันทึก CSV</string>
     <string name="audit_export_success_toast">บันทึกเหตุการณ์ตรวจสอบ %1$d รายการเป็น CSV แล้ว</string>
     <string name="audit_export_error_toast">ไม่สามารถบันทึกไฟล์ CSV ตรวจสอบความปลอดภัยได้</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">ประวัติรหัสผ่าน</string>
     <string name="pw_history_menu_action_count">ประวัติรหัสผ่าน (%1$d)</string>
     <string name="pw_history_dialog_title">ประวัติรหัสผ่าน</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">คัดลอกรหัสลับก่อนหน้าไปยังคลิปบอร์ดแล้ว</string>
     <string name="pw_history_restored_toast">กู้คืนรหัสลับก่อนหน้าสำหรับ %1$s แล้ว</string>
     <string name="pw_history_cleared_toast">ล้างประวัติรหัสผ่านสำหรับรายการนี้แล้ว</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">ตรวจสอบไฟล์สำรอง (.plk)</string>
     <string name="backup_verify_row_desc">ตรวจสอบวลีรหัสผ่านและความสมบูรณ์แบบอ่านอย่างเดียวโดยไม่กระทบข้อมูลจริง</string>
     <string name="backup_verify_dialog_title">ตรวจสอบไฟล์สำรองที่เข้ารหัส</string>
@@ -786,23 +900,54 @@
     <string name="backup_verify_counts_vault">ห้องนิรภัย: ใช้งาน %1$d, ในถังขยะ %2$d, ประวัติ %3$d รายการ</string>
     <string name="backup_verify_counts_other">เกราะ: %1$d แอป, %2$d กำหนดเวลา, %3$d รูปส่วนตัว</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d รอบ PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dว.</string>
     <string name="clipboard_secret_label">ความลับ PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (ก่อนหน้า)</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">สแกน QR โค้ด 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">สแกน QR / นำเข้าภาพหน้าจอ</string>
+    <string name="qr_scanner_no_code_found">ไม่พบ QR โค้ดที่ถูกต้องในรูปที่เลือก</string>
+    <string name="qr_scanner_perm_needed_title">ต้องอนุญาตใช้กล้อง</string>
+    <string name="qr_scanner_perm_needed_desc">ต้องเข้าถึงกล้องเพื่อสแกน QR โค้ดแบบสด ทุกขั้นตอนทำงานแบบออฟไลน์ 100% บนอุปกรณ์ของคุณ</string>
+    <string name="qr_scanner_btn_grant_cam">อนุญาตใช้กล้อง</string>
+    <string name="qr_scanner_btn_from_gallery">นำเข้ารูป QR จากแกลเลอรี</string>
+    <string name="qr_scanner_decoding_image">กำลังถอดรหัสภาพแบบออฟไลน์…</string>
+    <string name="qr_scanner_hint_align_code">จัดตำแหน่ง QR โค้ดให้อยู่ในกรอบเพื่อสแกนอัตโนมัติ</string>
+    <string name="qr_scanner_action_cd">สแกน QR โค้ดหรือนำเข้ารูปภาพ</string>
+    <string name="qr_scanner_dashboard_action_cd">สแกน QR โค้ด 2FA</string>
+    <string name="cd_close_scanner">ปิดตัวสแกน QR</string>
+    <string name="cd_toggle_torch">เปิด/ปิดไฟฉายกล้อง</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">ยังไม่ได้เลือกรายการ</string>
+    <string name="vault_detail_empty_desc">เลือกรายการเพื่อดูข้อมูลเข้าสู่ระบบที่เข้ารหัส รหัส 2FA แบบเรียลไทม์ และประวัติรหัสผ่าน</string>
+    <string name="vault_detail_view_history_btn">ประวัติ</string>
+    <string name="vault_detail_created_format">สร้างเมื่อ: %1$s</string>
+    <string name="vault_detail_updated_format">อัปเดตเมื่อ: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">ไม่สามารถยืนยัน PIN หลักได้ โปรดล็อกและปลดล็อก PureLock แล้วลองอีกครั้งก่อนส่งออก</string>
+    <string name="private_photos_load_failed">ไม่สามารถถอดรหัสรูปภาพได้</string>
+    <string name="private_photos_delete_confirm_title">ลบรูปภาพส่วนตัวหรือไม่?</string>
+    <string name="private_photos_delete_confirm_desc">ต้องการลบ \"%1$s\" ออกจากห้องนิรภัยที่เข้ารหัสอย่างถาวรหรือไม่? การดำเนินการนี้ไม่สามารถย้อนกลับได้</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">ตรวจหาการอัปเดตแอป</string>
+    <string name="in_app_update_row_desc">ตรวจสอบ Google Play เพื่อรับการปรับปรุงความปลอดภัยล่าสุด</string>
+    <string name="in_app_update_checking">กำลังตรวจสอบอัปเดตจาก Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock เป็นเวอร์ชันล่าสุดแล้ว (v%1$s)</string>
+    <string name="in_app_update_available_title">มีอัปเดตใหม่</string>
+    <string name="in_app_update_available_desc">PureLock เวอร์ชันใหม่พร้อมให้ดาวน์โหลดบน Google Play แล้ว</string>
+    <string name="in_app_update_btn_update">อัปเดตเลย</string>
+    <string name="in_app_update_downloading">กำลังดาวน์โหลดอัปเดต…</string>
+    <string name="in_app_update_downloading_progress">กำลังดาวน์โหลดอัปเดต (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">อัปเดตพร้อมติดตั้งแล้ว</string>
+    <string name="in_app_update_ready_desc">รีสตาร์ท PureLock เพื่อติดตั้งอัปเดตความปลอดภัยให้เสร็จสมบูรณ์</string>
+    <string name="in_app_update_btn_restart">รีสตาร์ท</string>
+    <string name="in_app_update_installing">กำลังติดตั้งอัปเดต…</string>
+    <string name="in_app_update_unavailable">ไม่สามารถอัปเดตผ่าน Google Play ได้ขณะออฟไลน์หรือสำหรับแอปที่ติดตั้งจากภายนอก</string>
+    <string name="in_app_update_failed">ไม่สามารถตรวจหาอัปเดตได้ในขณะนี้ โปรดลองอีกครั้งในภายหลัง</string>
+    <string name="in_app_update_open_play_btn">เปิด Play Store</string>
 </resources>

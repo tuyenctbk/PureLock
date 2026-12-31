@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Nagpapasimula ng agarang lockdown kapag may biglaang pag-iling.</string>
     <string name="snapshots">Mga Snapshot</string>
     <string name="trash_purge">Panahon ng Auto-Bura</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Kanselahin</string>
     <string name="clear_search">I-clear ang Paghahanap</string>
     <string name="store_first_secret">Mag-save ng Unang Lihim na Tala</string>
     <string name="category_password">Password</string>
     <string name="category_note">Lihim na Tala</string>
     <string name="category_pin">PIN sa Bangko</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Passphrase ng Pag-encrypt</string>
     <string name="import_passphrase_label">Passphrase ng Pag-decrypt</string>
     <string name="export_passphrase_hint">Maglagay ng malakas na passphrase upang i-encrypt ang mga tala...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Nabigo ang pag-decrypt. Maling passphrase o sirang file.</string>
     <string name="copied_clipboard_countdown">Nakopya! Mabubura ang clipboard sa loob ng %1$ds</string>
     <string name="clear_clipboard_now">I-clear Ngayon</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Tagal ng Auto-Clear ng Clipboard</string>
     <string name="clipboard_clear_delay_desc">Awtomatikong binubura ang mga nakopyang lihim sa memory ng clipboard upang maiwasan ang pag-eespiya sa background.</string>
     <string name="clipboard_delay_disabled">Huwag Kailanman (Manual na Pag-clear)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Trabaho</string>
     <string name="category_personal">Personal</string>
     <string name="category_finance">Pananalapi</string>
     <string name="category_passwords">Mga Password</string>
     <string name="category_pins">Mga PIN</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Pinayagan ang Access</string>
     <string name="lock_security_shield">PureLock Kalasag sa Seguridad</string>
     <string name="lock_auth_success_opening">Matagumpay ang pagpapatunay. Binubuksan ang %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Kanselahin at Lumabas sa Shield</string>
     <string name="lock_keypad_clear">I-clear</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Kopyahin ang Nilikha</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Mga Insight ng Vault</string>
     <string name="vault_insights_subtitle">Mga estadistikang kriptograpiko at telemetry ng lakas</string>
     <string name="insights_strength_breakdown">Detalye ng Lakas ng Password</string>
     <string name="insights_category_distribution">Pamamahagi ayon sa Kategorya</string>
     <string name="insights_usage_frequency">Dalas ng Paggamit at Imbakan</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">I-export</string>
     <string name="import_btn_label">I-import</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Walang Laman ang Iyong Vault</string>
     <string name="empty_notes_main_desc">Pangalagaan ang iyong mga password, pribadong tala, PIN sa bangko, at sensitibong item sa device gamit ang proteksyong hardware na AES-256-GCM.</string>
     <string name="empty_category_title">Walang Nahanap na Item sa %1$s</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">Nananatili sa trash bin ang mga tinanggal na tala at lihim sa loob ng %1$d araw bago tuluyang mabura sa hardware.</string>
     <string name="trash_banner_info">Iniingatan ng Basurahan ang mga tinanggal na item. Permanenteng mabubura ang mga ito pagkatapos ng %1$d araw.</string>
     <string name="store_first_category_secret">Mag-save ng Lihim sa %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Naka-encrypt na Vault</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Zero-Knowledge</string>
     <string name="vault_clipboard_protected">Protektado ang Clipboard</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">Mga PIN</string>
     <string name="vault_filter_favorites">Mga Paborito</string>
     <string name="vault_filter_trash">Basurahan</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Vault</string>
     <string name="nav_shield">Kalasag</string>
     <string name="nav_intruder">Nanghimasok</string>
     <string name="nav_settings">Mga Setting</string>
-    <string name="nav_audit">Audit</string>
+    <string name="nav_audit">Pagsusuri</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Zero-Knowledge Offline na Seguridad</string>
     <string name="splash_status_initializing">Sinisimulan ang AES-256 Vault…</string>
     <string name="splash_badge_offline">100% Offline • Walang Telemetry</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d Naka-lock</string>
     <string name="shield_lock_all">I-lock Lahat</string>
     <string name="shield_unlock_all">I-unlock Lahat</string>
     <string name="shield_details_title">Mga Detalye ng Proteksyon</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Maligayang pagdating sa PureLock</string>
     <string name="onboarding_welcome_desc">Zero-Cloud Offline Security Engine.\nProtektahan ang iyong mga app, larawan, at lihim gamit ang Military-Grade Local Encryption.</string>
     <string name="onboarding_setup_key_title">I-set Up ang Master Security Key</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Iguhit ang Master Pattern sa Ibaba</string>
     <string name="onboarding_selected_nodes_format">Mga Napiling Tuldok: %1$s</string>
     <string name="onboarding_reset_pattern">I-reset ang Pattern</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Ipalaganap ang Zero-Knowledge Privacy</string>
     <string name="smart_share_desc">Nagugustuhan ang PureLock? Ibahagi ang pinakamataas na proteksyon sa privacy sa iyong mga kaibigan at pamilya!</string>
     <string name="smart_share_later">Mamaya na</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Ang iyong 5-star review ay tumutulong upang mapanatiling 100% libre at walang cloud ang PureLock para sa lahat!</string>
     <string name="smart_rate_not_now">Hindi Ngayon</string>
     <string name="smart_rate_btn">I-rate Kami</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Maghanap ng mga naka-install na app…</string>
     <string name="shield_no_apps_found">Walang naka-install o nahanap na app</string>
     <string name="shield_unlocked_state">Naka-unlock</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Burahin ang Iskedyul</string>
     <string name="shield_all_apps_locked_toast">Naka-lock ang lahat ng %1$d app</string>
     <string name="shield_all_apps_unlocked_toast">Naka-unlock ang lahat ng app</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Hindi Nakikitang Linya ng Pattern</string>
     <string name="suite_random_keypad_title">Random na Ayos ng Keypad</string>
     <string name="suite_intruder_selfie_title">Larawan ng Nanghimasok</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">I-export lahat ng naka-encrypt na tala at setting ng app sa protektadong backup.</string>
     <string name="suite_import_backup_title">Ibalik ang Naka-encrypt na Backup</string>
     <string name="suite_import_backup_desc">Ibalik ang mga tala at setting mula sa AES-256 backup file.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Vault ng Intruder Snapshot</string>
     <string name="intruder_attempt_at">Pagsubok: %1$s</string>
     <string name="intruder_attempt_app">Target: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Wala pang data ng kategorya.</string>
     <string name="insights_zero_cloud_title">Zero-Cloud Hardware na Proteksyon</string>
     <string name="insights_zero_cloud_desc">Lahat ng insight ng vault ay kinukuwenta sa device nang walang anumang network telemetry o pagsubaybay.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Katamtaman (35-54 bits)</string>
     <string name="insights_tier_weak">Mahina (&lt;35 bits)</string>
     <string name="insights_period_older">Mas luma (&gt;30d)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Lumabas</string>
     <string name="lock_fake_crash_system_alert">Alerto ng system</string>
     <string name="lock_fake_crash_stopped">Sa kasamaang palad, tumigil ang %1$s.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Mga Trigger at Timeout</string>
     <string name="suite_shake_title">Iling upang I-lock</string>
     <string name="suite_autolock_label">Timeout ng Auto-Lock</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Mga Larawan ng Intruder (%1$d)</string>
     <string name="vault_security_details_title">Mga Detalye ng Seguridad ng Vault</string>
     <string name="vault_security_details_bullet1">• Gumagamit ang Intruder Capture ng front camera upang awtomatikong kumuha ng larawan pagkatapos ng 1-3 maling pagsubok.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Tanggalin ang Snapshot</string>
     <string name="clear_all_snapshots_title">I-clear Lahat ng Snapshot?</string>
     <string name="clear_all_snapshots_desc">Tuluyan nitong tatanggalin ang lahat ng nakuhang larawan ng intruder.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Katok</string>
     <string name="suite_change_pattern_title">Palitan ang Master Pattern</string>
     <string name="suite_change_knock_title">I-configure ang Knock Code (4-Quadrant)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Maglagay ng decoy PIN na iba sa iyong master PIN:</string>
     <string name="suite_duress_pin_configured_toast">Na-configure ang Duress PIN</string>
     <string name="lock_unlock_biometrics">I-unlock gamit ang Biometrics</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• WALANG anumang pahintulot sa internet ang PureLock (inalis ang \'android.permission.INTERNET\').</string>
     <string name="insights_zero_cloud_bullet2">• Lahat ng security log, snapshot, PIN, at pattern ay naka-encrypt gamit ang SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Hindi kailanman umaalis sa iyong device ang mga estadistika ng pag-lock ng app.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Nakuha Ko</string>
     <string name="btn_copy">Kopyahin</string>
     <string name="btn_close">Isara</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Kabuuang Tala</string>
     <string name="insights_metric_encrypted_at_rest">Naka-encrypt sa Imbakan</string>
     <string name="insights_metric_health_index">Indeks ng Kalusugan</string>
     <string name="details">Detalye</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds Auto-Lock</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Awtomatikong na-clear ang sensitibong clipboard.</string>
     <string name="backup_overdue_notif_text">Walang naisagawang naka-encrypt na backup sa loob ng mahigit 30 araw! I-tap upang mag-backup ngayon.</string>
     <string name="backup_health_notif_title">Babala sa Kalagayan ng Backup</string>
     <string name="backup_health_channel_name">Mga Babala sa Kalagayan ng Backup</string>
     <string name="backup_health_channel_desc">Nagbibigay ng alerto kapag walang naisagawang naka-encrypt na backup sa mahigit 30 araw.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Na-sync: Tinanggal sa shield ang %1$d na-uninstall na app.</string>
     <string name="shield_synced_toast">Matagumpay na na-sync ang mga naka-install na app.</string>
     <string name="shield_sync_apps">I-sync ang Mga Naka-install na App</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Agarang pagberipika ng lock gamit ang Serbisyo sa Accessibility</string>
     <string name="shield_offline_desc">Walang pahintulot sa network at walang telemetry</string>
     <string name="shield_decoy_desc">Stealth calculator o mga pekeng pagbabalatkayong crash</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Isara</string>
     <string name="export">I-export</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Naberipika ang Android Keystore</string>
     <string name="splash_database_mounted">Nai-mount ang SQLCipher AES-256 DB</string>
     <string name="splash_defense_armed">Naka-handa ang Aktibong Depensa</string>
     <string name="splash_skip">Laktawan</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Gabay sa Mga Pahintulot at Setup</string>
     <string name="perm_guide_subtitle">Ibigay ang mga kinakailangang pribilehiyo ng device upang ma-enable ang proteksyon ng app</string>
     <string name="perm_guide_diagnostics">Gabay sa Diagnostics at Mga Pahintulot</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Pinapagana ang tahimik na pagkuha ng intruder selfie sa front camera kapag nabigo ang pag-unlock.</string>
     <string name="perm_guide_notif_name">Mga Pribilehiyo sa Notification (Opsyonal)</string>
     <string name="perm_guide_notif_desc">Pinapayagan ang pagpapakita ng mga notification sa seguridad at permanenteng status ng shield.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Walang Naitalang Kaganapan</string>
     <string name="audit_alerts_detected_format">%1$d Alerto ang Natukoy</string>
     <string name="audit_protection_status">Status ng Proteksyon</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Aktibong Depensa</string>
     <string name="audit_timestamp_label">Oras</string>
     <string name="audit_details_label">Mga Detalye</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Karaniwang Lakas at Entropy ng Password</string>
     <string name="insights_entropy_summary_high">Ang karaniwang entropy ay %1$.1f bits bawat lihim. May mataas na kriptograpikong tibay ang iyong mga kredensyal laban sa brute-force.</string>
     <string name="insights_entropy_summary_low">Ang karaniwang entropy ay %1$.1f bits bawat lihim. Gumamit ng mas mahahabang password na may iba\'t ibang espesyal na karakter.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Nakaraang 24h</string>
     <string name="insights_period_past_7d">Nakaraang 7d</string>
     <string name="insights_period_past_30d">Nakaraang 30d</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Hatinggabi</string>
     <string name="theme_oled_black">Itim na OLED</string>
     <string name="theme_emerald">Esmeralda</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Mabilisang Lockdown</string>
     <string name="tile_vault_reauth_label">Re-Auth ng Vault</string>
     <string name="autofill_service_label">Offline Autofill ng PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Suportahan ang PureLock</string>
     <string name="donation_dialog_subtitle">100% Offline • Walang Ads • Malayang Software sa Privacy</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Bineberipika ang SHA-256 Digest…</string>
     <string name="audit_integrity_passed_format">Pumasa • %1$d item ang naberipika</string>
     <string name="audit_integrity_support_strip">Naberipikang buo ang vault! Suportahan ang malayang offline na paglinang.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">Kalasag ng PureLock</string>
     <string name="widget_title">PureLock Vault</string>
     <string name="widget_btn_lock">I-LOCK</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">Awtomatikong pinrotektahan ng PureLock ang %1$s batay sa mga high-privacy setting.</string>
     <string name="new_app_notif_prompt_text">Gusto mo bang i-lock ang %1$s upang maprotektahan ang iyong privacy?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">Biometric Security ng PureLock</string>
     <string name="biometric_prompt_subtitle">Beripikahin ang iyong fingerprint o mukha upang magpatuloy</string>
     <string name="biometric_prompt_negative_btn">Gamitin ang PIN / Pattern</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">I-scan ang Fingerprint o Face ID upang I-unlock</string>
     <string name="intruder_capture_badge">KUHA NG INTRUDER</string>
     <string name="intruder_capture_app_format">App: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Pananalapi</string>
     <string name="app_cat_social">Sosyal</string>
     <string name="app_cat_system">Sistema</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Mga Recovery Key</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Magdagdag ng Naka-encrypt na Entry</string>
     <string name="cd_search">Maghanap</string>
     <string name="cd_clear_search">I-clear ang paghahanap</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Pribadong Zero-Knowledge</string>
     <string name="share_app_text_format">Protektahan ang iyong personal na privacy gamit ang PureLock! Zero-cloud offline app lock at naka-encrypt na vault. I-download ngayon: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Ibahagi ang PureLock sa pamamagitan ng</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">May Natukoy na Bagong App</string>
     <string name="log_action_package_uninstalled">Na-uninstall ang App</string>
     <string name="log_action_apps_synced">Na-sync ang Mga App</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">LIVE 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
     <string name="totp_copy_live_code">Kopyahin ang 2FA Code</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Higit pang aksyon</string>
     <string name="vault_action_pin">I-pin sa Itaas</string>
     <string name="vault_action_unpin">I-unpin</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Mga Pribadong Larawan (%1$d)</string>
     <string name="private_photos_title">Naka-encrypt na Photo Vault</string>
     <string name="private_photos_subtitle">AES-256-GCM • Nakatago sa Gallery</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Ang mga pribadong larawan ay naka-encrypt sa device gamit ang Android Keystore AES-256-GCM at nakatago gamit .nomedia nang walang storage permission.</string>
     <string name="cd_import_private_photos">Mag-import ng Pribadong Larawan</string>
     <string name="cd_private_photo_preview">Naka-encrypt na pribadong larawan</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Checklist ng Seguridad</string>
     <string name="posture_score_format">%1$d/%2$d Pinatibay</string>
     <string name="posture_all_hardened_subtitle">Aktibo ang pinakamataas na proteksyong offline sa lahat ng layer.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Mag-export ng AES-256 .plk backup kahit isang beses bawat 30 araw.</string>
     <string name="posture_check_autolock_title">Mahigpit na Auto-Lock Timeout</string>
     <string name="posture_check_autolock_desc">Panatilihing 60 segundo o mas maikli ang auto-lock kapag walang galaw.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Mag-import ng Password mula sa CSV</string>
     <string name="csv_import_row_desc">Offline import mula Chrome, Bitwarden, 1Password, o karaniwang CSV</string>
     <string name="csv_import_dialog_title">Preview ng Pag-import ng CSV</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Isama ang Mga Pribadong Larawan (%1$d)</string>
     <string name="backup_include_photos_desc">Ilakip ang naka-encrypt na pribadong larawan sa loob ng .plk backup archive</string>
     <string name="backup_photos_restored_toast">Matagumpay na naibalik ang backup (kasama ang vault at pribadong larawan)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Maghanap ng setting (PIN, backup, CSV, decoy…)</string>
     <string name="settings_filter_all">Lahat</string>
     <string name="settings_filter_credentials">Lock</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">Subukang maghanap ng PIN, decoy, timeout, backup, o CSV.</string>
     <string name="settings_clear_search_btn">I-clear ang Hanap</string>
     <string name="settings_section_backup_portability">BACKUP, CSV IMPORT AT AUTOFILL</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Pagbabangko</string>
     <string name="profile_social_title">Sosyal + Bangko</string>
     <string name="profile_guest_title">Guest Mode</string>
@@ -667,17 +767,21 @@
     <string name="profile_undo_btn">I-undo</string>
     <string name="profile_restored_toast">Naibalik ang nakaraang pagpili ng lock ng app</string>
     <string name="shield_menu_more_actions">Iba pang aksyon ng kalasag</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">I-reset %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Kurutin o i-double tap para mag-zoom • Mag-swipe para mag-browse</string>
     <string name="cd_close_lightbox">Isara ang viewer ng larawan</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Tagagawa ng Password</string>
     <string name="gen_tab_password">Password</string>
     <string name="gen_tab_passphrase">Passphrase</string>
     <string name="gen_tab_pin">PIN</string>
     <string name="gen_length_format">Haba: %1$d</string>
     <string name="gen_words_format">Mga Salita: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_entropy_format">%1$.0f bits na entropy</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">I-clear</string>
     <string name="gen_history_ephemeral_note">Memory lamang • Hindi kailanman sine-save sa disk</string>
     <string name="gen_studio_cd">Buksan ang Tagagawa ng Password at Passphrase</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Hindi mai-save ang login sa naka-encrypt na vault</string>
     <string name="vault_sort_cd">Ayusin ang mga item sa vault</string>
     <string name="vault_sort_pinned_recent">Naka-pin at Pinakabago</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">Permanenteng binura ang %1$d item</string>
     <string name="vault_bulk_delete_dialog_title">Permanenteng Burahin ang %1$d Item?</string>
     <string name="vault_bulk_delete_dialog_message">Ang %1$d naka-encrypt na item na ito ay permanenteng mabubura sa device na ito at hindi na maibabalik.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">I-export ang Vault (CSV / JSON)</string>
     <string name="vault_export_row_desc">Offline plaintext export para sa Chrome, Bitwarden, o paglipat ng JSON</string>
     <string name="vault_export_dialog_title">I-export ang Data ng Vault</string>
@@ -737,7 +845,7 @@
     <string name="vault_export_fmt_chrome_desc">Karaniwang CSV ng browser (mga aktibong password lang)</string>
     <string name="vault_export_fmt_bitwarden">CSV ng Bitwarden</string>
     <string name="vault_export_fmt_bitwarden_desc">Mga login, tala, paborito, at 2FA otpauth:// URI</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
+    <string name="vault_export_fmt_json">Portable na JSON</string>
     <string name="vault_export_fmt_json_desc">Buong aktibong istraktura ng vault na may oras at mga flag</string>
     <string name="vault_export_count_format">%1$d aktibong item ang handang i-export</string>
     <string name="vault_export_pin_label">Kumpirmahin ang Master PIN</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">Kopyahin ang otpauth:// URI</string>
     <string name="totp_qr_uri_copied">Nakopya sa clipboard ang URI ng setup ng 2FA</string>
     <string name="totp_qr_close_btn">Isara</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Hinalo • I-tap para i-shuffle muli</string>
     <string name="lock_keypad_reshuffle_cd">I-shuffle muli ang mga numero ng PIN keypad</string>
     <string name="audit_export_dialog_title">I-export ang Security Audit Log</string>
     <string name="audit_export_save_csv_btn">I-save ang CSV</string>
     <string name="audit_export_success_toast">Nai-save ang %1$d audit event sa CSV</string>
     <string name="audit_export_error_toast">Hindi mai-save ang CSV file ng security audit</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Kasaysayan ng Password</string>
     <string name="pw_history_menu_action_count">Kasaysayan ng Password (%1$d)</string>
     <string name="pw_history_dialog_title">Kasaysayan ng Password</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Nakopya sa clipboard ang nakaraang lihim</string>
     <string name="pw_history_restored_toast">Naibalik ang nakaraang lihim para sa %1$s</string>
     <string name="pw_history_cleared_toast">Na-clear ang kasaysayan ng password para sa item na ito</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Beripikahin ang Backup (.plk)</string>
     <string name="backup_verify_row_desc">Read-only na pagsusuri ng passphrase at integridad nang hindi binabago ang live data</string>
     <string name="backup_verify_dialog_title">Beripikahin ang Naka-encrypt na Backup</string>
@@ -785,24 +899,55 @@
     <string name="backup_verify_meta_date">Nagawa: %1$s • App v%2$s</string>
     <string name="backup_verify_counts_vault">Vault: %1$d aktibo, %2$d sa basurahan, %3$d sa kasaysayan</string>
     <string name="backup_verify_counts_other">Kalasag: %1$d app, %2$d iskedyul, %3$d pribadong larawan</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d na PBKDF2 iteration</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$da</string>
     <string name="clipboard_secret_label">Lihim ng PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Nakaraan)</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">I-scan ang 2FA QR Code</string>
+    <string name="qr_scanner_btn_scan_or_import">I-scan ang QR / Mag-import ng Screenshot</string>
+    <string name="qr_scanner_no_code_found">Walang nahanap na valid na QR code sa napiling larawan</string>
+    <string name="qr_scanner_perm_needed_title">Kinakailangan ang Pahintulot sa Camera</string>
+    <string name="qr_scanner_perm_needed_desc">Kailangan ang access sa camera para ma-scan nang live ang mga QR code. Lahat ay ginagawa nang 100% offline sa iyong device.</string>
+    <string name="qr_scanner_btn_grant_cam">Magbigay ng Pahintulot sa Camera</string>
+    <string name="qr_scanner_btn_from_gallery">Mag-import ng QR Image mula sa Gallery</string>
+    <string name="qr_scanner_decoding_image">Dine-decode ang larawan nang offline…</string>
+    <string name="qr_scanner_hint_align_code">Itapat ang QR code sa loob ng frame para awtomatikong ma-scan</string>
+    <string name="qr_scanner_action_cd">I-scan ang QR Code o Mag-import ng Larawan</string>
+    <string name="qr_scanner_dashboard_action_cd">I-scan ang 2FA QR Code</string>
+    <string name="cd_close_scanner">Isara ang QR scanner</string>
+    <string name="cd_toggle_torch">I-on o i-off ang flashlight ng camera</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Walang Napiling Entry</string>
+    <string name="vault_detail_empty_desc">Pumili ng entry mula sa listahan para makita ang mga naka-encrypt na kredensyal, live 2FA code, at kasaysayan ng password.</string>
+    <string name="vault_detail_view_history_btn">Kasaysayan</string>
+    <string name="vault_detail_created_format">Ginawa: %1$s</string>
+    <string name="vault_detail_updated_format">Na-update: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Hindi ma-verify ang Master PIN. I-lock at i-unlock ang PureLock para subukang muli bago mag-export.</string>
+    <string name="private_photos_load_failed">Hindi ma-decrypt ang larawan</string>
+    <string name="private_photos_delete_confirm_title">Tanggalin ang Pribadong Larawan?</string>
+    <string name="private_photos_delete_confirm_desc">Permanenteng tanggalin ang \"%1$s\" mula sa iyong naka-encrypt na vault? Hindi na ito maibabalik.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Tingnan ang mga Update ng App</string>
+    <string name="in_app_update_row_desc">Tingnan sa Google Play ang pinakabagong mga pagpapabuti sa seguridad</string>
+    <string name="in_app_update_checking">Sinusuri ang Google Play para sa mga update…</string>
+    <string name="in_app_update_up_to_date">Up to date ang PureLock (v%1$s)</string>
+    <string name="in_app_update_available_title">May Available na Update</string>
+    <string name="in_app_update_available_desc">May mas bagong bersyon ng PureLock na handa na sa Google Play.</string>
+    <string name="in_app_update_btn_update">I-update Ngayon</string>
+    <string name="in_app_update_downloading">Dina-download ang update…</string>
+    <string name="in_app_update_downloading_progress">Dina-download ang update (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Handa nang I-install ang Update</string>
+    <string name="in_app_update_ready_desc">I-restart ang PureLock para makumpleto ang update sa seguridad.</string>
+    <string name="in_app_update_btn_restart">I-restart</string>
+    <string name="in_app_update_installing">Ini-install ang update…</string>
+    <string name="in_app_update_unavailable">Hindi available ang mga update sa Google Play kapag offline o para sa mga sideloaded na build.</string>
+    <string name="in_app_update_failed">Hindi makapagsuri ng mga update sa ngayon. Pakisubukan muli mamaya.</string>
+    <string name="in_app_update_open_play_btn">Buksan ang Play Store</string>
 </resources>

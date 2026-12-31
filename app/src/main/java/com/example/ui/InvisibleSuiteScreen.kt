@@ -31,13 +31,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.service.InAppUpdateStatus
+import com.example.service.InAppUpdateUiState
+import com.example.util.SmartPromptsManager
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InvisibleSuiteScreen(
     viewModel: PureLockViewModel,
     initialFocusSection: SettingsSectionFocus? = null,
-    onFocusConsumed: () -> Unit = {}
+    onFocusConsumed: () -> Unit = {},
+    inAppUpdateState: InAppUpdateUiState = InAppUpdateUiState(),
+    onCheckForUpdates: () -> Unit = {},
+    onStartAvailableUpdate: () -> Unit = {},
+    onCompleteUpdate: () -> Unit = {}
 ) {
     val masterPin by viewModel.masterPin.collectAsState()
     val encryptedVaultItems by viewModel.encryptedVaultItems.collectAsState()
@@ -135,7 +142,7 @@ fun InvisibleSuiteScreen(
         "backup export import restore verify integrity dry-run plk encrypted photo photos csv json chrome bitwarden 1password keepass password autofill portability"
     )
     val showSupport = activeSectionFilter == SettingsSectionFocus.ALL &&
-        (normalizedQuery.isEmpty() || "support donate coffee paypal kofi architecture version offline".contains(normalizedQuery))
+        (normalizedQuery.isEmpty() || "support donate coffee paypal kofi architecture version offline update play store upgrade".contains(normalizedQuery))
     val anySectionVisible = showCredentials || showStealth || showTheme || showAutoLock || showBackup || showSupport
 
     Box(
@@ -911,6 +918,196 @@ fun InvisibleSuiteScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
                         )
+
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.16f),
+                            modifier = Modifier.padding(vertical = 4.dp)
+                        )
+
+                        when (inAppUpdateState.status) {
+                            InAppUpdateStatus.CHECKING -> {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    CircularProgressIndicator(
+                                        strokeWidth = 2.dp,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.in_app_update_checking),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                            InAppUpdateStatus.DOWNLOADING -> {
+                                val pct = inAppUpdateState.downloadProgressPercent
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    if (pct != null) {
+                                        LinearProgressIndicator(
+                                            progress = { pct / 100f },
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.in_app_update_downloading_progress, pct),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    } else {
+                                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                                        Text(
+                                            text = stringResource(R.string.in_app_update_downloading),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
+                            }
+                            InAppUpdateStatus.DOWNLOADED -> {
+                                Text(
+                                    text = stringResource(R.string.in_app_update_ready_title),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Button(
+                                    onClick = onCompleteUpdate,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 48.dp)
+                                        .testTag("btn_settings_update_restart")
+                                ) {
+                                    Icon(Icons.Default.RestartAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(stringResource(R.string.in_app_update_btn_restart))
+                                }
+                            }
+                            InAppUpdateStatus.UPDATE_AVAILABLE -> {
+                                Text(
+                                    text = stringResource(R.string.in_app_update_available_title),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Button(
+                                    onClick = onStartAvailableUpdate,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 48.dp)
+                                        .testTag("btn_settings_update_now")
+                                ) {
+                                    Icon(Icons.Default.SystemUpdate, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(stringResource(R.string.in_app_update_btn_update))
+                                }
+                            }
+                            InAppUpdateStatus.INSTALLING -> {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    CircularProgressIndicator(
+                                        strokeWidth = 2.dp,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.in_app_update_installing),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                            InAppUpdateStatus.UP_TO_DATE -> {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.CheckCircle,
+                                        contentDescription = null,
+                                        tint = com.example.ui.theme.StatusSuccess,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.in_app_update_up_to_date, com.example.BuildConfig.VERSION_NAME),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = com.example.ui.theme.StatusSuccess
+                                    )
+                                }
+                                OutlinedButton(
+                                    onClick = onCheckForUpdates,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 48.dp)
+                                        .testTag("btn_check_app_updates")
+                                ) {
+                                    Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(stringResource(R.string.in_app_update_row_title))
+                                }
+                            }
+                            InAppUpdateStatus.UNAVAILABLE,
+                            InAppUpdateStatus.ERROR -> {
+                                Text(
+                                    text = stringResource(
+                                        if (inAppUpdateState.status == InAppUpdateStatus.UNAVAILABLE) {
+                                            R.string.in_app_update_unavailable
+                                        } else {
+                                            R.string.in_app_update_failed
+                                        }
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Center
+                                )
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    OutlinedButton(
+                                        onClick = onCheckForUpdates,
+                                        shape = RoundedCornerShape(12.dp),
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .heightIn(min = 48.dp)
+                                            .testTag("btn_check_app_updates")
+                                    ) {
+                                        Text(stringResource(R.string.in_app_update_row_title), fontSize = 12.sp, maxLines = 1)
+                                    }
+                                    TextButton(
+                                        onClick = { SmartPromptsManager.openPlayStoreForRating(context) },
+                                        modifier = Modifier
+                                            .heightIn(min = 48.dp)
+                                            .testTag("btn_open_play_store_updates")
+                                    ) {
+                                        Text(stringResource(R.string.in_app_update_open_play_btn), fontSize = 12.sp, maxLines = 1)
+                                    }
+                                }
+                            }
+                            InAppUpdateStatus.IDLE -> {
+                                OutlinedButton(
+                                    onClick = onCheckForUpdates,
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 48.dp)
+                                        .testTag("btn_check_app_updates")
+                                ) {
+                                    Icon(Icons.Default.SystemUpdate, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(stringResource(R.string.in_app_update_row_title))
+                                }
+                            }
+                        }
                     }
                 }
             }

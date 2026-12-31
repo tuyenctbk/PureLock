@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">अचानक झटके की गति मिलने पर आपातकालीन लॉकडाउन सक्रिय करता है।</string>
     <string name="snapshots">स्नैपशॉट</string>
     <string name="trash_purge">Очищення кошика</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">रद्द करें</string>
     <string name="clear_search">खोज साफ़ करें</string>
     <string name="store_first_secret">पहला गुप्त नोट सहेजें</string>
     <string name="category_password">पासवर्ड</string>
     <string name="category_note">गुप्त नोट</string>
     <string name="category_pin">बैंक पिन</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">एन्क्रिप्शन पासफ़्रेज़</string>
     <string name="import_passphrase_label">डिक्रिप्शन पासफ़्रेज़</string>
     <string name="export_passphrase_hint">नोट्स फ़ाइल एन्क्रिप्ट करने के लिए मजबूत पासफ़्रेज़ दर्ज करें...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">डिक्रिप्शन विफल। गलत पासफ़्रेज़ या क्षतिग्रस्त फ़ाइल।</string>
     <string name="copied_clipboard_countdown">कॉपी हो गया! क्लिपबोर्ड %1$ds में साफ़ होगा</string>
     <string name="clear_clipboard_now">अभी साफ़ करें</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">क्लिपबोर्ड ऑटो-साफ़ विलंब</string>
     <string name="clipboard_clear_delay_desc">बैकग्राउंड में ताक-झाँक रोकने के लिए कॉपी किए गए रहस्यों को क्लिपबोर्ड मेमोरी से अपने आप हटाता है।</string>
     <string name="clipboard_delay_disabled">कभी नहीं (मैन्युअल साफ़ करें)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">कार्य</string>
     <string name="category_personal">व्यक्तिगत</string>
     <string name="category_finance">वित्त</string>
     <string name="category_passwords">पासवर्ड</string>
     <string name="category_pins">पिन</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">पहुँच स्वीकृत</string>
     <string name="lock_security_shield">PureLock सुरक्षा शील्ड</string>
     <string name="lock_auth_success_opening">प्रमाणीकरण सफल। %1$s खुल रहा है…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">रद्द करें और बाहर निकलें</string>
     <string name="lock_keypad_clear">साफ़ करें</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">जनरेटेड कॉपी करें</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">वॉल्ट अंतर्दृष्टि</string>
     <string name="vault_insights_subtitle">क्रिप्टोग्राफ़िक आँकड़े और मजबूती टेलीमेट्री</string>
     <string name="insights_strength_breakdown">पासवर्ड मजबूती विवरण</string>
     <string name="insights_category_distribution">श्रेणी वितरण</string>
     <string name="insights_usage_frequency">उपयोग और भंडारण आवृत्ति</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">निर्यात</string>
     <string name="import_btn_label">आयात</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">आपका वॉल्ट खाली है</string>
     <string name="empty_notes_main_desc">AES-256-GCM हार्डवेयर सुरक्षा के साथ अपने पासवर्ड, निजी नोट्स, बैंक पिन और संवेदनशील वस्तुओं को स्थानीय रूप से सुरक्षित रखें।</string>
     <string name="empty_category_title">कोई %1$s आइटम नहीं मिला</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">हटाए गए नोट्स और रहस्य स्थायी हार्डवेयर निष्कासन से पहले %1$d दिनों तक ट्रैश बिन में रहते हैं।</string>
     <string name="trash_banner_info">ट्रैश बिन हटाए गए आइटम सुरक्षित रखता है और %1$d दिनों बाद स्वतः मिटा देता है।</string>
     <string name="store_first_category_secret">%1$s में रहस्य सहेजें</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">एन्क्रिप्टेड वॉल्ट</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • ज़ीरो-नॉलेज</string>
     <string name="vault_clipboard_protected">क्लिपबोर्ड सुरक्षित</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">पिन</string>
     <string name="vault_filter_favorites">पसंदीदा</string>
     <string name="vault_filter_trash">ट्रैश</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">वॉल्ट</string>
     <string name="nav_shield">ऐप शील्ड</string>
     <string name="nav_intruder">घुसपैठिया</string>
     <string name="nav_settings">सेटिंग्स</string>
     <string name="nav_audit">ऑडिट</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">ज़ीरो-नॉलेज ऑफ़लाइन सुरक्षा</string>
     <string name="splash_status_initializing">AES-256 वॉल्ट प्रारंभ हो रहा है…</string>
     <string name="splash_badge_offline">100% ऑफ़लाइन • शून्य टेलीमेट्री</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d लॉक</string>
     <string name="shield_lock_all">सभी लॉक करें</string>
     <string name="shield_unlock_all">सभी अनलॉक करें</string>
     <string name="shield_details_title">सुरक्षा विवरण</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">PureLock में आपका स्वागत है</string>
     <string name="onboarding_welcome_desc">ज़ीरो-क्लाउड ऑफ़लाइन सुरक्षा इंजन।\nसैन्य-स्तरीय स्थानीय एन्क्रिप्शन के साथ अपने ऐप्स, फ़ोटो और रहस्यों की सुरक्षा करें।</string>
     <string name="onboarding_setup_key_title">मास्टर सुरक्षा कुंजी सेट करें</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">नीचे मास्टर पैटर्न बनाएँ</string>
     <string name="onboarding_selected_nodes_format">चयनित बिंदु: %1$s</string>
     <string name="onboarding_reset_pattern">पैटर्न रीसेट करें</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">ज़ीरो-नॉलेज गोपनीयता साझा करें</string>
     <string name="smart_share_desc">PureLock पसंद आ रहा है? अपने मित्रों और परिवार के साथ अधिकतम गोपनीयता सुरक्षा साझा करें!</string>
     <string name="smart_share_later">बाद में</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">आपकी 5-स्टार समीक्षा हमें PureLock को सभी के लिए 100% निःशुल्क और ज़ीरो-क्लाउड निजी रखने में मदद करती है!</string>
     <string name="smart_rate_not_now">अभी नहीं</string>
     <string name="smart_rate_btn">रेट करें</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">इंस्टॉल किए गए ऐप्स खोजें…</string>
     <string name="shield_no_apps_found">कोई ऐप इंस्टॉल या प्राप्त नहीं हुआ</string>
     <string name="shield_unlocked_state">अनलॉक</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">शेड्यूल हटाएँ</string>
     <string name="shield_all_apps_locked_toast">सभी %1$d ऐप्स लॉक हो गए</string>
     <string name="shield_all_apps_unlocked_toast">सभी ऐप्स अनलॉक हो गए</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">अदृश्य पैटर्न पथ</string>
     <string name="suite_random_keypad_title">यादृच्छिक कीपैड फेरबदल</string>
     <string name="suite_intruder_selfie_title">घुसपैठिया सेल्फी स्नैपशॉट</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">सभी एन्क्रिप्टेड नोट्स और लॉक कॉन्फ़िगरेशन को पासवर्ड-सुरक्षित बैकअप में निर्यात करें।</string>
     <string name="suite_import_backup_title">एन्क्रिप्टेड बैकअप बहाल करें</string>
     <string name="suite_import_backup_desc">AES-256 बैकअप फ़ाइल से नोट्स और सेटिंग्स पुनर्स्थापित करें।</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">घुसपैठिया स्नैपशॉट वॉल्ट</string>
     <string name="intruder_attempt_at">प्रयास: %1$s</string>
     <string name="intruder_attempt_app">लक्ष्य: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">अभी तक कोई श्रेणी डेटा उपलब्ध नहीं है।</string>
     <string name="insights_zero_cloud_title">ज़ीरो-क्लाउड हार्डवेयर सुरक्षा</string>
     <string name="insights_zero_cloud_desc">सभी वॉल्ट अंतर्दृष्टि बिना किसी नेटवर्क टेलीमेट्री या ट्रैकिंग के डिवाइस पर ही गणना की जाती हैं।</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">ठीक-ठाक (35-54 बिट्स)</string>
     <string name="insights_tier_weak">कमज़ोर (&lt;35 बिट्स)</string>
     <string name="insights_period_older">पुराना (&gt;30 दिन)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">बाहर निकलें</string>
     <string name="lock_fake_crash_system_alert">सिस्टम चेतावनी</string>
     <string name="lock_fake_crash_stopped">दुर्भाग्य से, %1$s बंद हो गया है।</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">ट्रिगर्स और टाइमआउट</string>
     <string name="suite_shake_title">हिलाकर लॉक करें</string>
     <string name="suite_autolock_label">ऑटो-लॉक टाइमआउट</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">घुसपैठिया फ़ोटो (%1$d)</string>
     <string name="vault_security_details_title">वॉल्ट सुरक्षा विवरण</string>
     <string name="vault_security_details_bullet1">• घुसपैठिया कैप्चर 1-3 असफल प्रयासों के बाद फ्रंट कैमरे से अपने आप फ़ोटो खींचता है।</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">स्नैपशॉट हटाएँ</string>
     <string name="clear_all_snapshots_title">सभी स्नैपशॉट साफ़ करें?</string>
     <string name="clear_all_snapshots_desc">इससे सभी घुसपैठिया फ़ोटो स्थायी रूप से हटा दी जाएँगी।</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">नॉक कोड</string>
     <string name="suite_change_pattern_title">मास्टर पैटर्न बदलें</string>
     <string name="suite_change_knock_title">नॉक कोड कॉन्फ़िगर करें (4-चतुर्थांश)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">अपने मास्टर पिन से अलग एक डिकॉय पिन दर्ज करें:</string>
     <string name="suite_duress_pin_configured_toast">ड्यूरेस पिन कॉन्फ़िगर हो गया</string>
     <string name="lock_unlock_biometrics">बायोमेट्रिक्स से अनलॉक करें</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock में शून्य इंटरनेट अनुमतियाँ हैं (\'android.permission.INTERNET\' शामिल नहीं है)।</string>
     <string name="insights_zero_cloud_bullet2">• सभी सुरक्षा लॉग, स्नैपशॉट, पिन और पैटर्न SQLCipher AES-256 से एन्क्रिप्टेड हैं।</string>
     <string name="insights_zero_cloud_bullet3">• ऐप लॉक आँकड़े कभी आपके डिवाइस से बाहर नहीं जाते।</string>
@@ -299,17 +357,23 @@
     <string name="got_it">समझ गया</string>
     <string name="btn_copy">कॉपी करें</string>
     <string name="btn_close">बंद करें</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">कुल नोट्स</string>
     <string name="insights_metric_encrypted_at_rest">संग्रहण में एन्क्रिप्टेड</string>
     <string name="insights_metric_health_index">स्वास्थ्य सूचकांक</string>
     <string name="details">विवरण</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds ऑटो-लॉक</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">संवेदनशील क्लिपबोर्ड स्वतः साफ़ किया गया।</string>
     <string name="backup_overdue_notif_text">30 दिनों से अधिक समय से कोई एन्क्रिप्टेड बैकअप नहीं लिया गया! अभी बैकअप लेने के लिए टैप करें।</string>
     <string name="backup_health_notif_title">बैकअप स्वास्थ्य चेतावनी</string>
     <string name="backup_health_channel_name">बैकअप स्वास्थ्य चेतावनियाँ</string>
     <string name="backup_health_channel_desc">30 दिनों से अधिक समय से कोई एन्क्रिप्टेड बैकअप न होने पर सूचित करता है।</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">सिंक्रनाइज़ किया गया: %1$d अनइंस्टॉल ऐप्स शील्ड से हटाए गए।</string>
     <string name="shield_synced_toast">इंस्टॉल किए गए ऐप्स सफलतापूर्वक सिंक्रनाइज़ हो गए।</string>
     <string name="shield_sync_apps">इंस्टॉल ऐप्स सिंक करें</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">एक्सेसिबिलिटी सेवा के माध्यम से त्वरित लॉक सत्यापन</string>
     <string name="shield_offline_desc">शून्य नेटवर्क अनुमतियाँ और कोई टेलीमेट्री नहीं</string>
     <string name="shield_decoy_desc">स्टील्थ कैलकुलेटर या नकली क्रैश छलावे</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">बंद करें</string>
     <string name="export">निर्यात करें</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore सत्यापित</string>
     <string name="splash_database_mounted">SQLCipher AES-256 DB माउंट किया गया</string>
     <string name="splash_defense_armed">सक्रिय सुरक्षा तैयार</string>
     <string name="splash_skip">छोड़ें</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">अनुमतियाँ और सेटअप गाइड</string>
     <string name="perm_guide_subtitle">ऐप शील्डिंग सक्षम करने के लिए आवश्यक डिवाइस विशेषाधिकार दें</string>
     <string name="perm_guide_diagnostics">निदान और अनुमति गाइड</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">असफल अनलॉक प्रयासों पर फ्रंट कैमरे से चुपचाप घुसपैठिए की सेल्फी लेने की सुविधा देता है।</string>
     <string name="perm_guide_notif_name">सूचना विशेषाधिकार (वैकल्पिक)</string>
     <string name="perm_guide_notif_desc">सुरक्षा सूचनाएँ और स्थायी शील्ड स्थिति दिखाने की अनुमति देता है।</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">कोई घटना दर्ज नहीं हुई</string>
     <string name="audit_alerts_detected_format">%1$d अलर्ट मिले</string>
     <string name="audit_protection_status">सुरक्षा स्थिति</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">सक्रिय सुरक्षा</string>
     <string name="audit_timestamp_label">समय-मुद्रा</string>
     <string name="audit_details_label">विवरण</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">औसत पासवर्ड मजबूती और एन्ट्रॉपी</string>
     <string name="insights_entropy_summary_high">औसत एन्ट्रॉपी प्रति रहस्य %1$.1f बिट्स है। आपके क्रेडेंशियल ब्रूट-फ़ोर्स हमलों के प्रति उच्च क्रिप्टोग्राफ़िक प्रतिरोध रखते हैं।</string>
     <string name="insights_entropy_summary_low">औसत एन्ट्रॉपी प्रति रहस्य %1$.1f बिट्स है। मिश्रित विशेष वर्णों के साथ लंबे पासवर्ड का उपयोग करने पर विचार करें।</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">पिछले 24 घंटे</string>
     <string name="insights_period_past_7d">पिछले 7 दिन</string>
     <string name="insights_period_past_30d">पिछले 30 दिन</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">मिडनाइट</string>
     <string name="theme_oled_black">OLED ब्लैक</string>
     <string name="theme_emerald">एमराल्ड</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">त्वरित लॉकडाउन</string>
     <string name="tile_vault_reauth_label">वॉल्ट पुनः-प्रमाणीकरण</string>
     <string name="autofill_service_label">PureLock ऑफ़लाइन ऑटोफ़िल</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">PureLock का समर्थन करें</string>
     <string name="donation_dialog_subtitle">100% ऑफ़लाइन • शून्य विज्ञापन • स्वतंत्र गोपनीयता सॉफ़्टवेयर</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">SHA-256 डाइजेस्ट सत्यापित हो रहा है…</string>
     <string name="audit_integrity_passed_format">सफल • %1$d इकाइयाँ सत्यापित</string>
     <string name="audit_integrity_support_strip">वॉल्ट अखंड सत्यापित! स्वतंत्र ऑफ़लाइन विकास का समर्थन करें।</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock शील्ड</string>
     <string name="widget_title">PureLock वॉल्ट</string>
     <string name="widget_btn_lock">लॉक करें</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">उच्च-गोपनीयता सेटिंग्स के आधार पर PureLock ने %1$s को अपने आप सुरक्षित कर दिया।</string>
     <string name="new_app_notif_prompt_text">क्या आप अपनी गोपनीयता सुरक्षित रखने के लिए %1$s को लॉक करना चाहेंगे?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock बायोमेट्रिक सुरक्षा</string>
     <string name="biometric_prompt_subtitle">आगे बढ़ने के लिए अपना फ़िंगरप्रिंट या चेहरा सत्यापित करें</string>
     <string name="biometric_prompt_negative_btn">पिन / पैटर्न उपयोग करें</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">अनलॉक करने के लिए फ़िंगरप्रिंट या फेस आईडी स्कैन करें</string>
     <string name="intruder_capture_badge">घुसपैठिया कैप्चर</string>
     <string name="intruder_capture_app_format">ऐप: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">वित्तीय</string>
     <string name="app_cat_social">सामाजिक</string>
     <string name="app_cat_system">सिस्टम</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">रिकवरी कुंजियाँ</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">एन्क्रिप्टेड प्रविष्टि जोड़ें</string>
     <string name="cd_search">खोजें</string>
     <string name="cd_clear_search">खोज साफ़ करें</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock ज़ीरो-नॉलेज गोपनीयता</string>
     <string name="share_app_text_format">PureLock के साथ अपनी व्यक्तिगत गोपनीयता सुरक्षित रखें! ज़ीरो-क्लाउड ऑफ़लाइन ऐप लॉक और एन्क्रिप्टेड वॉल्ट। अभी डाउनलोड करें: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">PureLock साझा करें</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">नया ऐप मिला</string>
     <string name="log_action_package_uninstalled">ऐप अनइंस्टॉल हुआ</string>
     <string name="log_action_apps_synced">ऐप्स सिंक हुए</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">लाइव 2FA</string>
     <string name="totp_refreshing_in_format">%1$dसे</string>
     <string name="totp_copy_live_code">2FA कोड कॉपी करें</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">अधिक विकल्प</string>
     <string name="vault_action_pin">शीर्ष पर पिन करें</string>
     <string name="vault_action_unpin">अनपिन करें</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">निजी फ़ोटो (%1$d)</string>
     <string name="private_photos_title">एन्क्रिप्टेड फ़ोटो वॉल्ट</string>
     <string name="private_photos_subtitle">AES-256-GCM • गैलरी से छिपा हुआ</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• निजी फ़ोटो Android Keystore AES-256-GCM से डिवाइस पर एन्क्रिप्ट होती हैं और बिना स्टोरेज अनुमति .nomedia द्वारा छिपाई जाती हैं।</string>
     <string name="cd_import_private_photos">निजी फ़ोटो आयात करें</string>
     <string name="cd_private_photo_preview">एन्क्रिप्टेड निजी फ़ोटो</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">सुरक्षा स्थिति जाँच सूची</string>
     <string name="posture_score_format">%1$d/%2$d सुरक्षित</string>
     <string name="posture_all_hardened_subtitle">सभी स्तरों पर अधिकतम ऑफ़लाइन सुरक्षा सक्रिय है।</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">कम से कम हर 30 दिन में AES-256 .plk बैकअप निर्यात करें।</string>
     <string name="posture_check_autolock_title">सख्त ऑटो-लॉक समयसीमा</string>
     <string name="posture_check_autolock_desc">जोखिम कम करने के लिए निष्क्रियता ऑटो-लॉक को 60 सेकंड या उससे कम रखें।</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">CSV से पासवर्ड आयात करें</string>
     <string name="csv_import_row_desc">Chrome, Bitwarden, 1Password या सामान्य CSV से ऑफ़लाइन आयात</string>
     <string name="csv_import_dialog_title">CSV आयात पूर्वावलोकन</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">निजी फ़ोटो शामिल करें (%1$d)</string>
     <string name="backup_include_photos_desc">.plk बैकअप संग्रह के भीतर एन्क्रिप्टेड निजी फ़ोटो जोड़ें</string>
     <string name="backup_photos_restored_toast">बैकअप सफलतापूर्वक पुनर्स्थापित (वॉल्ट और निजी फ़ोटो सहित)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">सेटिंग्स खोजें (PIN, बैकअप, CSV, छद्मवेश…)</string>
     <string name="settings_filter_all">सभी</string>
     <string name="settings_filter_credentials">लॉक</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">PIN, छद्मवेश, समयसीमा, बैकअप या CSV खोजकर देखें।</string>
     <string name="settings_clear_search_btn">खोज साफ़ करें</string>
     <string name="settings_section_backup_portability">बैकअप, CSV आयात और ऑटोफ़िल</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">बैंकिंग</string>
     <string name="profile_social_title">सोशल + बैंक</string>
     <string name="profile_guest_title">गेस्ट मोड</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">पूर्ववत करें</string>
     <string name="profile_restored_toast">पिछला ऐप लॉक चयन पुनर्स्थापित हुआ</string>
     <string name="shield_menu_more_actions">अधिक शील्ड विकल्प</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">रीसेट %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">ज़ूम के लिए पिंच या डबल-टैप • बदलने के लिए स्वाइप करें</string>
     <string name="cd_close_lightbox">फ़ोटो व्यूअर बंद करें</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">पासवर्ड जनरेटर</string>
     <string name="gen_tab_password">पासवर्ड</string>
     <string name="gen_tab_passphrase">पासफ़्रेज़</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">साफ़ करें</string>
     <string name="gen_history_ephemeral_note">केवल मेमोरी में • डिस्क पर कभी सहेजा नहीं जाता</string>
     <string name="gen_studio_cd">पासवर्ड व पासफ़्रेज़ जनरेटर खोलें</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">एन्क्रिप्टेड वॉल्ट में लॉगिन सहेजा नहीं जा सका</string>
     <string name="vault_sort_cd">वॉल्ट आइटम क्रमबद्ध करें</string>
     <string name="vault_sort_pinned_recent">पिन और हाल के</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">%1$d आइटम स्थायी रूप से हटाए गए</string>
     <string name="vault_bulk_delete_dialog_title">%1$d आइटम हमेशा के लिए हटाएँ?</string>
     <string name="vault_bulk_delete_dialog_message">ये %1$d एन्क्रिप्टेड आइटम इस डिवाइस से स्थायी रूप से मिटा दिए जाएँगे और पुनर्प्राप्त नहीं हो सकेंगे।</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">वॉल्ट निर्यात करें (CSV / JSON)</string>
     <string name="vault_export_row_desc">Chrome, Bitwarden, या JSON माइग्रेशन के लिए ऑफ़लाइन प्लेनटेक्स्ट निर्यात</string>
     <string name="vault_export_dialog_title">वॉल्ट डेटा निर्यात करें</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">otpauth:// URI कॉपी करें</string>
     <string name="totp_qr_uri_copied">2FA सेटअप URI क्लिपबोर्ड पर कॉपी हो गया</string>
     <string name="totp_qr_close_btn">बंद करें</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">फेरबदल कीपैड • बदलने के लिए टैप करें</string>
     <string name="lock_keypad_reshuffle_cd">पिन कीपैड अंक दोबारा फेरबदल करें</string>
     <string name="audit_export_dialog_title">सुरक्षा ऑडिट लॉग निर्यात करें</string>
     <string name="audit_export_save_csv_btn">CSV सहेजें</string>
     <string name="audit_export_success_toast">%1$d ऑडिट लॉग इवेंट CSV में सहेजे गए</string>
     <string name="audit_export_error_toast">सुरक्षा ऑडिट CSV फ़ाइल सहेजी नहीं जा सकी</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">पासवर्ड इतिहास</string>
     <string name="pw_history_menu_action_count">पासवर्ड इतिहास (%1$d)</string>
     <string name="pw_history_dialog_title">पासवर्ड इतिहास</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">पिछला पासवर्ड क्लिपबोर्ड पर कॉपी हो गया</string>
     <string name="pw_history_restored_toast">%1$s के लिए पिछला पासवर्ड बहाल हुआ</string>
     <string name="pw_history_cleared_toast">इस आइटम का पासवर्ड इतिहास साफ़ किया गया</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">बैकअप सत्यापित करें (.plk)</string>
     <string name="backup_verify_row_desc">लाइव डेटा बदले बिना रीड-ओनली पासफ़्रेज़ व अखंडता जाँच</string>
     <string name="backup_verify_dialog_title">एन्क्रिप्टेड बैकअप सत्यापित करें</string>
@@ -786,10 +900,13 @@
     <string name="backup_verify_counts_vault">वॉल्ट: %1$d सक्रिय, %2$d ट्रैश, %3$d इतिहास प्रविष्टियाँ</string>
     <string name="backup_verify_counts_other">शील्ड: %1$d ऐप्स, %2$d शेड्यूल, %3$d निजी फ़ोटो</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 पुनरावृत्तियाँ</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dदि</string>
     <string name="clipboard_secret_label">PureLock गोपनीय</string>
     <string name="pw_history_clipboard_label_format">%1$s (पिछला)</string>
 
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
     <string name="qr_scanner_header_title">2FA QR कोड स्कैन करें</string>
     <string name="qr_scanner_btn_scan_or_import">QR स्कैन करें / स्क्रीनशॉट आयात करें</string>
     <string name="qr_scanner_no_code_found">चयनित छवि में कोई मान्य QR कोड नहीं मिला</string>
@@ -803,6 +920,34 @@
     <string name="qr_scanner_dashboard_action_cd">2FA QR कोड स्कैन करें</string>
     <string name="cd_close_scanner">QR स्कैनर बंद करें</string>
     <string name="cd_toggle_torch">कैमरा टॉर्च टॉगल करें</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
     <string name="vault_detail_empty_title">कोई प्रविष्टि चयनित नहीं है</string>
     <string name="vault_detail_empty_desc">एन्क्रिप्टेड क्रेडेंशियल, लाइव 2FA कोड और पासवर्ड इतिहास देखने के लिए सूची से किसी प्रविष्टि का चयन करें।</string>
+    <string name="vault_detail_view_history_btn">इतिहास</string>
+    <string name="vault_detail_created_format">बनाया गया: %1$s</string>
+    <string name="vault_detail_updated_format">अपडेट किया गया: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">मास्टर PIN सत्यापित नहीं हो सका। एक्सपोर्ट करने से पहले फिर से कोशिश करने के लिए PureLock को लॉक और अनलॉक करें।</string>
+    <string name="private_photos_load_failed">फ़ोटो डिक्रिप्ट नहीं हो सका</string>
+    <string name="private_photos_delete_confirm_title">निजी फ़ोटो हटाएं?</string>
+    <string name="private_photos_delete_confirm_desc">क्या अपने एन्क्रिप्टेड वॉल्ट से \"%1$s\" को हमेशा के लिए हटाएं? इसे वापस नहीं लाया जा सकता।</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">ऐप अपडेट जांचें</string>
+    <string name="in_app_update_row_desc">नवीनतम सुरक्षा सुधारों के लिए Google Play जांचें</string>
+    <string name="in_app_update_checking">Google Play पर अपडेट जांचे जा रहे हैं…</string>
+    <string name="in_app_update_up_to_date">PureLock अप टू डेट है (v%1$s)</string>
+    <string name="in_app_update_available_title">अपडेट उपलब्ध है</string>
+    <string name="in_app_update_available_desc">Google Play पर PureLock का नया वर्ज़न तैयार है।</string>
+    <string name="in_app_update_btn_update">अभी अपडेट करें</string>
+    <string name="in_app_update_downloading">अपडेट डाउनलोड हो रहा है…</string>
+    <string name="in_app_update_downloading_progress">अपडेट डाउनलोड हो रहा है (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">अपडेट इंस्टॉल के लिए तैयार है</string>
+    <string name="in_app_update_ready_desc">सुरक्षा अपडेट पूरा करने के लिए PureLock को रीस्टार्ट करें।</string>
+    <string name="in_app_update_btn_restart">रीस्टार्ट करें</string>
+    <string name="in_app_update_installing">अपडेट इंस्टॉल हो रहा है…</string>
+    <string name="in_app_update_unavailable">ऑफ़लाइन या साइडलोडेड बिल्ड के लिए Google Play अपडेट उपलब्ध नहीं हैं।</string>
+    <string name="in_app_update_failed">अभी अपडेट नहीं जांचे जा सके। कृपया बाद में फिर कोशिश करें।</string>
+    <string name="in_app_update_open_play_btn">Play Store खोलें</string>
 </resources>

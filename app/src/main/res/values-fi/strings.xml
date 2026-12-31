@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Aktivoi hätälukituksen, kun äkillinen ravistus havaitaan.</string>
     <string name="snapshots">Kuvat</string>
     <string name="trash_purge">Automaattinen tyhjennysväli</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Peruuta</string>
     <string name="clear_search">Tyhjennä haku</string>
     <string name="store_first_secret">Tallenna ensimmäinen salainen muistiinpano</string>
     <string name="category_password">Salasana</string>
     <string name="category_note">Salainen muistiinpano</string>
     <string name="category_pin">Pankin PIN</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Salauslause</string>
     <string name="import_passphrase_label">Purkulause</string>
     <string name="export_passphrase_hint">Anna vahva salasanalause muistiinpanotiedoston salaamiseen...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Salauksen purku epäonnistui. Väärä lause tai vioittunut tiedosto.</string>
     <string name="copied_clipboard_countdown">Kopioitu! Leikepöytä tyhjennetään %1$d s kuluttua</string>
     <string name="clear_clipboard_now">Tyhjennä nyt</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Leikepöydän automaattisen tyhjennyksen viive</string>
     <string name="clipboard_clear_delay_desc">Poistaa kopioidut salaisuudet automaattisesti leikepöydältä taustasalakuuntelun estämiseksi.</string>
     <string name="clipboard_delay_disabled">Ei koskaan (tyhjennä manuaalisesti)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Työ</string>
     <string name="category_personal">Henkilökohtainen</string>
     <string name="category_finance">Talous</string>
     <string name="category_passwords">Salasanat</string>
     <string name="category_pins">PIN-koodit</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Pääsy sallittu</string>
     <string name="lock_security_shield">PureLock-turvasuoja</string>
     <string name="lock_auth_success_opening">Todennus onnistui. Avataan %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Peruuta ja poistu suojauksesta</string>
     <string name="lock_keypad_clear">Tyhjennä</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Kopioi luotu</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Holvin tiedot</string>
     <string name="vault_insights_subtitle">Salaustilastot ja vahvuustelemetria</string>
     <string name="insights_strength_breakdown">Salasanojen vahvuusjakauma</string>
     <string name="insights_category_distribution">Luokkajakauma</string>
     <string name="insights_usage_frequency">Käyttö- ja tallennustiheys</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Vie</string>
     <string name="import_btn_label">Tuo</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Holvisi on tyhjä</string>
     <string name="empty_notes_main_desc">Suojaa salasanasi, yksityiset muistiinpanosi, pankin PIN-koodisi ja arkaluonteiset kohteesi paikallisesti AES-256-GCM-laitteistosuojauksella.</string>
     <string name="empty_category_title">%1$s-kohteita ei löytynyt</string>
@@ -70,8 +96,10 @@
     <string name="empty_trash_desc">Poistetut muistiinpanot ja salaisuudet säilyvät roskakorissa %1$d päivää ennen pysyvää poistoa.</string>
     <string name="trash_banner_info">Roskakori suojaa poistetut kohteet. Ne poistetaan pysyvästi %1$d päivän kuluttua.</string>
     <string name="store_first_category_secret">Tallenna salaisuus kohteeseen %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Salattu holvi</string>
-    <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Zero-Knowledge</string>
+    <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Nollatietoturva</string>
     <string name="vault_clipboard_protected">Leikepöytä suojattu</string>
     <string name="vault_clipboard_wiping_in">Tyhjennetään arkaluonteinen leike %1$d s kuluttua</string>
     <string name="vault_clipboard_wiped_toast">Leikepöytä tyhjennetty heti</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN-koodit</string>
     <string name="vault_filter_favorites">Suosikit</string>
     <string name="vault_filter_trash">Roskakori</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Holvi</string>
     <string name="nav_shield">Sovellussuoja</string>
     <string name="nav_intruder">Tunkeutuja</string>
     <string name="nav_settings">Asetukset</string>
     <string name="nav_audit">Tarkistus</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Zero-Knowledge offline-tietoturva</string>
     <string name="splash_status_initializing">Alustetaan AES-256-holvia…</string>
     <string name="splash_badge_offline">100 % Offline • Nolla telemetriaa</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d lukittu</string>
     <string name="shield_lock_all">Lukitse kaikki</string>
     <string name="shield_unlock_all">Avaa kaikki</string>
     <string name="shield_details_title">Suojauksen tiedot</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Tervetuloa PureLockiin</string>
     <string name="onboarding_welcome_desc">Pilvitön offline-suojausmoottori.\nSuojaa sovelluksesi, valokuvasi ja salaisuutesi sotilastason paikallisella salauksella.</string>
     <string name="onboarding_setup_key_title">Määritä pääsuojausavain</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Piirrä pääkuvio alle</string>
     <string name="onboarding_selected_nodes_format">Valitut pisteet: %1$s</string>
     <string name="onboarding_reset_pattern">Nollaa kuvio</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Jaa Zero-Knowledge-yksityisyys</string>
     <string name="smart_share_desc">Pidätkö PureLockista? Jaa huippuluokan yksityisyyssuoja ystävillesi ja perheellesi!</string>
     <string name="smart_share_later">Myöhemmin</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">5 tähden arvostelusi auttaa pitämään PureLockin 100 % ilmaisena ja pilvettömänä kaikille!</string>
     <string name="smart_rate_not_now">Ei nyt</string>
     <string name="smart_rate_btn">Arvostele meidät</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Hae asennettuja sovelluksia…</string>
     <string name="shield_no_apps_found">Sovelluksia ei ole asennettu tai löytynyt</string>
     <string name="shield_unlocked_state">Avattu</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Poista aikataulu</string>
     <string name="shield_all_apps_locked_toast">Kaikki %1$d sovellusta lukittu</string>
     <string name="shield_all_apps_unlocked_toast">Kaikkien sovellusten lukitus avattu</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Näkymätön kuviopolku</string>
     <string name="suite_random_keypad_title">Satunnainen näppäinjärjestys</string>
     <string name="suite_intruder_selfie_title">Tunkeutujakuva</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Vie kaikki salatut muistiinpanot ja lukitut sovellusasetukset salasanasuojattuun varmuuskopioon.</string>
     <string name="suite_import_backup_title">Palauta salattu varmuuskopio</string>
     <string name="suite_import_backup_desc">Palauta muistiinpanot ja asetukset AES-256-varmuuskopiotiedostosta.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Tunkeilijakuvien holvi</string>
     <string name="intruder_attempt_at">Yritys: %1$s</string>
     <string name="intruder_attempt_app">Kohde: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Luokkatietoja ei ole vielä saatavilla.</string>
     <string name="insights_zero_cloud_title">Pilvitön laitteistosuojaus</string>
     <string name="insights_zero_cloud_desc">Kaikki holvitiedot lasketaan laitteella ilman verkkotelemetriaa tai seurantaa.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Kohtalainen (35-54 bittiä)</string>
     <string name="insights_tier_weak">Heikko (&lt;35 bittiä)</string>
     <string name="insights_period_older">Vanhemmat (&gt;30 pv)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Poistu</string>
     <string name="lock_fake_crash_system_alert">Järjestelmähälytys</string>
     <string name="lock_fake_crash_stopped">Valitettavasti %1$s pysähtyi.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Laukaisimet ja aikakatkaisu</string>
     <string name="suite_shake_title">Lukitse ravistamalla</string>
     <string name="suite_autolock_label">Automaattisen lukituksen aikakatkaisu</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Tunkeilijakuvat (%1$d)</string>
     <string name="vault_security_details_title">Holvin suojaustiedot</string>
     <string name="vault_security_details_bullet1">• Tunkeilijakuvaus ottaa automaattisesti kuvan etukameralla 1-3 epäonnistuneen yrityksen jälkeen.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Poista kuva</string>
     <string name="clear_all_snapshots_title">Tyhjennetäänkö kaikki kuvat?</string>
     <string name="clear_all_snapshots_desc">Tämä poistaa kaikki tunkeilijakuvat pysyvästi.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Koputuskoodi</string>
     <string name="suite_change_pattern_title">Vaihda pääkuvio</string>
     <string name="suite_change_knock_title">Määritä koputuskoodi (4-neljännes)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Syötä syötti-PIN, joka eroaa pää-PIN-koodistasi:</string>
     <string name="suite_duress_pin_configured_toast">Hätä-PIN määritetty</string>
     <string name="lock_unlock_biometrics">Avaa biometriikalla</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLockilla on NOLLA internet-käyttöoikeutta (\'android.permission.INTERNET\' on jätetty pois).</string>
     <string name="insights_zero_cloud_bullet2">• Kaikki suojauslokit, kuvat, PIN-koodit ja kuviot salataan SQLCipher AES-256:lla.</string>
     <string name="insights_zero_cloud_bullet3">• Sovellusten lukitustilastot eivät koskaan poistu laitteestasi.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Selvä</string>
     <string name="btn_copy">Kopioi</string>
     <string name="btn_close">Sulje</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Muistiinpanoja yhteensä</string>
     <string name="insights_metric_encrypted_at_rest">Salattu levossa</string>
     <string name="insights_metric_health_index">Turvaindeksi</string>
     <string name="details">Tiedot</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds autom. lukitus</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Arkaluonteinen leikepöytä tyhjennetty automaattisesti.</string>
     <string name="backup_overdue_notif_text">Salattua varmuuskopiota ei ole tehty yli 30 päivään! Napauta varmuuskopioidaksesi nyt.</string>
     <string name="backup_health_notif_title">Varmuuskopioinnin kuntovaroitus</string>
     <string name="backup_health_channel_name">Varmuuskopioinnin tilavaroitukset</string>
     <string name="backup_health_channel_desc">Varoittaa, kun salattua varmuuskopiota ei ole tehty yli 30 päivään.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Synkronoitu: %1$d poistettua sovellusta poistettu suojauksesta.</string>
     <string name="shield_synced_toast">Asennetut sovellukset synkronoitu onnistuneesti.</string>
     <string name="shield_sync_apps">Synkronoi asennetut sovellukset</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Välitön lukituksen varmistus esteettömyyspalvelun kautta</string>
     <string name="shield_offline_desc">Nolla verkkokäyttöoikeutta eikä telemetriaa</string>
     <string name="shield_decoy_desc">Naamiointi laskimeksi tai valekaatumiseksi</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Sulje</string>
     <string name="export">Vie</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore vahvistettu</string>
     <string name="splash_database_mounted">SQLCipher AES-256 -tietokanta liitetty</string>
     <string name="splash_defense_armed">Aktiivinen puolustus valmiina</string>
     <string name="splash_skip">Ohita</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Käyttöoikeus- ja asennusopas</string>
     <string name="perm_guide_subtitle">Myönnä tarvittavat laiteoikeudet sovellussuojan käyttöönottoon</string>
     <string name="perm_guide_diagnostics">Diagnostiikka- ja käyttöoikeusopas</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Mahdollistaa hiljaisen etukameran tunkeilijaselfien epäonnistuneilla avausyrityksillä.</string>
     <string name="perm_guide_notif_name">Ilmoitusluvat (Valinnainen)</string>
     <string name="perm_guide_notif_desc">Sallii suojausilmoitusten ja pysyvän suojaustilan näyttämisen.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Ei kirjattuja tapahtumia</string>
     <string name="audit_alerts_detected_format">%1$d hälytystä havaittu</string>
     <string name="audit_protection_status">Suojaustila</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Aktiivinen puolustus</string>
     <string name="audit_timestamp_label">Aikaleima</string>
     <string name="audit_details_label">Tiedot</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Keskimääräinen salasanan vahvuus ja entropia</string>
     <string name="insights_entropy_summary_high">Keskimääräinen entropia on %1$.1f bittiä salaisuutta kohden. Tunnuksillasi on korkea salakirjoituksellinen kestävyys raa\'an voiman hyökkäyksiä vastaan.</string>
     <string name="insights_entropy_summary_low">Keskimääräinen entropia on %1$.1f bittiä salaisuutta kohden. Harkitse pidempiä salasanoja erikoismerkkien kera.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Viimeiset 24 h</string>
     <string name="insights_period_past_7d">Viimeiset 7 pv</string>
     <string name="insights_period_past_30d">Viimeiset 30 pv</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Keskiyö</string>
     <string name="theme_oled_black">OLED-musta</string>
     <string name="theme_emerald">Smaragdi</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Pikalukitus</string>
     <string name="tile_vault_reauth_label">Holvin uudelleentodennus</string>
     <string name="autofill_service_label">PureLock Offline-automaattitäyttö</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Tue PureLockia</string>
     <string name="donation_dialog_subtitle">100 % Offline • Ei mainoksia • Riippumaton tietosuojaohjelmisto</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Tarkistetaan SHA-256-tiivistettä…</string>
     <string name="audit_integrity_passed_format">Läpäisty • %1$d kohdetta vahvistettu</string>
     <string name="audit_integrity_support_strip">Holvi todettu eheäksi! Tue riippumatonta offline-kehitystä.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock-suoja</string>
     <string name="widget_title">PureLock-holvi</string>
     <string name="widget_btn_lock">LUKITSE</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock suojasi kohteen %1$s automaattisesti korkean yksityisyyden asetusten perusteella.</string>
     <string name="new_app_notif_prompt_text">Haluatko lukita kohteen %1$s yksityisyytesi suojaamiseksi?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock Biometrinen suojaus</string>
     <string name="biometric_prompt_subtitle">Vahvista sormenjälkesi tai kasvosi jatkaaksesi</string>
     <string name="biometric_prompt_negative_btn">Käytä PIN / Kuviota</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">Skannaa sormenjälki tai Face ID avataksesi</string>
     <string name="intruder_capture_badge">TUNKEILIJAKAAPPAUS</string>
     <string name="intruder_capture_app_format">Sovellus: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Talous</string>
     <string name="app_cat_social">Sosiaaliset</string>
     <string name="app_cat_system">Järjestelmä</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Palautusavaimet</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dmin</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Lisää salattu merkintä</string>
     <string name="cd_search">Hae</string>
     <string name="cd_clear_search">Tyhjennä haku</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Zero-Knowledge Tietosuoja</string>
     <string name="share_app_text_format">Suojaa henkilökohtainen yksityisyytesi PureLockilla! Pilvitön offline-sovelluslukko &amp; salattu holvi. Lataa nyt: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Jaa PureLock sovelluksella</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,12 +651,14 @@
     <string name="log_action_new_package_detected">Uusi sovellus havaittu</string>
     <string name="log_action_package_uninstalled">Sovellus poistettu</string>
     <string name="log_action_apps_synced">Sovellukset synkronoitu</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">LIVE 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
     <string name="totp_copy_live_code">Kopioi 2FA-koodi</string>
     <string name="totp_code_copied_toast">2FA-koodi kopioitu (%1$s)</string>
     <string name="totp_field_secret_label">2FA-salausavain (Base32) tai otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP tai otpauth://totp/...</string>
     <string name="totp_uri_parsed_hint">Tilin tiedot täytetty automaattisesti otpauth:// URI:sta</string>
     <string name="totp_live_preview_label">Reaaliaikainen esikatselu</string>
     <string name="totp_static_backup_hint">Tallennettu staattisena 2FA-palautuskoodina</string>
@@ -576,7 +666,7 @@
     <string name="totp_show_raw_secret">Näytä salausavain</string>
     <string name="totp_hide_raw_secret">Piilota salausavain</string>
     <string name="vault_summary_items_label">Kohteet</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
+    <string name="vault_summary_totp_label">Reaaliaikainen 2FA</string>
     <string name="vault_summary_issues_format">%1$d korjattavaa</string>
     <string name="vault_summary_all_clear">Kunnossa</string>
     <string name="vault_health_audit_title">Salasanojen kuntotarkistus</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Lisää toimintoja</string>
     <string name="vault_action_pin">Kiinnitä ylös</string>
     <string name="vault_action_unpin">Irrota</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Yksityiset kuvat (%1$d)</string>
     <string name="private_photos_title">Salattu kuvaholvi</string>
     <string name="private_photos_subtitle">AES-256-GCM • Piilotettu galleriasta</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Yksityiset kuvat salataan laitteella Android Keystore AES-256-GCM:llä ja piilotetaan .nomedia-tiedostolla ilman tallennusoikeuksia.</string>
     <string name="cd_import_private_photos">Tuo yksityisiä kuvia</string>
     <string name="cd_private_photo_preview">Salattu yksityinen kuva</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Suojauksen tarkistuslista</string>
     <string name="posture_score_format">%1$d/%2$d Suojattu</string>
     <string name="posture_all_hardened_subtitle">Maksimaalinen offline-suojaus käytössä kaikilla tasoilla.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Vie AES-256 .plk-varmuuskopio vähintään 30 päivän välein.</string>
     <string name="posture_check_autolock_title">Tiukka automaattilukituksen aikakatkaisu</string>
     <string name="posture_check_autolock_desc">Pidä käyttämättömyyden automaattilukitus enintään 60 sekunnissa.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Tuo salasanat CSV-tiedostosta</string>
     <string name="csv_import_row_desc">Offline-tuonti Chromesta, Bitwardenista, 1Passwordista tai yleisestä CSV:stä</string>
     <string name="csv_import_dialog_title">Esikatsele CSV-tuontia</string>
@@ -637,7 +733,7 @@
     <string name="csv_format_1password">1Password / KeePass</string>
     <string name="csv_format_generic">Tavallinen CSV</string>
     <string name="csv_import_stat_logins">Kirjautumiset &amp; muistiinpanot</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
+    <string name="csv_import_stat_totp">Reaaliaikainen 2FA</string>
     <string name="csv_import_stat_duplicates">Kaksoiskappaleet ohitettu</string>
     <string name="csv_import_preview_header">Salaukseen valmiit kohteet</string>
     <string name="csv_import_more_items_format">+%1$d salattua kohdetta lisää</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Sisällytä yksityiset kuvat (%1$d)</string>
     <string name="backup_include_photos_desc">Upota salatut yksityiset kuvat .plk-varmuuskopioarkistoon</string>
     <string name="backup_photos_restored_toast">Varmuuskopio palautettu (sisältäen holvin ja yksityiset kuvat)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Hae asetuksia (PIN, varmuuskopio, CSV, naamiointi…)</string>
     <string name="settings_filter_all">Kaikki</string>
     <string name="settings_filter_credentials">Lukko</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">Kokeile hakea hakusanoilla PIN, naamiointi, aikakatkaisu, varmuuskopio tai CSV.</string>
     <string name="settings_clear_search_btn">Tyhjennä haku</string>
     <string name="settings_section_backup_portability">VARMUUSKOPIO, CSV-TUONTI &amp; AUTOMAATTITÄYTTÖ</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Pankki</string>
     <string name="profile_social_title">Some + Pankki</string>
     <string name="profile_guest_title">Vierastila</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Kumoa</string>
     <string name="profile_restored_toast">Edellinen sovelluslukitusvalinta palautettu</string>
     <string name="shield_menu_more_actions">Lisää suojatoimintoja</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Nollaa %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Nipistä tai kaksoisnapauta zoomataksesi • Pyyhkäise selataksesi</string>
     <string name="cd_close_lightbox">Sulje kuvanäkymä</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Salasanageneraattori</string>
     <string name="gen_tab_password">Salasana</string>
     <string name="gen_tab_passphrase">Salasanalause</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Tyhjennä</string>
     <string name="gen_history_ephemeral_note">Vain muistissa • Ei koskaan tallenneta levylle</string>
     <string name="gen_studio_cd">Avaa salasana- ja lausegeneraattori</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Kirjautumista ei voitu tallentaa salattuun holviin</string>
     <string name="vault_sort_cd">Lajittele holvin kohteet</string>
     <string name="vault_sort_pinned_recent">Kiinnitetyt &amp; Viimeisimmät</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">Poistettiin %1$d kohde(tta) pysyvästi</string>
     <string name="vault_bulk_delete_dialog_title">Poistetaanko %1$d kohde(tta) ikuisesti?</string>
     <string name="vault_bulk_delete_dialog_message">Nämä %1$d salattua kohdetta poistetaan pysyvästi tältä laitteelta eikä niitä voi palauttaa.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Vie holvi (CSV / JSON)</string>
     <string name="vault_export_row_desc">Salaamaton offline-vienti Chrome-, Bitwarden- tai JSON-siirtoon</string>
     <string name="vault_export_dialog_title">Vie holvin tiedot</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">Kopioi otpauth:// URI</string>
     <string name="totp_qr_uri_copied">2FA-määritys-URI kopioitu leikepöydälle</string>
     <string name="totp_qr_close_btn">Sulje</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Sekoitettu • Sekoita napauttamalla</string>
     <string name="lock_keypad_reshuffle_cd">Sekoita PIN-näppäimistön numerot</string>
     <string name="audit_export_dialog_title">Vie suojauksen tarkistusloki</string>
     <string name="audit_export_save_csv_btn">Tallenna CSV</string>
     <string name="audit_export_success_toast">Tallennettu %1$d lokitapahtumaa CSV-tiedostoon</string>
     <string name="audit_export_error_toast">Turvallisuuslokin CSV-tiedostoa ei voitu tallentaa</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Salasanahistoria</string>
     <string name="pw_history_menu_action_count">Salasanahistoria (%1$d)</string>
     <string name="pw_history_dialog_title">Salasanahistoria</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Aiempi salaisuus kopioitu leikepöydälle</string>
     <string name="pw_history_restored_toast">Palautettiin aiempi salaisuus kohteelle %1$s</string>
     <string name="pw_history_cleared_toast">Salasanahistoria tyhjennetty tältä kohteelta</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Tarkista varmuuskopio (.plk)</string>
     <string name="backup_verify_row_desc">Vain luku -salasanan ja eheyden tarkistus muuttamatta nykyisiä tietoja</string>
     <string name="backup_verify_dialog_title">Tarkista salattu varmuuskopio</string>
@@ -786,23 +900,54 @@
     <string name="backup_verify_counts_vault">Holvi: %1$d aktiivista, %2$d roskakorissa, %3$d historiatietoa</string>
     <string name="backup_verify_counts_other">Suoja: %1$d sovellusta, %2$d aikataulua, %3$d yksityistä kuvaa</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2-iteraatiota</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dpv</string>
     <string name="clipboard_secret_label">PureLock-salaisuus</string>
     <string name="pw_history_clipboard_label_format">%1$s (Edellinen)</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Skannaa 2FA-QR-koodi</string>
+    <string name="qr_scanner_btn_scan_or_import">Skannaa QR / Tuo kuvakaappaus</string>
+    <string name="qr_scanner_no_code_found">Valitusta kuvasta ei löytynyt kelvollista QR-koodia</string>
+    <string name="qr_scanner_perm_needed_title">Kameran käyttöoikeus vaaditaan</string>
+    <string name="qr_scanner_perm_needed_desc">Kameran käyttöoikeus tarvitaan QR-koodien lukemiseen reaaliajassa. Kaikki tapahtuu 100 % offline-tilassa laitteellasi.</string>
+    <string name="qr_scanner_btn_grant_cam">Myönnä kameran käyttöoikeus</string>
+    <string name="qr_scanner_btn_from_gallery">Tuo QR-kuva galleriasta</string>
+    <string name="qr_scanner_decoding_image">Puretaan kuvaa offline-tilassa…</string>
+    <string name="qr_scanner_hint_align_code">Kohdista QR-koodi kehykseen automaattista skannausta varten</string>
+    <string name="qr_scanner_action_cd">Skannaa QR-koodi tai tuo kuva</string>
+    <string name="qr_scanner_dashboard_action_cd">Skannaa 2FA-QR-koodi</string>
+    <string name="cd_close_scanner">Sulje QR-skanneri</string>
+    <string name="cd_toggle_torch">Kytke kameran taskulamppu päälle/pois</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Merkintää ei ole valittu</string>
+    <string name="vault_detail_empty_desc">Valitse merkintä luettelosta nähdäksesi salatut tunnistetiedot, reaaliaikaiset 2FA-koodit ja salasanahistorian.</string>
+    <string name="vault_detail_view_history_btn">Historia</string>
+    <string name="vault_detail_created_format">Luotu: %1$s</string>
+    <string name="vault_detail_updated_format">Päivitetty: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Pää-PIN-koodia ei voitu vahvistaa. Lukitse ja avaa PureLock yrittääksesi uudelleen ennen vientiä.</string>
+    <string name="private_photos_load_failed">Valokuvan salausta ei voitu purkaa</string>
+    <string name="private_photos_delete_confirm_title">Poistetaanko yksityinen valokuva?</string>
+    <string name="private_photos_delete_confirm_desc">Poistetaanko \"%1$s\" pysyvästi salatusta holvistasi? Tätä toimintoa ei voi kumota.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Tarkista sovelluspäivitykset</string>
+    <string name="in_app_update_row_desc">Tarkista uusimmat tietoturvaparannukset Google Play -kaupasta</string>
+    <string name="in_app_update_checking">Tarkistetaan päivityksiä Google Play -kaupasta…</string>
+    <string name="in_app_update_up_to_date">PureLock on ajan tasalla (v%1$s)</string>
+    <string name="in_app_update_available_title">Päivitys saatavilla</string>
+    <string name="in_app_update_available_desc">Uudempi PureLock-versio on saatavilla Google Play -kaupassa.</string>
+    <string name="in_app_update_btn_update">Päivitä nyt</string>
+    <string name="in_app_update_downloading">Ladataan päivitystä…</string>
+    <string name="in_app_update_downloading_progress">Ladataan päivitystä (%1$d %%)…</string>
+    <string name="in_app_update_ready_title">Päivitys valmis asennettavaksi</string>
+    <string name="in_app_update_ready_desc">Viimeistele tietoturvapäivitys käynnistämällä PureLock uudelleen.</string>
+    <string name="in_app_update_btn_restart">Käynnistä uudelleen</string>
+    <string name="in_app_update_installing">Asennetaan päivitystä…</string>
+    <string name="in_app_update_unavailable">Google Play -päivitykset eivät ole käytettävissä offline-tilassa tai erikseen asennetuissa versioissa.</string>
+    <string name="in_app_update_failed">Päivitysten tarkistus ei onnistu juuri nyt. Yritä myöhemmin uudelleen.</string>
+    <string name="in_app_update_open_play_btn">Avaa Play Kauppa</string>
 </resources>

@@ -16,8 +16,8 @@ android {
     applicationId = "com.soloprono.purelock"
     minSdk = 24
     targetSdk = 36
-    versionCode = 19
-    versionName = "2.9"
+    versionCode = 20
+    versionName = "3.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -87,6 +87,7 @@ secrets {
 dependencies {
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.activity.compose)
+  implementation(libs.androidx.fragment.ktx)
   implementation(libs.androidx.compose.material.icons.core)
   implementation(libs.androidx.compose.material.icons.extended)
   implementation(libs.androidx.compose.material3)
@@ -104,6 +105,8 @@ dependencies {
   implementation(libs.sqlcipher.android)
   implementation(libs.androidx.biometric)
   implementation(libs.android.billing.ktx)
+  implementation(libs.play.app.update)
+  implementation(libs.play.app.update.ktx)
   implementation(libs.androidx.camera.camera2)
   implementation(libs.androidx.camera.core)
   implementation(libs.androidx.camera.lifecycle)

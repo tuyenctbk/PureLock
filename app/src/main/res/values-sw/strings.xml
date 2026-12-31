@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">Huanzisha kufunga kwa dharura mtikisiko wa ghafla unapogunduliwa.</string>
     <string name="snapshots">Picha</string>
     <string name="trash_purge">Kusafisha Jalada</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Ghairi</string>
     <string name="clear_search">Futa Utafutaji</string>
     <string name="store_first_secret">Hifadhi Dokezo la Kwanza la Siri</string>
     <string name="category_password">Nenosiri</string>
     <string name="category_note">Dokezo la Siri</string>
     <string name="category_pin">PIN ya Benki</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">Kaulisiri ya Usimbaji Fiche</string>
+    <string name="import_passphrase_label">Kaulisiri ya Usimbuaji</string>
+    <string name="export_passphrase_hint">Weka kaulisiri thabiti ili kusimba fiche faili ya vidokezo vyako...</string>
+    <string name="import_passphrase_hint">Weka kaulisiri iliyotumika faili iliposimbwa fiche...</string>
+    <string name="export_file_success">Vidokezo vilivyosimbwa fiche vimehamishiwa kwa mafanikio kwenye: %1$s</string>
+    <string name="import_file_error">Usimbuaji umeshindwa. Kaulisiri si sahihi au faili imeharibika.</string>
     <string name="copied_clipboard_countdown">Imenakiliwa! Ubao wa kunakili utafutwa baada ya sek %1$d</string>
     <string name="clear_clipboard_now">Futa Sasa</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Muda wa Kufuta Ubao wa Kunakili Kiotomatiki</string>
     <string name="clipboard_clear_delay_desc">Hufuta siri zilizonakiliwa kutoka kwenye kumbukumbu ya ubao wa kunakili kiotomatiki ili kuzuia usikilizaji wa chinichini.</string>
     <string name="clipboard_delay_disabled">Kamwe (Futa Mwenyewe)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Kazi</string>
     <string name="category_personal">Binafsi</string>
     <string name="category_finance">Fedha</string>
     <string name="category_passwords">Manenosiri</string>
     <string name="category_pins">PIN</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Ufikiaji Umeruhusiwa</string>
     <string name="lock_security_shield">Ngao ya Usalama ya PureLock</string>
     <string name="lock_auth_success_opening">Uthibitishaji umefaulu. Inafungua %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Ghairi na Uondoke</string>
     <string name="lock_keypad_clear">Futa</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Nakili Kilichoundwa</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Takwimu za Kasha</string>
     <string name="vault_insights_subtitle">Takwimu za usimbaji na uimara wa manenosiri</string>
     <string name="insights_strength_breakdown">Mchanganuo wa Uimara wa Manenosiri</string>
     <string name="insights_category_distribution">Mgawanyo wa Kategoria</string>
     <string name="insights_usage_frequency">Marudio ya Matumizi na Uhifadhi</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">Hamisha</string>
+    <string name="import_btn_label">Leta</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Kasha Lako ni Tupu</string>
     <string name="empty_notes_main_desc">Linda manenosiri yako, madokezo binafsi, PIN za benki na vipengee nyeti ndani ya kifaa kwa ulinzi wa maunzi wa AES-256-GCM.</string>
     <string name="empty_category_title">Hakuna Vipengee vya %1$s</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">Mtu asiyeidhinishwa akijaribu kufungua programu iliyofungwa kwa taarifa zisizo sahihi, picha yake itaonekana hapa.</string>
     <string name="empty_trash_title">Jalada ni Tupu</string>
     <string name="empty_trash_desc">Madokezo na siri zilizofutwa hubaki kwenye jalada kwa siku %1$d kabla ya kufutwa kabisa.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">Tupio hulinda vipengee vilivyofutwa kwa muda. Vipengee hufutwa kabisa kiotomatiki baada ya siku %1$d.</string>
     <string name="store_first_category_secret">Hifadhi Siri katika %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Kasha Lililosimbwa</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Siri Kamili</string>
     <string name="vault_clipboard_protected">Ubao wa Kunakili Umelindwa</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN</string>
     <string name="vault_filter_favorites">Pendwa</string>
     <string name="vault_filter_trash">Jalada</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Kasha</string>
     <string name="nav_shield">Ngao</string>
     <string name="nav_intruder">Mvamizi</string>
     <string name="nav_settings">Mipangilio</string>
     <string name="nav_audit">Ukaguzi</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Usalama wa Nje ya Mtandao Bila Wingu</string>
     <string name="splash_status_initializing">Inaanzisha Kasha la AES-256…</string>
     <string name="splash_badge_offline">100% Nje ya Mtandao • Bila Ufuatiliaji</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d Zimefungwa</string>
     <string name="shield_lock_all">Funga Zote</string>
     <string name="shield_unlock_all">Fungua Zote</string>
     <string name="shield_details_title">Maelezo ya Ulinzi</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Karibu kwenye PureLock</string>
     <string name="onboarding_welcome_desc">Mfumo wa Usalama wa Nje ya Mtandao Bila Wingu.\nLinda programu, picha na siri zako kwa Usimbaji wa Ndani wa Kiwango cha Kijeshi.</string>
     <string name="onboarding_setup_key_title">Weka Ufunguo Mkuu wa Usalama</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Chora Mchoro Mkuu Hapa Chini</string>
     <string name="onboarding_selected_nodes_format">Nukta Zilizochaguliwa: %1$s</string>
     <string name="onboarding_reset_pattern">Weka Upya Mchoro</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Sambaza Faragha Bila Wingu</string>
     <string name="smart_share_desc">Unafurahia PureLock? Shiriki ulinzi wa juu wa faragha na marafiki na familia!</string>
     <string name="smart_share_later">Baadaye</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">Ukadiriaji wako wa nyota 5 hutusaidia kudumisha PureLock 100% bila malipo na bila wingu kwa kila mtu!</string>
     <string name="smart_rate_not_now">Si Sasa</string>
     <string name="smart_rate_btn">Tukadirie</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Tafuta programu zilizosakinishwa…</string>
     <string name="shield_no_apps_found">Hakuna programu zilizosakinishwa au kupatikana</string>
     <string name="shield_unlocked_state">Imefunguliwa</string>
     <string name="shield_locked_state">Imefungwa</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">Ratiba Maalum za Kufunga</string>
+    <string name="shield_schedule_desc">Tekeleza sheria za kufunga programu katika vipindi maalum vya muda pekee</string>
+    <string name="shield_add_schedule">Ongeza Sheria ya Ratiba</string>
+    <string name="shield_start_time">Muda wa Kuanza</string>
+    <string name="shield_end_time">Muda wa Mwisho</string>
+    <string name="shield_rule_days">Siku Zinazotumika</string>
+    <string name="shield_delete_schedule">Futa Ratiba</string>
+    <string name="shield_all_apps_locked_toast">Programu zote %1$d zimefungwa</string>
+    <string name="shield_all_apps_unlocked_toast">Programu zote zimefunguliwa</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Mstari Usioonekana wa Mchoro</string>
     <string name="suite_random_keypad_title">Mpangilio Nasibu wa Vibonye</string>
     <string name="suite_intruder_selfie_title">Picha ya Mvamizi</string>
     <string name="suite_clipboard_autoclear_format">sekunde %1$d</string>
     <string name="suite_export_backup_title">Nakala ya Akiba Iliyosimbwa ya AES-256</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">Hamisha vidokezo vyote vilivyosimbwa fiche na mipangilio ya programu zilizofungwa kwenye nakala rudufu ya JSON iliyolindwa kwa nenosiri.</string>
+    <string name="suite_import_backup_title">Rejesha Nakala Rudufu Iliyosimbwa Fiche</string>
+    <string name="suite_import_backup_desc">Rejesha vidokezo na mipangilio kutoka kwenye faili ya nakala rudufu ya AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Kasha la Picha za Wavamizi</string>
     <string name="intruder_attempt_at">Jaribio: %1$s</string>
     <string name="intruder_attempt_app">Lengo: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Hakuna data ya kategoria bado.</string>
     <string name="insights_zero_cloud_title">Ulinzi wa Maunzi Bila Wingu</string>
     <string name="insights_zero_cloud_desc">Takwimu zote za kasha hukokotolewa kwenye kifaa bila ufuatiliaji wa mtandao.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Wastani (biti 35-54)</string>
     <string name="insights_tier_weak">Dhaifu (&lt;biti 35)</string>
     <string name="insights_period_older">Za Zamani (&gt;siku 30)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Toka</string>
     <string name="lock_fake_crash_system_alert">Tahadhari ya mfumo</string>
     <string name="lock_fake_crash_stopped">Kwa bahati mbaya, %1$s imesimama.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Vichochezi na Muda wa Kuisha</string>
     <string name="suite_shake_title">Tikisa ili Kufunga</string>
     <string name="suite_autolock_label">Muda wa Kufunga Kiotomatiki</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Picha za Wavamizi (%1$d)</string>
     <string name="vault_security_details_title">Maelezo ya Usalama wa Kasha</string>
     <string name="vault_security_details_bullet1">• Picha ya Mvamizi hutumia kamera ya mbele kupiga picha kiotomatiki baada ya majaribio 1-3 yaliyoshindwa.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Futa Picha</string>
     <string name="clear_all_snapshots_title">Futa Picha Zote?</string>
     <string name="clear_all_snapshots_desc">Hii itafuta kabisa picha zote za wavamizi.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Gonga</string>
     <string name="suite_change_pattern_title">Badilisha Mchoro Mkuu</string>
     <string name="suite_change_knock_title">Sanidi Msimbo wa Kugonga (Sehemu 4)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Ingiza PIN ya chambo iliyo tofauti na PIN yako kuu:</string>
     <string name="suite_duress_pin_configured_toast">PIN ya Dharura imesanidiwa</string>
     <string name="lock_unlock_biometrics">Fungua kwa Bayometriki</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock haina ruhusa ZOZOTE za intaneti (\'android.permission.INTERNET\' imeondolewa).</string>
     <string name="insights_zero_cloud_bullet2">• Kumbukumbu zote za usalama, picha, PIN na michoro vimesimbwa kwa SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Takwimu za kufunga programu haziondoki kwenye kifaa chako kamwe.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Nimeelewa</string>
     <string name="btn_copy">Nakili</string>
     <string name="btn_close">Funga</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Jumla ya Madokezo</string>
     <string name="insights_metric_encrypted_at_rest">Imesimbwa</string>
     <string name="insights_metric_health_index">Kielezo cha Afya</string>
     <string name="details">Maelezo</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">Kufunga Kiotomatiki %1$ds</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Ubao wa kunakili nyeti umefutwa kiotomatiki.</string>
     <string name="backup_overdue_notif_text">Hakuna nakala ya akiba iliyosimbwa iliyofanywa kwa zaidi ya siku 30! Gusa ili kuhifadhi nakala sasa.</string>
     <string name="backup_health_notif_title">Onyo la Nakala ya Akiba</string>
     <string name="backup_health_channel_name">Maonyo ya Nakala ya Akiba</string>
     <string name="backup_health_channel_desc">Hutoa tahadhari wakati hakuna nakala ya akiba iliyosimbwa iliyofanywa kwa zaidi ya siku 30.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Imesawazishwa: programu %1$d zilizosakinishwa zimeondolewa kwenye ngao.</string>
     <string name="shield_synced_toast">Programu zilizosakinishwa zimesawazishwa kikamilifu.</string>
     <string name="shield_sync_apps">Sawazisha Programu Zilizosakinishwa</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Uthibitishaji wa kufuli papo hapo kupitia Huduma ya Ufikivu</string>
     <string name="shield_offline_desc">Bila ruhusa za mtandao na bila ufuatiliaji</string>
     <string name="shield_decoy_desc">Uficho wa kikokotoo au hitilafu bandia</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Funga</string>
     <string name="export">Hamisha</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore Imethibitishwa</string>
     <string name="splash_database_mounted">Hifadhidata ya SQLCipher AES-256 Tayari</string>
     <string name="splash_defense_armed">Ulinzi Amilifu Umewashwa</string>
     <string name="splash_skip">Ruka</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Mwongozo wa Ruhusa na Usanidi</string>
     <string name="perm_guide_subtitle">Toa ruhusa zinazohitajika za kifaa ili kuwezesha ulinzi wa programu</string>
     <string name="perm_guide_diagnostics">Mwongozo wa Uchunguzi na Ruhusa</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Huwezesha upigaji picha wa kimyakimya wa mvamizi kwa kamera ya mbele majaribio ya kufungua yanaposhindwa.</string>
     <string name="perm_guide_notif_name">Ruhusa za Arifa (Hiari)</string>
     <string name="perm_guide_notif_desc">Huruhusu kutuma arifa za usalama na hali ya kudumu ya ngao.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Hakuna Matukio Yaliyorekodiwa</string>
     <string name="audit_alerts_detected_format">Tahadhari %1$d Zimegunduliwa</string>
     <string name="audit_protection_status">Hali ya Ulinzi</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Ulinzi Amilifu</string>
     <string name="audit_timestamp_label">Muhuri wa Muda</string>
     <string name="audit_details_label">Maelezo</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Wastani wa Nguvu na Entropi ya Nenosiri</string>
     <string name="insights_entropy_summary_high">Wastani wa entropi ni biti %1$.1f kwa kila siri. Vitambulisho vyako vina ukinzani mkubwa wa kriptografia dhidi ya mashambulizi ya kubahatisha.</string>
     <string name="insights_entropy_summary_low">Wastani wa entropi ni biti %1$.1f kwa kila siri. Fikiria kutumia manenosiri marefu yenye mchanganyiko wa herufi maalum.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Saa 24 zilizopita</string>
     <string name="insights_period_past_7d">Siku 7 zilizopita</string>
     <string name="insights_period_past_30d">Siku 30 zilizopita</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Usiku wa Manane</string>
     <string name="theme_oled_black">OLED Nyeusi</string>
     <string name="theme_emerald">Zamaradi</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Funga Haraka</string>
     <string name="tile_vault_reauth_label">Thibitisha Kasha</string>
     <string name="autofill_service_label">Kujaza Kiotomatiki Nje ya Mtandao PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Saidia PureLock</string>
     <string name="donation_dialog_subtitle">100% Nje ya Mtandao • Bila Matangazo • Programu Huru ya Faragha</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Inathibitisha Muhtasari wa SHA-256…</string>
     <string name="audit_integrity_passed_format">Imefaulu • Vipengee %1$d vimethibitishwa</string>
     <string name="audit_integrity_support_strip">Kasha limethibitishwa kuwa salama! Saidia uendelezaji huru wa nje ya mtandao.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">Ngao ya PureLock</string>
     <string name="widget_title">Kasha la PureLock</string>
     <string name="widget_btn_lock">FUNGA</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock ililinda %1$s kiotomatiki kulingana na mipangilio ya faragha ya juu.</string>
     <string name="new_app_notif_prompt_text">Je, ungependa kufunga %1$s ili kulinda faragha yako?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">Usalama wa Bayometriki wa PureLock</string>
     <string name="biometric_prompt_subtitle">Thibitisha alama ya kidole au uso wako ili kuendelea</string>
     <string name="biometric_prompt_negative_btn">Tumia PIN / Mchoro</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">Changanua Alama ya Kidole au Face ID ili Kufungua</string>
     <string name="intruder_capture_badge">PICHA YA MVAMIZI</string>
     <string name="intruder_capture_app_format">Programu: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Fedha</string>
     <string name="app_cat_social">Jamii</string>
     <string name="app_cat_system">Mfumo</string>
-    <string name="app_cat_media">Media</string>
+    <string name="app_cat_media">Midia</string>
     <string name="app_cat_games">Michezo</string>
     <string name="app_cat_other">Nyingine</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">Saa 24</string>
+    <string name="audit_range_7d">Siku 7</string>
+    <string name="audit_range_30d">Siku 30</string>
     <string name="audit_range_all">Zote</string>
     <string name="audit_cat_all">Zote</string>
     <string name="audit_cat_threats">Vitisho</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Funguo za Urejeshaji</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Ongeza Kipengee Kilichosimbwa</string>
     <string name="cd_search">Tafuta</string>
     <string name="cd_clear_search">Futa utafutaji</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">Faragha ya PureLock Bila Wingu</string>
     <string name="share_app_text_format">Linda faragha yako binafsi ukitumia PureLock! Kufuli ya programu nje ya mtandao na kasha lililosimbwa bila wingu. Pakua sasa: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Shiriki PureLock kupitia</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">Programu Mpya Imegunduliwa</string>
     <string name="log_action_package_uninstalled">Programu Imeondolewa</string>
     <string name="log_action_apps_synced">Programu Zimesawazishwa</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">2FA HAI</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">Nakili Msimbo wa 2FA</string>
+    <string name="totp_code_copied_toast">Msimbo wa 2FA umenakiliwa (%1$s)</string>
+    <string name="totp_field_secret_label">Ufunguo wa Siri wa 2FA (Base32) au URI ya otpauth:// *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP au otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">Maelezo ya akaunti yamejazwa kiotomatiki kutoka URI ya otpauth://</string>
+    <string name="totp_live_preview_label">Onyesho la Msimbo Hai</string>
+    <string name="totp_static_backup_hint">Imehifadhiwa kama msimbo tuli wa kurejesha 2FA</string>
+    <string name="totp_invalid_secret_hint">Weka siri halali ya Base32 au URI ya otpauth:// kwa misimbo hai ya sekunde 30</string>
+    <string name="totp_show_raw_secret">Onyesha Ufunguo wa Siri</string>
+    <string name="totp_hide_raw_secret">Ficha Ufunguo wa Siri</string>
+    <string name="vault_summary_items_label">Vipengee</string>
+    <string name="vault_summary_totp_label">2FA Hai</string>
+    <string name="vault_summary_issues_format">%1$d ya kurekebisha</string>
+    <string name="vault_summary_all_clear">Salama</string>
+    <string name="vault_health_audit_title">Ukaguzi wa Usalama wa Manenosiri</string>
+    <string name="vault_health_weak_label">Dhaifu</string>
+    <string name="vault_health_reused_label">Yaliyorudiwa</string>
+    <string name="vault_health_stale_label">Ya Zamani</string>
+    <string name="vault_health_reused_count_format">Yamerudiwa ×%1$d</string>
+    <string name="vault_health_stale_days_format">Siku %1$d</string>
+    <string name="vault_health_fix_btn">Rekebisha</string>
+    <string name="vault_health_all_clear_title">Manenosiri Yote Yanaonekana Imara</string>
+    <string name="vault_health_all_clear_desc">Hakuna vitambulisho dhaifu, vilivyorudiwa, au vya zamani vilivyogunduliwa katika hifadhi yako iliyosimbwa fiche.</string>
+    <string name="vault_health_no_passwords_desc">Ongeza manenosiri ili kufanya ukaguzi wa nje ya mtandao wa marudio, udhaifu, na umri.</string>
+    <string name="cd_more_actions">Vitendo zaidi</string>
+    <string name="vault_action_pin">Bandika Juu</string>
+    <string name="vault_action_unpin">Bandua</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">Picha za Faragha (%1$d)</string>
+    <string name="private_photos_title">Hifadhi ya Picha Iliyosimbwa Fiche</string>
+    <string name="private_photos_subtitle">AES-256-GCM • Zimefichwa kwenye Matunzio</string>
+    <string name="private_photos_import_btn">Leta Picha</string>
+    <string name="private_photos_empty_title">Hifadhi Yako ya Picha za Faragha ni Tupu</string>
+    <string name="private_photos_empty_desc">Leta picha nyeti, vitambulisho, au hati kupitia Kichagua Picha cha Android bila ruhusa zozote za hifadhi. Faili husimbwa fiche kwenye kifaa kwa AES-256-GCM na hazionekani kwenye matunzio yako.</string>
+    <string name="private_photos_imported_toast">Picha %1$d zimesimbwa fiche na kuletwa</string>
+    <string name="private_photos_import_failed_toast">Imeshindwa kuleta picha zilizochaguliwa</string>
+    <string name="private_photos_deleted_toast">Picha ya faragha imefutwa kabisa</string>
+    <string name="private_photos_exported_toast">Nakala iliyosimbuliwa imehamishwa kwa usalama</string>
+    <string name="private_photos_export_failed_toast">Imeshindwa kuhamisha picha</string>
+    <string name="private_photos_btn_export">Hamisha Nakala</string>
+    <string name="private_photos_btn_delete">Futa Picha</string>
+    <string name="private_photos_clear_all_title">Ufute Picha Zote za Faragha?</string>
+    <string name="private_photos_clear_all_desc">Picha zote %1$d zilizosimbwa fiche kwenye hifadhi yako ya faragha zitafutwa kabisa kwenye kifaa hiki.</string>
+    <string name="private_photos_security_bullet">• Picha za Faragha husimbwa fiche kwenye kifaa kwa Android Keystore AES-256-GCM na kufichwa kupitia .nomedia bila ruhusa zozote za hifadhi.</string>
+    <string name="cd_import_private_photos">Leta Picha za Faragha</string>
+    <string name="cd_private_photo_preview">Picha ya faragha iliyosimbwa fiche</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">Orodha ya Hali ya Usalama</string>
+    <string name="posture_score_format">%1$d/%2$d Zimeimarishwa</string>
+    <string name="posture_all_hardened_subtitle">Ulinzi wa juu zaidi wa nje ya mtandao umewashwa katika tabaka zote.</string>
+    <string name="posture_attention_subtitle_format">Hatua %1$d zilizopendekezwa za uimarishaji zinapatikana.</string>
+    <string name="posture_fix_action">Rekebisha</string>
+    <string name="posture_done_badge">Inatumika</string>
+    <string name="posture_check_core_title">Ruhusa Kuu za Ngao ya Programu</string>
+    <string name="posture_check_core_desc">Washa Ufikivu na Mfuniko ili programu zilizofungwa zilindwe mara moja.</string>
+    <string name="posture_check_passwords_title">Usalama na Upekee wa Manenosiri</string>
+    <string name="posture_check_passwords_desc">Tatua manenosiri dhaifu, yaliyorudiwa, au ya zamani kwenye hifadhi kwa ulinzi imara zaidi.</string>
+    <string name="posture_check_2fa_title">Kithibitishaji cha 2FA Hai</string>
+    <string name="posture_check_2fa_desc">Linda akaunti muhimu kwa misimbo ya TOTP ya sekunde 30 nje ya mtandao kwenye Hifadhi.</string>
+    <string name="posture_check_stealth_title">Chambo cha Kujificha au PIN ya Shuruti</string>
+    <string name="posture_check_stealth_desc">Sanidi mwonekano bandia wa Kikokotoo/Kukwama Bandia au PIN ya Shuruti katika Mipangilio.</string>
+    <string name="posture_check_backup_title">Nakala Rudufu ya Nje ya Mtandao Iliyosimbwa Fiche</string>
+    <string name="posture_check_backup_desc">Hamisha nakala rudufu ya .plk ya AES-256 angalau mara moja kila baada ya siku 30.</string>
+    <string name="posture_check_autolock_title">Muda Mkali wa Kujifunga Kiotomatiki</string>
+    <string name="posture_check_autolock_desc">Weka kujifunga kiotomatiki baada ya kutotumika kwa sekunde 60 au chini ili kupunguza hatari.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">Leta Manenosiri kutoka CSV</string>
+    <string name="csv_import_row_desc">Uletaji wa nje ya mtandao kutoka Chrome, Bitwarden, 1Password, au CSV ya kawaida</string>
+    <string name="csv_import_dialog_title">Kagua Uletaji wa CSV</string>
+    <string name="csv_import_format_label">Umbizo Lililogunduliwa: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">CSV ya Kawaida</string>
+    <string name="csv_import_stat_logins">Kuingia &amp; Vidokezo</string>
+    <string name="csv_import_stat_totp">2FA Hai</string>
+    <string name="csv_import_stat_duplicates">Nakala Zilizorukwa</string>
+    <string name="csv_import_preview_header">Vipengee Tayari Kusimbwa Fiche</string>
+    <string name="csv_import_more_items_format">Vipengee +%1$d zaidi vilivyosimbwa fiche</string>
+    <string name="csv_import_none_new">Ingizo zote kwenye CSV hii tayari zipo kwenye hifadhi yako au hazina siri zinazoweza kuletwa.</string>
+    <string name="csv_import_confirm_btn">Leta Vipengee %1$d</string>
+    <string name="csv_import_success_toast">Vipengee %1$d vimesimbwa fiche na kuletwa kutoka CSV</string>
+    <string name="csv_import_parse_error_toast">Haikuweza kusoma ingizo halali za nenosiri kutoka kwenye faili hiyo ya CSV</string>
+    <string name="backup_include_photos_toggle">Jumuisha Picha za Faragha (%1$d)</string>
+    <string name="backup_include_photos_desc">Pachika picha za faragha zilizosimbwa fiche ndani ya kumbukumbu ya nakala rudufu ya .plk</string>
+    <string name="backup_photos_restored_toast">Nakala rudufu imerejeshwa kikamilifu (ikijumuisha hifadhi na picha za faragha)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">Tafuta mipangilio (PIN, nakala rudufu, CSV, chambo…)</string>
+    <string name="settings_filter_all">Zote</string>
+    <string name="settings_filter_credentials">Kufuli</string>
+    <string name="settings_filter_stealth">Kujificha</string>
+    <string name="settings_filter_autolock">Kujifunga Kiotomatiki</string>
+    <string name="settings_filter_backup">Nakala &amp; CSV</string>
+    <string name="settings_filter_theme">Mandhari</string>
+    <string name="settings_no_matches_title">Hakuna mipangilio inayolingana</string>
+    <string name="settings_no_matches_desc">Jaribu kutafuta PIN, chambo, muda wa kuisha, nakala rudufu, au CSV.</string>
+    <string name="settings_clear_search_btn">Futa Utafutaji</string>
+    <string name="settings_section_backup_portability">NAKALA RUDUFU, ULETAJI WA CSV &amp; KUJAZA KIOTOMATIKI</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">Benki</string>
+    <string name="profile_social_title">Jamii + Benki</string>
+    <string name="profile_guest_title">Hali ya Mgeni</string>
+    <string name="profile_lockdown_title">Kufunga Kabisa</string>
+    <string name="profile_applied_banner_format">%1$s inatumika • programu %2$d zimefungwa</string>
+    <string name="profile_undo_btn">Tendua</string>
+    <string name="profile_restored_toast">Uchaguzi wa awali wa kufunga programu umerejeshwa</string>
+    <string name="shield_menu_more_actions">Vitendo zaidi vya ngao</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">Weka upya %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">Bana au gusa mara mbili kukuza • Telezesha kuvinjari</string>
+    <string name="cd_close_lightbox">Funga kitazamaji picha</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">Kiunda Nenosiri</string>
+    <string name="gen_tab_password">Nenosiri</string>
+    <string name="gen_tab_passphrase">Kifungu cha siri</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">Urefu: %1$d</string>
+    <string name="gen_words_format">Maneno: %1$d</string>
+    <string name="gen_entropy_format">Entropi ya biti %1$.0f</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">Bila herufi tata</string>
+    <string name="gen_opt_separator">Kitenganishi</string>
+    <string name="gen_sep_hyphen">Kistari</string>
+    <string name="gen_sep_underscore">Kistari cha chini</string>
+    <string name="gen_sep_dot">Nukta</string>
+    <string name="gen_sep_space">Nafasi</string>
+    <string name="gen_opt_capitalize">Herufi kubwa</string>
+    <string name="gen_opt_append_number">Ongeza nambari</string>
+    <string name="gen_opt_avoid_simple">Epuka tarakimu zinazojirudia na za mfuatano</string>
+    <string name="gen_btn_regenerate">Unda upya</string>
+    <string name="gen_btn_copy">Nakili</string>
+    <string name="gen_btn_use_secret">Tumia Siri</string>
+    <string name="gen_copied_toast">Siri iliyoundwa imenakiliwa kwenye ubao wa kunakili</string>
+    <string name="gen_history_title">Historia ya Kipindi (%1$d)</string>
+    <string name="gen_history_clear">Futa</string>
+    <string name="gen_history_ephemeral_note">Kwenye kumbukumbu tu • Haihifadhiwi kwenye diski</string>
+    <string name="gen_studio_cd">Fungua Kiunda Nenosiri na Kifungu cha Siri</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">Imeshindwa kuhifadhi maelezo ya kuingia kwenye hifadhi iliyosimbwa</string>
+    <string name="vault_sort_cd">Panga vipengee vya hifadhi</string>
+    <string name="vault_sort_pinned_recent">Vilivyobandikwa na vya Hivi Karibuni</string>
+    <string name="vault_sort_name_asc">Jina (A–Z)</string>
+    <string name="vault_sort_category">Kategoria</string>
+    <string name="vault_sort_health_issues">Masuala ya Afya Kwanza</string>
+    <string name="vault_bulk_select_btn">Chagua</string>
+    <string name="vault_bulk_cancel_cd">Ondoka kwenye hali ya kuchagua</string>
+    <string name="vault_bulk_selected_count">%1$d vimechaguliwa</string>
+    <string name="vault_bulk_select_all">Chagua Vyote</string>
+    <string name="vault_bulk_clear_all">Futa</string>
+    <string name="vault_bulk_selected_cd">Kimechaguliwa</string>
+    <string name="vault_bulk_unselected_cd">Hakijachaguliwa</string>
+    <string name="vault_bulk_pin">Bandika</string>
+    <string name="vault_bulk_unpin">Bandua</string>
+    <string name="vault_bulk_favorite">Kipendwa</string>
+    <string name="vault_bulk_unfavorite">Ondoa Kipendwa</string>
+    <string name="vault_bulk_trash">Tupa</string>
+    <string name="vault_bulk_restore">Rejesha</string>
+    <string name="vault_bulk_delete">Futa</string>
+    <string name="vault_bulk_pinned_toast">Vipengee %1$d vimebandikwa</string>
+    <string name="vault_bulk_unpinned_toast">Vipengee %1$d vimebanduliwa</string>
+    <string name="vault_bulk_favorited_toast">Vipengee %1$d vimeongezwa kwa Vipendwa</string>
+    <string name="vault_bulk_unfavorited_toast">Vipengee %1$d vimeondolewa kwenye Vipendwa</string>
+    <string name="vault_bulk_trashed_toast">Vipengee %1$d vimehamishiwa kwenye Tupio</string>
+    <string name="vault_bulk_restored_toast">Vipengee %1$d vimerejeshwa kutoka kwenye Tupio</string>
+    <string name="vault_bulk_deleted_toast">Vipengee %1$d vimefutwa kabisa</string>
+    <string name="vault_bulk_delete_dialog_title">Futa Vipengee %1$d Kabisa?</string>
+    <string name="vault_bulk_delete_dialog_message">Vipengee hivi %1$d vilivyosimbwa vitafutwa kabisa kwenye kifaa hiki na haviwezi kurejeshwa.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">Hamisha Hifadhi (CSV / JSON)</string>
+    <string name="vault_export_row_desc">Uhamishaji wa maandishi wazi nje ya mtandao kwa Chrome, Bitwarden, au JSON</string>
+    <string name="vault_export_dialog_title">Hamisha Data ya Hifadhi</string>
+    <string name="vault_export_warning">Faili hili linalohamishwa ni maandishi wazi yasiyosimbwa. Lihifadhi kwa usalama, lifute baada ya kuhamia, au tumia nakala rudufu ya .plk iliyosimbwa badala yake.</string>
+    <string name="vault_export_format_label">Chagua Muundo wa Kuhamisha</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">CSV ya kawaida ya kivinjari (manenosiri yanayotumika tu)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">Maelezo ya kuingia, dokezo, vipendwa, na URI za otpauth:// za 2FA</string>
+    <string name="vault_export_fmt_json">JSON Inayobebeka</string>
+    <string name="vault_export_fmt_json_desc">Muundo kamili wa hifadhi inayotumika pamoja na mihuri ya muda na alama</string>
+    <string name="vault_export_count_format">Vipengee %1$d vinavyotumika viko tayari kuhamishwa</string>
+    <string name="vault_export_pin_label">Thibitisha PIN Kuu</string>
+    <string name="vault_export_pin_placeholder">Ingiza PIN Kuu ili kufungua uhamishaji</string>
+    <string name="vault_export_pin_error">PIN Kuu si sahihi. Uhamishaji umezuiwa.</string>
+    <string name="vault_export_confirm_btn">Thibitisha na Hamisha</string>
+    <string name="vault_export_success_toast">Vipengee %1$d vimehamishwa nje ya mtandao</string>
+    <string name="vault_export_error_toast">Imeshindwa kuhifadhi faili la uhamishaji</string>
+    <string name="totp_qr_menu_action">Onyesha QR ya 2FA</string>
+    <string name="totp_qr_dialog_title">Msimbo wa QR wa Kuhamisha 2FA</string>
+    <string name="totp_qr_meta_format">Tarakimu %1$d • %2$ds • %3$s</string>
+    <string name="totp_qr_cd">Msimbo wa QR kwa siri ya 2FA ya %1$s</string>
+    <string name="totp_qr_privacy_note">Changanua moja kwa moja kwenye kifaa chako kingine nje ya mtandao. Usishiriki picha za skrini.</string>
+    <string name="totp_qr_copy_uri_btn">Nakili URI ya otpauth://</string>
+    <string name="totp_qr_uri_copied">URI ya usanidi wa 2FA imenakiliwa kwenye ubao wa kunakili</string>
+    <string name="totp_qr_close_btn">Funga</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">Imechanganywa • Gusa kuchanganya upya</string>
+    <string name="lock_keypad_reshuffle_cd">Changanya upya tarakimu za kibodi ya PIN</string>
+    <string name="audit_export_dialog_title">Hamisha Kumbukumbu ya Ukaguzi wa Usalama</string>
+    <string name="audit_export_save_csv_btn">Hifadhi CSV</string>
+    <string name="audit_export_success_toast">Matukio %1$d ya kumbukumbu ya ukaguzi yamehifadhiwa kwenye CSV</string>
+    <string name="audit_export_error_toast">Imeshindwa kuhifadhi faili la CSV la ukaguzi wa usalama</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">Historia ya Nenosiri</string>
+    <string name="pw_history_menu_action_count">Historia ya Nenosiri (%1$d)</string>
+    <string name="pw_history_dialog_title">Historia ya Nenosiri</string>
+    <string name="pw_history_subtitle_format">Siri zilizotangulia zilizosimbwa za %1$s</string>
+    <string name="pw_history_empty_state">Hakuna siri zilizotangulia zilizorekodiwa bado. Mabadiliko kutoka kwa uhariri wa mkono na masasisho ya Kujaza Kiotomatiki ya Android huhifadhiwa hapa kiotomatiki.</string>
+    <string name="pw_history_source_manual">Uhariri wa Mkono</string>
+    <string name="pw_history_source_autofill">Sasisho la Kujaza Kiotomatiki</string>
+    <string name="pw_history_source_rollback">Urejeshaji</string>
+    <string name="pw_history_restore_btn">Rejesha</string>
+    <string name="pw_history_clear_btn">Futa Historia</string>
+    <string name="pw_history_copied_toast">Siri iliyotangulia imenakiliwa kwenye ubao wa kunakili</string>
+    <string name="pw_history_restored_toast">Siri iliyotangulia ya %1$s imerejeshwa</string>
+    <string name="pw_history_cleared_toast">Historia ya nenosiri imefutwa kwa kipengee hiki</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">Thibitisha Nakala Rudufu (.plk)</string>
+    <string name="backup_verify_row_desc">Ukaguzi wa kusoma tu wa kifungu cha siri na uadilifu bila kubadilisha data iliyopo</string>
+    <string name="backup_verify_dialog_title">Thibitisha Nakala Rudufu Iliyosimbwa</string>
+    <string name="backup_verify_dialog_desc">Ingiza kifungu chako cha siri cha nakala rudufu ili kusimbua na kukagua kumbukumbu kwenye kumbukumbu ya muda pekee. Hifadhi yako ya sasa haitabadilishwa.</string>
+    <string name="backup_verify_checking">Inathibitisha uadilifu wa kumbukumbu…</string>
+    <string name="backup_verify_action_btn">Thibitisha</string>
+    <string name="backup_verify_status_valid">Nakala Rudufu Imethibitishwa na Iko Salama</string>
+    <string name="backup_verify_status_wrong_pass">Kifungu cha siri si sahihi. Lebo ya usimbuaji imekataliwa.</string>
+    <string name="backup_verify_status_corrupted">Kumbukumbu imeharibika au si nakala rudufu halali ya PureLock .plk.</string>
+    <string name="backup_verify_meta_date">Imeundwa: %1$s • Programu v%2$s</string>
+    <string name="backup_verify_counts_vault">Hifadhi: %1$d zinazotumika, %2$d kwenye tupio, maingizo %3$d ya historia</string>
+    <string name="backup_verify_counts_other">Ngao: programu %1$d, ratiba %2$d, picha %3$d za faragha</string>
+    <string name="backup_verify_crypto_meta">%1$s • marudio %2$d ya PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">Siri ya PureLock</string>
+    <string name="pw_history_clipboard_label_format">%1$s (Iliyotangulia)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Changanua Msimbo wa QR wa 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Changanua QR / Leta Picha ya Skrini</string>
+    <string name="qr_scanner_no_code_found">Hakuna msimbo halali wa QR uliopatikana katika picha iliyochaguliwa</string>
+    <string name="qr_scanner_perm_needed_title">Ruhusa ya Kamera Inahitajika</string>
+    <string name="qr_scanner_perm_needed_desc">Ufikiaji wa kamera unahitajika ili kuchanganua misimbo ya QR moja kwa moja. Kila kitu hufanyika 100% nje ya mtandao kwenye kifaa chako.</string>
+    <string name="qr_scanner_btn_grant_cam">Toa Ruhusa ya Kamera</string>
+    <string name="qr_scanner_btn_from_gallery">Leta Picha ya QR kutoka Matunzio</string>
+    <string name="qr_scanner_decoding_image">Inasimbua picha nje ya mtandao…</string>
+    <string name="qr_scanner_hint_align_code">Pangilia msimbo wa QR ndani ya fremu ili kuchanganua kiotomatiki</string>
+    <string name="qr_scanner_action_cd">Changanua Msimbo wa QR au Leta Picha</string>
+    <string name="qr_scanner_dashboard_action_cd">Changanua Msimbo wa QR wa 2FA</string>
+    <string name="cd_close_scanner">Funga kichanganuzi cha QR</string>
+    <string name="cd_toggle_torch">Washa au zima tochi ya kamera</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Hakuna Ingizo Lililochaguliwa</string>
+    <string name="vault_detail_empty_desc">Chagua ingizo kutoka kwenye orodha ili kuona taarifa zilizosimbwa, misimbo ya moja kwa moja ya 2FA, na historia ya nywila.</string>
+    <string name="vault_detail_view_history_btn">Historia</string>
+    <string name="vault_detail_created_format">Imeundwa: %1$s</string>
+    <string name="vault_detail_updated_format">Imesasishwa: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">PIN kuu haikuweza kuthibitishwa. Funga na ufungue PureLock ili ujaribu tena kabla ya kuhamisha.</string>
+    <string name="private_photos_load_failed">Imeshindwa kusimbua picha</string>
+    <string name="private_photos_delete_confirm_title">Futa Picha ya Faragha?</string>
+    <string name="private_photos_delete_confirm_desc">Futa kabisa \"%1$s\" kutoka kwenye hifadhi yako iliyosimbwa? Hatua hii haiwezi kutenduliwa.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Angalia Masasisho ya Programu</string>
+    <string name="in_app_update_row_desc">Angalia Google Play kwa maboresho mapya ya usalama</string>
+    <string name="in_app_update_checking">Inaangalia masasisho kwenye Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock imesasishwa (v%1$s)</string>
+    <string name="in_app_update_available_title">Sasisho Linapatikana</string>
+    <string name="in_app_update_available_desc">Toleo jipya la PureLock lipo tayari kwenye Google Play.</string>
+    <string name="in_app_update_btn_update">Sasisha Sasa</string>
+    <string name="in_app_update_downloading">Inapakua sasisho…</string>
+    <string name="in_app_update_downloading_progress">Inapakua sasisho (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Sasisho Tayari Kusakinishwa</string>
+    <string name="in_app_update_ready_desc">Anzisha upya PureLock ili kukamilisha sasisho la usalama.</string>
+    <string name="in_app_update_btn_restart">Anzisha Upya</string>
+    <string name="in_app_update_installing">Inasakinisha sasisho…</string>
+    <string name="in_app_update_unavailable">Masasisho ya Google Play hayapatikani ukiwa nje ya mtandao au kwa matoleo yaliyosakinishwa nje ya duka.</string>
+    <string name="in_app_update_failed">Imeshindwa kuangalia masasisho kwa sasa. Tafadhali jaribu tena baadaye.</string>
+    <string name="in_app_update_open_play_btn">Fungua Play Store</string>
 </resources>

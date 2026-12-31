@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">ააქტიურებს საგანგებო დაბლოკვას უეცარი შერხევის მოძრაობის აღმოჩენისას.</string>
     <string name="snapshots">სურათები</string>
     <string name="trash_purge">ავტომატური გასუფთავება</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">გაუქმება</string>
     <string name="clear_search">ძებნის გასუფთავება</string>
     <string name="store_first_secret">პირველი საიდუმლო ჩანაწერის შენახვა</string>
     <string name="category_password">პაროლი</string>
     <string name="category_note">საიდუმლო ჩანაწერი</string>
     <string name="category_pin">საბანკო PIN</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">დაშიფვრის საიდუმლო ფრაზა</string>
+    <string name="import_passphrase_label">გაშიფვრის საიდუმლო ფრაზა</string>
+    <string name="export_passphrase_hint">შეიყვანეთ ძლიერი საიდუმლო ფრაზა შენიშვნების ფაილის დასაშიფრად...</string>
+    <string name="import_passphrase_hint">შეიყვანეთ ფაილის დაშიფვრისას გამოყენებული საიდუმლო ფრაზა...</string>
+    <string name="export_file_success">დაშიფრული შენიშვნები წარმატებით ექსპორტირდა: %1$s</string>
+    <string name="import_file_error">გაშიფვრა ვერ მოხერხდა. საიდუმლო ფრაზა არასწორია ან ფაილი დაზიანებულია.</string>
     <string name="copied_clipboard_countdown">დაკოპირდა! გაცვლის ბუფერი გასუფთავდება %1$d წმ-ში</string>
     <string name="clear_clipboard_now">ახლავე გასუფთავება</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">გაცვლის ბუფერის ავტო-გასუფთავების დაყოვნება</string>
     <string name="clipboard_clear_delay_desc">ავტომატურად შლის დაკოპირებულ საიდუმლოებებს გაცვლის ბუფერიდან ფონური თვალთვალის თავიდან ასაცილებლად.</string>
     <string name="clipboard_delay_disabled">არასდროს (ხელით გასუფთავება)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">სამსახური</string>
     <string name="category_personal">პირადი</string>
     <string name="category_finance">ფინანსები</string>
     <string name="category_passwords">პაროლები</string>
     <string name="category_pins">PIN კოდები</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">წვდომა ნებადართულია</string>
     <string name="lock_security_shield">PureLock უსაფრთხოების ფარი</string>
     <string name="lock_auth_success_opening">ავთენტიფიკაცია წარმატებულია. იხსნება %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">გაუქმება და ფარიდან გასვლა</string>
     <string name="lock_keypad_clear">გასუფთავება</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">შექმნილის კოპირება</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">საცავის ანალიტიკა</string>
     <string name="vault_insights_subtitle">კრიპტოგრაფიული სტატისტიკა და სიმტკიცის ტელემეტრია</string>
     <string name="insights_strength_breakdown">პაროლების სიმტკიცის განაწილება</string>
     <string name="insights_category_distribution">კატეგორიების განაწილება</string>
     <string name="insights_usage_frequency">გამოყენებისა და შენახვის სიხშირე</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">ექსპორტი</string>
+    <string name="import_btn_label">იმპორტი</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">თქვენი საცავი ცარიელია</string>
     <string name="empty_notes_main_desc">დაიცავით პაროლები, პირადი ჩანაწერები, საბანკო PIN-ები და მგრძნობიარე მონაცემები ლოკალურად AES-256-GCM აპარატული დაცვით.</string>
     <string name="empty_category_title">%1$s-ში ელემენტები არ არის</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">თუ არაავტორიზებული პირი ეცდება დაბლოკილი აპის გახსნას არასწორი მონაცემებით, მისი სელფი გადაიღება და აქ გამოჩნდება.</string>
     <string name="empty_trash_title">ნაგვის ყუთი ცარიელია</string>
     <string name="empty_trash_desc">წაშლილი ჩანაწერები და საიდუმლოებები ნაგავში რჩება %1$d დღე მოწყობილობიდან სამუდამო წაშლამდე.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">ნაგვის ყუთი დროებით წაშლილ ელემენტებს ინახავს. ელემენტები ავტომატურად წაიშლება %1$d დღეში.</string>
     <string name="store_first_category_secret">საიდუმლოს შენახვა %1$s-ში</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">დაშიფრული საცავი</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • ნულოვანი ცოდნა</string>
     <string name="vault_clipboard_protected">გაცვლის ბუფერი დაცულია</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN კოდები</string>
     <string name="vault_filter_favorites">რჩეულები</string>
     <string name="vault_filter_trash">ნაგავი</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">საცავი</string>
     <string name="nav_shield">აპების ფარი</string>
     <string name="nav_intruder">შემოჭრილი</string>
     <string name="nav_settings">პარამეტრები</string>
     <string name="nav_audit">აუდიტი</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">ნულოვანი ცოდნის ოფლაინ უსაფრთხოება</string>
     <string name="splash_status_initializing">AES-256 საცავის ინიციალიზაცია…</string>
     <string name="splash_badge_offline">100% ოფლაინ • ტელემეტრიის გარეშე</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d დაბლოკილი</string>
     <string name="shield_lock_all">ყველას დაბლოკვა</string>
     <string name="shield_unlock_all">ყველას განბლოკვა</string>
     <string name="shield_details_title">დაცვის დეტალები</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">მოგესალმებათ PureLock</string>
     <string name="onboarding_welcome_desc">ღრუბლის გარეშე ოფლაინ უსაფრთხოების ძრავა.\nდაიცავით თქვენი აპები, ფოტოები და საიდუმლოებები სამხედრო დონის ლოკალური დაშიფვრით.</string>
     <string name="onboarding_setup_key_title">მთავარი უსაფრთხოების გასაღების დაყენება</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">დახატეთ მთავარი ნიმუში ქვემოთ</string>
     <string name="onboarding_selected_nodes_format">არჩეული წერტილები: %1$s</string>
     <string name="onboarding_reset_pattern">ნიმუშის განულება</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">გაავრცელეთ ნულოვანი ცოდნის კონფიდენციალურობა</string>
     <string name="smart_share_desc">მოგწონთ PureLock? გაუზიარეთ მაქსიმალური კონფიდენციალურობის დაცვა მეგობრებსა და ოჯახს!</string>
     <string name="smart_share_later">მოგვიანებით</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">თქვენი 5-ვარსკვლავიანი შეფასება გვეხმარება შევინარჩუნოთ PureLock 100% უფასო და ღრუბლის გარეშე ყველასთვის!</string>
     <string name="smart_rate_not_now">ახლა არა</string>
     <string name="smart_rate_btn">შეფასება</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">დაყენებული აპების ძებნა…</string>
     <string name="shield_no_apps_found">აპები ვერ მოიძებნა</string>
     <string name="shield_unlocked_state">განბლოკილი</string>
     <string name="shield_locked_state">დაბლოკილი</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">დაბლოკვის მორგებული განრიგები</string>
+    <string name="shield_schedule_desc">აპლიკაციების დაბლოკვის წესების ამოქმედება მხოლოდ კონკრეტულ დროის ინტერვალებში</string>
+    <string name="shield_add_schedule">განრიგის წესის დამატება</string>
+    <string name="shield_start_time">დაწყების დრო</string>
+    <string name="shield_end_time">დასრულების დრო</string>
+    <string name="shield_rule_days">აქტიური დღეები</string>
+    <string name="shield_delete_schedule">განრიგის წაშლა</string>
+    <string name="shield_all_apps_locked_toast">ყველა %1$d აპლიკაცია დაბლოკილია</string>
+    <string name="shield_all_apps_unlocked_toast">ყველა აპლიკაცია განბლოკილია</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">ნიმუშის უხილავი კვალი</string>
     <string name="suite_random_keypad_title">შემთხვევითი ციფრული კლავიატურა</string>
     <string name="suite_intruder_selfie_title">შემოჭრილის სელფის გადაღება</string>
     <string name="suite_clipboard_autoclear_format">%1$d წამი</string>
     <string name="suite_export_backup_title">AES-256 დაშიფრული მარქაფი</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">ყველა დაშიფრული შენიშვნისა და დაბლოკილი აპლიკაციების კონფიგურაციის ექსპორტი პაროლით დაცულ JSON მარქაფში.</string>
+    <string name="suite_import_backup_title">დაშიფრული მარქაფის აღდგენა</string>
+    <string name="suite_import_backup_desc">შენიშვნებისა და კონფიგურაციების აღდგენა AES-256 მარქაფის ფაილიდან.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">შემოჭრილების სურათების საცავი</string>
     <string name="intruder_attempt_at">მცდელობა: %1$s</string>
     <string name="intruder_attempt_app">სამიზნე: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">კატეგორიების მონაცემები ჯერ არ არის.</string>
     <string name="insights_zero_cloud_title">ღრუბლის გარეშე აპარატული დაცვა</string>
     <string name="insights_zero_cloud_desc">საცავის ყველა ანალიტიკა გამოითვლება მოწყობილობაზე ქსელური ტელემეტრიისა და თვალთვალის გარეშე.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">საშუალო (35-54 ბიტი)</string>
     <string name="insights_tier_weak">სუსტი (&lt;35 ბიტი)</string>
     <string name="insights_period_older">ძველი (&gt;30 დღე)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">გასვლა</string>
     <string name="lock_fake_crash_system_alert">სისტემური შეტყობინება</string>
     <string name="lock_fake_crash_stopped">სამწუხაროდ, %1$s-მა მუშაობა შეწყვიტა.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">ტრიგერები და ტაიმაუტი</string>
     <string name="suite_shake_title">შერხევით დაბლოკვა</string>
     <string name="suite_autolock_label">ავტო-დაბლოკვის ტაიმაუტი</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">შემოჭრილების ფოტოები (%1$d)</string>
     <string name="vault_security_details_title">საცავის უსაფრთხოების დეტალები</string>
     <string name="vault_security_details_bullet1">• შემოჭრილის გადაღება იყენებს წინა კამერას 1-3 წარუმატებელი მცდელობის შემდეგ ავტომატურად ფოტოს გადასაღებად.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">სურათის წაშლა</string>
     <string name="clear_all_snapshots_title">წაიშალოს ყველა სურათი?</string>
     <string name="clear_all_snapshots_desc">ეს სამუდამოდ წაშლის შემოჭრილების ყველა ფოტოს.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">კაკუნი</string>
     <string name="suite_change_pattern_title">მთავარი ნიმუშის შეცვლა</string>
     <string name="suite_change_knock_title">კაკუნის კოდის დაყენება (4-სექტორიანი)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">შეიყვანეთ მთავარი PIN-ისგან განსხვავებული სატყუარა PIN:</string>
     <string name="suite_duress_pin_configured_toast">იძულებითი PIN დაყენდა</string>
     <string name="lock_unlock_biometrics">ბიომეტრიით განბლოკვა</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock-ს არ აქვს ინტერნეტის ნებართვა („android.permission.INTERNET“ ამოღებულია).</string>
     <string name="insights_zero_cloud_bullet2">• უსაფრთხოების ყველა ჟურნალი, სურათი, PIN და ნიმუში დაშიფრულია SQLCipher AES-256-ით.</string>
     <string name="insights_zero_cloud_bullet3">• აპების დაბლოკვის სტატისტიკა არასდროს ტოვებს თქვენს მოწყობილობას.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">გასაგებია</string>
     <string name="btn_copy">კოპირება</string>
     <string name="btn_close">დახურვა</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">სულ ჩანაწერი</string>
     <string name="insights_metric_encrypted_at_rest">დაშიფრული შენახვა</string>
     <string name="insights_metric_health_index">ჯანმრთელობის ინდექსი</string>
     <string name="details">დეტალები</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$dწმ ავტო-დაბლოკვა</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">მგრძნობიარე გაცვლის ბუფერი ავტომატურად გასუფთავდა.</string>
     <string name="backup_overdue_notif_text">30 დღეზე მეტია დაშიფრული მარქაფი არ შექმნილა! შეეხეთ ახლავე შესაქმნელად.</string>
     <string name="backup_health_notif_title">მარქაფის გაფრთხილება</string>
     <string name="backup_health_channel_name">მარქაფის მდგომარეობის გაფრთხილებები</string>
     <string name="backup_health_channel_desc">გაფრთხილებები, როცა 30 დღეზე მეტია დაშიფრული მარქაფი არ შექმნილა.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">სინქრონიზებულია: %1$d წაშლილი აპი ამოიღეს ფარიდან.</string>
     <string name="shield_synced_toast">დაყენებული აპები წარმატებით სინქრონიზდა.</string>
     <string name="shield_sync_apps">დაყენებული აპების სინქრონიზაცია</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">მყისიერი დაბლოკვის შემოწმება ხელმისაწვდომობის სერვისით</string>
     <string name="shield_offline_desc">ნულოვანი ქსელის ნებართვა და ტელემეტრიის გარეშე</string>
     <string name="shield_decoy_desc">ფარული კალკულატორის ან ყალბი გათიშვის შენიღბვა</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">დახურვა</string>
     <string name="export">ექსპორტი</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore დადასტურებულია</string>
     <string name="splash_database_mounted">SQLCipher AES-256 ბაზა ჩართულია</string>
     <string name="splash_defense_armed">აქტიური დაცვა მზადაა</string>
     <string name="splash_skip">გამოტოვება</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">ნებართვები და დაყენების გზამკვლევი</string>
     <string name="perm_guide_subtitle">მიანიჭეთ საჭირო მოწყობილობის უფლებები აპების დაცვის ჩასართავად</string>
     <string name="perm_guide_diagnostics">დიაგნოსტიკა და ნებართვების გზამკვლევი</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">რთავს წინა კამერით შემოჭრილის უხმაურო სელფის გადაღებას წარუმატებელი მცდელობებისას.</string>
     <string name="perm_guide_notif_name">შეტყობინებების უფლება (არასავალდებულო)</string>
     <string name="perm_guide_notif_desc">საშუალებას იძლევა გამოჩნდეს უსაფრთხოების შეტყობინებები და ფარის მუდმივი სტატუსი.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">მოვლენები არ არის ჩაწერილი</string>
     <string name="audit_alerts_detected_format">აღმოჩენილია %1$d გაფრთხილება</string>
     <string name="audit_protection_status">დაცვის სტატუსი</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">აქტიური დაცვა</string>
     <string name="audit_timestamp_label">დროის ნიშნული</string>
     <string name="audit_details_label">დეტალები</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">პაროლების საშუალო სიმტკიცე და ენტროპია</string>
     <string name="insights_entropy_summary_high">საშუალო ენტროპია არის %1$.1f ბიტი თითო საიდუმლოზე. თქვენს მონაცემებს მაღალი კრიპტოგრაფიული მდგრადობა აქვს.</string>
     <string name="insights_entropy_summary_low">საშუალო ენტროპია არის %1$.1f ბიტი თითო საიდუმლოზე. გამოიყენეთ უფრო გრძელი პაროლები სპეციალური სიმბოლოებით.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">ბოლო 24 სთ</string>
     <string name="insights_period_past_7d">ბოლო 7 დღე</string>
     <string name="insights_period_past_30d">ბოლო 30 დღე</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">შუაღამე</string>
     <string name="theme_oled_black">OLED შავი</string>
     <string name="theme_emerald">ზურმუხტი</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">სწრაფი ჩაკეტვა</string>
     <string name="tile_vault_reauth_label">საცავის ხელახალი ავტორიზაცია</string>
     <string name="autofill_service_label">PureLock ოფლაინ ავტოშევსება</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">PureLock-ის მხარდაჭერა</string>
     <string name="donation_dialog_subtitle">100% ოფლაინ • რეკლამის გარეშე • დამოუკიდებელი კონფიდენციალურობის პროგრამა</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">SHA-256 დაიჯესტის შემოწმება…</string>
     <string name="audit_integrity_passed_format">წარმატებულია • %1$d ობიექტი შემოწმდა</string>
     <string name="audit_integrity_support_strip">საცავის მთლიანობა დადასტურდა! დაუჭირეთ მხარი დამოუკიდებელ ოფლაინ განვითარებას.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock ფარი</string>
     <string name="widget_title">PureLock საცავი</string>
     <string name="widget_btn_lock">დაბლოკვა</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock-მა ავტომატურად დაიცვა %1$s მაღალი კონფიდენციალურობის პარამეტრებით.</string>
     <string name="new_app_notif_prompt_text">გსურთ დაბლოკოთ %1$s კონფიდენციალურობის დასაცავად?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock ბიომეტრიული უსაფრთხოება</string>
     <string name="biometric_prompt_subtitle">გასაგრძელებლად დაადასტურეთ თითის ანაბეჭდი ან სახე</string>
     <string name="biometric_prompt_negative_btn">PIN / ნიმუშის გამოყენება</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">განსაბლოკად დაასკანერეთ თითის ანაბეჭდი ან Face ID</string>
     <string name="intruder_capture_badge">შემოჭრილის ფოტო</string>
     <string name="intruder_capture_app_format">აპი: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">ფინანსური</string>
     <string name="app_cat_social">სოციალური</string>
     <string name="app_cat_system">სისტემური</string>
     <string name="app_cat_media">მედია</string>
     <string name="app_cat_games">თამაშები</string>
     <string name="app_cat_other">სხვა</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">24სთ</string>
+    <string name="audit_range_7d">7დ</string>
+    <string name="audit_range_30d">30დ</string>
     <string name="audit_range_all">ყველა</string>
     <string name="audit_cat_all">ყველა</string>
     <string name="audit_cat_threats">საფრთხეები</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">აღდგენის გასაღებები</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">დაშიფრული ჩანაწერის დამატება</string>
     <string name="cd_search">ძებნა</string>
     <string name="cd_clear_search">ძებნის გასუფთავება</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock ნულოვანი ცოდნის კონფიდენციალურობა</string>
     <string name="share_app_text_format">დაიცავით პირადი კონფიდენციალურობა PureLock-ით! ღრუბლის გარეშე ოფლაინ აპების დამბლოკავი და დაშიფრული საცავი. ჩამოტვირთეთ ახლავე: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">PureLock-ის გაზიარება</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">აღმოჩენილია ახალი აპი</string>
     <string name="log_action_package_uninstalled">აპი წაიშალა</string>
     <string name="log_action_apps_synced">აპები სინქრონიზდა</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">ცოცხალი 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">2FA კოდის კოპირება</string>
+    <string name="totp_code_copied_toast">2FA კოდი დაკოპირდა (%1$s)</string>
+    <string name="totp_field_secret_label">2FA საიდუმლო გასაღები (Base32) ან otpauth:// URI *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP ან otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">ანგარიშის მონაცემები ავტომატურად შეივსო otpauth:// URI-დან</string>
+    <string name="totp_live_preview_label">ცოცხალი კოდის წინასწარი ნახვა</string>
+    <string name="totp_static_backup_hint">შენახულია როგორც სტატიკური 2FA აღდგენის კოდი</string>
+    <string name="totp_invalid_secret_hint">შეიყვანეთ სწორი Base32 საიდუმლო ან otpauth:// URI 30-წამიანი ცოცხალი კოდებისთვის</string>
+    <string name="totp_show_raw_secret">საიდუმლო გასაღების ჩვენება</string>
+    <string name="totp_hide_raw_secret">საიდუმლო გასაღების დამალვა</string>
+    <string name="vault_summary_items_label">ელემენტები</string>
+    <string name="vault_summary_totp_label">ცოცხალი 2FA</string>
+    <string name="vault_summary_issues_format">%1$d გამოსასწორებელი</string>
+    <string name="vault_summary_all_clear">უსაფრთხო</string>
+    <string name="vault_health_audit_title">პაროლების უსაფრთხოების აუდიტი</string>
+    <string name="vault_health_weak_label">სუსტი</string>
+    <string name="vault_health_reused_label">განმეორებული</string>
+    <string name="vault_health_stale_label">მოძველებული</string>
+    <string name="vault_health_reused_count_format">განმეორდა ×%1$d</string>
+    <string name="vault_health_stale_days_format">%1$dდ ძველი</string>
+    <string name="vault_health_fix_btn">გამოსწორება</string>
+    <string name="vault_health_all_clear_title">ყველა პაროლი ძლიერია</string>
+    <string name="vault_health_all_clear_desc">თქვენს დაშიფრულ საცავში სუსტი, განმეორებული ან მოძველებული პაროლები არ აღმოჩნდა.</string>
+    <string name="vault_health_no_passwords_desc">დაამატეთ პაროლების ჩანაწერები განმეორების, სისუსტისა და სიძველის ოფლაინ შესამოწმებლად.</string>
+    <string name="cd_more_actions">მეტი მოქმედება</string>
+    <string name="vault_action_pin">თავში მიმაგრება</string>
+    <string name="vault_action_unpin">მიმაგრების მოხსნა</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">პირადი ფოტოები (%1$d)</string>
+    <string name="private_photos_title">დაშიფრული ფოტოების საცავი</string>
+    <string name="private_photos_subtitle">AES-256-GCM • დამალულია გალერეიდან</string>
+    <string name="private_photos_import_btn">ფოტოების იმპორტი</string>
+    <string name="private_photos_empty_title">პირადი ფოტოების საცავი ცარიელია</string>
+    <string name="private_photos_empty_desc">შემოიტანეთ მნიშვნელოვანი ფოტოები, პირადობის მოწმობები ან დოკუმენტები Android ფოტოების ამომრჩევით მეხსიერებაზე წვდომის ნებართვის გარეშე. ფაილები იშიფრება ლოკალურად AES-256-GCM-ით და უხილავია გალერეისთვის.</string>
+    <string name="private_photos_imported_toast">დაიშიფრა და შემოტანილია %1$d ფოტო</string>
+    <string name="private_photos_import_failed_toast">არჩეული ფოტოების იმპორტი ვერ მოხერხდა</string>
+    <string name="private_photos_deleted_toast">პირადი ფოტო სამუდამოდ წაიშალა</string>
+    <string name="private_photos_exported_toast">გაშიფრული ასლი უსაფრთხოდ ექსპორტირდა</string>
+    <string name="private_photos_export_failed_toast">ფოტოს ექსპორტი ვერ მოხერხდა</string>
+    <string name="private_photos_btn_export">ასლის ექსპორტი</string>
+    <string name="private_photos_btn_delete">ფოტოს წაშლა</string>
+    <string name="private_photos_clear_all_title">წაიშალოს ყველა პირადი ფოტო?</string>
+    <string name="private_photos_clear_all_desc">თქვენს პირად საცავში არსებული ყველა %1$d დაშიფრული ფოტო სამუდამოდ წაიშლება ამ მოწყობილობიდან.</string>
+    <string name="private_photos_security_bullet">• პირადი ფოტოები იშიფრება მოწყობილობაზე Android Keystore AES-256-GCM-ით და იმალება .nomedia-ს მეშვეობით მეხსიერების ნებართვების გარეშე.</string>
+    <string name="cd_import_private_photos">პირადი ფოტოების იმპორტი</string>
+    <string name="cd_private_photo_preview">დაშიფრული პირადი ფოტო</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">უსაფრთხოების მდგომარეობის სია</string>
+    <string name="posture_score_format">%1$d/%2$d დაცული</string>
+    <string name="posture_all_hardened_subtitle">მაქსიმალური ოფლაინ დაცვა გააქტიურებულია ყველა დონეზე.</string>
+    <string name="posture_attention_subtitle_format">ხელმისაწვდომია უსაფრთხოების გაძლიერების %1$d რეკომენდებული ნაბიჯი.</string>
+    <string name="posture_fix_action">გამოსწორება</string>
+    <string name="posture_done_badge">აქტიური</string>
+    <string name="posture_check_core_title">აპლიკაციების დაცვის ძირითადი ნებართვები</string>
+    <string name="posture_check_core_desc">ჩართეთ წვდომადობა და გადაფარვა, რათა დაბლოკილი აპლიკაციები დაუყოვნებლივ დაიფაროს.</string>
+    <string name="posture_check_passwords_title">პაროლების სიძლიერე და უნიკალურობა</string>
+    <string name="posture_check_passwords_desc">შეცვალეთ სუსტი, განმეორებული ან მოძველებული პაროლები საცავში მეტი დაცულობისთვის.</string>
+    <string name="posture_check_2fa_title">ცოცხალი 2FA ავთენტიფიკატორი</string>
+    <string name="posture_check_2fa_desc">დაიცავით მნიშვნელოვანი ანგარიშები საცავში არსებული ოფლაინ 30-წამიანი TOTP კოდებით.</string>
+    <string name="posture_check_stealth_title">ფარული სატყუარა ან იძულებითი PIN</string>
+    <string name="posture_check_stealth_desc">პარამეტრებში დააყენეთ კალკულატორის/ყალბი გათიშვის შენიღბვა ან იძულებითი PIN.</string>
+    <string name="posture_check_backup_title">დაშიფრული ოფლაინ მარქაფი</string>
+    <string name="posture_check_backup_desc">გააკეთეთ AES-256 .plk მარქაფის ექსპორტი სულ მცირე 30 დღეში ერთხელ.</string>
+    <string name="posture_check_autolock_title">მკაცრი ავტომატური დაბლოკვის დრო</string>
+    <string name="posture_check_autolock_desc">რისკის შესამცირებლად უმოქმედობისას ავტოდაბლოკვა დააყენეთ 60 წამზე ან უფრო ნაკლებზე.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">პაროლების იმპორტი CSV-დან</string>
+    <string name="csv_import_row_desc">ოფლაინ იმპორტი Chrome, Bitwarden, 1Password ან სტანდარტული CSV ფაილებიდან</string>
+    <string name="csv_import_dialog_title">CSV იმპორტის წინასწარი ნახვა</string>
+    <string name="csv_import_format_label">აღმოჩენილი ფორმატი: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">სტანდარტული CSV</string>
+    <string name="csv_import_stat_logins">ანგარიშები და შენიშვნები</string>
+    <string name="csv_import_stat_totp">ცოცხალი 2FA</string>
+    <string name="csv_import_stat_duplicates">გამოტოვებული დუბლიკატები</string>
+    <string name="csv_import_preview_header">დასაშიფრად მზა ელემენტები</string>
+    <string name="csv_import_more_items_format">+%1$d დაშიფრული ელემენტი</string>
+    <string name="csv_import_none_new">ამ CSV ფაილის ყველა ჩანაწერი უკვე არსებობს თქვენს საცავში ან არ შეიცავს იმპორტირებად მონაცემებს.</string>
+    <string name="csv_import_confirm_btn">%1$d ელემენტის იმპორტი</string>
+    <string name="csv_import_success_toast">CSV-დან დაიშიფრა და შემოტანილია %1$d ელემენტი</string>
+    <string name="csv_import_parse_error_toast">ამ CSV ფაილიდან პაროლების სწორი ჩანაწერების წაკითხვა ვერ მოხერხდა</string>
+    <string name="backup_include_photos_toggle">პირადი ფოტოების ჩართვა (%1$d)</string>
+    <string name="backup_include_photos_desc">დაშიფრული პირადი ფოტოების ჩაშენება .plk მარქაფის არქივში</string>
+    <string name="backup_photos_restored_toast">მარქაფი სრულად აღდგა (საცავისა და პირადი ფოტოების ჩათვლით)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">პარამეტრების ძებნა (PIN, მარქაფი, CSV, სატყუარა…)</string>
+    <string name="settings_filter_all">ყველა</string>
+    <string name="settings_filter_credentials">დაბლოკვა</string>
+    <string name="settings_filter_stealth">შენიღბვა</string>
+    <string name="settings_filter_autolock">ავტოდაბლოკვა</string>
+    <string name="settings_filter_backup">მარქაფი და CSV</string>
+    <string name="settings_filter_theme">თემა</string>
+    <string name="settings_no_matches_title">შესაბამისი პარამეტრები ვერ მოიძებნა</string>
+    <string name="settings_no_matches_desc">სცადეთ მოძებნოთ PIN, სატყუარა, დრო, მარქაფი ან CSV.</string>
+    <string name="settings_clear_search_btn">ძებნის გასუფთავება</string>
+    <string name="settings_section_backup_portability">მარქაფი, CSV იმპორტი და ავტოშევსება</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">ბანკინგი</string>
+    <string name="profile_social_title">სოციალური + ბანკი</string>
+    <string name="profile_guest_title">სტუმრის რეჟიმი</string>
+    <string name="profile_lockdown_title">სრული ჩაკეტვა</string>
+    <string name="profile_applied_banner_format">%1$s აქტიურია • დაბლოკილია %2$d აპი</string>
+    <string name="profile_undo_btn">გაუქმება</string>
+    <string name="profile_restored_toast">დაბლოკილი აპების წინა არჩევანი აღდგა</string>
+    <string name="shield_menu_more_actions">დაცვის დამატებითი მოქმედებები</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">განულება %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">გაზრდა ორი თითით ან ორმაგი შეხებით • გადაფურცვლა</string>
+    <string name="cd_close_lightbox">ფოტოს დამთვალიერებლის დახურვა</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">პაროლის გენერატორი</string>
+    <string name="gen_tab_password">პაროლი</string>
+    <string name="gen_tab_passphrase">საიდუმლო ფრაზა</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">სიგრძე: %1$d</string>
+    <string name="gen_words_format">სიტყვები: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f ბიტი ენტროპია</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">მსგავსი სიმბოლოების გარეშე</string>
+    <string name="gen_opt_separator">გამყოფი</string>
+    <string name="gen_sep_hyphen">დეფისი</string>
+    <string name="gen_sep_underscore">ქვედა ტირე</string>
+    <string name="gen_sep_dot">წერტილი</string>
+    <string name="gen_sep_space">ინტერვალი</string>
+    <string name="gen_opt_capitalize">დიდი ასოებით</string>
+    <string name="gen_opt_append_number">რიცხვის დამატება</string>
+    <string name="gen_opt_avoid_simple">განმეორებადი და თანმიმდევრული ციფრების გარეშე</string>
+    <string name="gen_btn_regenerate">თავიდან შექმნა</string>
+    <string name="gen_btn_copy">კოპირება</string>
+    <string name="gen_btn_use_secret">საიდუმლოს გამოყენება</string>
+    <string name="gen_copied_toast">გენერირებული საიდუმლო დაკოპირდა ბუფერში</string>
+    <string name="gen_history_title">სესიის ისტორია (%1$d)</string>
+    <string name="gen_history_clear">გასუფთავება</string>
+    <string name="gen_history_ephemeral_note">მხოლოდ მეხსიერებაში • დისკზე არ ინახება</string>
+    <string name="gen_studio_cd">პაროლისა და საიდუმლო ფრაზის გენერატორის გახსნა</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">ავტორიზაციის მონაცემების დაშიფრულ საცავში შენახვა ვერ მოხერხდა</string>
+    <string name="vault_sort_cd">საცავის ელემენტების დახარისხება</string>
+    <string name="vault_sort_pinned_recent">მიმაგრებული და ბოლო</string>
+    <string name="vault_sort_name_asc">სახელი (A–Z)</string>
+    <string name="vault_sort_category">კატეგორია</string>
+    <string name="vault_sort_health_issues">ჯერ უსაფრთხოების პრობლემები</string>
+    <string name="vault_bulk_select_btn">არჩევა</string>
+    <string name="vault_bulk_cancel_cd">არჩევის რეჟიმიდან გამოსვლა</string>
+    <string name="vault_bulk_selected_count">არჩეულია %1$d</string>
+    <string name="vault_bulk_select_all">ყველას არჩევა</string>
+    <string name="vault_bulk_clear_all">გასუფთავება</string>
+    <string name="vault_bulk_selected_cd">არჩეული</string>
+    <string name="vault_bulk_unselected_cd">არჩეული არ არის</string>
+    <string name="vault_bulk_pin">მიმაგრება</string>
+    <string name="vault_bulk_unpin">მოხსნა</string>
+    <string name="vault_bulk_favorite">რჩეულებში</string>
+    <string name="vault_bulk_unfavorite">რჩეულებიდან ამოღება</string>
+    <string name="vault_bulk_trash">ურნაში</string>
+    <string name="vault_bulk_restore">აღდგენა</string>
+    <string name="vault_bulk_delete">წაშლა</string>
+    <string name="vault_bulk_pinned_toast">მიმაგრდა %1$d ელემენტი</string>
+    <string name="vault_bulk_unpinned_toast">მიმაგრება მოეხსნა %1$d ელემენტს</string>
+    <string name="vault_bulk_favorited_toast">რჩეულებში დაემატა %1$d ელემენტი</string>
+    <string name="vault_bulk_unfavorited_toast">რჩეულებიდან ამოიშალა %1$d ელემენტი</string>
+    <string name="vault_bulk_trashed_toast">ურნაში გადატანილია %1$d ელემენტი</string>
+    <string name="vault_bulk_restored_toast">ურნიდან აღდგენილია %1$d ელემენტი</string>
+    <string name="vault_bulk_deleted_toast">სამუდამოდ წაიშალა %1$d ელემენტი</string>
+    <string name="vault_bulk_delete_dialog_title">წაიშალოს %1$d ელემენტი სამუდამოდ?</string>
+    <string name="vault_bulk_delete_dialog_message">ეს %1$d დაშიფრული ელემენტი სამუდამოდ წაიშლება ამ მოწყობილობიდან და მათი აღდგენა შეუძლებელი იქნება.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">საცავის ექსპორტი (CSV / JSON)</string>
+    <string name="vault_export_row_desc">ოფლაინ ღია ტექსტის ექსპორტი Chrome-ში, Bitwarden-ში ან JSON-ით გადასატანად</string>
+    <string name="vault_export_dialog_title">საცავის მონაცემების ექსპორტი</string>
+    <string name="vault_export_warning">ეს ექსპორტი დაუშიფრავი ღია ტექსტია. შეინახეთ უსაფრთხოდ, გადატანის შემდეგ წაშალეთ ან სანაცვლოდ გამოიყენეთ დაშიფრული .plk სარეზერვო ასლი.</string>
+    <string name="vault_export_format_label">აირჩიეთ ექსპორტის ფორმატი</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">ბრაუზერის სტანდარტული CSV (მხოლოდ აქტიური პაროლები)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">ლოგინები, შენიშვნები, რჩეულები და 2FA otpauth:// URI-ები</string>
+    <string name="vault_export_fmt_json">პორტატიული JSON</string>
+    <string name="vault_export_fmt_json_desc">აქტიური საცავის სრული სტრუქტურა დროის ნიშნულებითა და მონიშვნებით</string>
+    <string name="vault_export_count_format">ექსპორტისთვის მზადაა %1$d აქტიური ელემენტი</string>
+    <string name="vault_export_pin_label">დაადასტურეთ მთავარი PIN</string>
+    <string name="vault_export_pin_placeholder">ექსპორტის განსაბლოკად შეიყვანეთ მთავარი PIN</string>
+    <string name="vault_export_pin_error">მთავარი PIN არასწორია. ექსპორტი დაბლოკილია.</string>
+    <string name="vault_export_confirm_btn">დადასტურება და ექსპორტი</string>
+    <string name="vault_export_success_toast">ოფლაინ რეჟიმში დაექსპორტდა %1$d ელემენტი</string>
+    <string name="vault_export_error_toast">ექსპორტის ფაილის შენახვა ვერ მოხერხდა</string>
+    <string name="totp_qr_menu_action">2FA QR-ის ჩვენება</string>
+    <string name="totp_qr_dialog_title">2FA გადატანის QR კოდი</string>
+    <string name="totp_qr_meta_format">%1$d ციფრი • %2$d წმ • %3$s</string>
+    <string name="totp_qr_cd">QR კოდი %1$s 2FA საიდუმლოსთვის</string>
+    <string name="totp_qr_privacy_note">დაასკანერეთ პირდაპირ მეორე მოწყობილობით ოფლაინში. არ გააზიაროთ ეკრანის ანაბეჭდები.</string>
+    <string name="totp_qr_copy_uri_btn">otpauth:// URI-ის კოპირება</string>
+    <string name="totp_qr_uri_copied">2FA დაყენების URI დაკოპირდა ბუფერში</string>
+    <string name="totp_qr_close_btn">დახურვა</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">არეულია • შეეხეთ თავიდან ასარევად</string>
+    <string name="lock_keypad_reshuffle_cd">PIN კლავიატურის ციფრების თავიდან არევა</string>
+    <string name="audit_export_dialog_title">უსაფრთხოების აუდიტის ჟურნალის ექსპორტი</string>
+    <string name="audit_export_save_csv_btn">CSV-ის შენახვა</string>
+    <string name="audit_export_success_toast">CSV-ში შეინახა აუდიტის ჟურნალის %1$d მოვლენა</string>
+    <string name="audit_export_error_toast">უსაფრთხოების აუდიტის CSV ფაილის შენახვა ვერ მოხერხდა</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">პაროლების ისტორია</string>
+    <string name="pw_history_menu_action_count">პაროლების ისტორია (%1$d)</string>
+    <string name="pw_history_dialog_title">პაროლების ისტორია</string>
+    <string name="pw_history_subtitle_format">%1$s-ის წინა დაშიფრული საიდუმლოები</string>
+    <string name="pw_history_empty_state">წინა საიდუმლოები ჯერ არ არის შენახული. ხელით რედაქტირებისა და Android ავტოშევსების განახლებები აქ ავტომატურად შეინახება.</string>
+    <string name="pw_history_source_manual">ხელით რედაქტირება</string>
+    <string name="pw_history_source_autofill">ავტოშევსების განახლება</string>
+    <string name="pw_history_source_rollback">დაბრუნება</string>
+    <string name="pw_history_restore_btn">აღდგენა</string>
+    <string name="pw_history_clear_btn">ისტორიის გასუფთავება</string>
+    <string name="pw_history_copied_toast">წინა საიდუმლო დაკოპირდა ბუფერში</string>
+    <string name="pw_history_restored_toast">აღდგენილია %1$s-ის წინა საიდუმლო</string>
+    <string name="pw_history_cleared_toast">ამ ელემენტის პაროლების ისტორია გასუფთავდა</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">სარეზერვო ასლის შემოწმება (.plk)</string>
+    <string name="backup_verify_row_desc">საიდუმლო ფრაზისა და მთლიანობის შემოწმება მიმდინარე მონაცემების შეცვლის გარეშე</string>
+    <string name="backup_verify_dialog_title">დაშიფრული სარეზერვო ასლის შემოწმება</string>
+    <string name="backup_verify_dialog_desc">შეიყვანეთ სარეზერვო ასლის საიდუმლო ფრაზა არქივის მხოლოდ მეხსიერებაში გასაშიფრად და შესამოწმებლად. თქვენი მიმდინარე საცავი არ შეიცვლება.</string>
+    <string name="backup_verify_checking">მოწმდება არქივის მთლიანობა…</string>
+    <string name="backup_verify_action_btn">შემოწმება</string>
+    <string name="backup_verify_status_valid">სარეზერვო ასლი დადასტურებული და დაუზიანებელია</string>
+    <string name="backup_verify_status_wrong_pass">საიდუმლო ფრაზა არასწორია. გაშიფვრის ტეგი უარყოფილია.</string>
+    <string name="backup_verify_status_corrupted">არქივი დაზიანებულია ან არ არის PureLock-ის მოქმედი .plk სარეზერვო ასლი.</string>
+    <string name="backup_verify_meta_date">შექმნილია: %1$s • აპი v%2$s</string>
+    <string name="backup_verify_counts_vault">საცავი: %1$d აქტიური, %2$d ურნაში, %3$d ისტორიის ჩანაწერი</string>
+    <string name="backup_verify_counts_other">დაცვა: %1$d აპი, %2$d განრიგი, %3$d პირადი ფოტო</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 იტერაცია</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">PureLock საიდუმლო</string>
+    <string name="pw_history_clipboard_label_format">%1$s (წინა)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">2FA QR კოდის სკანირება</string>
+    <string name="qr_scanner_btn_scan_or_import">QR სკანირება / სურათის იმპორტი</string>
+    <string name="qr_scanner_no_code_found">არჩეულ სურათში მოქმედი QR კოდი ვერ მოიძებნა</string>
+    <string name="qr_scanner_perm_needed_title">საჭიროა კამერის ნებართვა</string>
+    <string name="qr_scanner_perm_needed_desc">QR კოდების პირდაპირი სკანირებისთვის საჭიროა კამერაზე წვდომა. ყველაფერი 100%-ით ოფლაინში, თქვენს მოწყობილობაზე ხდება.</string>
+    <string name="qr_scanner_btn_grant_cam">კამერის ნებართვის მინიჭება</string>
+    <string name="qr_scanner_btn_from_gallery">QR სურათის იმპორტი გალერეიდან</string>
+    <string name="qr_scanner_decoding_image">სურათის ოფლაინ დეკოდირება…</string>
+    <string name="qr_scanner_hint_align_code">ავტომატური სკანირებისთვის მოათავსეთ QR კოდი ჩარჩოში</string>
+    <string name="qr_scanner_action_cd">QR კოდის სკანირება ან სურათის იმპორტი</string>
+    <string name="qr_scanner_dashboard_action_cd">2FA QR კოდის სკანირება</string>
+    <string name="cd_close_scanner">QR სკანერის დახურვა</string>
+    <string name="cd_toggle_torch">კამერის ფანრის ჩართვა/გამორთვა</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">ჩანაწერი არჩეული არ არის</string>
+    <string name="vault_detail_empty_desc">აირჩიეთ ჩანაწერი სიიდან დაშიფრული მონაცემების, მიმდინარე 2FA კოდებისა და პაროლების ისტორიის სანახავად.</string>
+    <string name="vault_detail_view_history_btn">ისტორია</string>
+    <string name="vault_detail_created_format">შეიქმნა: %1$s</string>
+    <string name="vault_detail_updated_format">განახლდა: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">მთავარი PIN-ის დადასტურება ვერ მოხერხდა. ექსპორტამდე დაბლოკეთ და განბლოკეთ PureLock, რათა ხელახლა სცადოთ.</string>
+    <string name="private_photos_load_failed">ფოტოს გაშიფვრა ვერ მოხერხდა</string>
+    <string name="private_photos_delete_confirm_title">წაიშალოს პირადი ფოტო?</string>
+    <string name="private_photos_delete_confirm_desc">სამუდამოდ წაიშალოს \"%1$s\" თქვენი დაშიფრული საცავიდან? ამ მოქმედების გაუქმება შეუძლებელია.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">აპლიკაციის განახლებების შემოწმება</string>
+    <string name="in_app_update_row_desc">შეამოწმეთ Google Play უსაფრთხოების უახლესი გაუმჯობესებებისთვის</string>
+    <string name="in_app_update_checking">მიმდინარეობს განახლებების შემოწმება Google Play-ზე…</string>
+    <string name="in_app_update_up_to_date">PureLock განახლებულია (v%1$s)</string>
+    <string name="in_app_update_available_title">ხელმისაწვდომია განახლება</string>
+    <string name="in_app_update_available_desc">PureLock-ის ახალი ვერსია მზად არის Google Play-ზე.</string>
+    <string name="in_app_update_btn_update">ახლავე განახლება</string>
+    <string name="in_app_update_downloading">მიმდინარეობს განახლების ჩამოტვირთვა…</string>
+    <string name="in_app_update_downloading_progress">მიმდინარეობს განახლების ჩამოტვირთვა (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">განახლება მზადაა დასაყენებლად</string>
+    <string name="in_app_update_ready_desc">უსაფრთხოების განახლების დასასრულებლად გადატვირთეთ PureLock.</string>
+    <string name="in_app_update_btn_restart">გადატვირთვა</string>
+    <string name="in_app_update_installing">მიმდინარეობს განახლების დაყენება…</string>
+    <string name="in_app_update_unavailable">Google Play-ს განახლებები მიუწვდომელია ოფლაინ რეჟიმში ან გარე წყაროდან დაყენებული ვერსიებისთვის.</string>
+    <string name="in_app_update_failed">ამჟამად განახლებების შემოწმება ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.</string>
+    <string name="in_app_update_open_play_btn">Play Store-ის გახსნა</string>
 </resources>

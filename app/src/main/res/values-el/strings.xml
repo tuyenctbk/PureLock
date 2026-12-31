@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Ενεργοποιεί κλείδωμα έκτακτης ανάγκης όταν ανιχνεύεται απότομο κούνημα.</string>
     <string name="snapshots">Στιγμιότυπα</string>
     <string name="trash_purge">Περίοδος αυτόματης εκκαθάρισης</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Ακύρωση</string>
     <string name="clear_search">Εκκαθάριση αναζήτησης</string>
     <string name="store_first_secret">Αποθήκευση πρώτης μυστικής σημείωσης</string>
     <string name="category_password">Κωδικός</string>
     <string name="category_note">Μυστική σημείωση</string>
     <string name="category_pin">PIN τράπεζας</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Φράση-κλειδί κρυπτογράφησης</string>
     <string name="import_passphrase_label">Φράση-κλειδί αποκρυπτογράφησης</string>
     <string name="export_passphrase_hint">Εισαγάγετε ισχυρή φράση για κρυπτογράφηση σημειώσεων...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Αποτυχία αποκρυπτογράφησης. Λάθος φράση ή κατεστραμμένο αρχείο.</string>
     <string name="copied_clipboard_countdown">Αντιγράφηκε! Εκκαθάριση προχείρου σε %1$dδ</string>
     <string name="clear_clipboard_now">Εκκαθάριση τώρα</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Καθυστέρηση αυτόματης εκκαθάρισης προχείρου</string>
     <string name="clipboard_clear_delay_desc">Διαγράφει αυτόματα τα αντιγραμμένα μυστικά από το πρόχειρο για αποτροπή παρακολούθησης στο παρασκήνιο.</string>
     <string name="clipboard_delay_disabled">Ποτέ (χειροκίνητη εκκαθάριση)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Εργασία</string>
     <string name="category_personal">Προσωπικά</string>
     <string name="category_finance">Οικονομικά</string>
     <string name="category_passwords">Κωδικοί πρόσβασης</string>
     <string name="category_pins">Κωδικοί PIN</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Πρόσβαση επετράπη</string>
     <string name="lock_security_shield">Ασπίδα ασφαλείας PureLock</string>
     <string name="lock_auth_success_opening">Επιτυχής έλεγχος. Άνοιγμα %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Ακύρωση και έξοδος</string>
     <string name="lock_keypad_clear">Εκκαθάριση</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Αντιγραφή κωδικού</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Στατιστικά θησαυροφυλακίου</string>
     <string name="vault_insights_subtitle">Κρυπτογραφικά στατιστικά και τηλεμετρία ισχύος</string>
     <string name="insights_strength_breakdown">Ανάλυση ισχύος κωδικών</string>
     <string name="insights_category_distribution">Κατανομή κατηγοριών</string>
     <string name="insights_usage_frequency">Συχνότητα χρήσης &amp; αποθήκευσης</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Εξαγωγή</string>
     <string name="import_btn_label">Εισαγωγή</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Το θησαυροφυλάκιό σας είναι άδειο</string>
     <string name="empty_notes_main_desc">Προστατέψτε τοπικά τους κωδικούς, τις ιδιωτικές σημειώσεις, τα τραπεζικά PIN και ευαίσθητα στοιχεία σας με προστασία υλικού AES-256-GCM.</string>
     <string name="empty_category_title">Δεν βρέθηκαν στοιχεία %1$s</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">Οι διαγραμμένες σημειώσεις παραμένουν στον κάδο για %1$d ημέρες πριν από την οριστική διαγραφή.</string>
     <string name="trash_banner_info">Ο κάδος διαφυλάσσει διαγραμμένα στοιχεία. Διαγράφονται μόνιμα μετά από %1$d ημέρες.</string>
     <string name="store_first_category_secret">Αποθήκευση μυστικού σε %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Κρυπτογραφημένο Θησαυροφυλάκιο</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Μηδενικής γνώσης</string>
     <string name="vault_clipboard_protected">Πρόχειρο προστατευμένο</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN</string>
     <string name="vault_filter_favorites">Αγαπημένα</string>
     <string name="vault_filter_trash">Κάδος</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Θησαυροφυλάκιο</string>
     <string name="nav_shield">Ασπίδα</string>
     <string name="nav_intruder">Εισβολέας</string>
     <string name="nav_settings">Ρυθμίσεις</string>
     <string name="nav_audit">Έλεγχος</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Ασφάλεια εκτός σύνδεσης Μηδενικής Γνώσης</string>
     <string name="splash_status_initializing">Εκκίνηση θησαυροφυλακίου AES-256…</string>
     <string name="splash_badge_offline">100% Εκτός σύνδεσης • Μηδέν τηλεμετρία</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d Κλειδωμένα</string>
     <string name="shield_lock_all">Κλείδωμα όλων</string>
     <string name="shield_unlock_all">Ξεκλείδωμα όλων</string>
     <string name="shield_details_title">Λεπτομέρειες προστασίας</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Καλώς ήρθατε στο PureLock</string>
     <string name="onboarding_welcome_desc">Μηχανή ασφαλείας εκτός σύνδεσης χωρίς cloud.\nΠροστατέψτε εφαρμογές, φωτογραφίες και μυστικά με τοπική κρυπτογράφηση στρατιωτικού επιπέδου.</string>
     <string name="onboarding_setup_key_title">Ρύθμιση κύριου κλειδιού ασφαλείας</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Σχεδιάστε το κύριο μοτίβο παρακάτω</string>
     <string name="onboarding_selected_nodes_format">Επιλεγμένοι κόμβοι: %1$s</string>
     <string name="onboarding_reset_pattern">Επαναφορά μοτίβου</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Μοιραστείτε το απόρρητο Zero-Knowledge</string>
     <string name="smart_share_desc">Σας αρέσει το PureLock; Μοιραστείτε τη μέγιστη προστασία απορρήτου με φίλους και οικογένεια!</string>
     <string name="smart_share_later">Αργότερα</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Η αξιολόγησή σας με 5 αστέρια μάς βοηθά να διατηρούμε το PureLock 100% δωρεάν και χωρίς cloud για όλους!</string>
     <string name="smart_rate_not_now">Όχι τώρα</string>
     <string name="smart_rate_btn">Αξιολογήστε μας</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Αναζήτηση εγκατεστημένων εφαρμογών…</string>
     <string name="shield_no_apps_found">Δεν βρέθηκαν εγκατεστημένες εφαρμογές</string>
     <string name="shield_unlocked_state">Ξεκλείδωτη</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Διαγραφή προγράμματος</string>
     <string name="shield_all_apps_locked_toast">Κλειδώθηκαν όλες οι %1$d εφαρμογές</string>
     <string name="shield_all_apps_unlocked_toast">Ξεκλειδώθηκαν όλες οι εφαρμογές</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Αόρατη διαδρομή μοτίβου</string>
     <string name="suite_random_keypad_title">Τυχαία αναδιάταξη πληκτρολογίου</string>
     <string name="suite_intruder_selfie_title">Φωτογραφία εισβολέα</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Εξαγωγή όλων των κρυπτογραφημένων σημειώσεων και ρυθμίσεων σε προστατευμένο αντίγραφο.</string>
     <string name="suite_import_backup_title">Επαναφορά κρυπτογραφημένου αντιγράφου</string>
     <string name="suite_import_backup_desc">Επαναφορά σημειώσεων και ρυθμίσεων από αρχείο AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Θησαυροφυλάκιο στιγμιοτύπων εισβολέα</string>
     <string name="intruder_attempt_at">Απόπειρα: %1$s</string>
     <string name="intruder_attempt_app">Στόχος: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Δεν υπάρχουν ακόμα δεδομένα κατηγοριών.</string>
     <string name="insights_zero_cloud_title">Προστασία υλικού χωρίς cloud</string>
     <string name="insights_zero_cloud_desc">Όλα τα στατιστικά υπολογίζονται στη συσκευή χωρίς τηλεμετρία δικτύου ή παρακολούθηση.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Μέτριος (35-54 bits)</string>
     <string name="insights_tier_weak">Αδύναμος (&lt;35 bits)</string>
     <string name="insights_period_older">Παλαιότερα (&gt;30η)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Έξοδος</string>
     <string name="lock_fake_crash_system_alert">Ειδοποίηση συστήματος</string>
     <string name="lock_fake_crash_stopped">Δυστυχώς, η εφαρμογή %1$s σταμάτησε.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Ενεργοποιητές &amp; χρονικό όριο</string>
     <string name="suite_shake_title">Κούνημα για κλείδωμα</string>
     <string name="suite_autolock_label">Όριο αυτόματου κλειδώματος</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Φωτογραφίες εισβολέα (%1$d)</string>
     <string name="vault_security_details_title">Λεπτομέρειες ασφαλείας θησαυροφυλακίου</string>
     <string name="vault_security_details_bullet1">• Η καταγραφή εισβολέα χρησιμοποιεί αυτόματα την μπροστινή κάμερα μετά από 1-3 αποτυχημένες προσπάθειες.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Διαγραφή στιγμιοτύπου</string>
     <string name="clear_all_snapshots_title">Εκκαθάριση όλων των στιγμιοτύπων;</string>
     <string name="clear_all_snapshots_desc">Αυτό θα διαγράψει οριστικά όλες τις φωτογραφίες εισβολέων.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Κωδικός χτυπήματος</string>
     <string name="suite_change_pattern_title">Αλλαγή κύριου μοτίβου</string>
     <string name="suite_change_knock_title">Ρύθμιση κωδικού χτυπήματος (4 τεταρτημόρια)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Εισαγάγετε ένα PIN δόλωμα διαφορετικό από το κύριο PIN:</string>
     <string name="suite_duress_pin_configured_toast">Το PIN εξαναγκασμού ρυθμίστηκε</string>
     <string name="lock_unlock_biometrics">Ξεκλείδωμα με βιομετρικά</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• Το PureLock έχει ΜΗΔΕΝ άδειες διαδικτύου (\'android.permission.INTERNET\' παραλείπεται).</string>
     <string name="insights_zero_cloud_bullet2">• Όλα τα αρχεία καταγραφής, φωτογραφίες, PIN και μοτίβα κρυπτογραφούνται με SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Τα στατιστικά κλειδώματος δεν φεύγουν ποτέ από τη συσκευή σας.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Το κατάλαβα</string>
     <string name="btn_copy">Αντιγραφή</string>
     <string name="btn_close">Κλείσιμο</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Σύνολο σημειώσεων</string>
     <string name="insights_metric_encrypted_at_rest">Κρυπτογραφημένα τοπικά</string>
     <string name="insights_metric_health_index">Δείκτης ασφαλείας</string>
     <string name="details">Λεπτομέρειες</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">Αυτόματο κλείδωμα %1$dδ</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Το ευαίσθητο πρόχειρο καθαρίστηκε αυτόματα.</string>
     <string name="backup_overdue_notif_text">Δεν έγινε κρυπτογραφημένο αντίγραφο ασφαλείας για πάνω από 30 ημέρες! Πατήστε για αντίγραφο τώρα.</string>
     <string name="backup_health_notif_title">Προειδοποίηση υγείας αντιγράφων</string>
     <string name="backup_health_channel_name">Ειδοποιήσεις κατάστασης αντιγράφων</string>
     <string name="backup_health_channel_desc">Ειδοποιεί όταν δεν έχει γίνει κρυπτογραφημένο αντίγραφο για πάνω από 30 ημέρες.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Συγχρονίστηκε: %1$d απεγκατεστημένες εφαρμογές αφαιρέθηκαν από την ασπίδα.</string>
     <string name="shield_synced_toast">Οι εγκατεστημένες εφαρμογές συγχρονίστηκαν με επιτυχία.</string>
     <string name="shield_sync_apps">Συγχρονισμός εφαρμογών</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Άμεση επαλήθευση κλειδώματος μέσω Υπηρεσίας Προσβασιμότητας</string>
     <string name="shield_offline_desc">Μηδέν άδειες δικτύου και χωρίς τηλεμετρία</string>
     <string name="shield_decoy_desc">Καμουφλάζ αριθμομηχανής ή ψεύτικου σφάλματος</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Κλείσιμο</string>
     <string name="export">Εξαγωγή</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore επαληθεύτηκε</string>
     <string name="splash_database_mounted">Βάση SQLCipher AES-256 συνδέθηκε</string>
     <string name="splash_defense_armed">Ενεργή άμυνα έτοιμη</string>
     <string name="splash_skip">Παράλειψη</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Οδηγός Αδειών &amp; Ρύθμισης</string>
     <string name="perm_guide_subtitle">Παραχωρήστε τα απαιτούμενα δικαιώματα συσκευής για να ενεργοποιήσετε την ασπίδα εφαρμογών</string>
     <string name="perm_guide_diagnostics">Οδηγός διαγνωστικών &amp; αδειών</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Επιτρέπει αθόρυβη λήψη selfie εισβολέα από την μπροστινή κάμερα σε αποτυχημένες προσπάθειες.</string>
     <string name="perm_guide_notif_name">Δικαιώματα ειδοποιήσεων (Προαιρετικό)</string>
     <string name="perm_guide_notif_desc">Επιτρέπει την εμφάνιση ειδοποιήσεων ασφαλείας και μόνιμης κατάστασης ασπίδας.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Δεν καταγράφηκαν συμβάντα</string>
     <string name="audit_alerts_detected_format">Ανιχνεύθηκαν %1$d ειδοποιήσεις</string>
     <string name="audit_protection_status">Κατάσταση προστασίας</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Ενεργή άμυνα</string>
     <string name="audit_timestamp_label">Χρονική σήμανση</string>
     <string name="audit_details_label">Λεπτομέρειες</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Μέση ισχύς &amp; εντροπία κωδικών</string>
     <string name="insights_entropy_summary_high">Η μέση εντροπία είναι %1$.1f bits ανά μυστικό. Τα διαπιστευτήριά σας έχουν υψηλή κρυπτογραφική αντοχή σε επιθέσεις brute-force.</string>
     <string name="insights_entropy_summary_low">Η μέση εντροπία είναι %1$.1f bits ανά μυστικό. Εξετάστε μεγαλύτερους κωδικούς με ειδικούς χαρακτήρες.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Τελευταίες 24ώ</string>
     <string name="insights_period_past_7d">Τελευταίες 7η</string>
     <string name="insights_period_past_30d">Τελευταίες 30η</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Μεσάνυχτα</string>
     <string name="theme_oled_black">OLED Μαύρο</string>
     <string name="theme_emerald">Σμαραγδί</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Γρήγορο κλείδωμα</string>
     <string name="tile_vault_reauth_label">Επανέλεγχος θησαυροφυλακίου</string>
     <string name="autofill_service_label">Αυτόματη συμπλήρωση εκτός σύνδεσης PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Υποστηρίξτε το PureLock</string>
     <string name="donation_dialog_subtitle">100% Εκτός σύνδεσης • Χωρίς διαφημίσεις • Ανεξάρτητο λογισμικό απορρήτου</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Επαλήθευση SHA-256…</string>
     <string name="audit_integrity_passed_format">Επιτυχία • Επαληθεύτηκαν %1$d οντότητες</string>
     <string name="audit_integrity_support_strip">Το θησαυροφυλάκιο επαληθεύτηκε ακέραιο! Υποστηρίξτε την ανεξάρτητη ανάπτυξη.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">Ασπίδα PureLock</string>
     <string name="widget_title">Θησαυροφυλάκιο PureLock</string>
     <string name="widget_btn_lock">ΚΛΕΙΔΩΜΑ</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">Το PureLock προστάτευσε αυτόματα το %1$s βάσει υψηλών ρυθμίσεων απορρήτου.</string>
     <string name="new_app_notif_prompt_text">Θέλετε να κλειδώσετε το %1$s για να προστατεύσετε το απόρρητό σας;</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">Βιομετρική ασφάλεια PureLock</string>
     <string name="biometric_prompt_subtitle">Επαληθεύστε το δακτυλικό αποτύπωμα ή το πρόσωπό σας για συνέχεια</string>
     <string name="biometric_prompt_negative_btn">Χρήση PIN / Μοτίβου</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">Σαρώστε δακτυλικό αποτύπωμα ή Face ID για ξεκλείδωμα</string>
     <string name="intruder_capture_badge">ΚΑΤΑΓΡΑΦΗ ΕΙΣΒΟΛΕΑ</string>
     <string name="intruder_capture_app_format">Εφαρμογή: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Οικονομικά</string>
     <string name="app_cat_social">Κοινωνικά</string>
     <string name="app_cat_system">Σύστημα</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Κλειδιά ανάκτησης</string>
     <string name="duration_sec_short">%1$dδ</string>
     <string name="duration_min_short">%1$dλ</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Προσθήκη κρυπτογραφημένης καταχώρησης</string>
     <string name="cd_search">Αναζήτηση</string>
     <string name="cd_clear_search">Εκκαθάριση αναζήτησης</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Απόρρητο Μηδενικής Γνώσης</string>
     <string name="share_app_text_format">Προστατέψτε το προσωπικό σας απόρρητο με το PureLock! Κλείδωμα εφαρμογών εκτός σύνδεσης χωρίς cloud &amp; κρυπτογραφημένο θησαυροφυλάκιο. Λήψη τώρα: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Κοινοποίηση PureLock μέσω</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">Εντοπίστηκε νέα εφαρμογή</string>
     <string name="log_action_package_uninstalled">Απεγκαταστάθηκε εφαρμογή</string>
     <string name="log_action_apps_synced">Συγχρονίστηκαν εφαρμογές</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">ΖΩΝΤΑΝΟ 2FA</string>
     <string name="totp_refreshing_in_format">%1$dδ</string>
     <string name="totp_copy_live_code">Αντιγραφή κωδικού 2FA</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Περισσότερες ενέργειες</string>
     <string name="vault_action_pin">Καρφίτσωμα στην κορυφή</string>
     <string name="vault_action_unpin">Ξεκαρφίτσωμα</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Ιδιωτικές φωτογραφίες (%1$d)</string>
     <string name="private_photos_title">Κρυπτογραφημένο θησαυροφυλάκιο φωτογραφιών</string>
     <string name="private_photos_subtitle">AES-256-GCM • Απόκρυψη από τη συλλογή</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Οι ιδιωτικές φωτογραφίες κρυπτογραφούνται στη συσκευή με Android Keystore AES-256-GCM και αποκρύπτονται μέσω .nomedia χωρίς άδειες αποθήκευσης.</string>
     <string name="cd_import_private_photos">Εισαγωγή ιδιωτικών φωτογραφιών</string>
     <string name="cd_private_photo_preview">Κρυπτογραφημένη ιδιωτική φωτογραφία</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Λίστα ελέγχου ασφαλείας</string>
     <string name="posture_score_format">%1$d/%2$d Θωρακισμένα</string>
     <string name="posture_all_hardened_subtitle">Μέγιστη προστασία εκτός σύνδεσης ενεργή σε όλα τα επίπεδα.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Εξαγάγετε ένα αντίγραφο AES-256 .plk τουλάχιστον κάθε 30 ημέρες.</string>
     <string name="posture_check_autolock_title">Αυστηρός χρόνος αυτόματου κλειδώματος</string>
     <string name="posture_check_autolock_desc">Διατηρήστε το αυτόματο κλείδωμα αδράνειας στα 60 δευτερόλεπτα ή λιγότερο.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Εισαγωγή κωδικών από CSV</string>
     <string name="csv_import_row_desc">Εισαγωγή εκτός σύνδεσης από Chrome, Bitwarden, 1Password ή τυπικό CSV</string>
     <string name="csv_import_dialog_title">Προεπισκόπηση εισαγωγής CSV</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Συμπερίληψη ιδιωτικών φωτογραφιών (%1$d)</string>
     <string name="backup_include_photos_desc">Ενσωμάτωση κρυπτογραφημένων ιδιωτικών φωτογραφιών στο αρχείο αντιγράφου .plk</string>
     <string name="backup_photos_restored_toast">Το αντίγραφο επαναφέρθηκε επιτυχώς (με θησαυροφυλάκιο &amp; φωτογραφίες)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Αναζήτηση ρυθμίσεων (PIN, αντίγραφο, CSV, απόκρυψη…)</string>
     <string name="settings_filter_all">Όλα</string>
     <string name="settings_filter_credentials">Κλείδωμα</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">Δοκιμάστε αναζήτηση για PIN, απόκρυψη, όριο χρόνου, αντίγραφο ή CSV.</string>
     <string name="settings_clear_search_btn">Εκκαθάριση αναζήτησης</string>
     <string name="settings_section_backup_portability">ΑΝΤΙΓΡΑΦΑ, ΕΙΣΑΓΩΓΗ CSV &amp; ΑΥΤΟΜΑΤΗ ΣΥΜΠΛΗΡΩΣΗ</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Τραπεζικά</string>
     <string name="profile_social_title">Κοινωνικά + Τράπεζα</string>
     <string name="profile_guest_title">Λειτουργία επισκέπτη</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Αναίρεση</string>
     <string name="profile_restored_toast">Επαναφέρθηκε η προηγούμενη επιλογή κλειδώματος</string>
     <string name="shield_menu_more_actions">Περισσότερες ενέργειες ασπίδας</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Επαναφορά %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Τσιμπήστε ή πατήστε διπλά για ζουμ • Σύρετε για περιήγηση</string>
     <string name="cd_close_lightbox">Κλείσιμο προβολής φωτογραφίας</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Γεννήτρια κωδικών</string>
     <string name="gen_tab_password">Κωδικός</string>
     <string name="gen_tab_passphrase">Φράση-κλειδί</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Εκκαθάριση</string>
     <string name="gen_history_ephemeral_note">Μόνο στη μνήμη • Δεν αποθηκεύεται στο δίσκο</string>
     <string name="gen_studio_cd">Άνοιγμα γεννήτριας κωδικών και φράσεων</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Αδυναμία αποθήκευσης σύνδεσης στο κρυπτογραφημένο θησαυροφυλάκιο</string>
     <string name="vault_sort_cd">Ταξινόμηση στοιχείων θησαυροφυλακίου</string>
     <string name="vault_sort_pinned_recent">Καρφιτσωμένα &amp; Πρόσφατα</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">Διαγράφηκαν οριστικά %1$d στοιχεία</string>
     <string name="vault_bulk_delete_dialog_title">Οριστική διαγραφή %1$d στοιχείων;</string>
     <string name="vault_bulk_delete_dialog_message">Αυτά τα %1$d κρυπτογραφημένα στοιχεία θα διαγραφούν οριστικά από αυτή τη συσκευή και δεν μπορούν να ανακτηθούν.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Εξαγωγή θησαυροφυλακίου (CSV / JSON)</string>
     <string name="vault_export_row_desc">Εξαγωγή απλού κειμένου εκτός σύνδεσης για Chrome, Bitwarden ή JSON</string>
     <string name="vault_export_dialog_title">Εξαγωγή δεδομένων θησαυροφυλακίου</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">Αντιγραφή otpauth:// URI</string>
     <string name="totp_qr_uri_copied">Το URI ρύθμισης 2FA αντιγράφηκε στο πρόχειρο</string>
     <string name="totp_qr_close_btn">Κλείσιμο</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Ανακατεμένο • Πατήστε για ανακάτεμα</string>
     <string name="lock_keypad_reshuffle_cd">Ανακάτεμα ψηφίων πληκτρολογίου PIN</string>
     <string name="audit_export_dialog_title">Εξαγωγή αρχείου ελέγχου ασφαλείας</string>
     <string name="audit_export_save_csv_btn">Αποθήκευση CSV</string>
     <string name="audit_export_success_toast">Αποθηκεύτηκαν %1$d συμβάντα ελέγχου σε CSV</string>
     <string name="audit_export_error_toast">Αδυναμία αποθήκευσης αρχείου CSV ελέγχου ασφαλείας</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Ιστορικό κωδικών</string>
     <string name="pw_history_menu_action_count">Ιστορικό κωδικών (%1$d)</string>
     <string name="pw_history_dialog_title">Ιστορικό κωδικών</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Το προηγούμενο μυστικό αντιγράφηκε στο πρόχειρο</string>
     <string name="pw_history_restored_toast">Επαναφέρθηκε το προηγούμενο μυστικό για %1$s</string>
     <string name="pw_history_cleared_toast">Εκκαθαρίστηκε το ιστορικό κωδικών για αυτό το στοιχείο</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Επαλήθευση αντιγράφου (.plk)</string>
     <string name="backup_verify_row_desc">Έλεγχος φράσης και ακεραιότητας μόνο για ανάγνωση χωρίς αλλαγή ζωντανών δεδομένων</string>
     <string name="backup_verify_dialog_title">Επαλήθευση κρυπτογραφημένου αντιγράφου</string>
@@ -786,23 +900,54 @@
     <string name="backup_verify_counts_vault">Θησαυροφυλάκιο: %1$d ενεργά, %2$d στον κάδο, %3$d ιστορικό</string>
     <string name="backup_verify_counts_other">Ασπίδα: %1$d εφαρμογές, %2$d προγράμματα, %3$d ιδιωτικές φωτογραφίες</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d επαναλήψεις PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dη</string>
     <string name="clipboard_secret_label">Μυστικό PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Προηγούμενο)</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Σάρωση κωδικού QR 2FA</string>
+    <string name="qr_scanner_btn_scan_or_import">Σάρωση QR / Εισαγωγή στιγμιοτύπου</string>
+    <string name="qr_scanner_no_code_found">Δεν βρέθηκε έγκυρος κωδικός QR στην επιλεγμένη εικόνα</string>
+    <string name="qr_scanner_perm_needed_title">Απαιτείται άδεια κάμερας</string>
+    <string name="qr_scanner_perm_needed_desc">Απαιτείται πρόσβαση στην κάμερα για ζωντανή σάρωση κωδικών QR. Όλα γίνονται 100% εκτός σύνδεσης στη συσκευή σας.</string>
+    <string name="qr_scanner_btn_grant_cam">Παροχή άδειας κάμερας</string>
+    <string name="qr_scanner_btn_from_gallery">Εισαγωγή εικόνας QR από τη Συλλογή</string>
+    <string name="qr_scanner_decoding_image">Αποκωδικοποίηση εικόνας εκτός σύνδεσης…</string>
+    <string name="qr_scanner_hint_align_code">Ευθυγραμμίστε τον κωδικό QR στο πλαίσιο για αυτόματη σάρωση</string>
+    <string name="qr_scanner_action_cd">Σάρωση κωδικού QR ή εισαγωγή εικόνας</string>
+    <string name="qr_scanner_dashboard_action_cd">Σάρωση κωδικού QR 2FA</string>
+    <string name="cd_close_scanner">Κλείσιμο σαρωτή QR</string>
+    <string name="cd_toggle_torch">Εναλλαγή φακού κάμερας</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Δεν επιλέχθηκε καταχώριση</string>
+    <string name="vault_detail_empty_desc">Επιλέξτε μια καταχώριση από τη λίστα για να δείτε τα κρυπτογραφημένα διαπιστευτήρια, τους ζωντανούς κωδικούς 2FA και το ιστορικό κωδικών.</string>
+    <string name="vault_detail_view_history_btn">Ιστορικό</string>
+    <string name="vault_detail_created_format">Δημιουργήθηκε: %1$s</string>
+    <string name="vault_detail_updated_format">Ενημερώθηκε: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Δεν ήταν δυνατή η επαλήθευση του κύριου PIN. Κλειδώστε και ξεκλειδώστε το PureLock για να ξαναπροσπαθήσετε πριν από την εξαγωγή.</string>
+    <string name="private_photos_load_failed">Αδυναμία αποκρυπτογράφησης φωτογραφίας</string>
+    <string name="private_photos_delete_confirm_title">Διαγραφή ιδιωτικής φωτογραφίας;</string>
+    <string name="private_photos_delete_confirm_desc">Μόνιμη διαγραφή του «%1$s» από το κρυπτογραφημένο θησαυροφυλάκιό σας; Αυτή η ενέργεια δεν αναιρείται.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Έλεγχος για ενημερώσεις εφαρμογής</string>
+    <string name="in_app_update_row_desc">Έλεγχος στο Google Play για τις πιο πρόσφατες βελτιώσεις ασφαλείας</string>
+    <string name="in_app_update_checking">Έλεγχος στο Google Play για ενημερώσεις…</string>
+    <string name="in_app_update_up_to_date">Το PureLock είναι ενημερωμένο (v%1$s)</string>
+    <string name="in_app_update_available_title">Διαθέσιμη ενημέρωση</string>
+    <string name="in_app_update_available_desc">Μια νεότερη έκδοση του PureLock είναι έτοιμη στο Google Play.</string>
+    <string name="in_app_update_btn_update">Ενημέρωση τώρα</string>
+    <string name="in_app_update_downloading">Λήψη ενημέρωσης…</string>
+    <string name="in_app_update_downloading_progress">Λήψη ενημέρωσης (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Ενημέρωση έτοιμη για εγκατάσταση</string>
+    <string name="in_app_update_ready_desc">Επανεκκινήστε το PureLock για να ολοκληρωθεί η ενημέρωση ασφαλείας.</string>
+    <string name="in_app_update_btn_restart">Επανεκκίνηση</string>
+    <string name="in_app_update_installing">Εγκατάσταση ενημέρωσης…</string>
+    <string name="in_app_update_unavailable">Οι ενημερώσεις του Google Play δεν είναι διαθέσιμες εκτός σύνδεσης ή για εκδόσεις από εξωτερική εγκατάσταση.</string>
+    <string name="in_app_update_failed">Αδυναμία ελέγχου για ενημερώσεις αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="in_app_update_open_play_btn">Άνοιγμα Play Store</string>
 </resources>

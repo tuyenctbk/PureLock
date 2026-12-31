@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">Sneller noodsluiting wanneer \'n skielike skudbeweging bespeur word.</string>
     <string name="snapshots">Foto\'s</string>
     <string name="trash_purge">Asblik outo-skoonmaak</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Kanselleer</string>
     <string name="clear_search">Maak soektog skoon</string>
     <string name="store_first_secret">Stoor Eerste Geheime Nota</string>
     <string name="category_password">Wagwoord</string>
     <string name="category_note">Geheime Nota</string>
     <string name="category_pin">Bank-PIN</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">Enkripsiewagfrase</string>
+    <string name="import_passphrase_label">Dekripsiewagfrase</string>
+    <string name="export_passphrase_hint">Voer \'n sterk wagfrase in om jou notaslêer te enkripteer...</string>
+    <string name="import_passphrase_hint">Voer die wagfrase in wat gebruik is toe die lêer geënkripteer is...</string>
+    <string name="export_file_success">Geënkripteerde notas suksesvol uitgevoer na: %1$s</string>
+    <string name="import_file_error">Dekripsie het misluk. Verkeerde wagfrase of beskadigde lêer.</string>
     <string name="copied_clipboard_countdown">Gekopieer! Knipbord word oor %1$ds uitgevee</string>
     <string name="clear_clipboard_now">Vee Nou Uit</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Knipbord Outo-Uitvee Vertraging</string>
     <string name="clipboard_clear_delay_desc">Vee gekopieerde geheime outomaties uit knipbordgeheue uit om agtergrondafluistering te voorkom.</string>
     <string name="clipboard_delay_disabled">Nooit (Handmatig Uitvee)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Werk</string>
     <string name="category_personal">Persoonlik</string>
     <string name="category_finance">Finansies</string>
     <string name="category_passwords">Wagwoorde</string>
-    <string name="category_pins">PINs</string>
+    <string name="category_pins">PIN\'s</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Toegang Verleen</string>
     <string name="lock_security_shield">PureLock Sekuriteitskild</string>
     <string name="lock_auth_success_opening">Verifikasie suksesvol. Maak %1$s oop…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Kanselleer &amp; Verlaat Skild</string>
     <string name="lock_keypad_clear">Vee uit</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Kopieer Gegenereerde</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Kluis-insigte</string>
     <string name="vault_insights_subtitle">Kriptografiese statistieke en sterkte-telemetrie</string>
     <string name="insights_strength_breakdown">Wagwoordsterkte-uiteensetting</string>
     <string name="insights_category_distribution">Kategorie-verspreiding</string>
     <string name="insights_usage_frequency">Gebruik- &amp; Bergingsfrekwensie</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">Voer uit</string>
+    <string name="import_btn_label">Voer in</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Jou Kluis is Leeg</string>
     <string name="empty_notes_main_desc">Beveilig jou wagwoorde, privaat notas, bank-PINs en sensitiewe items plaaslik met AES-256-GCM hardewarebeskerming.</string>
     <string name="empty_category_title">Geen %1$s-items Gevind</string>
@@ -68,10 +94,12 @@
     <string name="empty_intruder_desc">As \'n ongemagtigde persoon probeer om \'n geslote toepassing met verkeerde besonderhede oop te maak, sal hul indringerselfie hier vasgelê en gewys word.</string>
     <string name="empty_trash_title">Asblik is Leeg</string>
     <string name="empty_trash_desc">Geskrapte notas en geheime bly vir %1$d dae in die asblik voor permanente hardeware-verwydering.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">Die asblik beskerm tydelik geskrapte items. Items word outomaties ná %1$d dae verwyder.</string>
     <string name="store_first_category_secret">Stoor Geheim in %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Geënkripteerde Kluis</string>
-    <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Zero-Knowledge</string>
+    <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Nul-kennis</string>
     <string name="vault_clipboard_protected">Knipbord Beskerm</string>
     <string name="vault_clipboard_wiping_in">Sensitiewe knipsel word oor %1$ds uitgevee</string>
     <string name="vault_clipboard_wiped_toast">Knipbord onmiddellik uitgevee</string>
@@ -110,21 +138,29 @@
     <string name="vault_filter_notes">Notas</string>
     <string name="vault_filter_cards">Kaarte</string>
     <string name="vault_filter_2fa">2FA / Kodes</string>
-    <string name="vault_filter_pins">PINs</string>
+    <string name="vault_filter_pins">PIN\'s</string>
     <string name="vault_filter_favorites">Gunstelinge</string>
     <string name="vault_filter_trash">Asblik</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Kluis</string>
     <string name="nav_shield">Toepskild</string>
     <string name="nav_intruder">Indringer</string>
     <string name="nav_settings">Instellings</string>
     <string name="nav_audit">Oudit</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Zero-Knowledge Vanlyn Sekuriteit</string>
     <string name="splash_status_initializing">Inisialiseer AES-256-kluis…</string>
     <string name="splash_badge_offline">100% Vanlyn • Geen Telemetrie</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d Gesluit</string>
     <string name="shield_lock_all">Sluit Alles</string>
     <string name="shield_unlock_all">Ontsluit Alles</string>
     <string name="shield_details_title">Beskermingsbesonderhede</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Welkom by PureLock</string>
     <string name="onboarding_welcome_desc">Geen-Wolk Vanlyn Sekuriteitsenjin.\nBeskerm jou toepassings, foto\'s en geheime met Militêre-Graad Plaaslike Enkripsie.</string>
     <string name="onboarding_setup_key_title">Stel Meester Sekuriteitsleutel Op</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Teken Meesterpatroon Hieronder</string>
     <string name="onboarding_selected_nodes_format">Gekose Knooppunte: %1$s</string>
     <string name="onboarding_reset_pattern">Herstel Patroon</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Versprei Zero-Knowledge Privaatheid</string>
     <string name="smart_share_desc">Geniet jy PureLock? Deel maksimum privaatheidsbeskerming met jou vriende en familie!</string>
     <string name="smart_share_later">Later</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">Jou 5-ster-resensie help ons om PureLock 100% gratis en wolkvry privaat vir almal te hou!</string>
     <string name="smart_rate_not_now">Nie Nou Nie</string>
     <string name="smart_rate_btn">Gradeer Ons</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Deursoek geïnstalleerde toeps…</string>
     <string name="shield_no_apps_found">Geen toepassings geïnstalleer of gevind nie</string>
     <string name="shield_unlocked_state">Ontsluit</string>
     <string name="shield_locked_state">Gesluit</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">Pasgemaakte slotskedules</string>
+    <string name="shield_schedule_desc">Dwing programslotreëls slegs gedurende spesifieke tydintervalle af</string>
+    <string name="shield_add_schedule">Voeg skedulereël by</string>
+    <string name="shield_start_time">Begintyd</string>
+    <string name="shield_end_time">Eindtyd</string>
+    <string name="shield_rule_days">Aktiewe dae</string>
+    <string name="shield_delete_schedule">Skrap skedule</string>
+    <string name="shield_all_apps_locked_toast">Al %1$d programme gesluit</string>
+    <string name="shield_all_apps_unlocked_toast">Alle programme ontsluit</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Onsigbare Patroonspoor</string>
     <string name="suite_random_keypad_title">Ewekansige Sleutelbord-skommeling</string>
     <string name="suite_intruder_selfie_title">Indringerselfie-foto</string>
     <string name="suite_clipboard_autoclear_format">%1$d sekondes</string>
     <string name="suite_export_backup_title">AES-256 Geënkripteerde Rugsteun</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">Voer alle geënkripteerde notas en gesluite programopstellings uit na \'n wagwoordbeskermde JSON-rugsteun.</string>
+    <string name="suite_import_backup_title">Herstel geënkripteerde rugsteun</string>
+    <string name="suite_import_backup_desc">Herstel notas en opstellings vanaf \'n AES-256-rugsteunlêer.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Indringer-fotokluis</string>
     <string name="intruder_attempt_at">Poging: %1$s</string>
     <string name="intruder_attempt_app">Teiken: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Nog geen kategoriedata beskikbaar nie.</string>
     <string name="insights_zero_cloud_title">Geen-Wolk Hardewarebeskerming</string>
     <string name="insights_zero_cloud_desc">Alle kluis-insigte word op die toestel bereken met geen netwerktelemetrie of -nasporing nie.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Redelik (35-54 bis)</string>
     <string name="insights_tier_weak">Swak (&lt;35 bis)</string>
     <string name="insights_period_older">Ouer (&gt;30d)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Verlaat</string>
     <string name="lock_fake_crash_system_alert">Stelselwaarskuwing</string>
     <string name="lock_fake_crash_stopped">Ongelukkig het %1$s gestop.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Snellers &amp; Tydverloop</string>
     <string name="suite_shake_title">Skud om te Sluit</string>
     <string name="suite_autolock_label">Outo-Sluit Tydverloop</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Indringerfoto\'s (%1$d)</string>
     <string name="vault_security_details_title">Kluis-sekuriteitsbesonderhede</string>
     <string name="vault_security_details_bullet1">• Indringervangs gebruik die voorkamera om outomaties foto\'s te neem ná 1-3 mislukte pogings.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Skrap Foto</string>
     <string name="clear_all_snapshots_title">Vee Alle Foto\'s Uit?</string>
     <string name="clear_all_snapshots_desc">Dit sal alle indringervangs-foto\'s permanent skrap.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Klop</string>
     <string name="suite_change_pattern_title">Verander Meesterpatroon</string>
     <string name="suite_change_knock_title">Stel Klopkode Op (4-Kwadrant)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Voer \'n lokaas-PIN in wat verskil van jou meester-PIN:</string>
     <string name="suite_duress_pin_configured_toast">Dwang-PIN opgestel</string>
     <string name="lock_unlock_biometrics">Ontsluit met Biometrie</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock het GEEN internettoestemmings nie (\'android.permission.INTERNET\' word weggelaat).</string>
     <string name="insights_zero_cloud_bullet2">• Alle sekuriteitslogs, foto\'s, PINs en patrone word in rus met SQLCipher AES-256 geënkripteer.</string>
     <string name="insights_zero_cloud_bullet3">• Toep-sluitstatistieke verlaat nooit jou toestel nie.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Verstaan</string>
     <string name="btn_copy">Kopieer</string>
     <string name="btn_close">Sluit</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Totale Notas</string>
     <string name="insights_metric_encrypted_at_rest">Geënkripteer in Rus</string>
     <string name="insights_metric_health_index">Gesondheidsindeks</string>
     <string name="details">Besonderhede</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds Outo-Sluit</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Sensitiewe knipbord outomaties uitgevee.</string>
     <string name="backup_overdue_notif_text">Geen geënkripteerde rugsteun in meer as 30 dae gedoen nie! Tik om nou te rugsteun.</string>
     <string name="backup_health_notif_title">Rugsteun-gesondheidswaarskuwing</string>
     <string name="backup_health_channel_name">Rugsteun-gesondheidswaarskuwings</string>
     <string name="backup_health_channel_desc">Waarsku wanneer geen geënkripteerde rugsteun in meer as 30 dae gedoen is nie.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Gesinkroniseer: %1$d gedeïnstalleerde toeps uit skild verwyder.</string>
     <string name="shield_synced_toast">Geïnstalleerde toepassings suksesvol gesinkroniseer.</string>
     <string name="shield_sync_apps">Sinkroniseer Geïnstalleerde Toeps</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Onmiddellike sluitverifikasie via Toeganklikheidsdiens</string>
     <string name="shield_offline_desc">Geen netwerktoestemmings en geen telemetrie nie</string>
     <string name="shield_decoy_desc">Sluip-sakrekenaar of valse omval-vermomming</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Sluit</string>
     <string name="export">Voer uit</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore Geverifieer</string>
     <string name="splash_database_mounted">SQLCipher AES-256 DB Gemonteer</string>
     <string name="splash_defense_armed">Aktiewe Verdediging Gewapen</string>
     <string name="splash_skip">Slaan oor</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Toestemmings &amp; Opstellingsgids</string>
     <string name="perm_guide_subtitle">Verleen vereiste toestelvoorregte om toep-afskerming te aktiveer</string>
     <string name="perm_guide_diagnostics">Diagnostiek &amp; Toestemmingsgids</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Aktiveer stille voorkamera-indringerselfie-vangs ná mislukte ontsluitpogings.</string>
     <string name="perm_guide_notif_name">Kennisgewingvoorregte (Opsioneel)</string>
     <string name="perm_guide_notif_desc">Laat toe om sekuriteitskennisgewings en volgehoue skildstatus te plaas.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Geen Gebeure Aangeteken</string>
     <string name="audit_alerts_detected_format">%1$d Waarskuwings Bespeur</string>
     <string name="audit_protection_status">Beskermingstatus</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Aktiewe Verdediging</string>
     <string name="audit_timestamp_label">Tydstempel</string>
     <string name="audit_details_label">Besonderhede</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Gemiddelde Wagwoordsterkte &amp; Entropie</string>
     <string name="insights_entropy_summary_high">Gemiddelde entropie is %1$.1f bis per geheim. Jou aanmeldbewyse het hoë kriptografiese weerstand teen brute-krag-aanvalle.</string>
     <string name="insights_entropy_summary_low">Gemiddelde entropie is %1$.1f bis per geheim. Oorweeg langer wagwoorde met gemengde spesiale karakters.</string>
@@ -381,12 +455,14 @@
     <string name="insights_period_past_24h">Laaste 24u</string>
     <string name="insights_period_past_7d">Laaste 7d</string>
     <string name="insights_period_past_30d">Laaste 30d</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Middernag</string>
     <string name="theme_oled_black">OLED Swart</string>
     <string name="theme_emerald">Smarag</string>
     <string name="theme_sapphire">Saffier</string>
     <string name="theme_monet">Monet</string>
-    <string name="theme_minimal">Minimal</string>
+    <string name="theme_minimal">Minimalisties</string>
     <string name="suite_timeout_immediate">Onmiddellik (Altyd)</string>
     <string name="suite_timeout_seconds_format">%1$ds Onaktiwiteit</string>
     <string name="suite_architecture_title">PureLock Sekuriteitsargitektuur</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Vinnige Sluiting</string>
     <string name="tile_vault_reauth_label">Kluis-herverifikasie</string>
     <string name="autofill_service_label">PureLock Vanlyn Outovul</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Ondersteun PureLock</string>
     <string name="donation_dialog_subtitle">100% Vanlyn • Geen Advertensies • Onafhanklike Privaatheidssagteware</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -422,7 +500,7 @@
     <string name="donation_paypal_any_amount">Enige Bedrag</string>
     <string name="donation_paypal_custom_hint">Pasgemaakte USD (bv. 7.50)</string>
     <string name="donation_paypal_qr_caption">Skandeer QR-kode met \'n ander foon of banktoep</string>
-    <string name="donation_paypal_open">Open PayPal</string>
+    <string name="donation_paypal_open">Maak PayPal oop</string>
     <string name="donation_paypal_copy">Kopieer Skakel</string>
     <string name="donation_paypal_share">Deel</string>
     <string name="donation_paypal_share_chooser">Deel PureLock-ondersteuningskakel</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Verifieer SHA-256-som…</string>
     <string name="audit_integrity_passed_format">Geslaag • %1$d entiteite geverifieer</string>
     <string name="audit_integrity_support_strip">Kluis heel geverifieer! Ondersteun onafhanklike vanlyn ontwikkeling.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock Skild</string>
     <string name="widget_title">PureLock Kluis</string>
     <string name="widget_btn_lock">SLUIT</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock het %1$s outomaties beskerm op grond van hoë-privaatheidsinstellings.</string>
     <string name="new_app_notif_prompt_text">Wil jy %1$s sluit om jou privaatheid te beveilig?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock Biometriese Sekuriteit</string>
     <string name="biometric_prompt_subtitle">Verifieer jou vingerafdruk of gesig om voort te gaan</string>
     <string name="biometric_prompt_negative_btn">Gebruik PIN / Patroon</string>
@@ -480,13 +562,15 @@
     <string name="lock_biometric_subtitle">Skandeer Vingerafdruk of Face ID om te Ontsluit</string>
     <string name="intruder_capture_badge">INDRINGERVANGS</string>
     <string name="intruder_capture_app_format">Toep: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Finansieel</string>
     <string name="app_cat_social">Sosiaal</string>
     <string name="app_cat_system">Stelsel</string>
     <string name="app_cat_media">Media</string>
     <string name="app_cat_games">Speletjies</string>
     <string name="app_cat_other">Ander</string>
-    <string name="audit_range_24h">24h</string>
+    <string name="audit_range_24h">24u</string>
     <string name="audit_range_7d">7d</string>
     <string name="audit_range_30d">30d</string>
     <string name="audit_range_all">Alles</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Herstelsleutels</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Voeg Geënkripteerde Inskrywing By</string>
     <string name="cd_search">Soek</string>
     <string name="cd_clear_search">Maak soektog skoon</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Zero-Knowledge Privaatheid</string>
     <string name="share_app_text_format">Beskerm jou persoonlike privaatheid met PureLock! Geen-wolk vanlyn toep-sluiting &amp; geënkripteerde kluis. Laai nou af: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Deel PureLock via</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">Nuwe Toep Bespeur</string>
     <string name="log_action_package_uninstalled">Toep Gedeïnstalleer</string>
     <string name="log_action_apps_synced">Toeps Gesinkroniseer</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">REGSTREEKSE 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
+    <string name="totp_copy_live_code">Kopieer 2FA-kode</string>
+    <string name="totp_code_copied_toast">2FA-kode gekopieer (%1$s)</string>
+    <string name="totp_field_secret_label">2FA-geheime sleutel (Base32) of otpauth:// URI *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP of otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">Rekeningbesonderhede outomaties uit otpauth:// URI gevul</string>
+    <string name="totp_live_preview_label">Regstreekse kodevoorskou</string>
+    <string name="totp_static_backup_hint">Gestoor as statiese 2FA-herstelkode</string>
+    <string name="totp_invalid_secret_hint">Voer \'n geldige Base32-geheim of otpauth:// URI in vir regstreekse 30s-kodes</string>
+    <string name="totp_show_raw_secret">Wys geheime sleutel</string>
+    <string name="totp_hide_raw_secret">Versteek geheime sleutel</string>
     <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="vault_summary_totp_label">Regstreekse 2FA</string>
+    <string name="vault_summary_issues_format">%1$d om reg te stel</string>
+    <string name="vault_summary_all_clear">Gesond</string>
+    <string name="vault_health_audit_title">Wagwoordgesondheid-oudit</string>
+    <string name="vault_health_weak_label">Swak</string>
+    <string name="vault_health_reused_label">Hergebruik</string>
+    <string name="vault_health_stale_label">Verouderd</string>
+    <string name="vault_health_reused_count_format">Hergebruik ×%1$d</string>
+    <string name="vault_health_stale_days_format">%1$dd oud</string>
+    <string name="vault_health_fix_btn">Stel reg</string>
+    <string name="vault_health_all_clear_title">Alle wagwoorde lyk sterk</string>
+    <string name="vault_health_all_clear_desc">Geen swak, hergebruikte of verouderde aanmeldbesonderhede in jou geënkripteerde kluis bespeur nie.</string>
+    <string name="vault_health_no_passwords_desc">Voeg wagwoordinskrywings by om vanlyn kontroles vir hergebruik, swakheid en ouderdom uit te voer.</string>
+    <string name="cd_more_actions">Meer aksies</string>
+    <string name="vault_action_pin">Speld bo vas</string>
+    <string name="vault_action_unpin">Ontspeld</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">Privaat foto\'s (%1$d)</string>
+    <string name="private_photos_title">Geënkripteerde fotokluis</string>
+    <string name="private_photos_subtitle">AES-256-GCM • Versteek vir galery</string>
+    <string name="private_photos_import_btn">Voer foto\'s in</string>
+    <string name="private_photos_empty_title">Jou privaat fotokluis is leeg</string>
+    <string name="private_photos_empty_desc">Voer sensitiewe foto\'s, ID\'s of dokumente via Android-fotokieser in sonder bergingstoestemmings. Lêers word plaaslik met AES-256-GCM geënkripteer en bly onsigbaar vir jou galery.</string>
+    <string name="private_photos_imported_toast">%1$d foto(\'s) geënkripteer en ingevoer</string>
+    <string name="private_photos_import_failed_toast">Kan nie geselekteerde foto(\'s) invoer nie</string>
+    <string name="private_photos_deleted_toast">Privaat foto permanent uitgevee</string>
+    <string name="private_photos_exported_toast">Gedekripteerde kopie veilig uitgevoer</string>
+    <string name="private_photos_export_failed_toast">Kan nie foto uitvoer nie</string>
+    <string name="private_photos_btn_export">Voer kopie uit</string>
+    <string name="private_photos_btn_delete">Skrap foto</string>
+    <string name="private_photos_clear_all_title">Vee alle privaat foto\'s uit?</string>
+    <string name="private_photos_clear_all_desc">Al %1$d geënkripteerde foto\'s in jou privaat kluis sal permanent van hierdie toestel geskrap word.</string>
+    <string name="private_photos_security_bullet">• Privaat foto\'s word op die toestel met Android Keystore AES-256-GCM geënkripteer en via .nomedia versteek sonder bergingstoestemmings.</string>
+    <string name="cd_import_private_photos">Voer privaat foto\'s in</string>
+    <string name="cd_private_photo_preview">Geënkripteerde privaat foto</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">Sekuriteitstand-kontrolelys</string>
+    <string name="posture_score_format">%1$d/%2$d Versterk</string>
+    <string name="posture_all_hardened_subtitle">Maksimum vanlyn beskerming aktief oor alle lae.</string>
+    <string name="posture_attention_subtitle_format">%1$d aanbevole versterkingstap(pe) beskikbaar.</string>
+    <string name="posture_fix_action">Stel reg</string>
+    <string name="posture_done_badge">Aktief</string>
+    <string name="posture_check_core_title">Programskerm-kerntoestemmings</string>
+    <string name="posture_check_core_desc">Aktiveer Toeganklikheid en Oorleg sodat gesluite programme onmiddellik beskerm word.</string>
+    <string name="posture_check_passwords_title">Wagwoordgesondheid &amp; uniekheid</string>
+    <string name="posture_check_passwords_desc">Los swak, hergebruikte of verouderde kluiswagwoorde op vir sterker weerstand.</string>
+    <string name="posture_check_2fa_title">Regstreekse 2FA-verifieerder</string>
+    <string name="posture_check_2fa_desc">Beskerm kritieke rekeninge met vanlyn 30-sekonde TOTP-kodes in Kluis.</string>
+    <string name="posture_check_stealth_title">Sluip-lokmiddel of dwang-PIN</string>
+    <string name="posture_check_stealth_desc">Stel Sakrekenaar-/Vals Omval-vermomming of \'n dwang-PIN in Instellings op.</string>
+    <string name="posture_check_backup_title">Geënkripteerde vanlyn rugsteun</string>
+    <string name="posture_check_backup_desc">Voer ten minste een keer elke 30 dae \'n AES-256 .plk-rugsteun uit.</string>
+    <string name="posture_check_autolock_title">Streng outosluit-tyduitloop</string>
+    <string name="posture_check_autolock_desc">Hou onaktiwiteit-outosluit op 60 sekondes of korter om blootstelling te beperk.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">Voer wagwoorde vanaf CSV in</string>
+    <string name="csv_import_row_desc">Vanlyn invoer vanaf Chrome, Bitwarden, 1Password of generiese CSV</string>
+    <string name="csv_import_dialog_title">Voorskou van CSV-invoer</string>
+    <string name="csv_import_format_label">Bespeurde formaat: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">Standaard CSV</string>
+    <string name="csv_import_stat_logins">Aanmeldings &amp; Notas</string>
+    <string name="csv_import_stat_totp">Regstreekse 2FA</string>
+    <string name="csv_import_stat_duplicates">Duplikate oorgeslaan</string>
+    <string name="csv_import_preview_header">Items gereed om te enkripteer</string>
+    <string name="csv_import_more_items_format">+%1$d meer geënkripteerde items</string>
+    <string name="csv_import_none_new">Alle inskrywings in hierdie CSV bestaan reeds in jou kluis of bevat geen invoerbare geheime nie.</string>
+    <string name="csv_import_confirm_btn">Voer %1$d items in</string>
+    <string name="csv_import_success_toast">%1$d item(s) vanaf CSV geënkripteer en ingevoer</string>
+    <string name="csv_import_parse_error_toast">Kon nie geldige wagwoordinskrywings uit daardie CSV-lêer lees nie</string>
+    <string name="backup_include_photos_toggle">Sluit privaat foto\'s in (%1$d)</string>
+    <string name="backup_include_photos_desc">Sluit geënkripteerde privaat foto\'s binne die .plk-rugsteunargief in</string>
+    <string name="backup_photos_restored_toast">Rugsteun skoon herstel (insluitend kluis &amp; privaat foto\'s)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">Deursoek instellings (PIN, rugsteun, CSV, lokmiddel…)</string>
+    <string name="settings_filter_all">Alles</string>
+    <string name="settings_filter_credentials">Slot</string>
+    <string name="settings_filter_stealth">Sluip</string>
+    <string name="settings_filter_autolock">Outosluit</string>
+    <string name="settings_filter_backup">Rugsteun &amp; CSV</string>
+    <string name="settings_filter_theme">Tema</string>
+    <string name="settings_no_matches_title">Geen passende instellings</string>
+    <string name="settings_no_matches_desc">Probeer soek na PIN, lokmiddel, tyduitloop, rugsteun of CSV.</string>
+    <string name="settings_clear_search_btn">Maak soektog skoon</string>
+    <string name="settings_section_backup_portability">RUGSTEUN, CSV-INVOER &amp; OUTOVUL</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">Bankdienste</string>
+    <string name="profile_social_title">Sosiaal + Bank</string>
+    <string name="profile_guest_title">Gasmodus</string>
+    <string name="profile_lockdown_title">Grendelmodus</string>
+    <string name="profile_applied_banner_format">%1$s aktief • %2$d programme gesluit</string>
+    <string name="profile_undo_btn">Ontdoen</string>
+    <string name="profile_restored_toast">Vorige programslot-keuse herstel</string>
+    <string name="shield_menu_more_actions">Meer skildaksies</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">Herstel %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">Knyp of dubbeltik om te zoem • Swiep om te blaai</string>
+    <string name="cd_close_lightbox">Sluit fotokyker</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">Wagwoordopwekker</string>
+    <string name="gen_tab_password">Wagwoord</string>
+    <string name="gen_tab_passphrase">Wagfrase</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">Lengte: %1$d</string>
+    <string name="gen_words_format">Woorde: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f bisse entropie</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">Geen dubbelsinnige</string>
+    <string name="gen_opt_separator">Skeier</string>
+    <string name="gen_sep_hyphen">Koppelteken</string>
+    <string name="gen_sep_underscore">Onderstreep</string>
+    <string name="gen_sep_dot">Punt</string>
+    <string name="gen_sep_space">Spasie</string>
+    <string name="gen_opt_capitalize">Hoofletters</string>
+    <string name="gen_opt_append_number">Voeg syfer by</string>
+    <string name="gen_opt_avoid_simple">Vermy herhalende &amp; opeenvolgende syfers</string>
+    <string name="gen_btn_regenerate">Heropwek</string>
+    <string name="gen_btn_copy">Kopieer</string>
+    <string name="gen_btn_use_secret">Gebruik geheim</string>
+    <string name="gen_copied_toast">Opgewekte geheim na knipbord gekopieer</string>
+    <string name="gen_history_title">Sessiegeskiedenis (%1$d)</string>
+    <string name="gen_history_clear">Maak skoon</string>
+    <string name="gen_history_ephemeral_note">Slegs in geheue • Nooit op skyf gestoor nie</string>
+    <string name="gen_studio_cd">Maak wagwoord- en wagfrase-opwekker oop</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">Kon nie aanmelding in geënkripteerde kluis stoor nie</string>
+    <string name="vault_sort_cd">Sorteer kluisitems</string>
+    <string name="vault_sort_pinned_recent">Vasgespeld &amp; Onlangs</string>
+    <string name="vault_sort_name_asc">Naam (A–Z)</string>
+    <string name="vault_sort_category">Kategorie</string>
+    <string name="vault_sort_health_issues">Gesondheidsprobleme eerste</string>
+    <string name="vault_bulk_select_btn">Kies</string>
+    <string name="vault_bulk_cancel_cd">Verlaat keusemodus</string>
+    <string name="vault_bulk_selected_count">%1$d gekies</string>
+    <string name="vault_bulk_select_all">Kies alles</string>
+    <string name="vault_bulk_clear_all">Maak skoon</string>
+    <string name="vault_bulk_selected_cd">Gekies</string>
+    <string name="vault_bulk_unselected_cd">Nie gekies nie</string>
+    <string name="vault_bulk_pin">Speld vas</string>
+    <string name="vault_bulk_unpin">Maak los</string>
+    <string name="vault_bulk_favorite">Gunsteling</string>
+    <string name="vault_bulk_unfavorite">Verwyder gunsteling</string>
+    <string name="vault_bulk_trash">Asblik</string>
+    <string name="vault_bulk_restore">Herstel</string>
+    <string name="vault_bulk_delete">Skrap</string>
+    <string name="vault_bulk_pinned_toast">%1$d item(s) vasgespeld</string>
+    <string name="vault_bulk_unpinned_toast">%1$d item(s) losgemaak</string>
+    <string name="vault_bulk_favorited_toast">%1$d item(s) by gunstelinge gevoeg</string>
+    <string name="vault_bulk_unfavorited_toast">%1$d item(s) uit Gunstelinge verwyder</string>
+    <string name="vault_bulk_trashed_toast">%1$d item(s) na Asblik geskuif</string>
+    <string name="vault_bulk_restored_toast">%1$d item(s) uit Asblik herstel</string>
+    <string name="vault_bulk_deleted_toast">%1$d item(s) permanent geskrap</string>
+    <string name="vault_bulk_delete_dialog_title">Skrap %1$d item(s) vir altyd?</string>
+    <string name="vault_bulk_delete_dialog_message">Hierdie %1$d geënkripteerde items sal permanent van hierdie toestel uitgevee word en kan nie herwin word nie.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">Voer kluis uit (CSV / JSON)</string>
+    <string name="vault_export_row_desc">Aflyn-gewoneteks-uitvoer vir Chrome-, Bitwarden- of JSON-migrasie</string>
+    <string name="vault_export_dialog_title">Voer kluisdata uit</string>
+    <string name="vault_export_warning">Hierdie uitvoer is ongeënkripteerde gewone teks. Bêre dit veilig, skrap dit ná migrasie, of gebruik eerder \'n geënkripteerde .plk-rugsteun.</string>
+    <string name="vault_export_format_label">Kies uitvoerformaat</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">Standaard blaaier-CSV (slegs aktiewe wagwoorde)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">Aanmeldings, notas, gunstelinge en 2FA otpauth:// URI\'s</string>
+    <string name="vault_export_fmt_json">Draagbare JSON</string>
+    <string name="vault_export_fmt_json_desc">Volledige aktiewe kluisstruktuur met tydstempels en vlae</string>
+    <string name="vault_export_count_format">%1$d aktiewe item(s) gereed om uit te voer</string>
+    <string name="vault_export_pin_label">Bevestig meester-PIN</string>
+    <string name="vault_export_pin_placeholder">Voer meester-PIN in om uitvoer te ontsluit</string>
+    <string name="vault_export_pin_error">Verkeerde meester-PIN. Uitvoer geblokkeer.</string>
+    <string name="vault_export_confirm_btn">Bevestig &amp; Voer uit</string>
+    <string name="vault_export_success_toast">%1$d item(s) aflyn uitgevoer</string>
+    <string name="vault_export_error_toast">Kon nie uitvoerlêer stoor nie</string>
+    <string name="totp_qr_menu_action">Wys 2FA QR</string>
+    <string name="totp_qr_dialog_title">2FA-oordrag QR-kode</string>
+    <string name="totp_qr_meta_format">%1$d syfers • %2$ds • %3$s</string>
+    <string name="totp_qr_cd">QR-kode vir %1$s 2FA-geheim</string>
+    <string name="totp_qr_privacy_note">Skandeer direk aflyn op jou ander toestel. Moenie skermkiekies deel nie.</string>
+    <string name="totp_qr_copy_uri_btn">Kopieer otpauth:// URI</string>
+    <string name="totp_qr_uri_copied">2FA-opstelling-URI na knipbord gekopieer</string>
+    <string name="totp_qr_close_btn">Sluit</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">Geskommel • Tik om weer te skommel</string>
+    <string name="lock_keypad_reshuffle_cd">Skommel PIN-sleutelbord se syfers weer</string>
+    <string name="audit_export_dialog_title">Voer sekuriteitsouditlog uit</string>
+    <string name="audit_export_save_csv_btn">Stoor CSV</string>
+    <string name="audit_export_success_toast">%1$d ouditlog-gebeurtenis(se) na CSV gestoor</string>
+    <string name="audit_export_error_toast">Kon nie sekuriteitsoudit-CSV-lêer stoor nie</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">Wagwoordgeskiedenis</string>
+    <string name="pw_history_menu_action_count">Wagwoordgeskiedenis (%1$d)</string>
+    <string name="pw_history_dialog_title">Wagwoordgeskiedenis</string>
+    <string name="pw_history_subtitle_format">Vorige geënkripteerde geheime vir %1$s</string>
+    <string name="pw_history_empty_state">Geen vorige geheime nog aangeteken nie. Veranderinge van handmatige wysigings en Android Outovul-opdaterings word outomaties hier gestoor.</string>
+    <string name="pw_history_source_manual">Handmatige wysiging</string>
+    <string name="pw_history_source_autofill">Outovul-opdatering</string>
+    <string name="pw_history_source_rollback">Terugrol</string>
+    <string name="pw_history_restore_btn">Herstel</string>
+    <string name="pw_history_clear_btn">Maak geskiedenis skoon</string>
+    <string name="pw_history_copied_toast">Vorige geheim na knipbord gekopieer</string>
+    <string name="pw_history_restored_toast">Vorige geheim vir %1$s herstel</string>
+    <string name="pw_history_cleared_toast">Wagwoordgeskiedenis vir hierdie item skoongemaak</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">Verifieer rugsteun (.plk)</string>
+    <string name="backup_verify_row_desc">Leesalleen wagfrase- en integriteitstoets sonder om lewendige data te wysig</string>
+    <string name="backup_verify_dialog_title">Verifieer geënkripteerde rugsteun</string>
+    <string name="backup_verify_dialog_desc">Voer jou rugsteunwagfrase in om die argief streng in geheue te dekripteer en te inspekteer. Jou huidige kluis sal nie gewysig word nie.</string>
+    <string name="backup_verify_checking">Verifieer argiefintegriteit…</string>
+    <string name="backup_verify_action_btn">Verifieer</string>
+    <string name="backup_verify_status_valid">Rugsteun geverifieer &amp; ongeskonde</string>
+    <string name="backup_verify_status_wrong_pass">Verkeerde wagfrase. Dekripsie-etiket verwerp.</string>
+    <string name="backup_verify_status_corrupted">Argief is beskadig of nie \'n geldige PureLock .plk-rugsteun nie.</string>
+    <string name="backup_verify_meta_date">Geskep: %1$s • Toep v%2$s</string>
+    <string name="backup_verify_counts_vault">Kluis: %1$d aktief, %2$d in asblik, %3$d geskiedenisinskrywings</string>
+    <string name="backup_verify_counts_other">Skild: %1$d programme, %2$d skedules, %3$d privaat foto\'s</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2-iterasies</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">PureLock-geheim</string>
+    <string name="pw_history_clipboard_label_format">%1$s (Vorige)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Skandeer 2FA QR-kode</string>
+    <string name="qr_scanner_btn_scan_or_import">Skandeer QR / Voer skermkiekie in</string>
+    <string name="qr_scanner_no_code_found">Geen geldige QR-kode in gekose prent gevind nie</string>
+    <string name="qr_scanner_perm_needed_title">Kameratoestemming vereis</string>
+    <string name="qr_scanner_perm_needed_desc">Kameratoegang word benodig om QR-kodes regstreeks te skandeer. Alles gebeur 100% vanlyn op jou toestel.</string>
+    <string name="qr_scanner_btn_grant_cam">Gee kameratoestemming</string>
+    <string name="qr_scanner_btn_from_gallery">Voer QR-prent uit galery in</string>
+    <string name="qr_scanner_decoding_image">Dekodeer prent vanlyn…</string>
+    <string name="qr_scanner_hint_align_code">Rig QR-kode binne raam om outomaties te skandeer</string>
+    <string name="qr_scanner_action_cd">Skandeer QR-kode of voer prent in</string>
+    <string name="qr_scanner_dashboard_action_cd">Skandeer 2FA QR-kode</string>
+    <string name="cd_close_scanner">Sluit QR-skandeerder</string>
+    <string name="cd_toggle_torch">Skakel kameraflitslig aan/af</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Geen inskrywing gekies nie</string>
+    <string name="vault_detail_empty_desc">Kies \'n inskrywing uit die lys om geënkripteerde aanmeldbesonderhede, regstreekse 2FA-kodes en wagwoordgeskiedenis te sien.</string>
+    <string name="vault_detail_view_history_btn">Geskiedenis</string>
+    <string name="vault_detail_created_format">Geskep: %1$s</string>
+    <string name="vault_detail_updated_format">Opgedateer: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Meester-PIN kon nie geverifieer word nie. Sluit en ontsluit PureLock om weer te probeer voor uitvoer.</string>
+    <string name="private_photos_load_failed">Kan nie foto dekripteer nie</string>
+    <string name="private_photos_delete_confirm_title">Skrap privaat foto?</string>
+    <string name="private_photos_delete_confirm_desc">Skrap \"%1$s\" permanent uit jou geënkripteerde kluis? Dit kan nie ontdoen word nie.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Kyk vir toepopdaterings</string>
+    <string name="in_app_update_row_desc">Kyk op Google Play vir die nuutste sekuriteitsverbeterings</string>
+    <string name="in_app_update_checking">Kyk op Google Play vir opdaterings…</string>
+    <string name="in_app_update_up_to_date">PureLock is op datum (v%1$s)</string>
+    <string name="in_app_update_available_title">Opdatering beskikbaar</string>
+    <string name="in_app_update_available_desc">\'n Nuwer weergawe van PureLock is gereed op Google Play.</string>
+    <string name="in_app_update_btn_update">Dateer nou op</string>
+    <string name="in_app_update_downloading">Laai opdatering af…</string>
+    <string name="in_app_update_downloading_progress">Laai opdatering af (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Opdatering gereed om te installeer</string>
+    <string name="in_app_update_ready_desc">Herbegin PureLock om die sekuriteitsopdatering te voltooi.</string>
+    <string name="in_app_update_btn_restart">Herbegin</string>
+    <string name="in_app_update_installing">Installeer opdatering…</string>
+    <string name="in_app_update_unavailable">Google Play-opdaterings is nie vanlyn of vir sydelings gelaaide weergawes beskikbaar nie.</string>
+    <string name="in_app_update_failed">Kan nie nou vir opdaterings kyk nie. Probeer asseblief later weer.</string>
+    <string name="in_app_update_open_play_btn">Maak Play Store oop</string>
 </resources>

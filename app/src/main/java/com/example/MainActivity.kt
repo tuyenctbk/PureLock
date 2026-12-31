@@ -3,19 +3,25 @@ package com.example
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
@@ -25,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -34,6 +41,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.service.InAppUpdateController
+import com.example.service.InAppUpdateStatus
 import com.example.ui.*
 import com.example.ui.theme.PureLockTheme
 
@@ -43,10 +52,40 @@ class MainActivity : FragmentActivity() {
 
     private val shortcutActionState = mutableStateOf<String?>(null)
 
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         shortcutActionState.value = intent.getStringExtra("shortcut_action")
+    }
+
+    override fun onStart() {
+        super.onStart()
+        inAppUpdateController.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (viewModel.isOnboardingCompleted.value == true && viewModel.isAuthenticated.value) {
+            inAppUpdateController.resumeStalledUpdateIfNeeded()
+        }
+    }
+
+    override fun onStop() {
+        inAppUpdateController.onStop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        inAppUpdateController.onDestroy()
+        super.onDestroy()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,6 +101,10 @@ class MainActivity : FragmentActivity() {
         enableEdgeToEdge()
         shortcutActionState.value = intent?.getStringExtra("shortcut_action")
 
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+
         viewModel.bindBillingSession(this)
         viewModel.recordAppLaunch()
 
@@ -74,6 +117,7 @@ class MainActivity : FragmentActivity() {
             val isOnboardingCompleted by viewModel.isOnboardingCompleted.collectAsState()
             val hasSplashFinished by viewModel.hasSplashFinished.collectAsState()
             val appAuthenticated by viewModel.isAuthenticated.collectAsState()
+            val inAppUpdateState by inAppUpdateController.uiState.collectAsState()
 
             val forceDarkBars = isOnboardingCompleted != true || !hasSplashFinished
 
@@ -261,6 +305,11 @@ class MainActivity : FragmentActivity() {
                             val navBackStackEntry by navController.currentBackStackEntryAsState()
                             val currentRoute = navBackStackEntry?.destination?.route ?: "vault"
 
+                            // Automatically check Google Play for updates once authenticated (fails silently offline/sideloaded)
+                            LaunchedEffect(Unit) {
+                                inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
+                            }
+
                             // Handle warm app shortcut intents while already authenticated
                             LaunchedEffect(shortcutAction) {
                                 val targetRoute = when (shortcutAction) {
@@ -379,7 +428,13 @@ class MainActivity : FragmentActivity() {
                                             InvisibleSuiteScreen(
                                                 viewModel = viewModel,
                                                 initialFocusSection = pendingSettingsFocusSection,
-                                                onFocusConsumed = { pendingSettingsFocusSection = null }
+                                                onFocusConsumed = { pendingSettingsFocusSection = null },
+                                                inAppUpdateState = inAppUpdateState,
+                                                onCheckForUpdates = {
+                                                    inAppUpdateController.checkForUpdates(manual = true, autoLaunchFlow = true)
+                                                },
+                                                onStartAvailableUpdate = { inAppUpdateController.startAvailableUpdate() },
+                                                onCompleteUpdate = { inAppUpdateController.completeUpdate() }
                                             )
                                         }
                                         composable("audit") {
@@ -464,11 +519,21 @@ class MainActivity : FragmentActivity() {
                                                 WindowInsetsSides.Top + WindowInsetsSides.End + WindowInsetsSides.Bottom
                                             )
                                         ) { innerPadding ->
-                                            navHostContent(
-                                                Modifier
+                                            Box(
+                                                modifier = Modifier
                                                     .fillMaxSize()
                                                     .padding(innerPadding)
-                                            )
+                                            ) {
+                                                navHostContent(Modifier.fillMaxSize())
+                                                UpdateReadyFloatingBanner(
+                                                    visible = inAppUpdateState.status == InAppUpdateStatus.DOWNLOADED,
+                                                    onRestart = { inAppUpdateController.completeUpdate() },
+                                                    onDismiss = { inAppUpdateController.dismissBanner() },
+                                                    modifier = Modifier
+                                                        .align(Alignment.BottomCenter)
+                                                        .padding(16.dp)
+                                                )
+                                            }
                                         }
                                     }
                                 } else {
@@ -516,16 +581,94 @@ class MainActivity : FragmentActivity() {
                                             }
                                         }
                                     ) { innerPadding ->
-                                        navHostContent(
-                                            Modifier
+                                        Box(
+                                            modifier = Modifier
                                                 .fillMaxSize()
                                                 .padding(innerPadding)
-                                        )
+                                        ) {
+                                            navHostContent(Modifier.fillMaxSize())
+                                            UpdateReadyFloatingBanner(
+                                                visible = inAppUpdateState.status == InAppUpdateStatus.DOWNLOADED,
+                                                onRestart = { inAppUpdateController.completeUpdate() },
+                                                onDismiss = { inAppUpdateController.dismissBanner() },
+                                                modifier = Modifier
+                                                    .align(Alignment.BottomCenter)
+                                                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                                            )
+                                        }
                                     }
                                 }
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun UpdateReadyFloatingBanner(
+    visible: Boolean,
+    onRestart: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(animationSpec = tween(220)) + slideInVertically { it / 2 },
+        exit = fadeOut(animationSpec = tween(180)) + slideOutVertically { it / 2 },
+        modifier = modifier
+    ) {
+        Surface(
+            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.primaryContainer,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)),
+            shadowElevation = 6.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .widthIn(max = 520.dp)
+                .testTag("banner_in_app_update_ready")
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.SystemUpdate,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.in_app_update_ready_title),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    Text(
+                        text = stringResource(R.string.in_app_update_ready_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                    )
+                }
+                Button(
+                    onClick = onRestart,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.testTag("btn_in_app_update_restart")
+                ) {
+                    Text(stringResource(R.string.in_app_update_btn_restart), fontSize = 12.sp)
+                }
+                IconButton(onClick = onDismiss) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.btn_close),
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.size(18.dp)
+                    )
                 }
             }
         }

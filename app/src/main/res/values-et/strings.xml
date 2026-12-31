@@ -11,28 +11,44 @@
     <string name="shake_to_lock_desc">Käivitab äkilise raputuse tuvastamisel hädalukustuse.</string>
     <string name="snapshots">Jäädvustused</string>
     <string name="trash_purge">Prügikasti automaatne tühjendamine</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Tühista</string>
     <string name="clear_search">Tühjenda otsing</string>
     <string name="store_first_secret">Salvesta esimene salamärge</string>
     <string name="category_password">Parool</string>
     <string name="category_note">Salamärge</string>
     <string name="category_pin">Panga PIN</string>
-    <string name="export_passphrase_label">Encryption Passphrase</string>
-    <string name="import_passphrase_label">Decryption Passphrase</string>
-    <string name="export_passphrase_hint">Enter a strong passphrase to encrypt your notes file...</string>
-    <string name="import_passphrase_hint">Enter the passphrase used when the file was encrypted...</string>
-    <string name="export_file_success">Encrypted notes successfully exported to: %1$s</string>
-    <string name="import_file_error">Decryption failed. Incorrect passphrase or corrupt file.</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
+    <string name="export_passphrase_label">Krüptimise paroolfraas</string>
+    <string name="import_passphrase_label">Dekrüptimise paroolfraas</string>
+    <string name="export_passphrase_hint">Sisesta tugev paroolfraas märkmete faili krüptimiseks...</string>
+    <string name="import_passphrase_hint">Sisesta faili krüptimisel kasutatud paroolfraas...</string>
+    <string name="export_file_success">Krüptitud märkmed eksporditi edukalt asukohta: %1$s</string>
+    <string name="import_file_error">Dekrüptimine ebaõnnestus. Vale paroolfraas või rikutud fail.</string>
     <string name="copied_clipboard_countdown">Kopeeritud! Lõikelaud tühjeneb %1$d s pärast</string>
     <string name="clear_clipboard_now">Tühjenda kohe</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Lõikelaua automaatne tühjendamine</string>
     <string name="clipboard_clear_delay_desc">Eemaldab kopeeritud saladused lõikelaualt automaatselt, et vältida taustal pealtkuulamist.</string>
     <string name="clipboard_delay_disabled">Mitte kunagi (käsitsi tühjendamine)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Töö</string>
     <string name="category_personal">Isiklik</string>
     <string name="category_finance">Rahandus</string>
     <string name="category_passwords">Paroolid</string>
     <string name="category_pins">PIN-id</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Juurdepääs lubatud</string>
     <string name="lock_security_shield">PureLock turvakilp</string>
     <string name="lock_auth_success_opening">Autentimine õnnestus. Avatakse %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Tühista ja välju kilbist</string>
     <string name="lock_keypad_clear">Tühjenda</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Kopeeri loodud</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Seifi ülevaade</string>
     <string name="vault_insights_subtitle">Krüptograafiline statistika ja tugevuse telemeetria</string>
     <string name="insights_strength_breakdown">Paroolitugevuse jaotus</string>
     <string name="insights_category_distribution">Kategooriate jaotus</string>
     <string name="insights_usage_frequency">Kasutus- ja salvestussagedus</string>
-    <string name="export_btn_label">Export</string>
-    <string name="import_btn_label">Import</string>
+
+    <!-- Additional Navigation & Quick Actions -->
+    <string name="export_btn_label">Ekspordi</string>
+    <string name="import_btn_label">Impordi</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Teie seif on tühi</string>
     <string name="empty_notes_main_desc">Kaitske paroole, privaatseid märkmeid, panga PIN-e ja tundlikke andmeid kohapeal AES-256-GCM riistvaralise kaitsega.</string>
     <string name="empty_category_title">Kategoorias %1$s kirjeid ei leitud</string>
@@ -68,8 +94,10 @@
     <string name="empty_intruder_desc">Kui volitamata isik üritab lukustatud rakendust valede andmetega avada, jäädvustatakse tema foto ja kuvatakse siin.</string>
     <string name="empty_trash_title">Prügikast on tühi</string>
     <string name="empty_trash_desc">Kustutatud märkmed ja saladused püsivad prügikastis %1$d päeva enne jäädavat eemaldamist.</string>
-    <string name="trash_banner_info">Trash Bin safeguards soft-deleted items. Items are automatically purged after %1$d days.</string>
+    <string name="trash_banner_info">Prügikast hoiab ajutiselt kustutatud üksusi. Üksused kustutatakse jäädavalt %1$d päeva pärast.</string>
     <string name="store_first_category_secret">Salvesta saladus kategooriasse %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Krüptitud seif</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Teabevaba</string>
     <string name="vault_clipboard_protected">Lõikelaud on kaitstud</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN-id</string>
     <string name="vault_filter_favorites">Lemmikud</string>
     <string name="vault_filter_trash">Prügikast</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Seif</string>
     <string name="nav_shield">Kilp</string>
     <string name="nav_intruder">Sissetung</string>
     <string name="nav_settings">Seaded</string>
     <string name="nav_audit">Audit</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Teabevaba võrguühenduseta turvalisus</string>
     <string name="splash_status_initializing">AES-256 seifi käivitamine…</string>
     <string name="splash_badge_offline">100% võrguvaba • Null telemeetriat</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d lukus</string>
     <string name="shield_lock_all">Lukusta kõik</string>
     <string name="shield_unlock_all">Ava kõik</string>
     <string name="shield_details_title">Kaitse üksikasjad</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Tere tulemast PureLocki</string>
     <string name="onboarding_welcome_desc">Pilvevaba võrguühenduseta turvamootor.\nKaitske oma rakendusi, fotosid ja saladusi sõjalise taseme kohaliku krüptimisega.</string>
     <string name="onboarding_setup_key_title">Seadista peaturvavõti</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Joonistage peamuster allpool</string>
     <string name="onboarding_selected_nodes_format">Valitud punktid: %1$s</string>
     <string name="onboarding_reset_pattern">Lähtesta muster</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Levitage teabevaba privaatsust</string>
     <string name="smart_share_desc">Kas PureLock meeldib teile? Jagage maksimaalset privaatsuskaitset sõprade ja perega!</string>
     <string name="smart_share_later">Hiljem</string>
@@ -185,30 +223,42 @@
     <string name="smart_rate_desc">Teie 5-tärnine hinnang aitab hoida PureLocki kõigile 100% tasuta ja pilvevabana!</string>
     <string name="smart_rate_not_now">Mitte praegu</string>
     <string name="smart_rate_btn">Hinda meid</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Otsi paigaldatud rakendusi…</string>
     <string name="shield_no_apps_found">Rakendusi ei leitud</string>
     <string name="shield_unlocked_state">Avatud</string>
     <string name="shield_locked_state">Lukus</string>
-    <string name="shield_custom_schedule_title">Custom Lock Schedules</string>
-    <string name="shield_schedule_desc">Enforce app lock rules only during specific time intervals</string>
-    <string name="shield_add_schedule">Add Schedule Rule</string>
-    <string name="shield_start_time">Start Time</string>
-    <string name="shield_end_time">End Time</string>
-    <string name="shield_rule_days">Active Days</string>
-    <string name="shield_delete_schedule">Delete Schedule</string>
-    <string name="shield_all_apps_locked_toast">All %1$d apps locked</string>
-    <string name="shield_all_apps_unlocked_toast">All apps unlocked</string>
+    <string name="shield_custom_schedule_title">Kohandatud lukustusgraafikud</string>
+    <string name="shield_schedule_desc">Rakenda rakenduseluku reegleid ainult kindlatel ajavahemikel</string>
+    <string name="shield_add_schedule">Lisa ajakava reegel</string>
+    <string name="shield_start_time">Algusaeg</string>
+    <string name="shield_end_time">Lõpuaeg</string>
+    <string name="shield_rule_days">Aktiivsed päevad</string>
+    <string name="shield_delete_schedule">Kustuta ajakava</string>
+    <string name="shield_all_apps_locked_toast">Kõik %1$d rakendust lukustatud</string>
+    <string name="shield_all_apps_unlocked_toast">Kõik rakendused lukust avatud</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Nähtamatu mustrijälg</string>
     <string name="suite_random_keypad_title">Juhusliku paigutusega klahvistik</string>
     <string name="suite_intruder_selfie_title">Sissetungija fotojäädvustus</string>
     <string name="suite_clipboard_autoclear_format">%1$d sekundit</string>
     <string name="suite_export_backup_title">AES-256 krüptitud varukoopia</string>
-    <string name="suite_export_backup_desc">Export all encrypted notes and locked app configurations to a password-protected JSON backup.</string>
-    <string name="suite_import_backup_title">Restore Encrypted Backup</string>
-    <string name="suite_import_backup_desc">Restore notes and configurations from an AES-256 backup file.</string>
+    <string name="suite_export_backup_desc">Ekspordi kõik krüptitud märkmed ja lukustatud rakenduste sätted parooliga kaitstud JSON-varukoopiasse.</string>
+    <string name="suite_import_backup_title">Taasta krüptitud varukoopia</string>
+    <string name="suite_import_backup_desc">Taasta märkmed ja sätted AES-256 varukoopiafailist.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Sissetungijate jäädvustuste seif</string>
     <string name="intruder_attempt_at">Katse: %1$s</string>
     <string name="intruder_attempt_app">Sihtmärk: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Kategooriaandmed puuduvad veel.</string>
     <string name="insights_zero_cloud_title">Pilvevaba riistvaraline kaitse</string>
     <string name="insights_zero_cloud_desc">Kogu seifi statistika arvutatakse seadmes ilma võrgutelemeetria ja jälgimiseta.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Keskmine (35–54 bitti)</string>
     <string name="insights_tier_weak">Nõrk (&lt;35 bitti)</string>
     <string name="insights_period_older">Vanemad (&gt;30 p)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Välju</string>
     <string name="lock_fake_crash_system_alert">Süsteemihoiatus</string>
     <string name="lock_fake_crash_stopped">Kahjuks rakendus %1$s peatus.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Päästikud ja aegumine</string>
     <string name="suite_shake_title">Raputa lukustamiseks</string>
     <string name="suite_autolock_label">Automaatlukustuse viivitus</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Sissetungija fotod (%1$d)</string>
     <string name="vault_security_details_title">Seifi turvaüksikasjad</string>
     <string name="vault_security_details_bullet1">• Sissetungija jäädvustamine teeb esikaameraga automaatselt foto pärast 1–3 ebaõnnestunud katset.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Kustuta jäädvustus</string>
     <string name="clear_all_snapshots_title">Kas kustutada kõik jäädvustused?</string>
     <string name="clear_all_snapshots_desc">See kustutab jäädavalt kõik jäädvustatud sissetungijate fotod.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Koputus</string>
     <string name="suite_change_pattern_title">Muuda peamustrit</string>
     <string name="suite_change_knock_title">Seadista koputuskood (4 kvadranti)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Sisestage peibutis-PIN, mis erineb teie pea-PIN-ist:</string>
     <string name="suite_duress_pin_configured_toast">Sund-PIN seadistatud</string>
     <string name="lock_unlock_biometrics">Ava biomeetriaga</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLockil on NULL internetiluba (\'android.permission.INTERNET\' puudub).</string>
     <string name="insights_zero_cloud_bullet2">• Kõik turvalogid, jäädvustused, PIN-id ja mustrid on krüptitud SQLCipher AES-256-ga.</string>
     <string name="insights_zero_cloud_bullet3">• Rakenduste lukustamise statistika ei lahku kunagi teie seadmest.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Selge</string>
     <string name="btn_copy">Kopeeri</string>
     <string name="btn_close">Sulge</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Märkmeid kokku</string>
     <string name="insights_metric_encrypted_at_rest">Krüptitud salvestamisel</string>
     <string name="insights_metric_health_index">Terviseindeks</string>
     <string name="details">Üksikasjad</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$d s automaatlukk</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Tundlik lõikelaud tühjendati automaatselt.</string>
     <string name="backup_overdue_notif_text">Krüptitud varukoopiat pole tehtud üle 30 päeva! Puudutage kohe varundamiseks.</string>
     <string name="backup_health_notif_title">Varundamise tervisehoiatus</string>
     <string name="backup_health_channel_name">Varundamise tervisehoiatused</string>
     <string name="backup_health_channel_desc">Hoiatab, kui krüptitud varukoopiat pole tehtud üle 30 päeva.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Sünkroonitud: %1$d desinstallitud rakendust eemaldati kilbist.</string>
     <string name="shield_synced_toast">Paigaldatud rakendused sünkrooniti edukalt.</string>
     <string name="shield_sync_apps">Sünkrooni rakendused</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Kohene lukukontroll hõlbustusteenuse kaudu</string>
     <string name="shield_offline_desc">Null võrguluba ja ilma telemeetriata</string>
     <string name="shield_decoy_desc">Varjatud kalkulaatori või võltskrahhi maskeeringud</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Sulge</string>
     <string name="export">Ekspordi</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore kinnitatud</string>
     <string name="splash_database_mounted">SQLCipher AES-256 andmebaas ühendatud</string>
     <string name="splash_defense_armed">Aktiivkaitse valmis</string>
     <string name="splash_skip">Jäta vahele</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Lubade ja seadistuse juhend</string>
     <string name="perm_guide_subtitle">Andke vajalikud seadmeõigused rakenduste kaitsmiseks</string>
     <string name="perm_guide_diagnostics">Diagnostika ja lubade juhend</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Võimaldab ebaõnnestunud avamiskatsete korral teha esikaameraga vaikse sissetungijafoto.</string>
     <string name="perm_guide_notif_name">Teavitusõigused (valikuline)</string>
     <string name="perm_guide_notif_desc">Lubab saata turvateavitusi ja kuvada püsivat kilbi olekut.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Sündmusi pole salvestatud</string>
     <string name="audit_alerts_detected_format">Tuvastati %1$d hoiatust</string>
     <string name="audit_protection_status">Kaitse olek</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Aktiivkaitse</string>
     <string name="audit_timestamp_label">Ajatempel</string>
     <string name="audit_details_label">Üksikasjad</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Keskmine paroolitugevus ja entroopia</string>
     <string name="insights_entropy_summary_high">Keskmine entroopia on %1$.1f bitti saladuse kohta. Teie mandaatidel on tugev krüptograafiline vastupanu jõurünnetele.</string>
     <string name="insights_entropy_summary_low">Keskmine entroopia on %1$.1f bitti saladuse kohta. Kaaluge pikemate erimärkidega paroolide kasutamist.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Viimased 24 t</string>
     <string name="insights_period_past_7d">Viimased 7 p</string>
     <string name="insights_period_past_30d">Viimased 30 p</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Kesköö</string>
     <string name="theme_oled_black">OLED-must</string>
     <string name="theme_emerald">Smaragd</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Kiirlukustus</string>
     <string name="tile_vault_reauth_label">Seifi uuesti aut.</string>
     <string name="autofill_service_label">PureLocki võrguvaba automaattäide</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Toeta PureLocki</string>
     <string name="donation_dialog_subtitle">100% võrguvaba • Reklaamivaba • Sõltumatu privaatsustarkvara</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">SHA-256 räsi kontrollimine…</string>
     <string name="audit_integrity_passed_format">Läbitud • %1$d üksust kontrollitud</string>
     <string name="audit_integrity_support_strip">Seifi terviklus kinnitatud! Toeta sõltumatut võrguvaba arendust.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLocki kilp</string>
     <string name="widget_title">PureLocki seif</string>
     <string name="widget_btn_lock">LUKUSTA</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock kaitses rakenduse %1$s automaatselt kõrge privaatsuse sätete alusel.</string>
     <string name="new_app_notif_prompt_text">Kas soovite oma privaatsuse kaitsmiseks rakenduse %1$s lukustada?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLocki biomeetriline turvalisus</string>
     <string name="biometric_prompt_subtitle">Jätkamiseks kinnitage sõrmejälg või nägu</string>
     <string name="biometric_prompt_negative_btn">Kasuta PIN-i / Mustrit</string>
@@ -480,15 +562,17 @@
     <string name="lock_biometric_subtitle">Avamiseks skannige sõrmejälge või Face ID-d</string>
     <string name="intruder_capture_badge">SISSETUNGIJA JÄÄDVUSTUS</string>
     <string name="intruder_capture_app_format">Rakendus: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Finants</string>
     <string name="app_cat_social">Sotsiaalmeedia</string>
     <string name="app_cat_system">Süsteem</string>
     <string name="app_cat_media">Meedia</string>
     <string name="app_cat_games">Mängud</string>
     <string name="app_cat_other">Muu</string>
-    <string name="audit_range_24h">24h</string>
-    <string name="audit_range_7d">7d</string>
-    <string name="audit_range_30d">30d</string>
+    <string name="audit_range_24h">24 t</string>
+    <string name="audit_range_7d">7 p</string>
+    <string name="audit_range_30d">30 p</string>
     <string name="audit_range_all">Kõik</string>
     <string name="audit_cat_all">Kõik</string>
     <string name="audit_cat_threats">Ohud</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Taastevõtmed</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Lisa krüptitud kirje</string>
     <string name="cd_search">Otsi</string>
     <string name="cd_clear_search">Tühjenda otsing</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLocki teabevaba privaatsus</string>
     <string name="share_app_text_format">Kaitske oma privaatsust PureLockiga! Pilvevaba rakenduste lukk ja krüptitud seif. Laadige alla: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Jaga PureLocki rakendusega</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,246 +651,303 @@
     <string name="log_action_new_package_detected">Tuvastati uus rakendus</string>
     <string name="log_action_package_uninstalled">Rakendus desinstallitud</string>
     <string name="log_action_apps_synced">Rakendused sünkroonitud</string>
-    <string name="totp_live_badge">LIVE 2FA</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
+    <string name="totp_live_badge">REAALAJAS 2FA</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
-    <string name="totp_copy_live_code">Copy 2FA Code</string>
-    <string name="totp_code_copied_toast">2FA code copied (%1$s)</string>
-    <string name="totp_field_secret_label">2FA Secret Key (Base32) or otpauth:// URI *</string>
-    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP or otpauth://totp/...</string>
-    <string name="totp_uri_parsed_hint">Auto-filled account details from otpauth:// URI</string>
-    <string name="totp_live_preview_label">Live Code Preview</string>
-    <string name="totp_static_backup_hint">Stored as static 2FA recovery code</string>
-    <string name="totp_invalid_secret_hint">Enter a valid Base32 secret or otpauth:// URI for live 30s codes</string>
-    <string name="totp_show_raw_secret">Show Secret Key</string>
-    <string name="totp_hide_raw_secret">Hide Secret Key</string>
-    <string name="vault_summary_items_label">Items</string>
-    <string name="vault_summary_totp_label">Live 2FA</string>
-    <string name="vault_summary_issues_format">%1$d to fix</string>
-    <string name="vault_summary_all_clear">Healthy</string>
-    <string name="vault_health_audit_title">Password Health Audit</string>
-    <string name="vault_health_weak_label">Weak</string>
-    <string name="vault_health_reused_label">Reused</string>
-    <string name="vault_health_stale_label">Stale</string>
-    <string name="vault_health_reused_count_format">Reused ×%1$d</string>
-    <string name="vault_health_stale_days_format">%1$dd old</string>
-    <string name="vault_health_fix_btn">Fix</string>
-    <string name="vault_health_all_clear_title">All Passwords Look Strong</string>
-    <string name="vault_health_all_clear_desc">No weak, reused, or stale credentials detected across your encrypted vault.</string>
-    <string name="vault_health_no_passwords_desc">Add password entries to run offline reuse, weakness, and age checks.</string>
-    <string name="cd_more_actions">More actions</string>
-    <string name="vault_action_pin">Pin to Top</string>
-    <string name="vault_action_unpin">Unpin</string>
-    <string name="tab_private_photos">Private Photos (%1$d)</string>
-    <string name="private_photos_title">Encrypted Photo Vault</string>
-    <string name="private_photos_subtitle">AES-256-GCM • Hidden from Gallery</string>
-    <string name="private_photos_import_btn">Import Photos</string>
-    <string name="private_photos_empty_title">Your Private Photo Vault is Empty</string>
-    <string name="private_photos_empty_desc">Import sensitive photos, IDs, or documents via Android Photo Picker with zero storage permissions. Files are encrypted locally with AES-256-GCM and stay invisible to your gallery.</string>
-    <string name="private_photos_imported_toast">Encrypted &amp; imported %1$d photo(s)</string>
-    <string name="private_photos_import_failed_toast">Unable to import selected photo(s)</string>
-    <string name="private_photos_deleted_toast">Private photo permanently erased</string>
-    <string name="private_photos_exported_toast">Decrypted copy exported safely</string>
-    <string name="private_photos_export_failed_toast">Unable to export photo</string>
-    <string name="private_photos_btn_export">Export Copy</string>
-    <string name="private_photos_btn_delete">Delete Photo</string>
-    <string name="private_photos_clear_all_title">Erase All Private Photos?</string>
-    <string name="private_photos_clear_all_desc">All %1$d encrypted photos in your private vault will be permanently deleted from this device.</string>
-    <string name="private_photos_security_bullet">• Private Photos are encrypted on-device with Android Keystore AES-256-GCM and hidden via .nomedia with zero storage permissions.</string>
-    <string name="cd_import_private_photos">Import Private Photos</string>
-    <string name="cd_private_photo_preview">Encrypted private photo</string>
-    <string name="posture_title">Security Posture Checklist</string>
-    <string name="posture_score_format">%1$d/%2$d Hardened</string>
-    <string name="posture_all_hardened_subtitle">Maximum offline protection active across all layers.</string>
-    <string name="posture_attention_subtitle_format">%1$d recommended hardening step(s) available.</string>
-    <string name="posture_fix_action">Fix</string>
-    <string name="posture_done_badge">Active</string>
-    <string name="posture_check_core_title">App Shield Core Permissions</string>
-    <string name="posture_check_core_desc">Enable Accessibility and Overlay so locked apps are shielded immediately.</string>
-    <string name="posture_check_passwords_title">Password Health &amp; Uniqueness</string>
-    <string name="posture_check_passwords_desc">Resolve weak, reused, or stale vault passwords for stronger resistance.</string>
-    <string name="posture_check_2fa_title">Live 2FA Authenticator</string>
-    <string name="posture_check_2fa_desc">Protect critical accounts with offline 30-second TOTP codes in Vault.</string>
-    <string name="posture_check_stealth_title">Stealth Decoy or Duress PIN</string>
-    <string name="posture_check_stealth_desc">Configure Calculator/Fake Crash disguise or a Duress PIN in Settings.</string>
-    <string name="posture_check_backup_title">Encrypted Offline Backup</string>
-    <string name="posture_check_backup_desc">Export an AES-256 .plk backup at least once every 30 days.</string>
-    <string name="posture_check_autolock_title">Strict Auto-Lock Timeout</string>
-    <string name="posture_check_autolock_desc">Keep inactivity auto-lock at 60 seconds or shorter to limit exposure.</string>
-    <string name="csv_import_row_title">Import Passwords from CSV</string>
-    <string name="csv_import_row_desc">Offline import from Chrome, Bitwarden, 1Password, or generic CSV</string>
-    <string name="csv_import_dialog_title">Preview CSV Import</string>
-    <string name="csv_import_format_label">Detected Format: %1$s</string>
+    <string name="totp_copy_live_code">Kopeeri 2FA-kood</string>
+    <string name="totp_code_copied_toast">2FA-kood kopeeritud (%1$s)</string>
+    <string name="totp_field_secret_label">2FA salavõti (Base32) või otpauth:// URI *</string>
+    <string name="totp_field_secret_placeholder">JBSWY3DPEHPK3PXP või otpauth://totp/...</string>
+    <string name="totp_uri_parsed_hint">Konto andmed täideti automaatselt otpauth:// URI põhjal</string>
+    <string name="totp_live_preview_label">Reaalajas koodi eelvaade</string>
+    <string name="totp_static_backup_hint">Salvestatud staatilise 2FA-taastekoodina</string>
+    <string name="totp_invalid_secret_hint">Sisesta kehtiv Base32 salavõti või otpauth:// URI 30 s koodide jaoks</string>
+    <string name="totp_show_raw_secret">Kuva salavõti</string>
+    <string name="totp_hide_raw_secret">Peida salavõti</string>
+    <string name="vault_summary_items_label">Üksused</string>
+    <string name="vault_summary_totp_label">Reaalajas 2FA</string>
+    <string name="vault_summary_issues_format">%1$d parandada</string>
+    <string name="vault_summary_all_clear">Korras</string>
+    <string name="vault_health_audit_title">Paroolide turvaaudit</string>
+    <string name="vault_health_weak_label">Nõrgad</string>
+    <string name="vault_health_reused_label">Korduvad</string>
+    <string name="vault_health_stale_label">Aegunud</string>
+    <string name="vault_health_reused_count_format">Korduv ×%1$d</string>
+    <string name="vault_health_stale_days_format">%1$d p vana</string>
+    <string name="vault_health_fix_btn">Paranda</string>
+    <string name="vault_health_all_clear_title">Kõik paroolid on tugevad</string>
+    <string name="vault_health_all_clear_desc">Krüptitud hoidlas ei tuvastatud nõrku, korduvaid ega aegunud paroole.</string>
+    <string name="vault_health_no_passwords_desc">Lisa paroolikirjed, et käivitada võrguühenduseta korduvuse, nõrkuse ja vanuse kontroll.</string>
+    <string name="cd_more_actions">Rohkem toiminguid</string>
+    <string name="vault_action_pin">Kinnita üles</string>
+    <string name="vault_action_unpin">Eemalda kinnitus</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
+    <string name="tab_private_photos">Privaatfotod (%1$d)</string>
+    <string name="private_photos_title">Krüptitud fotohoidla</string>
+    <string name="private_photos_subtitle">AES-256-GCM • Galeriist peidetud</string>
+    <string name="private_photos_import_btn">Impordi fotod</string>
+    <string name="private_photos_empty_title">Privaatne fotohoidla on tühi</string>
+    <string name="private_photos_empty_desc">Impordi tundlikud fotod, dokumendid või isikutunnistused Androidi fotovalijaga ilma salvestuslubadeta. Failid krüptitakse seadmes standardiga AES-256-GCM ja jäävad galeriile nähtamatuks.</string>
+    <string name="private_photos_imported_toast">Krüptitud ja imporditud %1$d fotot</string>
+    <string name="private_photos_import_failed_toast">Valitud fotode importimine ebaõnnestus</string>
+    <string name="private_photos_deleted_toast">Privaatfoto jäädavalt kustutatud</string>
+    <string name="private_photos_exported_toast">Dekrüptitud koopia turvaliselt eksporditud</string>
+    <string name="private_photos_export_failed_toast">Foto eksportimine ebaõnnestus</string>
+    <string name="private_photos_btn_export">Ekspordi koopia</string>
+    <string name="private_photos_btn_delete">Kustuta foto</string>
+    <string name="private_photos_clear_all_title">Kustutada kõik privaatfotod?</string>
+    <string name="private_photos_clear_all_desc">Kõik %1$d krüptitud fotot sinu privaathoidlas kustutatakse sellest seadmest jäädavalt.</string>
+    <string name="private_photos_security_bullet">• Privaatfotod krüptitakse seadmes Android Keystore standardiga AES-256-GCM ja peidetakse .nomedia abil ilma salvestuslubadeta.</string>
+    <string name="cd_import_private_photos">Impordi privaatfotod</string>
+    <string name="cd_private_photo_preview">Krüptitud privaatfoto</string>
+
+    <!-- Interactive Security Posture Checklist -->
+    <string name="posture_title">Turvaseisundi kontrollnimekiri</string>
+    <string name="posture_score_format">%1$d/%2$d kaitstud</string>
+    <string name="posture_all_hardened_subtitle">Maksimaalne võrguühenduseta kaitse on kõigis kihtides aktiivne.</string>
+    <string name="posture_attention_subtitle_format">Saadaval on %1$d soovitatud turvasammu.</string>
+    <string name="posture_fix_action">Paranda</string>
+    <string name="posture_done_badge">Aktiivne</string>
+    <string name="posture_check_core_title">Rakendusekaitse põhiload</string>
+    <string name="posture_check_core_desc">Luba juurdepääsetavus ja pealiskiht, et lukustatud rakendused oleksid kohe kaitstud.</string>
+    <string name="posture_check_passwords_title">Paroolide seisund ja unikaalsus</string>
+    <string name="posture_check_passwords_desc">Asenda nõrgad, korduvad või aegunud hoidlaparoolid parema turvalisuse tagamiseks.</string>
+    <string name="posture_check_2fa_title">Reaalajas 2FA autentija</string>
+    <string name="posture_check_2fa_desc">Kaitse olulisi kontosid hoidlas võrguühenduseta 30-sekundiliste TOTP-koodidega.</string>
+    <string name="posture_check_stealth_title">Peiterežiim või sund-PIN</string>
+    <string name="posture_check_stealth_desc">Seadista seadetes kalkulaatori / võltskrahhi maskeering või sund-PIN.</string>
+    <string name="posture_check_backup_title">Krüptitud võrguühenduseta varukoopia</string>
+    <string name="posture_check_backup_desc">Ekspordi AES-256 .plk varukoopia vähemalt kord 30 päeva jooksul.</string>
+    <string name="posture_check_autolock_title">Range automaatluku viiteaeg</string>
+    <string name="posture_check_autolock_desc">Hoia tegevusetuse automaatlukk 60 sekundi või lühema aja peal.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
+    <string name="csv_import_row_title">Impordi paroolid CSV-st</string>
+    <string name="csv_import_row_desc">Võrguühenduseta import rakendustest Chrome, Bitwarden, 1Password või tavalisest CSV-st</string>
+    <string name="csv_import_dialog_title">CSV impordi eelvaade</string>
+    <string name="csv_import_format_label">Tuvastatud vorming: %1$s</string>
     <string name="csv_format_chrome">Chrome / Edge / Brave</string>
     <string name="csv_format_bitwarden">Bitwarden</string>
     <string name="csv_format_1password">1Password / KeePass</string>
-    <string name="csv_format_generic">Standard CSV</string>
-    <string name="csv_import_stat_logins">Logins &amp; Notes</string>
-    <string name="csv_import_stat_totp">Live 2FA</string>
-    <string name="csv_import_stat_duplicates">Duplicates Skipped</string>
-    <string name="csv_import_preview_header">Items Ready to Encrypt</string>
-    <string name="csv_import_more_items_format">+%1$d more encrypted items</string>
-    <string name="csv_import_none_new">All entries in this CSV already exist in your vault or contain no importable secrets.</string>
-    <string name="csv_import_confirm_btn">Import %1$d Items</string>
-    <string name="csv_import_success_toast">Encrypted &amp; imported %1$d item(s) from CSV</string>
-    <string name="csv_import_parse_error_toast">Could not read valid password entries from that CSV file</string>
-    <string name="backup_include_photos_toggle">Include Private Photos (%1$d)</string>
-    <string name="backup_include_photos_desc">Embed encrypted private photos inside the .plk backup archive</string>
-    <string name="backup_photos_restored_toast">Backup restored cleanly (including vault &amp; private photos)</string>
-    <string name="settings_search_placeholder">Search settings (PIN, backup, CSV, decoy…)</string>
-    <string name="settings_filter_all">All</string>
-    <string name="settings_filter_credentials">Lock</string>
-    <string name="settings_filter_stealth">Stealth</string>
-    <string name="settings_filter_autolock">Auto-Lock</string>
-    <string name="settings_filter_backup">Backup &amp; CSV</string>
-    <string name="settings_filter_theme">Theme</string>
-    <string name="settings_no_matches_title">No matching settings</string>
-    <string name="settings_no_matches_desc">Try searching for PIN, decoy, timeout, backup, or CSV.</string>
-    <string name="settings_clear_search_btn">Clear Search</string>
-    <string name="settings_section_backup_portability">BACKUP, CSV IMPORT &amp; AUTOFILL</string>
-    <string name="profile_banking_title">Banking</string>
-    <string name="profile_social_title">Social + Bank</string>
-    <string name="profile_guest_title">Guest Mode</string>
-    <string name="profile_lockdown_title">Lockdown</string>
-    <string name="profile_applied_banner_format">%1$s active • %2$d apps locked</string>
-    <string name="profile_undo_btn">Undo</string>
-    <string name="profile_restored_toast">Previous app lock selection restored</string>
-    <string name="shield_menu_more_actions">More shield actions</string>
+    <string name="csv_format_generic">Tavaline CSV</string>
+    <string name="csv_import_stat_logins">Sisselogimised ja märkmed</string>
+    <string name="csv_import_stat_totp">Reaalajas 2FA</string>
+    <string name="csv_import_stat_duplicates">Topeltkirjed vahele jäetud</string>
+    <string name="csv_import_preview_header">Krüptimiseks valmis üksused</string>
+    <string name="csv_import_more_items_format">+%1$d krüptitud üksust veel</string>
+    <string name="csv_import_none_new">Kõik selle CSV kirjed on juba hoidlas olemas või ei sisalda imporditavaid andmeid.</string>
+    <string name="csv_import_confirm_btn">Impordi %1$d üksust</string>
+    <string name="csv_import_success_toast">Krüptitud ja imporditud %1$d üksust CSV-st</string>
+    <string name="csv_import_parse_error_toast">Sellest CSV-failist ei õnnestunud lugeda kehtivaid paroolikirjeid</string>
+    <string name="backup_include_photos_toggle">Kaasa privaatfotod (%1$d)</string>
+    <string name="backup_include_photos_desc">Lisa krüptitud privaatfotod .plk varukoopiaarhiivi</string>
+    <string name="backup_photos_restored_toast">Varukoopia taastati edukalt (koos hoidla ja privaatfotodega)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
+    <string name="settings_search_placeholder">Otsi sätteid (PIN, varukoopia, CSV, peibutus…)</string>
+    <string name="settings_filter_all">Kõik</string>
+    <string name="settings_filter_credentials">Lukk</string>
+    <string name="settings_filter_stealth">Peiterežiim</string>
+    <string name="settings_filter_autolock">Automaatlukk</string>
+    <string name="settings_filter_backup">Varukoopia ja CSV</string>
+    <string name="settings_filter_theme">Teema</string>
+    <string name="settings_no_matches_title">Sobivaid sätteid ei leitud</string>
+    <string name="settings_no_matches_desc">Proovi otsida: PIN, peibutus, viiteaeg, varukoopia või CSV.</string>
+    <string name="settings_clear_search_btn">Tühjenda otsing</string>
+    <string name="settings_section_backup_portability">VARUKOOPIA, CSV IMPORT JA AUTOMAATTÄIDE</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
+    <string name="profile_banking_title">Pangandus</string>
+    <string name="profile_social_title">Sotsiaal + Pank</string>
+    <string name="profile_guest_title">Külalisrežiim</string>
+    <string name="profile_lockdown_title">Täislukk</string>
+    <string name="profile_applied_banner_format">%1$s aktiivne • %2$d rakendust lukustatud</string>
+    <string name="profile_undo_btn">Võta tagasi</string>
+    <string name="profile_restored_toast">Eelmine rakenduseluku valik taastati</string>
+    <string name="shield_menu_more_actions">Rohkem kaitsetoiminguid</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
-    <string name="photo_lightbox_zoom_reset">Reset %1$.1f×</string>
-    <string name="photo_lightbox_gesture_hint">Pinch or double-tap to zoom • Swipe to browse</string>
-    <string name="cd_close_lightbox">Close photo viewer</string>
-    <string name="gen_dialog_title">Password Generator</string>
-    <string name="gen_tab_password">Password</string>
-    <string name="gen_tab_passphrase">Passphrase</string>
+    <string name="photo_lightbox_zoom_reset">Lähtesta %1$.1f×</string>
+    <string name="photo_lightbox_gesture_hint">Suumimiseks näpista või topeltpuuduta • Sirvimiseks libista</string>
+    <string name="cd_close_lightbox">Sulge fotovaatur</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
+    <string name="gen_dialog_title">Parooligeneraator</string>
+    <string name="gen_tab_password">Parool</string>
+    <string name="gen_tab_passphrase">Paroolfraas</string>
     <string name="gen_tab_pin">PIN</string>
-    <string name="gen_length_format">Length: %1$d</string>
-    <string name="gen_words_format">Words: %1$d</string>
-    <string name="gen_entropy_format">%1$.0f bits entropy</string>
+    <string name="gen_length_format">Pikkus: %1$d</string>
+    <string name="gen_words_format">Sõnu: %1$d</string>
+    <string name="gen_entropy_format">%1$.0f bitti entroopiat</string>
     <string name="gen_opt_uppercase">A–Z</string>
     <string name="gen_opt_lowercase">a–z</string>
     <string name="gen_opt_numbers">0–9</string>
     <string name="gen_opt_symbols">!@#$</string>
-    <string name="gen_opt_no_ambiguous">No ambiguous</string>
-    <string name="gen_opt_separator">Separator</string>
-    <string name="gen_sep_hyphen">Hyphen</string>
-    <string name="gen_sep_underscore">Underscore</string>
-    <string name="gen_sep_dot">Dot</string>
-    <string name="gen_sep_space">Space</string>
-    <string name="gen_opt_capitalize">Capitalize</string>
-    <string name="gen_opt_append_number">Add number</string>
-    <string name="gen_opt_avoid_simple">Avoid repeating &amp; sequential digits</string>
-    <string name="gen_btn_regenerate">Regenerate</string>
-    <string name="gen_btn_copy">Copy</string>
-    <string name="gen_btn_use_secret">Use Secret</string>
-    <string name="gen_copied_toast">Generated secret copied to clipboard</string>
-    <string name="gen_history_title">Session History (%1$d)</string>
-    <string name="gen_history_clear">Clear</string>
-    <string name="gen_history_ephemeral_note">Memory-only • Never saved to disk</string>
-    <string name="gen_studio_cd">Open Password &amp; Passphrase Generator</string>
-    <string name="autofill_save_error">Unable to save login to encrypted vault</string>
-    <string name="vault_sort_cd">Sort vault items</string>
-    <string name="vault_sort_pinned_recent">Pinned &amp; Recent</string>
-    <string name="vault_sort_name_asc">Name (A–Z)</string>
-    <string name="vault_sort_category">Category</string>
-    <string name="vault_sort_health_issues">Health Issues First</string>
-    <string name="vault_bulk_select_btn">Select</string>
-    <string name="vault_bulk_cancel_cd">Exit selection mode</string>
-    <string name="vault_bulk_selected_count">%1$d selected</string>
-    <string name="vault_bulk_select_all">Select All</string>
-    <string name="vault_bulk_clear_all">Clear</string>
-    <string name="vault_bulk_selected_cd">Selected</string>
-    <string name="vault_bulk_unselected_cd">Not selected</string>
-    <string name="vault_bulk_pin">Pin</string>
-    <string name="vault_bulk_unpin">Unpin</string>
-    <string name="vault_bulk_favorite">Favorite</string>
-    <string name="vault_bulk_unfavorite">Unfavorite</string>
-    <string name="vault_bulk_trash">Trash</string>
-    <string name="vault_bulk_restore">Restore</string>
-    <string name="vault_bulk_delete">Delete</string>
-    <string name="vault_bulk_pinned_toast">Pinned %1$d item(s)</string>
-    <string name="vault_bulk_unpinned_toast">Unpinned %1$d item(s)</string>
-    <string name="vault_bulk_favorited_toast">Favorited %1$d item(s)</string>
-    <string name="vault_bulk_unfavorited_toast">Removed %1$d item(s) from Favorites</string>
-    <string name="vault_bulk_trashed_toast">Moved %1$d item(s) to Trash</string>
-    <string name="vault_bulk_restored_toast">Restored %1$d item(s) from Trash</string>
-    <string name="vault_bulk_deleted_toast">Permanently deleted %1$d item(s)</string>
-    <string name="vault_bulk_delete_dialog_title">Delete %1$d Item(s) Forever?</string>
-    <string name="vault_bulk_delete_dialog_message">These %1$d encrypted items will be permanently erased from this device and cannot be recovered.</string>
-    <string name="vault_export_row_title">Export Vault (CSV / JSON)</string>
-    <string name="vault_export_row_desc">Offline plaintext export for Chrome, Bitwarden, or JSON migration</string>
-    <string name="vault_export_dialog_title">Export Vault Data</string>
-    <string name="vault_export_warning">This export is unencrypted plaintext. Store it safely, delete it after migrating, or use an encrypted .plk backup instead.</string>
-    <string name="vault_export_format_label">Choose Export Format</string>
-    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
-    <string name="vault_export_fmt_chrome_desc">Standard browser CSV (active passwords only)</string>
-    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
-    <string name="vault_export_fmt_bitwarden_desc">Logins, notes, favorites, and 2FA otpauth:// URIs</string>
-    <string name="vault_export_fmt_json">Portable JSON</string>
-    <string name="vault_export_fmt_json_desc">Full active vault structure with timestamps and flags</string>
-    <string name="vault_export_count_format">%1$d active item(s) ready to export</string>
-    <string name="vault_export_pin_label">Confirm Master PIN</string>
-    <string name="vault_export_pin_placeholder">Enter Master PIN to unlock export</string>
-    <string name="vault_export_pin_error">Incorrect Master PIN. Export blocked.</string>
-    <string name="vault_export_confirm_btn">Confirm &amp; Export</string>
-    <string name="vault_export_success_toast">Exported %1$d item(s) offline</string>
-    <string name="vault_export_error_toast">Unable to save export file</string>
-    <string name="totp_qr_menu_action">Show 2FA QR</string>
-    <string name="totp_qr_dialog_title">2FA Transfer QR Code</string>
-    <string name="totp_qr_meta_format">%1$d digits • %2$ds • %3$s</string>
-    <string name="totp_qr_cd">QR code for %1$s 2FA secret</string>
-    <string name="totp_qr_privacy_note">Scan directly on your other device offline. Do not share screenshots.</string>
-    <string name="totp_qr_copy_uri_btn">Copy otpauth:// URI</string>
-    <string name="totp_qr_uri_copied">2FA setup URI copied to clipboard</string>
-    <string name="totp_qr_close_btn">Close</string>
-    <string name="lock_keypad_scrambled_badge">Scrambled • Tap to reshuffle</string>
-    <string name="lock_keypad_reshuffle_cd">Reshuffle PIN keypad digits</string>
-    <string name="audit_export_dialog_title">Export Security Audit Log</string>
-    <string name="audit_export_save_csv_btn">Save CSV</string>
-    <string name="audit_export_success_toast">Saved %1$d audit log event(s) to CSV</string>
-    <string name="audit_export_error_toast">Unable to save security audit CSV file</string>
-    <string name="pw_history_menu_action">Password History</string>
-    <string name="pw_history_menu_action_count">Password History (%1$d)</string>
-    <string name="pw_history_dialog_title">Password History</string>
-    <string name="pw_history_subtitle_format">Previous encrypted secrets for %1$s</string>
-    <string name="pw_history_empty_state">No previous secrets recorded yet. Changes from manual edits and Android Autofill updates are saved here automatically.</string>
-    <string name="pw_history_source_manual">Manual Edit</string>
-    <string name="pw_history_source_autofill">Autofill Update</string>
-    <string name="pw_history_source_rollback">Rollback</string>
-    <string name="pw_history_restore_btn">Restore</string>
-    <string name="pw_history_clear_btn">Clear History</string>
-    <string name="pw_history_copied_toast">Previous secret copied to clipboard</string>
-    <string name="pw_history_restored_toast">Restored previous secret for %1$s</string>
-    <string name="pw_history_cleared_toast">Password history cleared for this item</string>
-    <string name="backup_verify_row_title">Verify Backup (.plk)</string>
-    <string name="backup_verify_row_desc">Read-only passphrase &amp; integrity check without altering live data</string>
-    <string name="backup_verify_dialog_title">Verify Encrypted Backup</string>
-    <string name="backup_verify_dialog_desc">Enter your backup passphrase to decrypt and inspect the archive strictly in memory. Your current vault will not be modified.</string>
-    <string name="backup_verify_checking">Verifying archive integrity…</string>
-    <string name="backup_verify_action_btn">Verify</string>
-    <string name="backup_verify_status_valid">Backup Verified &amp; Intact</string>
-    <string name="backup_verify_status_wrong_pass">Wrong passphrase. Decryption tag rejected.</string>
-    <string name="backup_verify_status_corrupted">Archive is corrupted or not a valid PureLock .plk backup.</string>
-    <string name="backup_verify_meta_date">Created: %1$s • App v%2$s</string>
-    <string name="backup_verify_counts_vault">Vault: %1$d active, %2$d trashed, %3$d history entries</string>
-    <string name="backup_verify_counts_other">Shield: %1$d apps, %2$d schedules, %3$d private photos</string>
-    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iterations</string>
-    <string name="duration_days_short">%1$dd</string>
-    <string name="clipboard_secret_label">PureLock Secret</string>
-    <string name="pw_history_clipboard_label_format">%1$s (Previous)</string>
+    <string name="gen_opt_no_ambiguous">Väldi sarnaseid märke</string>
+    <string name="gen_opt_separator">Eraldaja</string>
+    <string name="gen_sep_hyphen">Sidekriips</string>
+    <string name="gen_sep_underscore">Allkriips</string>
+    <string name="gen_sep_dot">Punkt</string>
+    <string name="gen_sep_space">Tühik</string>
+    <string name="gen_opt_capitalize">Suur algustäht</string>
+    <string name="gen_opt_append_number">Lisa number</string>
+    <string name="gen_opt_avoid_simple">Väldi korduvaid ja järjestikuseid numbreid</string>
+    <string name="gen_btn_regenerate">Loo uuesti</string>
+    <string name="gen_btn_copy">Kopeeri</string>
+    <string name="gen_btn_use_secret">Kasuta saladust</string>
+    <string name="gen_copied_toast">Loodud saladus kopeeriti lõikelauale</string>
+    <string name="gen_history_title">Seansi ajalugu (%1$d)</string>
+    <string name="gen_history_clear">Tühjenda</string>
+    <string name="gen_history_ephemeral_note">Ainult mälus • Ei salvestata kettale</string>
+    <string name="gen_studio_cd">Ava parooli- ja paroolfraasigeneraator</string>
 
-    <string name="qr_scanner_header_title">Scan 2FA QR Code</string>
-    <string name="qr_scanner_btn_scan_or_import">Scan QR / Import Screenshot</string>
-    <string name="qr_scanner_no_code_found">No valid QR code found in selected image</string>
-    <string name="qr_scanner_perm_needed_title">Camera Permission Required</string>
-    <string name="qr_scanner_perm_needed_desc">Camera access is needed to scan QR codes live. Everything happens 100% offline on your device.</string>
-    <string name="qr_scanner_btn_grant_cam">Grant Camera Permission</string>
-    <string name="qr_scanner_btn_from_gallery">Import QR Image from Gallery</string>
-    <string name="qr_scanner_decoding_image">Decoding image offline…</string>
-    <string name="qr_scanner_hint_align_code">Align QR code inside frame to scan automatically</string>
-    <string name="qr_scanner_action_cd">Scan QR Code or Import Image</string>
-    <string name="qr_scanner_dashboard_action_cd">Scan 2FA QR Code</string>
-    <string name="cd_close_scanner">Close QR scanner</string>
-    <string name="cd_toggle_torch">Toggle camera flashlight</string>
-    <string name="vault_detail_empty_title">No Entry Selected</string>
-    <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
+    <string name="autofill_save_error">Sisselogimist ei saanud krüptitud hoidlasse salvestada</string>
+    <string name="vault_sort_cd">Sordi hoidla üksusi</string>
+    <string name="vault_sort_pinned_recent">Kinnitatud ja hiljutised</string>
+    <string name="vault_sort_name_asc">Nimi (A–Z)</string>
+    <string name="vault_sort_category">Kategooria</string>
+    <string name="vault_sort_health_issues">Turvaprobleemid eespool</string>
+    <string name="vault_bulk_select_btn">Vali</string>
+    <string name="vault_bulk_cancel_cd">Välju valikurežiimist</string>
+    <string name="vault_bulk_selected_count">%1$d valitud</string>
+    <string name="vault_bulk_select_all">Vali kõik</string>
+    <string name="vault_bulk_clear_all">Tühjenda</string>
+    <string name="vault_bulk_selected_cd">Valitud</string>
+    <string name="vault_bulk_unselected_cd">Valimata</string>
+    <string name="vault_bulk_pin">Kinnita</string>
+    <string name="vault_bulk_unpin">Eemalda kinnitus</string>
+    <string name="vault_bulk_favorite">Lisa lemmikuks</string>
+    <string name="vault_bulk_unfavorite">Eemalda lemmikutest</string>
+    <string name="vault_bulk_trash">Prügikasti</string>
+    <string name="vault_bulk_restore">Taasta</string>
+    <string name="vault_bulk_delete">Kustuta</string>
+    <string name="vault_bulk_pinned_toast">Kinnitati %1$d üksus(t)</string>
+    <string name="vault_bulk_unpinned_toast">Eemaldati kinnitus %1$d üksuselt</string>
+    <string name="vault_bulk_favorited_toast">Lisati %1$d üksus(t) lemmikutesse</string>
+    <string name="vault_bulk_unfavorited_toast">Eemaldati %1$d üksus(t) lemmikutest</string>
+    <string name="vault_bulk_trashed_toast">Teisaldati %1$d üksus(t) prügikasti</string>
+    <string name="vault_bulk_restored_toast">Taastati %1$d üksus(t) prügikastist</string>
+    <string name="vault_bulk_deleted_toast">Kustutati jäädavalt %1$d üksus(t)</string>
+    <string name="vault_bulk_delete_dialog_title">Kustutada %1$d üksus(t) jäädavalt?</string>
+    <string name="vault_bulk_delete_dialog_message">Need %1$d krüptitud üksust kustutatakse sellest seadmest jäädavalt ja neid ei saa taastada.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
+    <string name="vault_export_row_title">Ekspordi hoidla (CSV / JSON)</string>
+    <string name="vault_export_row_desc">Võrguühenduseta lihttekstina eksport ülekandeks (Chrome, Bitwarden või JSON)</string>
+    <string name="vault_export_dialog_title">Ekspordi hoidla andmed</string>
+    <string name="vault_export_warning">See eksport on krüptimata lihttekst. Hoia seda turvaliselt, kustuta pärast ülekandmist või kasuta selle asemel krüptitud .plk varukoopiat.</string>
+    <string name="vault_export_format_label">Vali ekspordivorming</string>
+    <string name="vault_export_fmt_chrome">Chrome / Edge / Brave CSV</string>
+    <string name="vault_export_fmt_chrome_desc">Standardne brauseri CSV (ainult aktiivsed paroolid)</string>
+    <string name="vault_export_fmt_bitwarden">Bitwarden CSV</string>
+    <string name="vault_export_fmt_bitwarden_desc">Sisselogimised, märkmed, lemmikud ja 2FA otpauth:// URI-d</string>
+    <string name="vault_export_fmt_json">Kaasaskantav JSON</string>
+    <string name="vault_export_fmt_json_desc">Täielik aktiivse hoidla struktuur ajatemplite ja lippudega</string>
+    <string name="vault_export_count_format">%1$d aktiivne(t) üksus(t) ekspordiks valmis</string>
+    <string name="vault_export_pin_label">Kinnita pea-PIN</string>
+    <string name="vault_export_pin_placeholder">Sisesta pea-PIN ekspordi avamiseks</string>
+    <string name="vault_export_pin_error">Vale pea-PIN. Eksport blokeeritud.</string>
+    <string name="vault_export_confirm_btn">Kinnita ja ekspordi</string>
+    <string name="vault_export_success_toast">Eksporditi võrguühenduseta %1$d üksus(t)</string>
+    <string name="vault_export_error_toast">Ekspordifaili ei saanud salvestada</string>
+    <string name="totp_qr_menu_action">Kuva 2FA QR</string>
+    <string name="totp_qr_dialog_title">2FA ülekande QR-kood</string>
+    <string name="totp_qr_meta_format">%1$d numbrit • %2$ds • %3$s</string>
+    <string name="totp_qr_cd">%1$s 2FA saladuse QR-kood</string>
+    <string name="totp_qr_privacy_note">Skanni otse oma teises seadmes võrguühenduseta. Ära jaga ekraanipilte.</string>
+    <string name="totp_qr_copy_uri_btn">Kopeeri otpauth:// URI</string>
+    <string name="totp_qr_uri_copied">2FA seadistamise URI kopeeriti lõikelauale</string>
+    <string name="totp_qr_close_btn">Sulge</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
+    <string name="lock_keypad_scrambled_badge">Segatud • Puuduta uuesti segamiseks</string>
+    <string name="lock_keypad_reshuffle_cd">Sega PIN-klahvistiku numbrid uuesti</string>
+    <string name="audit_export_dialog_title">Ekspordi turvaauditi logi</string>
+    <string name="audit_export_save_csv_btn">Salvesta CSV</string>
+    <string name="audit_export_success_toast">Salvestati %1$d auditi logisündmus(t) CSV-sse</string>
+    <string name="audit_export_error_toast">Turvaauditi CSV-faili ei saanud salvestada</string>
+
+    <!-- Per-Entry Password History & Rollback -->
+    <string name="pw_history_menu_action">Paroolide ajalugu</string>
+    <string name="pw_history_menu_action_count">Paroolide ajalugu (%1$d)</string>
+    <string name="pw_history_dialog_title">Paroolide ajalugu</string>
+    <string name="pw_history_subtitle_format">Varasemad krüptitud saladused: %1$s</string>
+    <string name="pw_history_empty_state">Varasemaid saladusi pole veel salvestatud. Käsitsi tehtud muudatused ja Androidi automaattäite uuendused salvestatakse siia automaatselt.</string>
+    <string name="pw_history_source_manual">Käsitsi muudetud</string>
+    <string name="pw_history_source_autofill">Automaattäite uuendus</string>
+    <string name="pw_history_source_rollback">Tagasipööramine</string>
+    <string name="pw_history_restore_btn">Taasta</string>
+    <string name="pw_history_clear_btn">Tühjenda ajalugu</string>
+    <string name="pw_history_copied_toast">Varasem saladus kopeeriti lõikelauale</string>
+    <string name="pw_history_restored_toast">Taastati varasem saladus üksusele %1$s</string>
+    <string name="pw_history_cleared_toast">Selle üksuse paroolide ajalugu tühjendati</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
+    <string name="backup_verify_row_title">Kontrolli varukoopiat (.plk)</string>
+    <string name="backup_verify_row_desc">Kirjutuskaitstud paroolfraasi ja tervikluse kontroll ilma kehtivaid andmeid muutmata</string>
+    <string name="backup_verify_dialog_title">Kontrolli krüptitud varukoopiat</string>
+    <string name="backup_verify_dialog_desc">Sisesta varukoopia paroolfraas, et arhiiv dekrüptida ja kontrollida ainult mälus. Sinu praegust hoidlat ei muudeta.</string>
+    <string name="backup_verify_checking">Arhiivi tervikluse kontrollimine…</string>
+    <string name="backup_verify_action_btn">Kontrolli</string>
+    <string name="backup_verify_status_valid">Varukoopia on kontrollitud ja terve</string>
+    <string name="backup_verify_status_wrong_pass">Vale paroolfraas. Dekrüptimissilt lükati tagasi.</string>
+    <string name="backup_verify_status_corrupted">Arhiiv on rikutud või ei ole kehtiv PureLock .plk varukoopia.</string>
+    <string name="backup_verify_meta_date">Loodud: %1$s • Rakendus v%2$s</string>
+    <string name="backup_verify_counts_vault">Hoidla: %1$d aktiivset, %2$d prügikastis, %3$d ajaloo kirjet</string>
+    <string name="backup_verify_counts_other">Kaitse: %1$d rakendust, %2$d ajakava, %3$d privaatfotot</string>
+    <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 iteratsiooni</string>
+
+    <!-- Duration & Clipboard Localization -->
+    <string name="duration_days_short">%1$dd</string>
+    <string name="clipboard_secret_label">PureLock saladus</string>
+    <string name="pw_history_clipboard_label_format">%1$s (varasem)</string>
+
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
+    <string name="qr_scanner_header_title">Skanni 2FA QR-kood</string>
+    <string name="qr_scanner_btn_scan_or_import">Skanni QR / Impordi ekraanipilt</string>
+    <string name="qr_scanner_no_code_found">Valitud pildilt ei leitud kehtivat QR-koodi</string>
+    <string name="qr_scanner_perm_needed_title">Vajalik on kaameraluba</string>
+    <string name="qr_scanner_perm_needed_desc">QR-koodide reaalajas skannimiseks on vaja juurdepääsu kaamerale. Kõik toimub 100% võrguühenduseta sinu seadmes.</string>
+    <string name="qr_scanner_btn_grant_cam">Anna kaameraluba</string>
+    <string name="qr_scanner_btn_from_gallery">Impordi QR-pilt galeriist</string>
+    <string name="qr_scanner_decoding_image">Pildi dekodeerimine võrguühenduseta…</string>
+    <string name="qr_scanner_hint_align_code">Joonda QR-kood raami sisse automaatseks skannimiseks</string>
+    <string name="qr_scanner_action_cd">Skanni QR-kood või impordi pilt</string>
+    <string name="qr_scanner_dashboard_action_cd">Skanni 2FA QR-kood</string>
+    <string name="cd_close_scanner">Sulge QR-skanner</string>
+    <string name="cd_toggle_torch">Lülita kaamera taskulamp sisse/välja</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
+    <string name="vault_detail_empty_title">Kirjet pole valitud</string>
+    <string name="vault_detail_empty_desc">Vali loendist kirje, et vaadata krüptitud andmeid, reaalajas 2FA koode ja parooliajalugu.</string>
+    <string name="vault_detail_view_history_btn">Ajalugu</string>
+    <string name="vault_detail_created_format">Loodud: %1$s</string>
+    <string name="vault_detail_updated_format">Uuendatud: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Põhi-PIN-i ei õnnestunud kinnitada. Enne eksportimist lukusta PureLock, ava see uuesti ja proovi veel kord.</string>
+    <string name="private_photos_load_failed">Fotot ei õnnestu dekrüptida</string>
+    <string name="private_photos_delete_confirm_title">Kas kustutada privaatne foto?</string>
+    <string name="private_photos_delete_confirm_desc">Kas kustutada \"%1$s\" jäädavalt oma krüptitud hoidlast? Seda toimingut ei saa tagasi võtta.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Otsi rakenduse uuendusi</string>
+    <string name="in_app_update_row_desc">Kontrolli Google Playst uusimaid turvatäiustusi</string>
+    <string name="in_app_update_checking">Uuenduste kontrollimine Google Plays…</string>
+    <string name="in_app_update_up_to_date">PureLock on ajakohane (v%1$s)</string>
+    <string name="in_app_update_available_title">Uuendus on saadaval</string>
+    <string name="in_app_update_available_desc">PureLocki uuem versioon on Google Plays saadaval.</string>
+    <string name="in_app_update_btn_update">Uuenda kohe</string>
+    <string name="in_app_update_downloading">Uuenduse allalaadimine…</string>
+    <string name="in_app_update_downloading_progress">Uuenduse allalaadimine (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Uuendus on installimiseks valmis</string>
+    <string name="in_app_update_ready_desc">Turvauuenduse lõpuleviimiseks taaskäivita PureLock.</string>
+    <string name="in_app_update_btn_restart">Taaskäivita</string>
+    <string name="in_app_update_installing">Uuenduse installimine…</string>
+    <string name="in_app_update_unavailable">Google Play uuendused pole võrguühenduseta ega väljastpoolt poodi installitud versioonide puhul saadaval.</string>
+    <string name="in_app_update_failed">Uuendusi ei saa praegu kontrollida. Palun proovi hiljem uuesti.</string>
+    <string name="in_app_update_open_play_btn">Ava Play pood</string>
 </resources>

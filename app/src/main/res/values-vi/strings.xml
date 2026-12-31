@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Kích hoạt khóa khẩn cấp ngay khi phát hiện cử động lắc mạnh.</string>
     <string name="snapshots">Ảnh Kẻ Xâm Nhập</string>
     <string name="trash_purge">Thời Gian Tự Dọn Thùng Rác</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Hủy</string>
     <string name="clear_search">Xóa Tìm Kiếm</string>
     <string name="store_first_secret">Lưu Ghi Chú Bí Mật Đầu Tiên</string>
     <string name="category_password">Mật Khẩu</string>
     <string name="category_note">Ghi Chú Kín</string>
     <string name="category_pin">Mã PIN Ngân Hàng</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Cụm mật khẩu mã hóa</string>
     <string name="import_passphrase_label">Cụm mật khẩu giải mã</string>
     <string name="export_passphrase_hint">Nhập mật khẩu mạnh để mã hóa tệp ghi chú...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Giải mã thất bại. Sai mật khẩu hoặc tệp bị hỏng.</string>
     <string name="copied_clipboard_countdown">Đã sao chép! Bộ nhớ tạm sẽ xóa sau %1$ds</string>
     <string name="clear_clipboard_now">Xóa Ngay</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Thời Gian Tự Dọn Bộ Nhớ Tạm</string>
     <string name="clipboard_clear_delay_desc">Tự động xóa mật khẩu đã sao chép khỏi bộ nhớ tạm để ngăn chặn nghe lén ngầm.</string>
     <string name="clipboard_delay_disabled">Không bao giờ (Xóa thủ công)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Công Việc</string>
     <string name="category_personal">Cá Nhân</string>
     <string name="category_finance">Tài Chính</string>
     <string name="category_passwords">Mật khẩu</string>
     <string name="category_pins">Mã PIN</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Đã cấp quyền truy cập</string>
     <string name="lock_security_shield">Lá chắn bảo mật PureLock</string>
     <string name="lock_auth_success_opening">Xác thực thành công. Đang mở %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Hủy &amp; Thoát bảo vệ</string>
     <string name="lock_keypad_clear">Xóa</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Sao Chép Mật Khẩu</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Thông Tin Chi Tiết Két</string>
     <string name="vault_insights_subtitle">Thống kê mật mã và đo lường độ mạnh</string>
     <string name="insights_strength_breakdown">Phân tích độ mạnh mật khẩu</string>
     <string name="insights_category_distribution">Phân bổ danh mục</string>
     <string name="insights_usage_frequency">Tần suất sử dụng &amp; lưu trữ</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Xuất</string>
     <string name="import_btn_label">Nhập</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Két của bạn đang trống</string>
     <string name="empty_notes_main_desc">Bảo vệ mật khẩu, ghi chú riêng tư, mã PIN ngân hàng và thông tin nhạy cảm cục bộ với mã hóa phần cứng AES-256-GCM.</string>
     <string name="empty_category_title">Không Có Mục %1$s Nào</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">Ghi chú và mật khẩu đã xóa sẽ ở trong thùng rác %1$d ngày trước khi bị hủy vĩnh viễn.</string>
     <string name="trash_banner_info">Thùng rác bảo vệ mục đã xóa và tự động dọn sạch sau %1$d ngày.</string>
     <string name="store_first_category_secret">Lưu Bí Mật Vào %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Két Bảo Mật</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Không lưu giữ khóa</string>
     <string name="vault_clipboard_protected">Bộ Nhớ Tạm Được Bảo Vệ</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">Mã PIN</string>
     <string name="vault_filter_favorites">Yêu Thích</string>
     <string name="vault_filter_trash">Thùng Rác</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Két Sắt</string>
     <string name="nav_shield">Khóa Ứng Dụng</string>
     <string name="nav_intruder">Kẻ Đột Nhập</string>
     <string name="nav_settings">Cài Đặt</string>
     <string name="nav_audit">Kiểm Tra</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Bảo Mật Cục Bộ Zero-Knowledge</string>
     <string name="splash_status_initializing">Đang khởi tạo két sắt AES-256…</string>
     <string name="splash_badge_offline">100% Ngoại Tuyến • Không Thu Thập Dữ Liệu</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">Đã Khóa %1$d/%2$d</string>
     <string name="shield_lock_all">Khóa Tất Cả</string>
     <string name="shield_unlock_all">Mở Tất Cả</string>
     <string name="shield_details_title">Chi Tiết Bảo Vệ</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Chào Mừng Đến Với PureLock</string>
     <string name="onboarding_welcome_desc">Hệ Thống Bảo Mật Ngoại Tuyến.\nBảo vệ ứng dụng, ảnh và dữ liệu nhạy cảm bằng mã hóa phần cứng an toàn.</string>
     <string name="onboarding_setup_key_title">Thiết Lập Khóa Bảo Mật Chính</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Vẽ hình khóa chính bên dưới</string>
     <string name="onboarding_selected_nodes_format">Các điểm đã chọn: %1$s</string>
     <string name="onboarding_reset_pattern">Đặt lại hình</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Lan tỏa quyền riêng tư tuyệt đối</string>
     <string name="smart_share_desc">Hài lòng với PureLock? Chia sẻ khả năng bảo vệ riêng tư tối đa tới bạn bè và gia đình!</string>
     <string name="smart_share_later">Để sau</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Đánh giá 5 sao của bạn giúp PureLock luôn 100% miễn phí và riêng tư ngoại tuyến cho mọi người!</string>
     <string name="smart_rate_not_now">Không phải lúc này</string>
     <string name="smart_rate_btn">Đánh giá</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Tìm kiếm ứng dụng đã cài đặt…</string>
     <string name="shield_no_apps_found">Không tìm thấy ứng dụng nào</string>
     <string name="shield_unlocked_state">Đã mở khóa</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Xóa lịch trình</string>
     <string name="shield_all_apps_locked_toast">Đã khóa tất cả %1$d ứng dụng</string>
     <string name="shield_all_apps_unlocked_toast">Đã mở khóa tất cả ứng dụng</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Ẩn Đường Vẽ Hình Mẫu</string>
     <string name="suite_random_keypad_title">Xáo Trộn Bàn Phím Ngẫu Nhiên</string>
     <string name="suite_intruder_selfie_title">Chụp Ảnh Tự Động Kẻ Xâm Nhập</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Xuất toàn bộ ghi chú mã hóa và cấu hình khóa sang bản sao lưu có mật khẩu.</string>
     <string name="suite_import_backup_title">Khôi phục bản sao lưu mã hóa</string>
     <string name="suite_import_backup_desc">Khôi phục ghi chú và cấu hình từ tệp sao lưu AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Két ảnh kẻ xâm nhập</string>
     <string name="intruder_attempt_at">Lần thử: %1$s</string>
     <string name="intruder_attempt_app">Mục tiêu: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Chưa có dữ liệu danh mục.</string>
     <string name="insights_zero_cloud_title">Bảo Vệ Phần Cứng Không Đám Mây</string>
     <string name="insights_zero_cloud_desc">Tất cả thông tin chi tiết về két được tính toán trên thiết bị mà không có bất kỳ dữ liệu từ xa nào.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Tương Đối (35-54 bits)</string>
     <string name="insights_tier_weak">Yếu (&lt;35 bits)</string>
     <string name="insights_period_older">Cũ Hơn (&gt;30 ngày)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Thoát</string>
     <string name="lock_fake_crash_system_alert">Cảnh báo hệ thống</string>
     <string name="lock_fake_crash_stopped">Rất tiếc, %1$s đã dừng lại.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Kích Hoạt &amp; Thời Gian Chờ</string>
     <string name="suite_shake_title">Lắc Để Khóa</string>
     <string name="suite_autolock_label">Thời Gian Chờ Khóa Tự Động</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Ảnh Kẻ Xâm Nhập (%1$d)</string>
     <string name="vault_security_details_title">Chi Tiết Bảo Mật Két</string>
     <string name="vault_security_details_bullet1">• Tính năng Chụp Kẻ Xâm Nhập dùng camera trước để tự động chụp ảnh sau 1-3 lần thử sai.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Xóa Ảnh Chụp</string>
     <string name="clear_all_snapshots_title">Xóa Tất Cả Ảnh Chụp?</string>
     <string name="clear_all_snapshots_desc">Thao tác này sẽ xóa vĩnh viễn tất cả ảnh chụp kẻ xâm nhập.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Gõ Nhịp (Knock)</string>
     <string name="suite_change_pattern_title">Đổi Hình Vẽ Mở Khóa</string>
     <string name="suite_change_knock_title">Cấu Hình Mã Gõ (4 Vùng)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Nhập mã PIN mồi nhử khác với mã PIN Master của bạn:</string>
     <string name="suite_duress_pin_configured_toast">Đã cấu hình Mã PIN Khẩn Cấp</string>
     <string name="lock_unlock_biometrics">Mở Khóa Bằng Sinh Trắc Học</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock HOÀN TOÀN KHÔNG có quyền truy cập Internet (\'android.permission.INTERNET\' bị lược bỏ).</string>
     <string name="insights_zero_cloud_bullet2">• Tất cả nhật ký bảo mật, ảnh chụp, mã PIN và hình vẽ đều được mã hóa bằng SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Số liệu thống kê khóa ứng dụng không bao giờ rời khỏi thiết bị của bạn.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Đã Hiểu</string>
     <string name="btn_copy">Sao Chép</string>
     <string name="btn_close">Đóng</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Tổng Ghi Chú</string>
     <string name="insights_metric_encrypted_at_rest">Được Mã Hóa An Toàn</string>
     <string name="insights_metric_health_index">Chỉ Số An Toàn</string>
     <string name="details">Chi Tiết</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">Khóa Tự Động %1$ds</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Bộ nhớ tạm nhạy cảm đã tự động được xóa sạch.</string>
     <string name="backup_overdue_notif_text">Chưa thực hiện sao lưu mã hóa trong hơn 30 ngày! Nhấn để sao lưu ngay.</string>
     <string name="backup_health_notif_title">Cảnh Báo Tình Trạng Sao Lưu</string>
     <string name="backup_health_channel_name">Cảnh Báo Tình Trạng Sao Lưu</string>
     <string name="backup_health_channel_desc">Cảnh báo khi chưa có bản sao lưu mã hóa nào được thực hiện trong hơn 30 ngày.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Đã đồng bộ: xóa %1$d ứng dụng đã gỡ cài đặt khỏi khiên bảo vệ.</string>
     <string name="shield_synced_toast">Đã đồng bộ danh sách ứng dụng thành công.</string>
     <string name="shield_sync_apps">Đồng Bộ Ứng Dụng</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Xác minh khóa tức thì qua Dịch vụ Trợ năng</string>
     <string name="shield_offline_desc">Hoàn toàn không dùng Internet và không thu thập dữ liệu</string>
     <string name="shield_decoy_desc">Màn hình ngụy trang máy tính hoặc báo lỗi giả</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Đóng</string>
     <string name="export">Xuất</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Đã Xác Minh Android Keystore</string>
     <string name="splash_database_mounted">Đã Nạp Cơ Sở Dữ Liệu SQLCipher AES-256</string>
     <string name="splash_defense_armed">Hệ Thống Phòng Thủ Đã Sẵn Sàng</string>
     <string name="splash_skip">Bỏ Qua</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Hướng Dẫn Cấp Quyền &amp; Thiết Lập</string>
     <string name="perm_guide_subtitle">Cấp các đặc quyền hệ thống để kích hoạt khiên bảo vệ ứng dụng</string>
     <string name="perm_guide_diagnostics">Chẩn Đoán &amp; Hướng Dẫn Cấp Quyền</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Cho phép âm thầm chụp ảnh kẻ xâm nhập bằng camera trước khi nhập sai mật khẩu.</string>
     <string name="perm_guide_notif_name">Quyền Thông Báo (Tùy chọn)</string>
     <string name="perm_guide_notif_desc">Cho phép gửi thông báo bảo mật và trạng thái khiên bảo vệ liên tục.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Chưa Ghi Nhận Sự Kiện Nào</string>
     <string name="audit_alerts_detected_format">Phát Hiện %1$d Cảnh Báo</string>
     <string name="audit_protection_status">Trạng Thái Bảo Vệ</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Phòng Thủ Đang Bật</string>
     <string name="audit_timestamp_label">Thời Gian</string>
     <string name="audit_details_label">Chi Tiết</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Độ Mạnh Mật Khẩu &amp; Entropy Trung Bình</string>
     <string name="insights_entropy_summary_high">Entropy trung bình là %1$.1f bits mỗi bí mật. Thông tin xác thực của bạn có khả năng chống tấn công brute-force rất cao.</string>
     <string name="insights_entropy_summary_low">Entropy trung bình là %1$.1f bits mỗi bí mật. Hãy cân nhắc sử dụng mật khẩu dài hơn với ký tự đặc biệt hỗn hợp.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">24 Giờ Qua</string>
     <string name="insights_period_past_7d">7 Ngày Qua</string>
     <string name="insights_period_past_30d">30 Ngày Qua</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Nửa Đêm</string>
     <string name="theme_oled_black">Đen OLED</string>
     <string name="theme_emerald">Ngọc Lục Bảo</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Khóa Nhanh Tức Thì</string>
     <string name="tile_vault_reauth_label">Khóa Lại Két Sắt</string>
     <string name="autofill_service_label">Tự Động Điền Ngoại Tuyến PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Ủng hộ PureLock</string>
     <string name="donation_dialog_subtitle">100% Ngoại tuyến • Không quảng cáo • Phần mềm riêng tư độc lập</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Đang xác minh mã băm SHA-256…</string>
     <string name="audit_integrity_passed_format">Đạt • %1$d mục đã xác minh</string>
     <string name="audit_integrity_support_strip">Két đã được xác minh nguyên vẹn! Hãy ủng hộ phát triển ngoại tuyến độc lập.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">Lá chắn PureLock</string>
     <string name="widget_title">Két PureLock</string>
     <string name="widget_btn_lock">KHÓA</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock đã tự động bảo vệ %1$s dựa trên cài đặt riêng tư cao.</string>
     <string name="new_app_notif_prompt_text">Bạn có muốn khóa %1$s để bảo vệ quyền riêng tư của mình không?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">Bảo mật sinh trắc học PureLock</string>
     <string name="biometric_prompt_subtitle">Xác minh vân tay hoặc khuôn mặt để tiếp tục</string>
     <string name="biometric_prompt_negative_btn">Dùng PIN / Hình vẽ</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">Quét vân tay hoặc Face ID để mở khóa</string>
     <string name="intruder_capture_badge">CHỤP KẺ XÂM NHẬP</string>
     <string name="intruder_capture_app_format">Ứng dụng: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Tài chính</string>
     <string name="app_cat_social">Mạng xã hội</string>
     <string name="app_cat_system">Hệ thống</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Khóa khôi phục</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Thêm mục mã hóa</string>
     <string name="cd_search">Tìm kiếm</string>
     <string name="cd_clear_search">Xóa tìm kiếm</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Bảo mật Zero-Knowledge</string>
     <string name="share_app_text_format">Bảo vệ quyền riêng tư cá nhân với PureLock! Khóa ứng dụng &amp; két mã hóa ngoại tuyến không đám mây. Tải ngay: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Chia sẻ PureLock qua</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">Phát hiện ứng dụng mới</string>
     <string name="log_action_package_uninstalled">Đã gỡ cài đặt ứng dụng</string>
     <string name="log_action_apps_synced">Đã đồng bộ ứng dụng</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">2FA TRỰC TIẾP</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
     <string name="totp_copy_live_code">Sao chép mã 2FA</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Thêm thao tác</string>
     <string name="vault_action_pin">Ghim lên đầu</string>
     <string name="vault_action_unpin">Bỏ ghim</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Ảnh riêng tư (%1$d)</string>
     <string name="private_photos_title">Kho ảnh mã hóa</string>
     <string name="private_photos_subtitle">AES-256-GCM • Ẩn khỏi thư viện</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Ảnh riêng tư được mã hóa cục bộ bằng Android Keystore AES-256-GCM và ẩn bằng .nomedia không cần quyền bộ nhớ.</string>
     <string name="cd_import_private_photos">Nhập ảnh riêng tư</string>
     <string name="cd_private_photo_preview">Ảnh riêng tư đã mã hóa</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Danh sách kiểm tra bảo mật</string>
     <string name="posture_score_format">%1$d/%2$d Đã bảo vệ</string>
     <string name="posture_all_hardened_subtitle">Bảo vệ ngoại tuyến tối đa trên mọi lớp.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Xuất tệp sao lưu .plk AES-256 ít nhất mỗi 30 ngày.</string>
     <string name="posture_check_autolock_title">Tự khóa nghiêm ngặt</string>
     <string name="posture_check_autolock_desc">Giữ thời gian chờ tự khóa từ 60 giây trở xuống.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Nhập mật khẩu từ CSV</string>
     <string name="csv_import_row_desc">Nhập ngoại tuyến từ Chrome, Bitwarden, 1Password hoặc CSV</string>
     <string name="csv_import_dialog_title">Xem trước nhập CSV</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Kèm ảnh riêng tư (%1$d)</string>
     <string name="backup_include_photos_desc">Nhúng ảnh riêng tư mã hóa vào tệp sao lưu .plk</string>
     <string name="backup_photos_restored_toast">Đã khôi phục sao lưu (gồm kho &amp; ảnh riêng tư)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Tìm cài đặt (PIN, sao lưu, CSV, ngụy trang…)</string>
     <string name="settings_filter_all">Tất cả</string>
     <string name="settings_filter_credentials">Khóa</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">Thử tìm PIN, ngụy trang, thời gian, sao lưu hoặc CSV.</string>
     <string name="settings_clear_search_btn">Xóa tìm kiếm</string>
     <string name="settings_section_backup_portability">SAO LƯU, NHẬP CSV &amp; TỰ ĐIỀN</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Ngân hàng</string>
     <string name="profile_social_title">Mạng XH + Ngân hàng</string>
     <string name="profile_guest_title">Chế độ khách</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Hoàn tác</string>
     <string name="profile_restored_toast">Đã khôi phục danh sách khóa trước đó</string>
     <string name="shield_menu_more_actions">Thêm thao tác lá chắn</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Đặt lại %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Chụm hoặc chạm đúp để thu phóng • Vuốt để xem</string>
     <string name="cd_close_lightbox">Đóng trình xem ảnh</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Trình tạo mật khẩu</string>
     <string name="gen_tab_password">Mật khẩu</string>
     <string name="gen_tab_passphrase">Cụm từ</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Xóa</string>
     <string name="gen_history_ephemeral_note">Chỉ trên RAM • Không lưu xuống ổ đĩa</string>
     <string name="gen_studio_cd">Mở trình tạo mật khẩu và cụm từ</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Không thể lưu thông tin đăng nhập vào két mã hóa</string>
     <string name="vault_sort_cd">Sắp xếp mục trong két</string>
     <string name="vault_sort_pinned_recent">Đã ghim &amp; Gần đây</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">Đã xóa vĩnh viễn %1$d mục</string>
     <string name="vault_bulk_delete_dialog_title">Xóa vĩnh viễn %1$d mục?</string>
     <string name="vault_bulk_delete_dialog_message">%1$d mục đã mã hóa này sẽ bị xóa vĩnh viễn khỏi thiết bị và không thể khôi phục.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Xuất két mật khẩu (CSV / JSON)</string>
     <string name="vault_export_row_desc">Xuất ngoại tuyến sang Chrome, Bitwarden hoặc JSON</string>
     <string name="vault_export_dialog_title">Xuất dữ liệu két</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">Sao chép URI otpauth://</string>
     <string name="totp_qr_uri_copied">Đã sao chép URI thiết lập 2FA</string>
     <string name="totp_qr_close_btn">Đóng</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Xáo trộn • Chạm để đổi vị trí</string>
     <string name="lock_keypad_reshuffle_cd">Xáo trộn lại phím số PIN</string>
     <string name="audit_export_dialog_title">Xuất nhật ký kiểm tra bảo mật</string>
     <string name="audit_export_save_csv_btn">Lưu CSV</string>
     <string name="audit_export_success_toast">Đã lưu %1$d sự kiện kiểm tra vào CSV</string>
     <string name="audit_export_error_toast">Không thể lưu tệp CSV kiểm tra bảo mật</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Lịch sử mật khẩu</string>
     <string name="pw_history_menu_action_count">Lịch sử mật khẩu (%1$d)</string>
     <string name="pw_history_dialog_title">Lịch sử mật khẩu</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Đã sao chép mật khẩu cũ vào bộ nhớ tạm</string>
     <string name="pw_history_restored_toast">Đã khôi phục mật khẩu cũ cho %1$s</string>
     <string name="pw_history_cleared_toast">Đã xóa lịch sử mật khẩu cho mục này</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Kiểm tra bản sao lưu (.plk)</string>
     <string name="backup_verify_row_desc">Kiểm tra mật khẩu &amp; tính toàn vẹn chỉ đọc mà không thay đổi dữ liệu</string>
     <string name="backup_verify_dialog_title">Kiểm tra bản sao lưu mã hóa</string>
@@ -786,10 +900,13 @@
     <string name="backup_verify_counts_vault">Két: %1$d mục, %2$d thùng rác, %3$d lịch sử</string>
     <string name="backup_verify_counts_other">Khiên: %1$d ứng dụng, %2$d lịch trình, %3$d ảnh riêng tư</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d vòng lặp PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dn</string>
     <string name="clipboard_secret_label">Mật khẩu PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Trước đó)</string>
 
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
     <string name="qr_scanner_header_title">Quét mã QR 2FA</string>
     <string name="qr_scanner_btn_scan_or_import">Quét QR / Nhập ảnh chụp màn hình</string>
     <string name="qr_scanner_no_code_found">Không tìm thấy mã QR hợp lệ trong ảnh đã chọn</string>
@@ -803,6 +920,34 @@
     <string name="qr_scanner_dashboard_action_cd">Quét mã QR 2FA</string>
     <string name="cd_close_scanner">Đóng máy quét QR</string>
     <string name="cd_toggle_torch">Bật/tắt đèn pin máy ảnh</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
     <string name="vault_detail_empty_title">Chưa chọn mục nào</string>
     <string name="vault_detail_empty_desc">Chọn một mục từ danh sách để xem thông tin đăng nhập được mã hóa, mã 2FA trực tiếp và lịch sử mật khẩu.</string>
+    <string name="vault_detail_view_history_btn">Lịch sử</string>
+    <string name="vault_detail_created_format">Đã tạo: %1$s</string>
+    <string name="vault_detail_updated_format">Đã cập nhật: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Không thể xác minh mã PIN chính. Hãy khóa và mở khóa PureLock để thử lại trước khi xuất.</string>
+    <string name="private_photos_load_failed">Không thể giải mã ảnh</string>
+    <string name="private_photos_delete_confirm_title">Xóa ảnh riêng tư?</string>
+    <string name="private_photos_delete_confirm_desc">Xóa vĩnh viễn \"%1$s\" khỏi két mã hóa của bạn? Thao tác này không thể hoàn tác.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Kiểm tra cập nhật ứng dụng</string>
+    <string name="in_app_update_row_desc">Kiểm tra Google Play để nhận các cải tiến bảo mật mới nhất</string>
+    <string name="in_app_update_checking">Đang kiểm tra cập nhật trên Google Play…</string>
+    <string name="in_app_update_up_to_date">PureLock đã là phiên bản mới nhất (v%1$s)</string>
+    <string name="in_app_update_available_title">Có bản cập nhật mới</string>
+    <string name="in_app_update_available_desc">Phiên bản PureLock mới hơn đã sẵn sàng trên Google Play.</string>
+    <string name="in_app_update_btn_update">Cập nhật ngay</string>
+    <string name="in_app_update_downloading">Đang tải bản cập nhật…</string>
+    <string name="in_app_update_downloading_progress">Đang tải bản cập nhật (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Bản cập nhật đã sẵn sàng cài đặt</string>
+    <string name="in_app_update_ready_desc">Khởi động lại PureLock để hoàn tất cập nhật bảo mật.</string>
+    <string name="in_app_update_btn_restart">Khởi động lại</string>
+    <string name="in_app_update_installing">Đang cài đặt bản cập nhật…</string>
+    <string name="in_app_update_unavailable">Không thể cập nhật qua Google Play khi ngoại tuyến hoặc với bản cài đặt ngoài.</string>
+    <string name="in_app_update_failed">Hiện không thể kiểm tra cập nhật. Vui lòng thử lại sau.</string>
+    <string name="in_app_update_open_play_btn">Mở Play Store</string>
 </resources>

@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Ani bir sarsıntı algılandığında acil durum kilitlemesini tetikler.</string>
     <string name="snapshots">Görüntüler</string>
     <string name="trash_purge">Otomatik Çöp Temizliği</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">İptal</string>
     <string name="clear_search">Aramayı Temizle</string>
     <string name="store_first_secret">İlk Gizli Notu Kaydet</string>
     <string name="category_password">Parola</string>
     <string name="category_note">Gizli Not</string>
     <string name="category_pin">Banka PIN\'i</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Şifreleme Parolası</string>
     <string name="import_passphrase_label">Şifre Çözme Parolası</string>
     <string name="export_passphrase_hint">Not dosyanızı şifrelemek için güçlü bir parola girin...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Şifre çözülemedi. Hatalı parola veya bozuk dosya.</string>
     <string name="copied_clipboard_countdown">Kopyalandı! Pano %1$d sn içinde temizlenir</string>
     <string name="clear_clipboard_now">Şimdi Temizle</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Pano Otomatik Temizleme Gecikmesi</string>
     <string name="clipboard_clear_delay_desc">Arka planda dinlemeyi önlemek için kopyalanan gizli verileri pano belleğinden otomatik olarak siler.</string>
     <string name="clipboard_delay_disabled">Asla (Manuel Temizle)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">İş</string>
     <string name="category_personal">Kişisel</string>
     <string name="category_finance">Finans</string>
     <string name="category_passwords">Parolalar</string>
     <string name="category_pins">PIN\'ler</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Erişim İzni Verildi</string>
     <string name="lock_security_shield">PureLock Güvenlik Kalkanı</string>
     <string name="lock_auth_success_opening">Kimlik doğrulama başarılı. %1$s açılıyor…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">İptal Et ve Kalkandan Çık</string>
     <string name="lock_keypad_clear">Temizle</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Oluşturulanı Kopyala</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Kasa İstatistikleri</string>
     <string name="vault_insights_subtitle">Kriptografik istatistikler ve güvenlik gücü ölçümleri</string>
     <string name="insights_strength_breakdown">Parola Gücü Dağılımı</string>
     <string name="insights_category_distribution">Kategori Dağılımı</string>
     <string name="insights_usage_frequency">Kullanım ve Depolama Sıklığı</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Dışa Aktar</string>
     <string name="import_btn_label">İçe Aktar</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Kasanız Boş</string>
     <string name="empty_notes_main_desc">Parolalarınızı, özel notlarınızı, banka PIN\'lerinizi ve hassas verilerinizi AES-256-GCM donanım korumasıyla yerel olarak koruyun.</string>
     <string name="empty_category_title">%1$s Öğesi Bulunamadı</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">Silinen notlar ve gizli veriler kalıcı olarak kaldırılmadan önce %1$d gün çöp kutusunda kalır.</string>
     <string name="trash_banner_info">Çöp Kutusu silinen öğeleri korur. Öğeler %1$d gün sonra otomatik olarak kalıcı silinir.</string>
     <string name="store_first_category_secret">%1$s İçine Gizli Veri Kaydet</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Şifreli Kasa</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Sıfır Bilgi</string>
     <string name="vault_clipboard_protected">Pano Korunuyor</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PIN\'ler</string>
     <string name="vault_filter_favorites">Favoriler</string>
     <string name="vault_filter_trash">Çöp Kutusu</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Kasa</string>
     <string name="nav_shield">Uygulama Kalkanı</string>
     <string name="nav_intruder">Davetsiz Misafir</string>
     <string name="nav_settings">Ayarlar</string>
     <string name="nav_audit">Denetim</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Sıfır Bilgi Çevrimdışı Güvenlik</string>
     <string name="splash_status_initializing">AES-256 Kasası Başlatılıyor…</string>
     <string name="splash_badge_offline">%100 Çevrimdışı • Sıfır Telemetri</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d Kilitli</string>
     <string name="shield_lock_all">Tümünü Kilitle</string>
     <string name="shield_unlock_all">Tümünün Kilidini Aç</string>
     <string name="shield_details_title">Koruma Ayrıntıları</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">PureLock\'a Hoş Geldiniz</string>
     <string name="onboarding_welcome_desc">Bulutsuz Çevrimdışı Güvenlik Motoru.\nUygulamalarınızı, fotoğraflarınızı ve gizli verilerinizi Askeri Düzeyde Yerel Şifreleme ile koruyun.</string>
     <string name="onboarding_setup_key_title">Ana Güvenlik Anahtarını Ayarla</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Ana Deseni Aşağıya Çizin</string>
     <string name="onboarding_selected_nodes_format">Seçilen Noktalar: %1$s</string>
     <string name="onboarding_reset_pattern">Deseni Sıfırla</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Sıfır Bilgi Gizliliğini Paylaşın</string>
     <string name="smart_share_desc">PureLock\'ı beğendiniz mi? En üst düzey gizlilik korumasını arkadaşlarınız ve ailenizle paylaşın!</string>
     <string name="smart_share_later">Sonra</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">5 yıldızlı yorumunuz PureLock\'ı herkes için %100 ücretsiz ve bulutsuz tutmamıza yardımcı olur!</string>
     <string name="smart_rate_not_now">Şimdi Değil</string>
     <string name="smart_rate_btn">Puan Ver</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Yüklü uygulamalarda ara…</string>
     <string name="shield_no_apps_found">Yüklü uygulama bulunamadı</string>
     <string name="shield_unlocked_state">Kilitsiz</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Zamanlamayı Sil</string>
     <string name="shield_all_apps_locked_toast">Tüm %1$d uygulama kilitlendi</string>
     <string name="shield_all_apps_unlocked_toast">Tüm uygulamaların kilidi açıldı</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Görünmez Desen İzi</string>
     <string name="suite_random_keypad_title">Rastgele Tuş Takımı Karıştırma</string>
     <string name="suite_intruder_selfie_title">Davetsiz Misafir Özçekimi</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Tüm şifreli notları ve kilitli uygulama ayarlarını parola korumalı bir yedeğe aktarın.</string>
     <string name="suite_import_backup_title">Şifreli Yedeği Geri Yükle</string>
     <string name="suite_import_backup_desc">AES-256 yedek dosyasından notları ve yapılandırmaları geri yükleyin.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Davetsiz Misafir Kasası</string>
     <string name="intruder_attempt_at">Deneme: %1$s</string>
     <string name="intruder_attempt_app">Hedef: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Henüz kategori verisi yok.</string>
     <string name="insights_zero_cloud_title">Bulutsuz Donanım Koruması</string>
     <string name="insights_zero_cloud_desc">Tüm kasa istatistikleri ağ telemetrisi veya izleme olmadan cihaz üzerinde hesaplanır.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Orta (35-54 bit)</string>
     <string name="insights_tier_weak">Zayıf (&lt;35 bit)</string>
     <string name="insights_period_older">Daha Eski (&gt;30g)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Çıkış</string>
     <string name="lock_fake_crash_system_alert">Sistem uyarısı</string>
     <string name="lock_fake_crash_stopped">Maalesef %1$s durdu.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Tetikleyiciler ve Zaman Aşımı</string>
     <string name="suite_shake_title">Kilitlemek İçin Salla</string>
     <string name="suite_autolock_label">Otomatik Kilit Zaman Aşımı</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Davetsiz Fotoğrafları (%1$d)</string>
     <string name="vault_security_details_title">Kasa Güvenlik Ayrıntıları</string>
     <string name="vault_security_details_bullet1">• Davetsiz Yakalama, 1-3 başarısız denemeden sonra ön kamera ile otomatik fotoğraf çeker.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Görüntüyü Sil</string>
     <string name="clear_all_snapshots_title">Tüm Görüntüler Temizlensin mi?</string>
     <string name="clear_all_snapshots_desc">Bu işlem tüm davetsiz misafir fotoğraflarını kalıcı olarak silecektir.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Vuruş Kodu</string>
     <string name="suite_change_pattern_title">Ana Deseni Değiştir</string>
     <string name="suite_change_knock_title">Vuruş Kodunu Yapılandır (4 Bölge)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Ana PIN\'inizden farklı bir tuzak PIN girin:</string>
     <string name="suite_duress_pin_configured_toast">Zorlama PIN\'i yapılandırıldı</string>
     <string name="lock_unlock_biometrics">Biyometri ile Kilidi Aç</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• PureLock SIFIR internet iznine sahiptir (\'android.permission.INTERNET\' bulunmaz).</string>
     <string name="insights_zero_cloud_bullet2">• Tüm güvenlik günlükleri, görüntüler, PIN\'ler ve desenler SQLCipher AES-256 ile şifrelenir.</string>
     <string name="insights_zero_cloud_bullet3">• Uygulama kilitleme istatistikleri asla cihazınızdan çıkmaz.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Anladım</string>
     <string name="btn_copy">Kopyala</string>
     <string name="btn_close">Kapat</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Toplam Not</string>
     <string name="insights_metric_encrypted_at_rest">Beklemede Şifreli</string>
     <string name="insights_metric_health_index">Sağlık Endeksi</string>
     <string name="details">Ayrıntılar</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds Otomatik Kilit</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Hassas pano otomatik olarak temizlendi.</string>
     <string name="backup_overdue_notif_text">30 günü aşkın süredir şifreli yedek alınmadı! Şimdi yedeklemek için dokunun.</string>
     <string name="backup_health_notif_title">Yedekleme Sağlık Uyarısı</string>
     <string name="backup_health_channel_name">Yedekleme Sağlık Uyarıları</string>
     <string name="backup_health_channel_desc">30 günü aşkın süredir şifreli yedek alınmadığında uyarır.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Eşitlendi: Kaldırılan %1$d uygulama kalkandan çıkarıldı.</string>
     <string name="shield_synced_toast">Yüklü uygulamalar başarıyla eşitlendi.</string>
     <string name="shield_sync_apps">Yüklü Uygulamaları Eşitle</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Erişilebilirlik Hizmeti üzerinden anında kilit doğrulama</string>
     <string name="shield_offline_desc">Sıfır ağ izni ve telemetri yok</string>
     <string name="shield_decoy_desc">Gizli hesap makinesi veya sahte çökme kamuflajı</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Kapat</string>
     <string name="export">Dışa Aktar</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore Doğrulandı</string>
     <string name="splash_database_mounted">SQLCipher AES-256 VT Bağlandı</string>
     <string name="splash_defense_armed">Aktif Savunma Hazır</string>
     <string name="splash_skip">Atla</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">İzinler ve Kurulum Kılavuzu</string>
     <string name="perm_guide_subtitle">Uygulama kalkanını etkinleştirmek için gerekli cihaz ayrıcalıklarını verin</string>
     <string name="perm_guide_diagnostics">Tanılama ve İzinler Kılavuzu</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Başarısız kilit açma denemelerinde sessiz ön kamera özçekimi yakalamayı etkinleştirir.</string>
     <string name="perm_guide_notif_name">Bildirim Ayrıcalıkları (İsteğe Bağlı)</string>
     <string name="perm_guide_notif_desc">Güvenlik bildirimleri ve kalıcı kalkan durumu yayınlamayı sağlar.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Kaydedilmiş Olay Yok</string>
     <string name="audit_alerts_detected_format">%1$d Uyarı Algılandı</string>
     <string name="audit_protection_status">Koruma Durumu</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Aktif Savunma</string>
     <string name="audit_timestamp_label">Zaman Damgası</string>
     <string name="audit_details_label">Ayrıntılar</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Ortalama Parola Gücü ve Entropi</string>
     <string name="insights_entropy_summary_high">Ortalama entropi gizli veri başına %1$.1f bittir. Kimlik bilgileriniz kaba kuvvet saldırılarına karşı yüksek kriptografik dirence sahiptir.</string>
     <string name="insights_entropy_summary_low">Ortalama entropi gizli veri başına %1$.1f bittir. Özel karakterler içeren daha uzun parolalar kullanmayı düşünün.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Son 24s</string>
     <string name="insights_period_past_7d">Son 7g</string>
     <string name="insights_period_past_30d">Son 30g</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Gece Yarısı</string>
     <string name="theme_oled_black">OLED Siyah</string>
     <string name="theme_emerald">Zümrüt</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Hızlı Kilitleme</string>
     <string name="tile_vault_reauth_label">Kasa Yeniden Doğrulama</string>
     <string name="autofill_service_label">PureLock Çevrimdışı Otomatik Doldurma</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">PureLock\'ı Destekle</string>
     <string name="donation_dialog_subtitle">%100 Çevrimdışı • Sıfır Reklam • Bağımsız Gizlilik Yazılımı</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">SHA-256 Özeti Doğrulanıyor…</string>
     <string name="audit_integrity_passed_format">Başarılı • %1$d öğe doğrulandı</string>
     <string name="audit_integrity_support_strip">Kasa bütünlüğü doğrulandı! Bağımsız çevrimdışı geliştirmeyi destekleyin.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">PureLock Kalkanı</string>
     <string name="widget_title">PureLock Kasası</string>
     <string name="widget_btn_lock">KİLİTLE</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">PureLock, yüksek gizlilik ayarlarına göre %1$s uygulamasını otomatik korudu.</string>
     <string name="new_app_notif_prompt_text">Gizliliğinizi korumak için %1$s uygulamasını kilitlemek ister misiniz?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">PureLock Biyometrik Güvenlik</string>
     <string name="biometric_prompt_subtitle">Devam etmek için parmak izinizi veya yüzünüzü doğrulayın</string>
     <string name="biometric_prompt_negative_btn">PIN / Desen Kullan</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">Kilidi Açmak İçin Parmak İzi veya Face ID Tarayın</string>
     <string name="intruder_capture_badge">DAVETSİZ YAKALAMA</string>
     <string name="intruder_capture_app_format">Uygulama: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Finans</string>
     <string name="app_cat_social">Sosyal</string>
     <string name="app_cat_system">Sistem</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Kurtarma Anahtarları</string>
     <string name="duration_sec_short">%1$dsn</string>
     <string name="duration_min_short">%1$ddk</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Şifreli Kayıt Ekle</string>
     <string name="cd_search">Ara</string>
     <string name="cd_clear_search">Aramayı temizle</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Sıfır Bilgi Gizliliği</string>
     <string name="share_app_text_format">PureLock ile kişisel gizliliğinizi koruyun! Bulutsuz çevrimdışı uygulama kilidi ve şifreli kasa. Hemen indirin: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">PureLock\'ı şununla paylaş</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">Yeni Uygulama Algılandı</string>
     <string name="log_action_package_uninstalled">Uygulama Kaldırıldı</string>
     <string name="log_action_apps_synced">Uygulamalar Eşitlendi</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">CANLI 2FA</string>
     <string name="totp_refreshing_in_format">%1$dsn</string>
     <string name="totp_copy_live_code">2FA Kodunu Kopyala</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Diğer işlemler</string>
     <string name="vault_action_pin">Üste Sabitle</string>
     <string name="vault_action_unpin">Sabitlemeyi Kaldır</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Özel Fotoğraflar (%1$d)</string>
     <string name="private_photos_title">Şifreli Fotoğraf Kasası</string>
     <string name="private_photos_subtitle">AES-256-GCM • Galeriden Gizli</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Özel Fotoğraflar cihazda Android Keystore AES-256-GCM ile şifrelenir ve depolama izni olmadan .nomedia ile gizlenir.</string>
     <string name="cd_import_private_photos">Özel Fotoğrafları İçe Aktar</string>
     <string name="cd_private_photo_preview">Şifreli özel fotoğraf</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Güvenlik Durumu Kontrol Listesi</string>
     <string name="posture_score_format">%1$d/%2$d Güçlendirildi</string>
     <string name="posture_all_hardened_subtitle">Tüm katmanlarda maksimum çevrimdışı koruma etkin.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">En az 30 günde bir AES-256 .plk yedeği dışa aktarın.</string>
     <string name="posture_check_autolock_title">Sıkı Otomatik Kilit Süresi</string>
     <string name="posture_check_autolock_desc">Riski azaltmak için hareketsizlik otomatik kilidini 60 saniye veya daha kısa tutun.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">CSV’den Parola İçe Aktar</string>
     <string name="csv_import_row_desc">Chrome, Bitwarden, 1Password veya genel CSV’den çevrimdışı içe aktarım</string>
     <string name="csv_import_dialog_title">CSV İçe Aktarım Önizlemesi</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Özel Fotoğrafları Dahil Et (%1$d)</string>
     <string name="backup_include_photos_desc">Şifreli özel fotoğrafları .plk yedek arşivine gömün</string>
     <string name="backup_photos_restored_toast">Yedek sorunsuz geri yüklendi (kasa ve özel fotoğraflar dahil)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Ayarlarda ara (PIN, yedek, CSV, sahte…)</string>
     <string name="settings_filter_all">Tümü</string>
     <string name="settings_filter_credentials">Kilit</string>
@@ -659,6 +757,8 @@
     <string name="settings_no_matches_desc">PIN, sahte, zaman aşımı, yedek veya CSV aramayı deneyin.</string>
     <string name="settings_clear_search_btn">Aramayı Temizle</string>
     <string name="settings_section_backup_portability">YEDEKLEME, CSV İÇE AKTARMA VE OTOMATİK DOLDURMA</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Bankacılık</string>
     <string name="profile_social_title">Sosyal + Banka</string>
     <string name="profile_guest_title">Misafir Modu</string>
@@ -667,10 +767,14 @@
     <string name="profile_undo_btn">Geri Al</string>
     <string name="profile_restored_toast">Önceki uygulama kilidi seçimi geri yüklendi</string>
     <string name="shield_menu_more_actions">Diğer kalkan işlemleri</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">%1$.1f× Sıfırla</string>
     <string name="photo_lightbox_gesture_hint">Yakınlaştırmak için sıkıştırın veya çift dokunun • Gezmek için kaydırın</string>
     <string name="cd_close_lightbox">Fotoğraf görüntüleyiciyi kapat</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Parola Oluşturucu</string>
     <string name="gen_tab_password">Parola</string>
     <string name="gen_tab_passphrase">Parola Cümlesi</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Temizle</string>
     <string name="gen_history_ephemeral_note">Yalnızca bellek • Diske asla kaydedilmez</string>
     <string name="gen_studio_cd">Parola ve Parola Cümlesi Oluşturucuyu Aç</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Oturum şifreli kasaya kaydedilemedi</string>
     <string name="vault_sort_cd">Kasa öğelerini sırala</string>
     <string name="vault_sort_pinned_recent">Sabitlenenler ve Son</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">%1$d öğe kalıcı olarak silindi</string>
     <string name="vault_bulk_delete_dialog_title">%1$d Öğe Kalıcı Olarak Silinsin mi?</string>
     <string name="vault_bulk_delete_dialog_message">Bu %1$d şifreli öğe cihazdan kalıcı olarak silinecek ve kurtarılamayacaktır.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Kasayı Dışa Aktar (CSV / JSON)</string>
     <string name="vault_export_row_desc">Chrome, Bitwarden veya JSON geçişi için çevrimdışı düz metin dışa aktarma</string>
     <string name="vault_export_dialog_title">Kasa Verilerini Dışa Aktar</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">otpauth:// URI Kopyala</string>
     <string name="totp_qr_uri_copied">2FA kurulum URI’si panoya kopyalandı</string>
     <string name="totp_qr_close_btn">Kapat</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Karışık • Yeniden karıştırmak için dokunun</string>
     <string name="lock_keypad_reshuffle_cd">PIN tuş takımı rakamlarını yeniden karıştır</string>
     <string name="audit_export_dialog_title">Güvenlik Denetim Günlüğünü Dışa Aktar</string>
     <string name="audit_export_save_csv_btn">CSV Kaydet</string>
     <string name="audit_export_success_toast">%1$d denetim günlüğü olayı CSV’ye kaydedildi</string>
     <string name="audit_export_error_toast">Güvenlik denetim CSV dosyası kaydedilemedi</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Parola Geçmişi</string>
     <string name="pw_history_menu_action_count">Parola Geçmişi (%1$d)</string>
     <string name="pw_history_dialog_title">Parola Geçmişi</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Önceki gizli panoya kopyalandı</string>
     <string name="pw_history_restored_toast">%1$s için önceki gizli geri yüklendi</string>
     <string name="pw_history_cleared_toast">Bu öğe için parola geçmişi temizlendi</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Yedeği Doğrula (.plk)</string>
     <string name="backup_verify_row_desc">Canlı veriyi değiştirmeden salt okunur parola ve bütünlük denetimi</string>
     <string name="backup_verify_dialog_title">Şifreli Yedeği Doğrula</string>
@@ -786,10 +900,13 @@
     <string name="backup_verify_counts_vault">Kasa: %1$d etkin, %2$d çöp, %3$d geçmiş girişi</string>
     <string name="backup_verify_counts_other">Kalkan: %1$d uygulama, %2$d zamanlama, %3$d özel fotoğraf</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d PBKDF2 yinelemesi</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dg</string>
     <string name="clipboard_secret_label">PureLock Gizlisi</string>
     <string name="pw_history_clipboard_label_format">%1$s (Önceki)</string>
 
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
     <string name="qr_scanner_header_title">2FA QR Kodunu Tara</string>
     <string name="qr_scanner_btn_scan_or_import">QR Tara / Ekran Görüntüsü İçe Aktar</string>
     <string name="qr_scanner_no_code_found">Seçilen resimde geçerli QR kodu bulunamadı</string>
@@ -803,6 +920,34 @@
     <string name="qr_scanner_dashboard_action_cd">2FA QR Kodunu Tara</string>
     <string name="cd_close_scanner">QR Tarayıcıyı Kapat</string>
     <string name="cd_toggle_torch">Flaş Işığını Değiştir</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
     <string name="vault_detail_empty_title">Hiçbir Öğe Seçilmedi</string>
     <string name="vault_detail_empty_desc">Şifrelenmiş kimlik bilgilerini, canlı 2FA kodlarını ve şifre geçmişini görmek için listeden bir öğe seçin.</string>
+    <string name="vault_detail_view_history_btn">Geçmiş</string>
+    <string name="vault_detail_created_format">Oluşturulma: %1$s</string>
+    <string name="vault_detail_updated_format">Güncellenme: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Ana PIN doğrulanamadı. Dışa aktarmadan önce yeniden denemek için PureLock\'u kilitleyip açın.</string>
+    <string name="private_photos_load_failed">Fotoğrafın şifresi çözülemedi</string>
+    <string name="private_photos_delete_confirm_title">Gizli Fotoğraf Silinsin mi?</string>
+    <string name="private_photos_delete_confirm_desc">\"%1$s\" şifreli kasanızdan kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Uygulama Güncellemelerini Denetle</string>
+    <string name="in_app_update_row_desc">En son güvenlik iyileştirmeleri için Google Play\'i denetleyin</string>
+    <string name="in_app_update_checking">Google Play\'de güncellemeler denetleniyor…</string>
+    <string name="in_app_update_up_to_date">PureLock güncel (v%1$s)</string>
+    <string name="in_app_update_available_title">Güncelleme Mevcut</string>
+    <string name="in_app_update_available_desc">PureLock\'un daha yeni bir sürümü Google Play\'de hazır.</string>
+    <string name="in_app_update_btn_update">Şimdi Güncelle</string>
+    <string name="in_app_update_downloading">Güncelleme indiriliyor…</string>
+    <string name="in_app_update_downloading_progress">Güncelleme indiriliyor (%%%1$d)…</string>
+    <string name="in_app_update_ready_title">Güncelleme Yüklemeye Hazır</string>
+    <string name="in_app_update_ready_desc">Güvenlik güncellemesini tamamlamak için PureLock\'u yeniden başlatın.</string>
+    <string name="in_app_update_btn_restart">Yeniden Başlat</string>
+    <string name="in_app_update_installing">Güncelleme yükleniyor…</string>
+    <string name="in_app_update_unavailable">Google Play güncellemeleri çevrimdışıyken veya dışarıdan yüklenen sürümlerde kullanılamaz.</string>
+    <string name="in_app_update_failed">Şu anda güncellemeler denetlenemiyor. Lütfen daha sonra tekrar deneyin.</string>
+    <string name="in_app_update_open_play_btn">Play Store\'u Aç</string>
 </resources>

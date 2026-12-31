@@ -11,12 +11,20 @@
     <string name="shake_to_lock_desc">Aciona bloqueio de emergência ao detectar uma sacudida repentina.</string>
     <string name="snapshots">Capturas</string>
     <string name="trash_purge">Autolimpeza da Lixeira</string>
+
+    <!-- Notes, Vault & Deletion Dialog Strings -->
     <string name="cancel">Cancelar</string>
     <string name="clear_search">Limpar busca</string>
     <string name="store_first_secret">Salvar primeira nota secreta</string>
     <string name="category_password">Senha</string>
     <string name="category_note">Nota secreta</string>
     <string name="category_pin">PIN bancário</string>
+
+    <!-- Password Strength Indicator Strings -->
+
+    <!-- Auto-Lock Configuration Strings -->
+
+    <!-- Secure Export / Import Strings -->
     <string name="export_passphrase_label">Frase secreta de criptografia</string>
     <string name="import_passphrase_label">Frase secreta de descriptografia</string>
     <string name="export_passphrase_hint">Digite uma frase forte para criptografar suas notas...</string>
@@ -25,14 +33,22 @@
     <string name="import_file_error">Falha ao descriptografar. Frase incorreta ou arquivo corrompido.</string>
     <string name="copied_clipboard_countdown">Copiado! Área de transferência limpa em %1$ds</string>
     <string name="clear_clipboard_now">Limpar agora</string>
+
+    <!-- Clipboard Delay Configuration -->
     <string name="clipboard_clear_delay_title">Atraso para limpar área de transferência</string>
     <string name="clipboard_clear_delay_desc">Remove automaticamente segredos copiados da memória para evitar espionagem em segundo plano.</string>
     <string name="clipboard_delay_disabled">Nunca (Limpeza manual)</string>
+
+    <!-- Sorting Options -->
+
+    <!-- Category System -->
     <string name="category_work">Trabalho</string>
     <string name="category_personal">Pessoal</string>
     <string name="category_finance">Finanças</string>
     <string name="category_passwords">Senhas</string>
     <string name="category_pins">PINs</string>
+
+    <!-- Lock Screen & Secondary Authentication Strings -->
     <string name="lock_access_granted">Acesso permitido</string>
     <string name="lock_security_shield">Escudo de Segurança PureLock</string>
     <string name="lock_auth_success_opening">Autenticação bem-sucedida. Abrindo %1$s…</string>
@@ -52,14 +68,24 @@
     <string name="lock_cancel_exit">Cancelar e sair</string>
     <string name="lock_keypad_clear">Limpar</string>
     <string name="lock_keypad_backspace">⌫</string>
+
+    <!-- Password Generator Utility Strings -->
     <string name="generator_btn_copy">Copiar gerada</string>
+
+    <!-- Settings Fallback & Auth Strings -->
+
+    <!-- Vault Insights Dashboard -->
     <string name="vault_insights_title">Análises do Cofre</string>
     <string name="vault_insights_subtitle">Estatísticas criptográficas e força de senhas</string>
     <string name="insights_strength_breakdown">Distribuição de força das senhas</string>
     <string name="insights_category_distribution">Distribuição por categoria</string>
     <string name="insights_usage_frequency">Frequência de uso e armazenamento</string>
+
+    <!-- Additional Navigation & Quick Actions -->
     <string name="export_btn_label">Exportar</string>
     <string name="import_btn_label">Importar</string>
+
+    <!-- Empty State Illustrations & View Strings -->
     <string name="empty_notes_main_title">Seu cofre está vazio</string>
     <string name="empty_notes_main_desc">Proteja senhas, notas privadas, PINs bancários e itens sensíveis localmente com criptografia AES-256-GCM.</string>
     <string name="empty_category_title">Nenhum item em %1$s</string>
@@ -70,6 +96,8 @@
     <string name="empty_trash_desc">Notas e segredos excluídos ficam na lixeira por %1$d dias antes da exclusão definitiva.</string>
     <string name="trash_banner_info">A lixeira protege itens excluídos. Remoção definitiva automática após %1$d dias.</string>
     <string name="store_first_category_secret">Salvar segredo em %1$s</string>
+
+    <!-- Vault Dashboard UI Strings -->
     <string name="vault_dashboard_title">Cofre Criptografado</string>
     <string name="vault_dashboard_subtitle">AES-256 SQLCipher • Conhecimento Zero</string>
     <string name="vault_clipboard_protected">Área de transferência protegida</string>
@@ -113,18 +141,26 @@
     <string name="vault_filter_pins">PINs</string>
     <string name="vault_filter_favorites">Favoritos</string>
     <string name="vault_filter_trash">Lixeira</string>
+
+    <!-- Navigation Bar Strings -->
     <string name="nav_vault">Cofre</string>
     <string name="nav_shield">Escudo</string>
     <string name="nav_intruder">Invasor</string>
     <string name="nav_settings">Ajustes</string>
     <string name="nav_audit">Auditoria</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_tagline">Segurança offline Zero-Knowledge</string>
     <string name="splash_status_initializing">Inicializando cofre AES-256…</string>
     <string name="splash_badge_offline">100% Offline • Zero telemetria</string>
+
+    <!-- App Shield UI Strings -->
     <string name="shield_locked_count">%1$d/%2$d bloqueados</string>
     <string name="shield_lock_all">Bloquear todos</string>
     <string name="shield_unlock_all">Desbloquear todos</string>
     <string name="shield_details_title">Detalhes da proteção</string>
+
+    <!-- Onboarding UI Strings -->
     <string name="onboarding_welcome_title">Bem-vindo ao PureLock</string>
     <string name="onboarding_welcome_desc">Motor de segurança offline sem nuvem.\nProteja apps, fotos e segredos com criptografia local militar.</string>
     <string name="onboarding_setup_key_title">Configurar chave mestra</string>
@@ -177,6 +213,8 @@
     <string name="onboarding_draw_pattern_hint">Desenhe o padrão mestre abaixo</string>
     <string name="onboarding_selected_nodes_format">Pontos selecionados: %1$s</string>
     <string name="onboarding_reset_pattern">Redefinir padrão</string>
+
+    <!-- Smart Prompts Dialogs -->
     <string name="smart_share_title">Espalhe privacidade Zero-Knowledge</string>
     <string name="smart_share_desc">Gostando do PureLock? Compartilhe proteção máxima com amigos e família!</string>
     <string name="smart_share_later">Depois</string>
@@ -185,6 +223,8 @@
     <string name="smart_rate_desc">Sua avaliação de 5 estrelas ajuda a manter o PureLock 100% gratuito e privado para todos!</string>
     <string name="smart_rate_not_now">Agora não</string>
     <string name="smart_rate_btn">Avaliar</string>
+
+    <!-- App Shield Additional Strings -->
     <string name="shield_search_apps_placeholder">Buscar apps instalados…</string>
     <string name="shield_no_apps_found">Nenhum app instalado encontrado</string>
     <string name="shield_unlocked_state">Desbloqueado</string>
@@ -198,6 +238,8 @@
     <string name="shield_delete_schedule">Excluir horário</string>
     <string name="shield_all_apps_locked_toast">Todos os %1$d apps bloqueados</string>
     <string name="shield_all_apps_unlocked_toast">Todos os apps desbloqueados</string>
+
+    <!-- Invisible Suite Additional Strings -->
     <string name="suite_invisible_pattern_title">Rastro de padrão invisível</string>
     <string name="suite_random_keypad_title">Teclado aleatório</string>
     <string name="suite_intruder_selfie_title">Foto automática de invasor</string>
@@ -206,9 +248,17 @@
     <string name="suite_export_backup_desc">Exporte notas criptografadas e bloqueios de apps para um backup protegido por senha.</string>
     <string name="suite_import_backup_title">Restaurar backup criptografado</string>
     <string name="suite_import_backup_desc">Restaure notas e configurações de um arquivo de backup AES-256.</string>
+
+    <!-- Intruder Vault Additional Strings -->
     <string name="intruder_title">Cofre de fotos de invasores</string>
     <string name="intruder_attempt_at">Tentativa: %1$s</string>
     <string name="intruder_attempt_app">Alvo: %1$s</string>
+
+    <!-- Privacy Shield & Audit Strings -->
+
+    <!-- Security Analytics Dashboard Strings -->
+
+    <!-- Vault Insights Dashboard Strings -->
     <string name="insights_no_category_data">Sem dados de categoria ainda.</string>
     <string name="insights_zero_cloud_title">Proteção por hardware sem nuvem</string>
     <string name="insights_zero_cloud_desc">Todas as análises são calculadas localmente sem telemetria ou rastreamento.</string>
@@ -222,6 +272,8 @@
     <string name="insights_tier_fair">Razoável (35-54 bits)</string>
     <string name="insights_tier_weak">Fraca (&lt;35 bits)</string>
     <string name="insights_period_older">Mais antigos (&gt;30d)</string>
+
+    <!-- Lock Overlay & Decoy View Strings -->
     <string name="lock_calc_exit">Sair</string>
     <string name="lock_fake_crash_system_alert">Alerta do sistema</string>
     <string name="lock_fake_crash_stopped">Infelizmente, %1$s parou.</string>
@@ -250,6 +302,8 @@
     <string name="suite_section_triggers">Gatilhos e tempo limite</string>
     <string name="suite_shake_title">Agitar para bloquear</string>
     <string name="suite_autolock_label">Tempo de bloqueio automático</string>
+
+    <!-- Vault & Intruder Tabs & Dialogs -->
     <string name="tab_intruder_photos">Fotos de Invasores (%1$d)</string>
     <string name="vault_security_details_title">Detalhes de segurança do cofre</string>
     <string name="vault_security_details_bullet1">• Captura de invasor usa a câmera frontal após 1-3 tentativas erradas.</string>
@@ -257,6 +311,8 @@
     <string name="btn_delete_snapshot">Excluir captura</string>
     <string name="clear_all_snapshots_title">Limpar todas as capturas?</string>
     <string name="clear_all_snapshots_desc">Isso excluirá permanentemente todas as fotos de invasores.</string>
+
+    <!-- Invisible Suite Master Credential & Settings -->
     <string name="lock_mode_knock">Código de batida</string>
     <string name="suite_change_pattern_title">Alterar padrão mestre</string>
     <string name="suite_change_knock_title">Configurar código de batida (4 quadrantes)</string>
@@ -286,6 +342,8 @@
     <string name="suite_set_duress_pin_desc">Digite um PIN falso diferente do seu PIN mestre:</string>
     <string name="suite_duress_pin_configured_toast">PIN de coação configurado</string>
     <string name="lock_unlock_biometrics">Desbloquear com biometria</string>
+
+    <!-- Privacy Shield & Audit Analytics -->
     <string name="insights_zero_cloud_bullet1">• O PureLock tem ZERO permissões de internet (\'android.permission.INTERNET\' omitida).</string>
     <string name="insights_zero_cloud_bullet2">• Todos os logs, fotos, PINs e padrões são criptografados com SQLCipher AES-256.</string>
     <string name="insights_zero_cloud_bullet3">• Estatísticas nunca saem do seu dispositivo.</string>
@@ -299,17 +357,23 @@
     <string name="got_it">Entendido</string>
     <string name="btn_copy">Copiar</string>
     <string name="btn_close">Fechar</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_metric_total_notes">Total de notas</string>
     <string name="insights_metric_encrypted_at_rest">Criptografado em repouso</string>
     <string name="insights_metric_health_index">Índice de saúde</string>
     <string name="details">Detalhes</string>
     <string name="badge_aes_sqlcipher">AES-256 SQLCipher</string>
     <string name="badge_autolock_format">%1$ds Bloqueio Automático</string>
+
+    <!-- System Services Notifications & Toasts -->
     <string name="clipboard_cleared_auto_toast">Área de transferência confidencial limpa automaticamente.</string>
     <string name="backup_overdue_notif_text">Nenhum backup criptografado há mais de 30 dias! Toque para fazer backup.</string>
     <string name="backup_health_notif_title">Alerta de Saúde do Backup</string>
     <string name="backup_health_channel_name">Alertas de Backup</string>
     <string name="backup_health_channel_desc">Alerta quando nenhum backup foi feito em mais de 30 dias.</string>
+
+    <!-- App Shield & Sync Strings -->
     <string name="shield_synced_removed_toast">Sincronizado: %1$d apps desinstalados removidos.</string>
     <string name="shield_synced_toast">Apps instalados sincronizados.</string>
     <string name="shield_sync_apps">Sincronizar apps</string>
@@ -317,12 +381,18 @@
     <string name="shield_realtime_desc">Verificação instantânea via Serviço de Acessibilidade</string>
     <string name="shield_offline_desc">Zero permissões de rede e sem telemetria</string>
     <string name="shield_decoy_desc">Disfarces de calculadora ou erro falso</string>
+
+    <!-- Vault Dashboard Strings -->
     <string name="vault_close">Fechar</string>
     <string name="export">Exportar</string>
+
+    <!-- Splash Screen Strings -->
     <string name="splash_keystore_verified">Android Keystore verificado</string>
     <string name="splash_database_mounted">Banco SQLCipher AES-256 montado</string>
     <string name="splash_defense_armed">Defesa ativa armada</string>
     <string name="splash_skip">Pular</string>
+
+    <!-- Permission Guide & Diagnostic Strings -->
     <string name="perm_guide_title">Guia de permissões e configuração</string>
     <string name="perm_guide_subtitle">Conceda privilégios necessários para proteger aplicativos</string>
     <string name="perm_guide_diagnostics">Diagnóstico e guia de permissões</string>
@@ -366,6 +436,8 @@
     <string name="perm_guide_camera_desc">Captura foto frontal silenciosa após tentativas erradas.</string>
     <string name="perm_guide_notif_name">Notificações (Opcional)</string>
     <string name="perm_guide_notif_desc">Permite alertas de segurança e status do escudo.</string>
+
+    <!-- Security Analytics Dashboard -->
     <string name="audit_no_events_recorded">Nenhum evento registrado</string>
     <string name="audit_alerts_detected_format">%1$d alertas detectados</string>
     <string name="audit_protection_status">Status da proteção</string>
@@ -373,6 +445,8 @@
     <string name="audit_active_defense">Defesa ativa</string>
     <string name="audit_timestamp_label">Data e hora</string>
     <string name="audit_details_label">Detalhes</string>
+
+    <!-- Vault Insights Dashboard -->
     <string name="insights_avg_entropy_title">Força e entropia média das senhas</string>
     <string name="insights_entropy_summary_high">Entropia média de %1$.1f bits por segredo. Alta resistência criptográfica.</string>
     <string name="insights_entropy_summary_low">Entropia média de %1$.1f bits por segredo. Use senhas maiores com símbolos.</string>
@@ -381,6 +455,8 @@
     <string name="insights_period_past_24h">Últimas 24h</string>
     <string name="insights_period_past_7d">Últimos 7d</string>
     <string name="insights_period_past_30d">Últimos 30d</string>
+
+    <!-- Invisible Suite & Theme Settings -->
     <string name="theme_midnight">Meia-noite</string>
     <string name="theme_oled_black">Preto OLED</string>
     <string name="theme_emerald">Esmeralda</string>
@@ -395,6 +471,8 @@
     <string name="tile_quick_lockdown_label">Bloqueio rápido</string>
     <string name="tile_vault_reauth_label">Reautenticar cofre</string>
     <string name="autofill_service_label">Preenchimento offline PureLock</string>
+
+    <!-- Voluntary Multi-Channel Support & Donations -->
     <string name="donation_dialog_title">Apoie o PureLock</string>
     <string name="donation_dialog_subtitle">100% Offline • Sem anúncios • Software independente</string>
     <string name="donation_tab_google_play">Google Play</string>
@@ -453,6 +531,8 @@
     <string name="audit_integrity_running">Verificando resumo SHA-256…</string>
     <string name="audit_integrity_passed_format">Aprovado • %1$d entidades verificadas</string>
     <string name="audit_integrity_support_strip">Cofre íntegro! Apoie o desenvolvimento offline.</string>
+
+    <!-- Widgets, Quick Tiles, Autofill & Notifications -->
     <string name="widget_shield_cd">Escudo PureLock</string>
     <string name="widget_title">Cofre PureLock</string>
     <string name="widget_btn_lock">BLOQUEAR</string>
@@ -469,6 +549,8 @@
     <string name="new_app_notif_locked_text">O PureLock protegeu %1$s automaticamente.</string>
     <string name="new_app_notif_prompt_text">Deseja bloquear %1$s para proteger sua privacidade?</string>
     <string name="autofill_dataset_label">PureLock: %1$s (%2$s)</string>
+
+    <!-- Biometric Prompts & Intruder Capture -->
     <string name="biometric_prompt_title">Segurança biométrica PureLock</string>
     <string name="biometric_prompt_subtitle">Verifique sua digital ou rosto para continuar</string>
     <string name="biometric_prompt_negative_btn">Usar PIN / Padrão</string>
@@ -480,6 +562,8 @@
     <string name="lock_biometric_subtitle">Escaneie digital ou Face ID para desbloquear</string>
     <string name="intruder_capture_badge">CAPTURA DE INVASOR</string>
     <string name="intruder_capture_app_format">App: %1$s</string>
+
+    <!-- App Categories, Analytics Filters & Duration Chips -->
     <string name="app_cat_financial">Finanças</string>
     <string name="app_cat_social">Social</string>
     <string name="app_cat_system">Sistema</string>
@@ -501,6 +585,8 @@
     <string name="category_recovery_keys">Chaves de recuperação</string>
     <string name="duration_sec_short">%1$ds</string>
     <string name="duration_min_short">%1$dm</string>
+
+    <!-- Accessibility Content Descriptions & Share Labels -->
     <string name="cd_add_encrypted_entry">Adicionar entrada criptografada</string>
     <string name="cd_search">Pesquisar</string>
     <string name="cd_clear_search">Limpar pesquisa</string>
@@ -523,6 +609,8 @@
     <string name="share_app_subject">PureLock Privacidade Zero-Knowledge</string>
     <string name="share_app_text_format">Proteja sua privacidade com o PureLock! Bloqueio de apps e cofre criptografado offline. Baixe agora: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_app_chooser_title">Compartilhar PureLock via</string>
+
+    <!-- Refactored UI Labels, Sensitivities & Audit Action Titles -->
     <string name="perm_guide_brand_samsung">Samsung One UI</string>
     <string name="perm_guide_brand_xiaomi">Xiaomi / MIUI</string>
     <string name="perm_guide_brand_pixel">Google Pixel</string>
@@ -563,6 +651,8 @@
     <string name="log_action_new_package_detected">Novo app detectado</string>
     <string name="log_action_package_uninstalled">App desinstalado</string>
     <string name="log_action_apps_synced">Apps sincronizados</string>
+
+    <!-- Live 2FA TOTP Authenticator & Password Health Audit -->
     <string name="totp_live_badge">2FA AO VIVO</string>
     <string name="totp_refreshing_in_format">%1$ds</string>
     <string name="totp_copy_live_code">Copiar código 2FA</string>
@@ -592,6 +682,8 @@
     <string name="cd_more_actions">Mais ações</string>
     <string name="vault_action_pin">Fixar no topo</string>
     <string name="vault_action_unpin">Desafixar</string>
+
+    <!-- Encrypted Private Photo Vault (Zero-Permission Photo Picker) -->
     <string name="tab_private_photos">Fotos privadas (%1$d)</string>
     <string name="private_photos_title">Cofre de fotos criptografado</string>
     <string name="private_photos_subtitle">AES-256-GCM • Oculto da galeria</string>
@@ -610,6 +702,8 @@
     <string name="private_photos_security_bullet">• Fotos privadas são criptografadas com Android Keystore AES-256-GCM e ocultas via .nomedia sem permissões de armazenamento.</string>
     <string name="cd_import_private_photos">Importar fotos privadas</string>
     <string name="cd_private_photo_preview">Foto privada criptografada</string>
+
+    <!-- Interactive Security Posture Checklist -->
     <string name="posture_title">Lista de postura de segurança</string>
     <string name="posture_score_format">%1$d/%2$d Protegido</string>
     <string name="posture_all_hardened_subtitle">Proteção offline máxima ativa em todas as camadas.</string>
@@ -628,6 +722,8 @@
     <string name="posture_check_backup_desc">Exporte um backup .plk AES-256 ao menos a cada 30 dias.</string>
     <string name="posture_check_autolock_title">Bloqueio automático estrito</string>
     <string name="posture_check_autolock_desc">Mantenha o tempo de inatividade em 60 segundos ou menos.</string>
+
+    <!-- Offline CSV Password Importer & Photo-Inclusive Backups -->
     <string name="csv_import_row_title">Importar senhas de CSV</string>
     <string name="csv_import_row_desc">Importação local de Chrome, Bitwarden, 1Password ou CSV</string>
     <string name="csv_import_dialog_title">Prévia da importação CSV</string>
@@ -648,6 +744,8 @@
     <string name="backup_include_photos_toggle">Incluir fotos privadas (%1$d)</string>
     <string name="backup_include_photos_desc">Embutir fotos privadas criptografadas no arquivo .plk</string>
     <string name="backup_photos_restored_toast">Backup restaurado (cofre e fotos privadas)</string>
+
+    <!-- Searchable Settings & Quick Section Filters -->
     <string name="settings_search_placeholder">Buscar ajustes (PIN, backup, CSV, disfarce…)</string>
     <string name="settings_filter_all">Tudo</string>
     <string name="settings_filter_credentials">Bloqueio</string>
@@ -659,18 +757,24 @@
     <string name="settings_no_matches_desc">Tente buscar por PIN, disfarce, tempo, backup ou CSV.</string>
     <string name="settings_clear_search_btn">Limpar busca</string>
     <string name="settings_section_backup_portability">BACKUP, IMPORTAÇÃO CSV E AUTOPREENCHIMENTO</string>
+
+    <!-- App Shield One-Tap Lock Profiles & Header Actions -->
     <string name="profile_banking_title">Bancos</string>
     <string name="profile_social_title">Social + Banco</string>
     <string name="profile_guest_title">Convidado</string>
-    <string name="profile_lockdown_title">Lockdown</string>
+    <string name="profile_lockdown_title">Bloqueio total</string>
     <string name="profile_applied_banner_format">%1$s ativo • %2$d apps bloqueados</string>
     <string name="profile_undo_btn">Desfazer</string>
     <string name="profile_restored_toast">Seleção anterior restaurada</string>
     <string name="shield_menu_more_actions">Mais ações do escudo</string>
+
+    <!-- Full-Screen Private Photo Lightbox (Pinch-to-Zoom & Swipe) -->
     <string name="photo_lightbox_counter_format">%1$d / %2$d</string>
     <string name="photo_lightbox_zoom_reset">Resetar %1$.1f×</string>
     <string name="photo_lightbox_gesture_hint">Pince ou toque duas vezes para zoom • Deslize</string>
     <string name="cd_close_lightbox">Fechar visualizador</string>
+
+    <!-- Upgraded Password, Diceware Passphrase & PIN Generator -->
     <string name="gen_dialog_title">Gerador de senhas</string>
     <string name="gen_tab_password">Senha</string>
     <string name="gen_tab_passphrase">Frase-senha</string>
@@ -699,6 +803,8 @@
     <string name="gen_history_clear">Limpar</string>
     <string name="gen_history_ephemeral_note">Apenas em memória • Nunca salvo no disco</string>
     <string name="gen_studio_cd">Abrir gerador de senhas e frases</string>
+
+    <!-- Autofill Save & Vault Sorting / Bulk Actions -->
     <string name="autofill_save_error">Não foi possível salvar o login no cofre criptografado</string>
     <string name="vault_sort_cd">Ordenar itens do cofre</string>
     <string name="vault_sort_pinned_recent">Fixados e recentes</string>
@@ -728,6 +834,8 @@
     <string name="vault_bulk_deleted_toast">%1$d item(ns) excluído(s) permanentemente</string>
     <string name="vault_bulk_delete_dialog_title">Excluir %1$d item(ns) para sempre?</string>
     <string name="vault_bulk_delete_dialog_message">Estes %1$d itens criptografados serão apagados permanentemente deste dispositivo e não poderão ser recuperados.</string>
+
+    <!-- Portable CSV/JSON Vault Export & Offline 2FA QR Viewer -->
     <string name="vault_export_row_title">Exportar cofre (CSV / JSON)</string>
     <string name="vault_export_row_desc">Exportação offline para Chrome, Bitwarden ou JSON</string>
     <string name="vault_export_dialog_title">Exportar dados do cofre</string>
@@ -754,12 +862,16 @@
     <string name="totp_qr_copy_uri_btn">Copiar URI otpauth://</string>
     <string name="totp_qr_uri_copied">URI 2FA copiada para a área de transferência</string>
     <string name="totp_qr_close_btn">Fechar</string>
+
+    <!-- Scrambled PIN Keypad & Offline Security Audit Log CSV Export -->
     <string name="lock_keypad_scrambled_badge">Embaralhado • Toque para misturar</string>
     <string name="lock_keypad_reshuffle_cd">Reembaralhar dígitos do teclado PIN</string>
     <string name="audit_export_dialog_title">Exportar log de auditoria</string>
     <string name="audit_export_save_csv_btn">Salvar CSV</string>
     <string name="audit_export_success_toast">%1$d evento(s) de auditoria salvos em CSV</string>
     <string name="audit_export_error_toast">Não foi possível salvar o CSV de auditoria</string>
+
+    <!-- Per-Entry Password History & Rollback -->
     <string name="pw_history_menu_action">Histórico de senhas</string>
     <string name="pw_history_menu_action_count">Histórico de senhas (%1$d)</string>
     <string name="pw_history_dialog_title">Histórico de senhas</string>
@@ -773,6 +885,8 @@
     <string name="pw_history_copied_toast">Segredo anterior copiado para a área de transferência</string>
     <string name="pw_history_restored_toast">Segredo anterior restaurado para %1$s</string>
     <string name="pw_history_cleared_toast">Histórico de senhas limpo para este item</string>
+
+    <!-- Encrypted .plk Backup Dry-Run Verifier -->
     <string name="backup_verify_row_title">Verificar backup (.plk)</string>
     <string name="backup_verify_row_desc">Verificação somente leitura de senha e integridade sem alterar dados</string>
     <string name="backup_verify_dialog_title">Verificar backup criptografado</string>
@@ -786,10 +900,13 @@
     <string name="backup_verify_counts_vault">Cofre: %1$d ativos, %2$d lixeira, %3$d históricos</string>
     <string name="backup_verify_counts_other">Escudo: %1$d apps, %2$d horários, %3$d fotos privadas</string>
     <string name="backup_verify_crypto_meta">%1$s • %2$d iterações PBKDF2</string>
+
+    <!-- Duration & Clipboard Localization -->
     <string name="duration_days_short">%1$dd</string>
     <string name="clipboard_secret_label">Segredo PureLock</string>
     <string name="pw_history_clipboard_label_format">%1$s (Anterior)</string>
 
+    <!-- 2FA QR Scanner & Gallery QR Image Importer -->
     <string name="qr_scanner_header_title">Escanear código QR 2FA</string>
     <string name="qr_scanner_btn_scan_or_import">Escanear QR / Importar captura</string>
     <string name="qr_scanner_no_code_found">Nenhum código QR válido encontrado na imagem selecionada</string>
@@ -803,6 +920,34 @@
     <string name="qr_scanner_dashboard_action_cd">Escanear código QR 2FA</string>
     <string name="cd_close_scanner">Fechar leitor de QR</string>
     <string name="cd_toggle_torch">Alternar lanterna da câmera</string>
+
+    <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
     <string name="vault_detail_empty_title">Nenhum item selecionado</string>
     <string name="vault_detail_empty_desc">Selecione um item da lista para visualizar credenciais criptografadas, códigos 2FA ativos e histórico.</string>
+    <string name="vault_detail_view_history_btn">Histórico</string>
+    <string name="vault_detail_created_format">Criado: %1$s</string>
+    <string name="vault_detail_updated_format">Atualizado: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Não foi possível verificar o PIN mestre. Bloqueie e desbloqueie o PureLock para tentar novamente antes de exportar.</string>
+    <string name="private_photos_load_failed">Não foi possível descriptografar a foto</string>
+    <string name="private_photos_delete_confirm_title">Excluir foto privada?</string>
+    <string name="private_photos_delete_confirm_desc">Excluir \"%1$s\" permanentemente do seu cofre criptografado? Esta ação não pode ser desfeita.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_row_title">Verificar atualizações do app</string>
+    <string name="in_app_update_row_desc">Verificar melhorias de segurança recentes no Google Play</string>
+    <string name="in_app_update_checking">Verificando atualizações no Google Play…</string>
+    <string name="in_app_update_up_to_date">O PureLock está atualizado (v%1$s)</string>
+    <string name="in_app_update_available_title">Atualização disponível</string>
+    <string name="in_app_update_available_desc">Uma nova versão do PureLock está pronta no Google Play.</string>
+    <string name="in_app_update_btn_update">Atualizar agora</string>
+    <string name="in_app_update_downloading">Baixando atualização…</string>
+    <string name="in_app_update_downloading_progress">Baixando atualização (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Atualização pronta para instalar</string>
+    <string name="in_app_update_ready_desc">Reinicie o PureLock para concluir a atualização de segurança.</string>
+    <string name="in_app_update_btn_restart">Reiniciar</string>
+    <string name="in_app_update_installing">Instalando atualização…</string>
+    <string name="in_app_update_unavailable">As atualizações do Google Play não estão disponíveis offline ou em versões instaladas manualmente.</string>
+    <string name="in_app_update_failed">Não foi possível verificar atualizações no momento. Tente novamente mais tarde.</string>
+    <string name="in_app_update_open_play_btn">Abrir Play Store</string>
 </resources>
