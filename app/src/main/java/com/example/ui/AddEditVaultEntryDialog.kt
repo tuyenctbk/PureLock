@@ -89,7 +89,7 @@ fun AddEditVaultEntryDialog(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 // Category Selector
-                Text(stringResource(R.string.vault_field_category), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.outline)
+                Text(stringResource(R.string.vault_field_category), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -158,52 +158,59 @@ fun AddEditVaultEntryDialog(
                         PasswordVisualTransformation()
                     },
                     trailingIcon = {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = { isSecretVisible = !isSecretVisible }) {
-                                Icon(
-                                    imageVector = if (isSecretVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                    contentDescription = stringResource(R.string.cd_toggle_visibility),
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                            if (category == "PASSWORD") {
-                                IconButton(onClick = { showPasswordGenerator = !showPasswordGenerator }) {
-                                    Icon(
-                                        imageVector = Icons.Default.AutoFixHigh,
-                                        contentDescription = stringResource(R.string.cd_generate_password),
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                            IconButton(
-                                onClick = { showQrScanner = true },
-                                modifier = Modifier.testTag("btn_scan_qr_secret")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.QrCodeScanner,
-                                    contentDescription = stringResource(R.string.qr_scanner_action_cd),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
+                        IconButton(onClick = { isSecretVisible = !isSecretVisible }) {
+                            Icon(
+                                imageVector = if (isSecretVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                contentDescription = stringResource(R.string.cd_toggle_visibility),
+                                modifier = Modifier.size(18.dp)
+                            )
                         }
                     },
                     maxLines = if (category == "NOTE") 5 else 1
                 )
 
-                // Quick Scan QR Button for 2FA category
-                if (category == "CODE_2FA") {
-                    OutlinedButton(
-                        onClick = { showQrScanner = true },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_quick_scan_2fa_qr")
-                    ) {
-                        Icon(Icons.Default.QrCodeScanner, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(stringResource(R.string.qr_scanner_btn_scan_or_import), fontSize = 13.sp)
+                // Full-width compact action row below secret input so password typing stays spacious
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    if (category == "PASSWORD" || category == "PIN") {
+                        item {
+                            OutlinedButton(
+                                onClick = { showPasswordGenerator = true },
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                                modifier = Modifier
+                                    .heightIn(min = 40.dp)
+                                    .testTag("btn_open_secret_generator")
+                            ) {
+                                Icon(Icons.Default.AutoFixHigh, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = stringResource(
+                                        if (category == "PIN") R.string.gen_tab_pin else R.string.cd_generate_password
+                                    ),
+                                    fontSize = 12.sp,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+                    item {
+                        OutlinedButton(
+                            onClick = { showQrScanner = true },
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier
+                                .heightIn(min = 40.dp)
+                                .testTag(if (category == "CODE_2FA") "btn_quick_scan_2fa_qr" else "btn_scan_qr_secret")
+                        ) {
+                            Icon(Icons.Default.QrCodeScanner, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.qr_scanner_btn_scan_or_import),
+                                fontSize = 12.sp,
+                                maxLines = 1
+                            )
+                        }
                     }
                 }
 
@@ -226,7 +233,7 @@ fun AddEditVaultEntryDialog(
                 // Modular Password / Diceware Passphrase / PIN Generator Dialog
                 if (showPasswordGenerator) {
                     PasswordGeneratorDialog(
-                        initialMode = GeneratorMode.PASSWORD,
+                        initialMode = if (category == "PIN") GeneratorMode.PIN else GeneratorMode.PASSWORD,
                         onUseSecret = { generated ->
                             secret = generated
                             isSecretVisible = true

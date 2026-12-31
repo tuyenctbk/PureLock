@@ -149,16 +149,16 @@ fun SecuritySplashScreen(
             )
         }
 
-        delay(340)
+        delay(260)
         animationStage = 1 // Hardware Keystore verified
         withContext(Dispatchers.IO) {
             PureLockDatabase.ensureSqlCipherLoaded()
         }
-        delay(380)
+        delay(300)
         animationStage = 2 // SQLCipher database mounted
-        delay(380)
+        delay(300)
         animationStage = 3 // Defense armed
-        delay(340)
+        delay(280)
         finishGracefully()
     }
 
@@ -298,7 +298,19 @@ fun SecuritySplashScreen(
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
                     letterSpacing = 0.4.sp,
-                    color = Color(0xFF94A3B8),
+                    color = Color(0xFFCBD5E1),
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                Text(
+                    text = stringResource(R.string.splash_crypto_spec),
+                    fontFamily = MonoFontFamily,
+                    fontSize = 10.5.sp,
+                    fontWeight = FontWeight.Medium,
+                    letterSpacing = 0.6.sp,
+                    color = Color(0xFF38BDF8).copy(alpha = 0.85f),
                     textAlign = TextAlign.Center
                 )
             }

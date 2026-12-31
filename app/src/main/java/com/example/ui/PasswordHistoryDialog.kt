@@ -133,7 +133,7 @@ fun PasswordHistoryDialog(
                                                 LocaleDateFormatter.formatMediumDateTime(entry.changedAtMs)
                                             },
                                             style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.outline
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
 

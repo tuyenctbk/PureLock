@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -167,8 +168,9 @@ fun PureLockLogoEmblem(
             shadowElevation = elevation
         ) {
             Image(
-                painter = painterResource(id = R.drawable.ic_purelock_app_icon),
+                painter = painterResource(id = R.drawable.img_app_icon_badge),
                 contentDescription = stringResource(R.string.app_name),
+                contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
         }

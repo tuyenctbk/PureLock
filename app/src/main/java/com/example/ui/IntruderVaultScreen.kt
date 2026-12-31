@@ -171,7 +171,7 @@ fun IntruderVaultScreen(
                                     stringResource(R.string.private_photos_subtitle)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.outline
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -362,7 +362,7 @@ fun IntruderVaultScreen(
                                                         LocaleDateFormatter.formatShortDateTime(selfie.timestamp)
                                                     },
                                                     style = MaterialTheme.typography.labelSmall,
-                                                    color = MaterialTheme.colorScheme.outline,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     fontSize = 10.sp
                                                 )
                                             }
@@ -449,7 +449,7 @@ fun IntruderVaultScreen(
                             remember(selfie.timestamp) { LocaleDateFormatter.formatShortDateTime(selfie.timestamp) }
                         ),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.outline
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             },

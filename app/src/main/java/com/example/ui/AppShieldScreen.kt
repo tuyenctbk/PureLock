@@ -76,6 +76,7 @@ fun AppShieldScreen(
 
     var lastAppliedProfile by remember { mutableStateOf<AppLockProfile?>(null) }
     var lastAppliedCount by remember { mutableStateOf(0) }
+    var undoBannerMessage by remember { mutableStateOf<String?>(null) }
     var undoSnapshot by remember { mutableStateOf<Map<String, Boolean>?>(null) }
 
     val activeProfile = remember(allApps) { AppLockProfileEngine.detectActiveProfile(allApps) }
@@ -119,14 +120,15 @@ fun AppShieldScreen(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.weight(1f)
                 ) {
                     PureLockLogoEmblem(
                         size = 38.dp,
                         showGlowRing = false,
                         badgeBackground = MaterialTheme.colorScheme.primaryContainer
                     )
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -135,7 +137,9 @@ fun AppShieldScreen(
                                 text = stringResource(R.string.nav_shield),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                             Surface(
                                 color = MaterialTheme.colorScheme.primaryContainer,
@@ -236,6 +240,7 @@ fun AppShieldScreen(
                                     undoSnapshot = prev
                                     lastAppliedProfile = AppLockProfile.LOCKDOWN
                                     lastAppliedCount = allApps.size
+                                    undoBannerMessage = context.getString(R.string.shield_all_apps_locked_toast, allApps.size)
                                     android.widget.Toast.makeText(
                                         context,
                                         context.getString(R.string.shield_all_apps_locked_toast, allApps.size),
@@ -254,6 +259,7 @@ fun AppShieldScreen(
                                     viewModel.setAllAppsLockState(false)
                                     undoSnapshot = prev
                                     lastAppliedProfile = null
+                                    undoBannerMessage = context.getString(R.string.shield_all_apps_unlocked_toast)
                                     android.widget.Toast.makeText(
                                         context,
                                         context.getString(R.string.shield_all_apps_unlocked_toast),
@@ -336,6 +342,7 @@ fun AppShieldScreen(
                                         undoSnapshot = previousSnapshot
                                         lastAppliedProfile = profile
                                         lastAppliedCount = plan.totalLockedAfter
+                                        undoBannerMessage = null
                                     }
                                 }
                             },
@@ -359,20 +366,26 @@ fun AppShieldScreen(
                 }
             }
 
-            // 1-Tap Undo Banner after applying a Lock Profile
+            // 1-Tap Undo Banner after applying a Lock Profile or bulk Lock/Unlock All
             val currentUndo = undoSnapshot
+            val currentBannerOverride = undoBannerMessage
+            val activeUndoProfile = lastAppliedProfile
+            val showUndoBanner = currentUndo != null && (activeUndoProfile != null || currentBannerOverride != null)
             AnimatedVisibility(
-                visible = currentUndo != null && lastAppliedProfile != null,
+                visible = showUndoBanner,
                 enter = fadeIn() + expandVertically(),
                 exit = fadeOut() + shrinkVertically()
             ) {
-                if (currentUndo != null && lastAppliedProfile != null) {
-                    val profileTitle = when (lastAppliedProfile) {
-                        AppLockProfile.BANKING -> stringResource(R.string.profile_banking_title)
-                        AppLockProfile.SOCIAL -> stringResource(R.string.profile_social_title)
-                        AppLockProfile.GUEST_MODE -> stringResource(R.string.profile_guest_title)
-                        AppLockProfile.LOCKDOWN -> stringResource(R.string.profile_lockdown_title)
-                        null -> ""
+                if (currentUndo != null && (activeUndoProfile != null || currentBannerOverride != null)) {
+                    val bannerText = currentBannerOverride ?: run {
+                        val profileTitle = when (activeUndoProfile) {
+                            AppLockProfile.BANKING -> stringResource(R.string.profile_banking_title)
+                            AppLockProfile.SOCIAL -> stringResource(R.string.profile_social_title)
+                            AppLockProfile.GUEST_MODE -> stringResource(R.string.profile_guest_title)
+                            AppLockProfile.LOCKDOWN -> stringResource(R.string.profile_lockdown_title)
+                            null -> ""
+                        }
+                        stringResource(R.string.profile_applied_banner_format, profileTitle, lastAppliedCount)
                     }
                     Surface(
                         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
@@ -389,7 +402,7 @@ fun AppShieldScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = stringResource(R.string.profile_applied_banner_format, profileTitle, lastAppliedCount),
+                                text = bannerText,
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -400,6 +413,7 @@ fun AppShieldScreen(
                                     viewModel.restoreAppLockSnapshot(currentUndo)
                                     undoSnapshot = null
                                     lastAppliedProfile = null
+                                    undoBannerMessage = null
                                     android.widget.Toast.makeText(
                                         context,
                                         context.getString(R.string.profile_restored_toast),
@@ -447,30 +461,57 @@ fun AppShieldScreen(
             )
 
             // Status Filter Row (ALL, LOCKED, UNLOCKED)
-            Row(
+            LazyRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                FilterChip(
-                    selected = selectedStatusFilter == "ALL",
-                    onClick = { selectedStatusFilter = "ALL" },
-                    label = { Text(stringResource(R.string.shield_filter_all), fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
-                    modifier = Modifier.weight(1f).testTag("chip_status_all")
-                )
-                FilterChip(
-                    selected = selectedStatusFilter == "LOCKED",
-                    onClick = { selectedStatusFilter = "LOCKED" },
-                    label = { Text(stringResource(R.string.shield_filter_locked_count, activeCount), fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
-                    leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(12.dp)) },
-                    modifier = Modifier.weight(1.15f).testTag("chip_status_locked")
-                )
-                FilterChip(
-                    selected = selectedStatusFilter == "UNLOCKED",
-                    onClick = { selectedStatusFilter = "UNLOCKED" },
-                    label = { Text(stringResource(R.string.shield_filter_unlocked_count, allApps.size - activeCount), fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
-                    leadingIcon = { Icon(Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(12.dp)) },
-                    modifier = Modifier.weight(1.25f).testTag("chip_status_unlocked")
-                )
+                item {
+                    FilterChip(
+                        selected = selectedStatusFilter == "ALL",
+                        onClick = { selectedStatusFilter = "ALL" },
+                        label = {
+                            Text(
+                                stringResource(R.string.shield_filter_all),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1
+                            )
+                        },
+                        modifier = Modifier.testTag("chip_status_all")
+                    )
+                }
+                item {
+                    FilterChip(
+                        selected = selectedStatusFilter == "LOCKED",
+                        onClick = { selectedStatusFilter = "LOCKED" },
+                        label = {
+                            Text(
+                                stringResource(R.string.shield_filter_locked_count, activeCount),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1
+                            )
+                        },
+                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(12.dp)) },
+                        modifier = Modifier.testTag("chip_status_locked")
+                    )
+                }
+                item {
+                    FilterChip(
+                        selected = selectedStatusFilter == "UNLOCKED",
+                        onClick = { selectedStatusFilter = "UNLOCKED" },
+                        label = {
+                            Text(
+                                stringResource(R.string.shield_filter_unlocked_count, allApps.size - activeCount),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1
+                            )
+                        },
+                        leadingIcon = { Icon(Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(12.dp)) },
+                        modifier = Modifier.testTag("chip_status_unlocked")
+                    )
+                }
             }
 
             // Category Filter Chips
@@ -897,7 +938,7 @@ private fun CustomScheduleRulesDialog(
                 Text(
                     text = stringResource(R.string.shield_schedule_desc),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.outline
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 if (showAddForm && lockedApps.isNotEmpty()) {
@@ -1053,7 +1094,7 @@ private fun CustomScheduleRulesDialog(
                                             rule.daysString
                                         ),
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.outline
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                                 Switch(

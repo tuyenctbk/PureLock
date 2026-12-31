@@ -34,7 +34,7 @@ import java.util.concurrent.atomic.AtomicInteger
 class PureLockAutofillService : AutofillService() {
 
     companion object {
-        private val CREDENTIAL_CATEGORIES = setOf("PASSWORD", "PIN", "BANK_PIN", "CODE_2FA", "CREDENTIAL")
+        private val CREDENTIAL_CATEGORIES = setOf("PASSWORD", "PIN", "BANK_PIN", "CREDENTIAL")
         private val authRequestCodeCounter = AtomicInteger(10_000)
 
         /**
@@ -158,9 +158,18 @@ class PureLockAutofillService : AutofillService() {
                 }
 
                 if (passwordIds.isNotEmpty()) {
-                    passwordIds.forEach { id ->
-                        @Suppress("DEPRECATION")
-                        datasetBuilder.setValue(id, AutofillValue.forText(item.secretContent))
+                    val valueToFill = if (item.category.equals("CODE_2FA", ignoreCase = true)) {
+                        TotpAuthenticatorService.parse(item.secretContent)?.let {
+                            TotpAuthenticatorService.generateCode(it)?.code
+                        }
+                    } else {
+                        item.secretContent
+                    }
+                    if (!valueToFill.isNullOrBlank()) {
+                        passwordIds.forEach { id ->
+                            @Suppress("DEPRECATION")
+                            datasetBuilder.setValue(id, AutofillValue.forText(valueToFill))
+                        }
                     }
                 }
 
@@ -381,12 +390,29 @@ class PureLockAutofillService : AutofillService() {
         super.onDestroy()
     }
 
-    private fun isPasswordInputType(inputType: Int): Boolean {
+    internal fun isPasswordInputType(inputType: Int): Boolean {
+        val inputClass = inputType and InputType.TYPE_MASK_CLASS
         val variation = inputType and InputType.TYPE_MASK_VARIATION
-        return variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
-            variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD ||
-            variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD ||
-            variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD
+        return when (inputClass) {
+            InputType.TYPE_CLASS_TEXT ->
+                variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
+                    variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD ||
+                    variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            InputType.TYPE_CLASS_NUMBER ->
+                variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD
+            else -> false
+        }
+    }
+
+    private fun looksLikePasswordHint(raw: String): Boolean {
+        if (raw.isBlank()) return false
+        val normalized = raw.lowercase()
+        val tokens = normalized.split(Regex("[^a-z0-9]+")).filter { it.isNotBlank() }
+        val exactTokens = setOf("password", "passwd", "passcode", "pwd", "pin")
+        return tokens.any { it in exactTokens } ||
+            normalized.contains("password") ||
+            normalized.contains("passcode") ||
+            normalized.contains("passwd")
     }
 
     private fun findAutofillNodes(
@@ -405,7 +431,7 @@ class PureLockAutofillService : AutofillService() {
 
         val isPassword = (autofillHints?.contains(android.view.View.AUTOFILL_HINT_PASSWORD) == true) ||
             isPasswordInputType(node.inputType) ||
-            hint.contains("pass") || idEntry.contains("pass")
+            looksLikePasswordHint(hint) || looksLikePasswordHint(idEntry)
 
         val isUsername = !isPassword && (
             (autofillHints?.contains(android.view.View.AUTOFILL_HINT_USERNAME) == true) ||

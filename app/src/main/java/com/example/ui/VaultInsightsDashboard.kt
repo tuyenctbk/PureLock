@@ -358,7 +358,7 @@ fun VaultInsightsDialog(
                             Text(
                                 text = stringResource(R.string.insights_no_category_data),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.outline,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(vertical = 12.dp)
                             )
                         }

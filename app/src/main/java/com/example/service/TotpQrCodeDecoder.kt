@@ -75,6 +75,8 @@ object TotpQrCodeDecoder {
                 BitmapFactory.decodeStream(stream, null, options)
             } ?: return null
 
+            if (options.outWidth <= 0 || options.outHeight <= 0) return null
+
             val maxDimension = maxOf(options.outWidth, options.outHeight)
             var sampleSize = 1
             if (maxDimension > 1600) {
@@ -95,7 +97,11 @@ object TotpQrCodeDecoder {
                 BitmapFactory.decodeStream(stream, null, options)
             } ?: return null
 
-            decodeFromBitmap(bitmap)
+            try {
+                decodeFromBitmap(bitmap)
+            } finally {
+                bitmap.recycle()
+            }
         } catch (_: Exception) {
             null
         }
@@ -112,6 +118,7 @@ object TotpQrCodeDecoder {
     fun decodeImageProxy(imageProxy: ImageProxy): String? {
         val plane = imageProxy.planes[0]
         val buffer: ByteBuffer = plane.buffer
+        buffer.rewind()
         val width = imageProxy.width
         val height = imageProxy.height
         val rowStride = plane.rowStride
@@ -138,22 +145,30 @@ object TotpQrCodeDecoder {
         val rotationDegrees = imageProxy.imageInfo.rotationDegrees
         val (rotatedData, finalWidth, finalHeight) = rotateYuvLuminance(data, width, height, rotationDegrees)
 
+        val source = PlanarYUVLuminanceSource(
+            rotatedData,
+            finalWidth,
+            finalHeight,
+            0,
+            0,
+            finalWidth,
+            finalHeight,
+            false
+        )
+        val qrReader = QRCodeReader()
         return try {
-            val source = PlanarYUVLuminanceSource(
-                rotatedData,
-                finalWidth,
-                finalHeight,
-                0,
-                0,
-                finalWidth,
-                finalHeight,
-                false
-            )
             val binaryBitmap = BinaryBitmap(HybridBinarizer(source))
-            val qrReader = QRCodeReader()
             qrReader.decode(binaryBitmap, readerHints).text
         } catch (_: Exception) {
-            null
+            // Fallback: Invert luminance for light-on-dark QR codes in live preview
+            try {
+                val inverted = BinaryBitmap(HybridBinarizer(source.invert()))
+                qrReader.decode(inverted, readerHints).text
+            } catch (_: Exception) {
+                null
+            }
+        } finally {
+            qrReader.reset()
         }
     }
 

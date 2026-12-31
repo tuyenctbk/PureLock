@@ -48,6 +48,8 @@ fun VaultEntryDetailPane(
     totpClockMillis: Long,
     passwordHistoryCount: Int,
     isRecentlyCopied: Boolean,
+    isSecretRevealed: Boolean = false,
+    onToggleRevealSecret: () -> Unit = {},
     onCopySecret: () -> Unit,
     onCopyUsername: () -> Unit,
     onCopyWebsite: () -> Unit,
@@ -139,8 +141,6 @@ fun VaultEntryDetailPane(
         return
     }
 
-    var isSecretRevealed by remember(item.id) { mutableStateOf(false) }
-
     val categoryColor = when (item.category.uppercase()) {
         "PASSWORD" -> MaterialTheme.colorScheme.primary
         "NOTE" -> MaterialTheme.colorScheme.secondary
@@ -184,7 +184,7 @@ fun VaultEntryDetailPane(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(20.dp),
+                .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 88.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Header: Category, Title, Pin/Favorite Toggles & Actions
@@ -338,7 +338,7 @@ fun VaultEntryDetailPane(
                     isSecretRevealed = isSecretRevealed,
                     isRecentlyCopied = isRecentlyCopied,
                     onCopyLiveCode = onCopyLiveTotp,
-                    onToggleRevealRawSecret = { isSecretRevealed = !isSecretRevealed }
+                    onToggleRevealRawSecret = onToggleRevealSecret
                 )
 
                 // 2FA Actions (Show QR Code)
@@ -355,8 +355,8 @@ fun VaultEntryDetailPane(
                 }
             }
 
-            // Secret / Password Card (for non-2FA or as companion)
-            if (totpSnapshot == null || isSecretRevealed) {
+            // Secret / Password Card (for non-2FA entries; TotpLiveCodeBlock already displays raw secret for 2FA)
+            if (totpSnapshot == null) {
                 Text(
                     text = when (item.category.uppercase()) {
                         "NOTE" -> stringResource(R.string.vault_field_note_content_label)
@@ -364,7 +364,7 @@ fun VaultEntryDetailPane(
                     },
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.outline
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Surface(
@@ -396,7 +396,7 @@ fun VaultEntryDetailPane(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 if (item.category != "NOTE") {
                                     IconButton(
-                                        onClick = { isSecretRevealed = !isSecretRevealed },
+                                        onClick = onToggleRevealSecret,
                                         modifier = Modifier.testTag("btn_detail_reveal_secret")
                                     ) {
                                         Icon(
@@ -482,7 +482,7 @@ fun VaultEntryDetailPane(
                         text = stringResource(R.string.vault_field_notes_label),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.outline
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Surface(
                         shape = RoundedCornerShape(10.dp),
@@ -537,7 +537,7 @@ fun VaultEntryDetailPane(
                                         stringResource(R.string.pw_history_empty_state)
                                     },
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.outline,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -551,7 +551,7 @@ fun VaultEntryDetailPane(
                                     .heightIn(min = 48.dp)
                                     .testTag("btn_detail_inspect_history")
                             ) {
-                                Text(stringResource(R.string.pw_history_restore_btn))
+                                Text(stringResource(R.string.vault_detail_view_history_btn))
                             }
                         }
                     }
@@ -564,15 +564,15 @@ fun VaultEntryDetailPane(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Created: ${LocaleDateFormatter.formatMediumDateTime(item.timestamp)}",
+                    text = stringResource(R.string.vault_detail_created_format, LocaleDateFormatter.formatMediumDateTime(item.timestamp)),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.outline
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (item.updatedTimestamp > item.timestamp) {
                     Text(
-                        text = "Updated: ${LocaleDateFormatter.formatMediumDateTime(item.updatedTimestamp)}",
+                        text = stringResource(R.string.vault_detail_updated_format, LocaleDateFormatter.formatMediumDateTime(item.updatedTimestamp)),
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.outline
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -597,7 +597,7 @@ private fun DetailAttributeRow(
             text = label,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.outline
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Surface(
             shape = RoundedCornerShape(10.dp),

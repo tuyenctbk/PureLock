@@ -445,7 +445,7 @@ fun PasswordGeneratorDialog(
                             Text(
                                 text = stringResource(R.string.gen_history_ephemeral_note),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.outline,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = 10.sp
                             )
                         }

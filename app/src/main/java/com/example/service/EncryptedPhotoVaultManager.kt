@@ -3,6 +3,8 @@ package com.example.service
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.util.Base64
@@ -199,16 +201,16 @@ class EncryptedPhotoVaultManager(
                 sampleSize *= 2
             }
 
-            val decoded = resolver.openInputStream(uri)?.use { stream ->
+            val rawDecoded = resolver.openInputStream(uri)?.use { stream ->
                 val opts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
                 BitmapFactory.decodeStream(stream, null, opts)
             } ?: return null
 
-            val fullJpeg = try {
-                compressBitmap(decoded, quality = 88)
-            } finally {
-                // Keep decoded alive momentarily for thumbnail creation
-            }
+            val decoded = applyExifOrientation(resolver, uri, rawDecoded)
+            val actualWidth = decoded.width
+            val actualHeight = decoded.height
+
+            val fullJpeg = compressBitmap(decoded, quality = 88)
             val thumbBitmap = createScaledThumbnail(decoded, MAX_THUMB_DIM_PX)
             val thumbJpeg = try {
                 compressBitmap(thumbBitmap, quality = 78)
@@ -221,8 +223,8 @@ class EncryptedPhotoVaultManager(
                 displayName = displayName,
                 fullBytes = fullJpeg,
                 thumbnailBytes = thumbJpeg,
-                width = bounds.outWidth / sampleSize,
-                height = bounds.outHeight / sampleSize
+                width = actualWidth,
+                height = actualHeight
             )
         } catch (e: Exception) {
             e.printStackTrace()
@@ -446,14 +448,42 @@ class EncryptedPhotoVaultManager(
         return try {
             val tmp = File(vaultDir, "$INDEX_FILE_NAME.tmp")
             tmp.writeBytes(encrypted)
-            if (indexFile.exists()) indexFile.delete()
-            tmp.renameTo(indexFile) || run {
+            if (!tmp.renameTo(indexFile)) {
                 indexFile.writeBytes(encrypted)
                 tmp.delete()
-                true
             }
+            true
         } catch (_: Exception) {
             false
+        }
+    }
+
+    private fun applyExifOrientation(
+        resolver: android.content.ContentResolver,
+        uri: Uri,
+        source: Bitmap
+    ): Bitmap {
+        return try {
+            val orientation = resolver.openInputStream(uri)?.use { stream ->
+                ExifInterface(stream).getAttributeInt(
+                    ExifInterface.TAG_ORIENTATION,
+                    ExifInterface.ORIENTATION_NORMAL
+                )
+            } ?: ExifInterface.ORIENTATION_NORMAL
+            val matrix = Matrix()
+            when (orientation) {
+                ExifInterface.ORIENTATION_ROTATE_90 -> matrix.postRotate(90f)
+                ExifInterface.ORIENTATION_ROTATE_180 -> matrix.postRotate(180f)
+                ExifInterface.ORIENTATION_ROTATE_270 -> matrix.postRotate(270f)
+                ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.postScale(-1f, 1f)
+                ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.postScale(1f, -1f)
+                else -> return source
+            }
+            val rotated = Bitmap.createBitmap(source, 0, 0, source.width, source.height, matrix, true)
+            if (rotated !== source) source.recycle()
+            rotated
+        } catch (_: Exception) {
+            source
         }
     }
 

@@ -4,8 +4,12 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.material.icons.filled.BrokenImage
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -74,6 +78,7 @@ fun PrivatePhotoLightboxDialog(
 
     var currentScale by remember { mutableFloatStateOf(1f) }
     var currentOffset by remember { mutableStateOf(Offset.Zero) }
+    var pendingDeletePhoto by remember { mutableStateOf<PrivatePhotoEntry?>(null) }
 
     // Reset zoom & pan automatically whenever the user swipes to another photo
     LaunchedEffect(pagerState.currentPage) {
@@ -104,12 +109,18 @@ fun PrivatePhotoLightboxDialog(
                 val pagePhoto = photos[pageIndex]
                 val isCurrentPage = pageIndex == pagerState.currentPage
 
-                val fullBitmap by produceState<ImageBitmap?>(initialValue = null, key1 = pagePhoto.id) {
-                    value = withContext(Dispatchers.IO) {
+                val loadState by produceState<Pair<ImageBitmap?, Boolean>>(
+                    initialValue = null to false,
+                    key1 = pagePhoto.id
+                ) {
+                    val decoded = withContext(Dispatchers.IO) {
                         val bytes = loadFullBytes(pagePhoto.id) ?: return@withContext null
                         decodeLightboxBitmap(bytes, maxDimPx = 1920)
                     }
+                    value = decoded to (decoded == null)
                 }
+                val fullBitmap = loadState.first
+                val loadFailed = loadState.second
 
                 BoxWithConstraints(
                     modifier = Modifier
@@ -129,28 +140,39 @@ fun PrivatePhotoLightboxDialog(
                             )
                         }
                         .pointerInput(pagePhoto.id, isCurrentPage) {
-                            detectTransformGestures { _, pan, zoom, _ ->
-                                if (!isCurrentPage) return@detectTransformGestures
-                                val nextScale = (currentScale * zoom).coerceIn(1f, 4f)
-                                currentScale = nextScale
-                                if (nextScale <= 1.02f) {
-                                    currentOffset = Offset.Zero
-                                } else {
-                                    val maxX = (size.width * (nextScale - 1f)) / 2f
-                                    val maxY = (size.height * (nextScale - 1f)) / 2f
-                                    currentOffset = Offset(
-                                        x = (currentOffset.x + pan.x).coerceIn(-maxX, maxX),
-                                        y = (currentOffset.y + pan.y).coerceIn(-maxY, maxY)
-                                    )
-                                }
+                            awaitEachGesture {
+                                awaitFirstDown(requireUnconsumed = false)
+                                do {
+                                    val event = awaitPointerEvent()
+                                    if (!isCurrentPage) continue
+                                    val zoomChange = event.calculateZoom()
+                                    val panChange = event.calculatePan()
+                                    val pointerCount = event.changes.count { it.pressed }
+                                    if (pointerCount >= 2 || currentScale > 1.02f) {
+                                        val nextScale = (currentScale * zoomChange).coerceIn(1f, 4f)
+                                        currentScale = nextScale
+                                        if (nextScale <= 1.02f) {
+                                            currentOffset = Offset.Zero
+                                        } else {
+                                            val maxX = (size.width * (nextScale - 1f)) / 2f
+                                            val maxY = (size.height * (nextScale - 1f)) / 2f
+                                            currentOffset = Offset(
+                                                x = (currentOffset.x + panChange.x).coerceIn(-maxX, maxX),
+                                                y = (currentOffset.y + panChange.y).coerceIn(-maxY, maxY)
+                                            )
+                                        }
+                                        event.changes.forEach { change ->
+                                            if (change.pressed) change.consume()
+                                        }
+                                    }
+                                } while (event.changes.any { it.pressed })
                             }
                         },
                     contentAlignment = Alignment.Center
                 ) {
-                    val bmp = fullBitmap
-                    if (bmp != null) {
+                    if (fullBitmap != null) {
                         Image(
-                            bitmap = bmp,
+                            bitmap = fullBitmap,
                             contentDescription = stringResource(R.string.cd_private_photo_preview),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier
@@ -164,6 +186,23 @@ fun PrivatePhotoLightboxDialog(
                                     }
                                 }
                         )
+                    } else if (loadFailed) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.BrokenImage,
+                                contentDescription = null,
+                                tint = Color.White.copy(alpha = 0.65f),
+                                modifier = Modifier.size(44.dp)
+                            )
+                            Text(
+                                text = stringResource(R.string.private_photos_load_failed),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Color.White.copy(alpha = 0.75f)
+                            )
+                        }
                     } else {
                         CircularProgressIndicator(
                             color = Color.White,
@@ -316,7 +355,7 @@ fun PrivatePhotoLightboxDialog(
                             Text(stringResource(R.string.private_photos_btn_export), fontSize = 13.sp)
                         }
                         OutlinedButton(
-                            onClick = { onDeletePhoto(activePhoto) },
+                            onClick = { pendingDeletePhoto = activePhoto },
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = StatusCoralAlert),
                             border = BorderStroke(1.dp, StatusCoralAlert.copy(alpha = 0.5f)),
                             modifier = Modifier
@@ -330,6 +369,30 @@ fun PrivatePhotoLightboxDialog(
                         }
                     }
                 }
+            }
+            val photoToConfirmDelete = pendingDeletePhoto
+            if (photoToConfirmDelete != null) {
+                AlertDialog(
+                    onDismissRequest = { pendingDeletePhoto = null },
+                    title = { Text(stringResource(R.string.private_photos_delete_confirm_title), fontWeight = FontWeight.Bold) },
+                    text = { Text(stringResource(R.string.private_photos_delete_confirm_desc, photoToConfirmDelete.displayName)) },
+                    confirmButton = {
+                        Button(
+                            onClick = {
+                                pendingDeletePhoto = null
+                                onDeletePhoto(photoToConfirmDelete)
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                        ) {
+                            Text(stringResource(R.string.private_photos_btn_delete))
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { pendingDeletePhoto = null }) {
+                            Text(stringResource(R.string.cancel))
+                        }
+                    }
+                )
             }
         }
     }

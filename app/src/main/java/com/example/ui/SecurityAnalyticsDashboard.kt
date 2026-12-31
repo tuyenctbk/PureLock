@@ -366,7 +366,7 @@ fun ThreatLevelGaugeCard(
                         Text(
                             text = if (isThreatActive) stringResource(R.string.audit_threats_logged) else stringResource(R.string.audit_active_defense),
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.outline
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -527,7 +527,7 @@ fun SecurityLogItemCard(
                     Text(
                         text = formattedTime,
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.outline,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 10.sp
                     )
                 }
@@ -535,7 +535,7 @@ fun SecurityLogItemCard(
                 Text(
                     text = log.details,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.outline,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

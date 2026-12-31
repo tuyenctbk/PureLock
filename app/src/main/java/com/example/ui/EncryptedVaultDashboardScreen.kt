@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -227,6 +228,7 @@ fun EncryptedVaultDashboardScreen(
                 .padding(innerPadding)
         ) {
             val isWideScreen = maxWidth >= 720.dp
+            val vaultListState = rememberLazyListState()
             val activeDetailItem = remember(displayedItems, selectedDetailItemId) {
                 displayedItems.find { it.id == selectedDetailItemId } ?: displayedItems.firstOrNull()
             }
@@ -234,6 +236,7 @@ fun EncryptedVaultDashboardScreen(
             @Composable
             fun VaultListColumn(columnModifier: Modifier = Modifier) {
                 LazyColumn(
+                    state = vaultListState,
                     modifier = columnModifier,
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -319,30 +322,35 @@ fun EncryptedVaultDashboardScreen(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.weight(1f)
                         ) {
                             PureLockLogoEmblem(
                                 size = 38.dp,
                                 showGlowRing = false,
                                 badgeBackground = MaterialTheme.colorScheme.primaryContainer
                             )
-                            Column {
+                            Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = stringResource(R.string.vault_dashboard_title),
+                                    text = stringResource(R.string.nav_vault),
                                     style = MaterialTheme.typography.titleLarge,
                                     fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
                                     text = stringResource(R.string.vault_dashboard_subtitle),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.outline
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                             }
                         }
 
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(0.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             if (selectedCategory == VaultFilterCategory.TRASH && trashVaultItems.isNotEmpty()) {
@@ -592,7 +600,7 @@ fun EncryptedVaultDashboardScreen(
                                     Text(
                                         text = stringResource(R.string.donation_banner_subtitle),
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.outline
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                                 FilledTonalButton(
@@ -810,7 +818,12 @@ fun EncryptedVaultDashboardScreen(
                                 isSelected = item.id in validSelectedIds,
                                 isDetailSelected = isWideScreen && activeDetailItem?.id == item.id,
                                 onClickItem = {
-                                    selectedDetailItemId = item.id
+                                    if (isWideScreen) {
+                                        selectedDetailItemId = item.id
+                                    } else if (selectedCategory != VaultFilterCategory.TRASH && item.category != "NOTE") {
+                                        revealedItemIds = if (isRevealed) revealedItemIds - item.id else revealedItemIds + item.id
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    }
                                 },
                                 totpConfig = totpConfig,
                                 totpClockMillis = totpClockMillis,
@@ -923,6 +936,17 @@ fun EncryptedVaultDashboardScreen(
                         totpClockMillis = totpClockMillis,
                         passwordHistoryCount = activeDetailItem?.let { passwordHistoryMap[it.id]?.size } ?: 0,
                         isRecentlyCopied = activeCopiedItemId == activeDetailItem?.id,
+                        isSecretRevealed = activeDetailItem?.id in revealedItemIds,
+                        onToggleRevealSecret = {
+                            activeDetailItem?.let { item ->
+                                revealedItemIds = if (item.id in revealedItemIds) {
+                                    revealedItemIds - item.id
+                                } else {
+                                    revealedItemIds + item.id
+                                }
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
+                        },
                         onCopySecret = {
                             activeDetailItem?.let {
                                 viewModel.copyVaultItemToClipboard(it)

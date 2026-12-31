@@ -179,7 +179,7 @@ fun InvisibleSuiteScreen(
                         Text(
                             text = stringResource(R.string.suite_header_subtitle),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.outline
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -303,56 +303,64 @@ fun InvisibleSuiteScreen(
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.suite_lock_method), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                        Row(
+                        LazyRow(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            FilterChip(
-                                selected = securityType == "PIN",
-                                onClick = { viewModel.setSecurityType("PIN") },
-                                label = { Text(stringResource(R.string.lock_mode_pin), fontSize = 11.sp) },
-                                leadingIcon = { Icon(Icons.Default.Pin, contentDescription = null, modifier = Modifier.size(13.dp)) },
-                                modifier = Modifier.weight(1f).testTag("chip_security_pin")
-                            )
-                            FilterChip(
-                                selected = securityType == "PATTERN",
-                                onClick = {
-                                    val parsed = masterPattern.split(',').mapNotNull { it.trim().toIntOrNull() }.filter { it in 1..9 }
-                                    if (parsed.size >= 4) {
-                                        viewModel.setSecurityType("PATTERN")
-                                    } else {
-                                        newPatternNodes = emptyList()
-                                        activatePatternAfterSave = true
-                                        showChangePatternDialog = true
-                                    }
-                                },
-                                label = { Text(stringResource(R.string.lock_mode_pattern), fontSize = 11.sp) },
-                                leadingIcon = { Icon(Icons.Default.Pattern, contentDescription = null, modifier = Modifier.size(13.dp)) },
-                                modifier = Modifier.weight(1f).testTag("chip_security_pattern")
-                            )
-                            FilterChip(
-                                selected = securityType == "KNOCK",
-                                onClick = {
-                                    val parsed = masterKnock.split(',').mapNotNull { it.trim().toIntOrNull() }.filter { it in 1..4 }
-                                    if (parsed.size >= 3) {
-                                        viewModel.setSecurityType("KNOCK")
-                                    } else {
-                                        newKnockList = emptyList()
-                                        activateKnockAfterSave = true
-                                        showChangeKnockDialog = true
-                                    }
-                                },
-                                label = { Text(stringResource(R.string.lock_mode_knock), fontSize = 11.sp) },
-                                leadingIcon = { Icon(Icons.Default.TouchApp, contentDescription = null, modifier = Modifier.size(13.dp)) },
-                                modifier = Modifier.weight(1f).testTag("chip_security_knock")
-                            )
-                            FilterChip(
-                                selected = securityType == "BIOMETRIC",
-                                onClick = { viewModel.setSecurityType("BIOMETRIC") },
-                                label = { Text(stringResource(R.string.lock_mode_biometric), fontSize = 11.sp) },
-                                leadingIcon = { Icon(Icons.Default.Fingerprint, contentDescription = null, modifier = Modifier.size(13.dp)) },
-                                modifier = Modifier.weight(1f).testTag("chip_security_biometric")
-                            )
+                            item {
+                                FilterChip(
+                                    selected = securityType == "PIN",
+                                    onClick = { viewModel.setSecurityType("PIN") },
+                                    label = { Text(stringResource(R.string.lock_mode_pin), fontSize = 12.sp, maxLines = 1) },
+                                    leadingIcon = { Icon(Icons.Default.Pin, contentDescription = null, modifier = Modifier.size(14.dp)) },
+                                    modifier = Modifier.testTag("chip_security_pin")
+                                )
+                            }
+                            item {
+                                FilterChip(
+                                    selected = securityType == "PATTERN",
+                                    onClick = {
+                                        val parsed = masterPattern.split(',').mapNotNull { it.trim().toIntOrNull() }.filter { it in 1..9 }
+                                        if (parsed.size >= 4) {
+                                            viewModel.setSecurityType("PATTERN")
+                                        } else {
+                                            newPatternNodes = emptyList()
+                                            activatePatternAfterSave = true
+                                            showChangePatternDialog = true
+                                        }
+                                    },
+                                    label = { Text(stringResource(R.string.lock_mode_pattern), fontSize = 12.sp, maxLines = 1) },
+                                    leadingIcon = { Icon(Icons.Default.Pattern, contentDescription = null, modifier = Modifier.size(14.dp)) },
+                                    modifier = Modifier.testTag("chip_security_pattern")
+                                )
+                            }
+                            item {
+                                FilterChip(
+                                    selected = securityType == "KNOCK",
+                                    onClick = {
+                                        val parsed = masterKnock.split(',').mapNotNull { it.trim().toIntOrNull() }.filter { it in 1..4 }
+                                        if (parsed.size >= 3) {
+                                            viewModel.setSecurityType("KNOCK")
+                                        } else {
+                                            newKnockList = emptyList()
+                                            activateKnockAfterSave = true
+                                            showChangeKnockDialog = true
+                                        }
+                                    },
+                                    label = { Text(stringResource(R.string.lock_mode_knock), fontSize = 12.sp, maxLines = 1) },
+                                    leadingIcon = { Icon(Icons.Default.TouchApp, contentDescription = null, modifier = Modifier.size(14.dp)) },
+                                    modifier = Modifier.testTag("chip_security_knock")
+                                )
+                            }
+                            item {
+                                FilterChip(
+                                    selected = securityType == "BIOMETRIC",
+                                    onClick = { viewModel.setSecurityType("BIOMETRIC") },
+                                    label = { Text(stringResource(R.string.lock_mode_biometric), fontSize = 12.sp, maxLines = 1) },
+                                    leadingIcon = { Icon(Icons.Default.Fingerprint, contentDescription = null, modifier = Modifier.size(14.dp)) },
+                                    modifier = Modifier.testTag("chip_security_biometric")
+                                )
+                            }
                         }
                     }
 
@@ -446,7 +454,7 @@ fun InvisibleSuiteScreen(
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.suite_decoy_label), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                        Text(stringResource(R.string.suite_decoy_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline)
+                        Text(stringResource(R.string.suite_decoy_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
                         val activeDecoy = when {
                             decoyType == "FAKE_CRASH" -> "FAKE_CRASH"
@@ -548,7 +556,7 @@ fun InvisibleSuiteScreen(
                                 Text(
                                     text = stringResource(R.string.shake_to_lock_desc),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.outline,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.weight(1f)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
@@ -624,7 +632,7 @@ fun InvisibleSuiteScreen(
                             Text(
                                 text = if (inactivityTimeoutSec <= 0) stringResource(R.string.suite_timeout_immediate) else stringResource(R.string.suite_timeout_seconds_format, inactivityTimeoutSec),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.outline
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -649,7 +657,7 @@ fun InvisibleSuiteScreen(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(stringResource(R.string.suite_grace_period_title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                                Text(stringResource(R.string.suite_grace_period_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline)
+                                Text(stringResource(R.string.suite_grace_period_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             val graceTitle = stringResource(R.string.suite_grace_period_title)
                             val graceDesc = stringResource(R.string.suite_grace_period_dialog_desc)
@@ -657,40 +665,45 @@ fun InvisibleSuiteScreen(
                                 Icon(Icons.Default.Info, contentDescription = stringResource(R.string.details), tint = MaterialTheme.colorScheme.outline, modifier = Modifier.size(18.dp))
                             }
                         }
-                        Row(
+                        LazyRow(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            FilterChip(
-                                selected = gracePeriodMs <= 0L && gracePeriodMs != -1L,
-                                onClick = { viewModel.updateGracePeriodMs(0L) },
-                                label = { Text(stringResource(R.string.duration_sec_short, 0), fontSize = 11.sp) },
-                                modifier = Modifier.weight(1f)
-                            )
-                            FilterChip(
-                                selected = gracePeriodMs == 30_000L,
-                                onClick = { viewModel.updateGracePeriodMs(30_000L) },
-                                label = { Text(stringResource(R.string.duration_sec_short, 30), fontSize = 11.sp) },
-                                modifier = Modifier.weight(1f)
-                            )
-                            FilterChip(
-                                selected = gracePeriodMs == 60_000L,
-                                onClick = { viewModel.updateGracePeriodMs(60_000L) },
-                                label = { Text(stringResource(R.string.duration_min_short, 1), fontSize = 11.sp) },
-                                modifier = Modifier.weight(1f)
-                            )
-                            FilterChip(
-                                selected = gracePeriodMs == 300_000L,
-                                onClick = { viewModel.updateGracePeriodMs(300_000L) },
-                                label = { Text(stringResource(R.string.duration_min_short, 5), fontSize = 11.sp) },
-                                modifier = Modifier.weight(1f)
-                            )
-                            FilterChip(
-                                selected = gracePeriodMs == -1L,
-                                onClick = { viewModel.updateGracePeriodMs(-1L) },
-                                label = { Text(stringResource(R.string.grace_period_screen_off), fontSize = 10.sp) },
-                                modifier = Modifier.weight(1.4f)
-                            )
+                            item {
+                                FilterChip(
+                                    selected = gracePeriodMs <= 0L && gracePeriodMs != -1L,
+                                    onClick = { viewModel.updateGracePeriodMs(0L) },
+                                    label = { Text(stringResource(R.string.duration_sec_short, 0), fontSize = 12.sp, maxLines = 1) }
+                                )
+                            }
+                            item {
+                                FilterChip(
+                                    selected = gracePeriodMs == 30_000L,
+                                    onClick = { viewModel.updateGracePeriodMs(30_000L) },
+                                    label = { Text(stringResource(R.string.duration_sec_short, 30), fontSize = 12.sp, maxLines = 1) }
+                                )
+                            }
+                            item {
+                                FilterChip(
+                                    selected = gracePeriodMs == 60_000L,
+                                    onClick = { viewModel.updateGracePeriodMs(60_000L) },
+                                    label = { Text(stringResource(R.string.duration_min_short, 1), fontSize = 12.sp, maxLines = 1) }
+                                )
+                            }
+                            item {
+                                FilterChip(
+                                    selected = gracePeriodMs == 300_000L,
+                                    onClick = { viewModel.updateGracePeriodMs(300_000L) },
+                                    label = { Text(stringResource(R.string.duration_min_short, 5), fontSize = 12.sp, maxLines = 1) }
+                                )
+                            }
+                            item {
+                                FilterChip(
+                                    selected = gracePeriodMs == -1L,
+                                    onClick = { viewModel.updateGracePeriodMs(-1L) },
+                                    label = { Text(stringResource(R.string.grace_period_screen_off), fontSize = 12.sp, maxLines = 1) }
+                                )
+                            }
                         }
                     }
 
@@ -708,7 +721,7 @@ fun InvisibleSuiteScreen(
                                 Text(
                                     text = if (clipboardAutoClearSec <= 0) stringResource(R.string.clipboard_delay_disabled) else stringResource(R.string.suite_clipboard_autoclear_format, clipboardAutoClearSec),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.outline
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                             val clipTitle = stringResource(R.string.clipboard_clear_delay_title)
@@ -742,7 +755,7 @@ fun InvisibleSuiteScreen(
                     // Trash Auto-Purge Period
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.trash_purge), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                        Text(stringResource(R.string.trash_banner_info, trashPurgeDays), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.outline)
+                        Text(stringResource(R.string.trash_banner_info, trashPurgeDays), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -844,7 +857,7 @@ fun InvisibleSuiteScreen(
                                 Text(
                                     text = stringResource(if (donationEngagementState.isActiveSupporter) R.string.donation_supporter_active_desc else R.string.settings_support_card_desc),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.outline
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -895,7 +908,7 @@ fun InvisibleSuiteScreen(
                         Text(
                             text = stringResource(R.string.suite_architecture_footer),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.outline,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
                         )
                     }

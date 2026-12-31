@@ -144,21 +144,26 @@ fun PrivatePhotoVaultTab(
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(photos, key = { it.id }) { photo ->
-                        val bitmap by produceState<ImageBitmap?>(
-                            initialValue = PrivatePhotoThumbCache.get(photo.id),
+                        val cachedThumb = remember(photo.id) { PrivatePhotoThumbCache.get(photo.id) }
+                        val loadState by produceState<Pair<ImageBitmap?, Boolean>>(
+                            initialValue = cachedThumb to false,
                             key1 = photo.id
                         ) {
-                            if (value == null) {
+                            if (value.first == null) {
                                 val decoded = withContext(Dispatchers.IO) {
                                     val bytes = loadThumbnailBytes(photo.id) ?: return@withContext null
                                     decodeSampledBytes(bytes, maxDimPx = 420)
                                 }
                                 if (decoded != null) {
                                     PrivatePhotoThumbCache.put(photo.id, decoded)
-                                    value = decoded
+                                    value = decoded to false
+                                } else {
+                                    value = null to true
                                 }
                             }
                         }
+                        val currentBitmap = loadState.first
+                        val loadFailed = loadState.second
 
                         Surface(
                             color = MaterialTheme.colorScheme.surface,
@@ -177,13 +182,21 @@ fun PrivatePhotoVaultTab(
                                         .height(136.dp)
                                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f))
                                 ) {
-                                    val currentBitmap = bitmap
                                     if (currentBitmap != null) {
                                         Image(
                                             bitmap = currentBitmap,
                                             contentDescription = stringResource(R.string.cd_private_photo_preview),
                                             modifier = Modifier.fillMaxSize(),
                                             contentScale = ContentScale.Crop
+                                        )
+                                    } else if (loadFailed) {
+                                        Icon(
+                                            imageVector = Icons.Default.BrokenImage,
+                                            contentDescription = stringResource(R.string.private_photos_load_failed),
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier
+                                                .size(28.dp)
+                                                .align(Alignment.Center)
                                         )
                                     } else {
                                         CircularProgressIndicator(
@@ -230,7 +243,7 @@ fun PrivatePhotoVaultTab(
                                             LocaleDateFormatter.formatShortDateTime(photo.addedTimestamp)
                                         },
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.outline,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         fontSize = 10.sp
                                     )
                                 }

@@ -85,7 +85,7 @@ fun TotpQrExportDialog(
                         Text(
                             text = item.username,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.outline,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
                         )
                     }
@@ -133,7 +133,7 @@ fun TotpQrExportDialog(
                 Text(
                     text = stringResource(R.string.totp_qr_privacy_note),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.outline,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
 

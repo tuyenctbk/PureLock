@@ -231,7 +231,7 @@ fun KnockCodeDrawer(
         Text(
             text = stringResource(R.string.lock_knock_stealth_rhythm, currentKnocks.size),
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.outline
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
         Surface(

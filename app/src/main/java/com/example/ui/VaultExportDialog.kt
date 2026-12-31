@@ -144,7 +144,7 @@ fun VaultExportDialog(
                                     Text(
                                         text = stringResource(descRes),
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.outline
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                             }
@@ -160,7 +160,7 @@ fun VaultExportDialog(
                     fontWeight = FontWeight.SemiBold
                 )
 
-                // Master PIN confirmation gate
+                // Master PIN confirmation gate (fail-closed if credential unavailable)
                 if (expectedMasterPin.isNotBlank()) {
                     OutlinedTextField(
                         value = enteredPin,
@@ -189,14 +189,20 @@ fun VaultExportDialog(
                             .fillMaxWidth()
                             .testTag("input_export_master_pin")
                     )
+                } else {
+                    Text(
+                        text = stringResource(R.string.vault_export_pin_unavailable_error),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
             }
         },
         confirmButton = {
             Button(
-                enabled = exportableCount > 0 && (expectedMasterPin.isBlank() || enteredPin.isNotBlank()),
+                enabled = exportableCount > 0 && expectedMasterPin.isNotBlank() && enteredPin.isNotBlank(),
                 onClick = {
-                    if (VaultPortableExporter.verifyExportPin(enteredPin, expectedMasterPin)) {
+                    if (expectedMasterPin.isNotBlank() && VaultPortableExporter.verifyExportPin(enteredPin, expectedMasterPin)) {
                         onExportAuthorized(selectedFormat)
                     } else {
                         pinError = true

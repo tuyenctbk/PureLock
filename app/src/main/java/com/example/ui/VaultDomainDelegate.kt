@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -197,6 +198,10 @@ class VaultDomainDelegate(
     private val _isImportingPhotos = MutableStateFlow(false)
     val isImportingPhotos: StateFlow<Boolean> = _isImportingPhotos.asStateFlow()
 
+    init {
+        refreshPrivatePhotos()
+    }
+
     fun refreshPrivatePhotos() {
         coroutineScope.launch(Dispatchers.IO) {
             _privatePhotos.value = photoVaultManager.listPhotos()
@@ -330,8 +335,9 @@ class VaultDomainDelegate(
         format: VaultExportFormat
     ): Int = withContext(Dispatchers.IO) {
         try {
+            val activeItems = repository.activeVaultItems.first()
             val result = VaultPortableExporter.exportVault(
-                items = encryptedVaultItems.value,
+                items = activeItems,
                 format = format
             )
             application.contentResolver.openOutputStream(uri)?.use { out ->
@@ -373,9 +379,10 @@ class VaultDomainDelegate(
 
     suspend fun previewCsvImport(uri: Uri): CsvImportPreview? = withContext(Dispatchers.IO) {
         val csvText = CsvVaultImporter.readCsvFromUri(application, uri) ?: return@withContext null
+        val activeItems = repository.activeVaultItems.first()
         CsvVaultImporter.parseAndPreview(
             csvText = csvText,
-            existingItems = encryptedVaultItems.value
+            existingItems = activeItems
         )
     }
 

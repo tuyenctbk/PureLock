@@ -136,7 +136,7 @@ fun CalculatorDisguiseView(
                     Text(
                         text = displayExpr.ifEmpty { " " },
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.outline,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1
                     )
                     val displayResultText = if (resultText == "Error") {
@@ -334,7 +334,7 @@ fun FakeCrashDecoyView(
                         Text(
                             text = stringResource(R.string.lock_fake_crash_system_alert),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.outline
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -349,7 +349,7 @@ fun FakeCrashDecoyView(
                 Text(
                     text = stringResource(R.string.lock_fake_crash_exception_detail),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.outline
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 if (showReportToast) {

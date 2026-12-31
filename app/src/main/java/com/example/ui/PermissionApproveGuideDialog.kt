@@ -92,7 +92,7 @@ fun PermissionApproveGuideDialog(
                             Text(
                                 text = stringResource(R.string.perm_guide_diagnostics),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.outline
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -483,7 +483,7 @@ private fun PermissionCard(
             Text(
                 text = stringResource(item.descRes),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.outline
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             // Expandable Step-by-Step Instructions

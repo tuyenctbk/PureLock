@@ -114,7 +114,7 @@ class PureLockRepository(
         item: EncryptedVaultEntity,
         source: com.example.service.PasswordChangeSource = com.example.service.PasswordChangeSource.MANUAL_EDIT
     ) {
-        val existing = encryptedVaultDao.getAllVaultItems().first().firstOrNull { it.id == item.id }
+        val existing = encryptedVaultDao.getVaultItemById(item.id)
         if (existing != null && existing.secretContent != item.secretContent) {
             com.example.service.VaultPasswordHistoryStore.recordSecretTransition(
                 userSettingDao = userSettingDao,
@@ -126,6 +126,7 @@ class PureLockRepository(
         }
         encryptedVaultDao.updateVaultItem(item.copy(updatedTimestamp = System.currentTimeMillis()))
         logSecurityEvent("VAULT_ITEM_UPDATED", "Encrypted ${item.category} credential updated: ${item.title}")
+        com.example.service.VaultWidgetProvider.requestUpdate(context)
     }
 
     suspend fun rollbackVaultItemSecret(
@@ -184,14 +185,25 @@ class PureLockRepository(
 
     suspend fun purgeTrashVault(purgeDays: Int) = withContext(Dispatchers.IO) {
         val cutoff = System.currentTimeMillis() - (purgeDays.toLong() * 24 * 60 * 60 * 1000)
+        val doomedIds = encryptedVaultDao.getTrashVaultItems().first()
+            .filter { it.deletedTimestamp <= cutoff }
+            .map { it.id }
+            .toSet()
         val purgedCount = encryptedVaultDao.purgeOldTrash(cutoff)
+        if (doomedIds.isNotEmpty()) {
+            com.example.service.VaultPasswordHistoryStore.clearForItems(userSettingDao, doomedIds)
+        }
         if (purgedCount > 0) {
             logSecurityEvent("TRASH_AUTO_PURGED", "Purged $purgedCount items older than $purgeDays days from Trash Bin.")
         }
     }
 
     suspend fun emptyTrashVault() {
+        val doomedIds = encryptedVaultDao.getTrashVaultItems().first().map { it.id }.toSet()
         val count = encryptedVaultDao.emptyTrash()
+        if (doomedIds.isNotEmpty()) {
+            com.example.service.VaultPasswordHistoryStore.clearForItems(userSettingDao, doomedIds)
+        }
         logSecurityEvent("TRASH_EMPTIED", "Trash Bin emptied: $count items permanently deleted.")
     }
 

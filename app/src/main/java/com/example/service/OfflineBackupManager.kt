@@ -479,17 +479,28 @@ class OfflineBackupManager(context: Context) {
                 }
 
                 // Restore Vault Items (deduplicated, preserving isFavorite and updatedTimestamp)
-                if (backupDataObj.has("vaultItems")) {
+                val oldIdToNewId = if (backupDataObj.has("vaultItems")) {
                     restoreVaultItems(db, backupDataObj.getJSONArray("vaultItems"))
+                } else {
+                    emptyMap()
                 }
 
-                // Merge encrypted password history when present in archive
+                // Merge encrypted password history remapped to newly assigned Room IDs
                 if (backupDataObj.has("passwordHistory")) {
                     val incoming = VaultPasswordHistoryStore.decode(backupDataObj.optString("passwordHistory", ""))
                     if (incoming.isNotEmpty()) {
-                        val existing = VaultPasswordHistoryStore.loadMap(db.userSettingDao())
-                        val merged = VaultPasswordHistoryStore.mergeMaps(existing, incoming)
-                        VaultPasswordHistoryStore.saveMap(db.userSettingDao(), merged)
+                        val remapped = if (oldIdToNewId.isNotEmpty()) {
+                            incoming.mapNotNull { (oldId, history) ->
+                                oldIdToNewId[oldId]?.let { newId -> newId to history }
+                            }.toMap()
+                        } else {
+                            emptyMap()
+                        }
+                        if (remapped.isNotEmpty()) {
+                            val existing = VaultPasswordHistoryStore.loadMap(db.userSettingDao())
+                            val merged = VaultPasswordHistoryStore.mergeMaps(existing, remapped)
+                            VaultPasswordHistoryStore.saveMap(db.userSettingDao(), merged)
+                        }
                     }
                 }
             }
@@ -541,12 +552,14 @@ class OfflineBackupManager(context: Context) {
         }
     }
 
-    private suspend fun restoreVaultItems(db: PureLockDatabase, vaultArray: JSONArray) {
-        val existingVaultKeys = db.encryptedVaultDao().getAllVaultItems().first()
-            .map { "${it.title}|${it.secretContent}|${it.category}|${it.timestamp}" }
-            .toMutableSet()
+    private suspend fun restoreVaultItems(db: PureLockDatabase, vaultArray: JSONArray): Map<Long, Long> {
+        val existingByKey = db.encryptedVaultDao().getAllVaultItems().first()
+            .associateBy { "${it.title}|${it.secretContent}|${it.category}|${it.timestamp}" }
+            .toMutableMap()
+        val oldIdToNewId = mutableMapOf<Long, Long>()
         for (i in 0 until vaultArray.length()) {
             val itemObj = vaultArray.getJSONObject(i)
+            val oldId = itemObj.optLong("id", 0L)
             val ts = itemObj.optLong("timestamp", System.currentTimeMillis())
             val entity = EncryptedVaultEntity(
                 id = 0L,
@@ -564,10 +577,19 @@ class OfflineBackupManager(context: Context) {
                 deletedTimestamp = itemObj.optLong("deletedTimestamp", 0L)
             )
             val key = "${entity.title}|${entity.secretContent}|${entity.category}|${entity.timestamp}"
-            if (existingVaultKeys.add(key)) {
-                db.encryptedVaultDao().insertVaultItem(entity)
+            val existing = existingByKey[key]
+            val targetId = if (existing == null) {
+                val insertedId = db.encryptedVaultDao().insertVaultItem(entity)
+                existingByKey[key] = entity.copy(id = insertedId)
+                insertedId
+            } else {
+                existing.id
+            }
+            if (oldId > 0L && targetId > 0L) {
+                oldIdToNewId[oldId] = targetId
             }
         }
+        return oldIdToNewId
     }
 
     private fun deriveKeyBytes(passphrase: String, salt: ByteArray, iterations: Int): ByteArray {

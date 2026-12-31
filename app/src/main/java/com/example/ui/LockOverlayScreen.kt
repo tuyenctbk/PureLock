@@ -29,6 +29,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -157,7 +158,8 @@ fun LockOverlayScreen(
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     vibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 90, 50, 90), -1))
                 } else {
-                    vibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 90, 50, 90), -1))
+                    @Suppress("DEPRECATION")
+                    vibrator.vibrate(longArrayOf(0, 90, 50, 90), -1)
                 }
             } else {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -416,6 +418,7 @@ fun LockOverlayScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = if (isTvMode) 640.dp else 420.dp)
+                .verticalScroll(rememberScrollState())
         ) {
             // Header Shield Badge with smooth unlock animation feedback
             val animatedScale by animateFloatAsState(

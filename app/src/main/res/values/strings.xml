@@ -940,5 +940,13 @@
     <!-- Dual-Pane Vault Layout on Tablets & Foldables -->
     <string name="vault_detail_empty_title">No Entry Selected</string>
     <string name="vault_detail_empty_desc">Select an entry from the list to view encrypted credentials, live 2FA codes, and password history.</string>
+    <string name="vault_detail_view_history_btn">History</string>
+    <string name="vault_detail_created_format">Created: %1$s</string>
+    <string name="vault_detail_updated_format">Updated: %1$s</string>
+    <string name="vault_export_pin_unavailable_error">Master PIN could not be verified. Lock and unlock PureLock to retry before exporting.</string>
+    <string name="private_photos_load_failed">Unable to decrypt photo</string>
+    <string name="private_photos_delete_confirm_title">Delete Private Photo?</string>
+    <string name="private_photos_delete_confirm_desc">Permanently delete \"%1$s\" from your encrypted vault? This cannot be undone.</string>
+    <string name="splash_crypto_spec">SQLCipher AES-256 • Keystore TEE</string>
 </resources>
 

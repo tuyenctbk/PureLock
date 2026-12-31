@@ -52,6 +52,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
 @Composable
 fun TotpQrScannerDialog(
@@ -68,7 +69,9 @@ fun TotpQrScannerDialog(
     }
     var isTorchOn by remember { mutableStateOf(false) }
     var activeCamera by remember { mutableStateOf<Camera?>(null) }
-    var isScanningActive by remember { mutableStateOf(true) }
+    var cameraProviderRef by remember { mutableStateOf<ProcessCameraProvider?>(null) }
+    val isDisposed = remember { AtomicBoolean(false) }
+    val hasScanned = remember { AtomicBoolean(false) }
     var isDecodingGalleryImage by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -106,6 +109,7 @@ fun TotpQrScannerDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(
             usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
             dismissOnBackPress = true,
             dismissOnClickOutside = false
         )
@@ -121,7 +125,15 @@ fun TotpQrScannerDialog(
                     // Live CameraX Preview & Analyzer
                     val cameraExecutor = remember { Executors.newSingleThreadExecutor() }
                     DisposableEffect(Unit) {
+                        isDisposed.set(false)
                         onDispose {
+                            isDisposed.set(true)
+                            try {
+                                activeCamera?.cameraControl?.enableTorch(false)
+                            } catch (_: Exception) {}
+                            try {
+                                cameraProviderRef?.unbindAll()
+                            } catch (_: Exception) {}
                             cameraExecutor.shutdown()
                         }
                     }
@@ -135,6 +147,11 @@ fun TotpQrScannerDialog(
                             cameraProviderFuture.addListener({
                                 try {
                                     val cameraProvider = cameraProviderFuture.get()
+                                    if (isDisposed.get()) {
+                                        cameraProvider.unbindAll()
+                                        return@addListener
+                                    }
+                                    cameraProviderRef = cameraProvider
                                     val preview = Preview.Builder().build().also {
                                         it.setSurfaceProvider(previewView.surfaceProvider)
                                     }
@@ -143,20 +160,20 @@ fun TotpQrScannerDialog(
                                         .build()
                                         .also { analysis ->
                                             analysis.setAnalyzer(cameraExecutor) { imageProxy ->
-                                                if (isScanningActive) {
-                                                    val rawText = TotpQrCodeDecoder.decodeImageProxy(imageProxy)
-                                                    if (!rawText.isNullOrBlank()) {
-                                                        isScanningActive = false
-                                                        imageProxy.close()
-                                                        coroutineScope.launch(Dispatchers.Main) {
-                                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                            val result = TotpQrCodeDecoder.parseQrPayload(rawText)
-                                                            onQrScanned(result)
+                                                try {
+                                                    if (!isDisposed.get() && !hasScanned.get()) {
+                                                        val rawText = TotpQrCodeDecoder.decodeImageProxy(imageProxy)
+                                                        if (!rawText.isNullOrBlank() && hasScanned.compareAndSet(false, true)) {
+                                                            coroutineScope.launch(Dispatchers.Main) {
+                                                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                                val result = TotpQrCodeDecoder.parseQrPayload(rawText)
+                                                                onQrScanned(result)
+                                                            }
                                                         }
-                                                        return@setAnalyzer
                                                     }
+                                                } finally {
+                                                    imageProxy.close()
                                                 }
-                                                imageProxy.close()
                                             }
                                         }
 

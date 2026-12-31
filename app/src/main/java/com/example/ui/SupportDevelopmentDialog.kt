@@ -125,7 +125,7 @@ fun SupportDevelopmentDialog(
                             Text(
                                 text = stringResource(R.string.donation_dialog_subtitle),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.outline,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -296,7 +296,7 @@ private fun GooglePlayDonationTabContent(
                             Text(
                                 text = stringResource(tier.subtitleRes),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.outline
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -488,7 +488,7 @@ private fun PayPalQrDonationTabContent(context: Context) {
         Text(
             text = stringResource(R.string.donation_paypal_qr_caption),
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.outline,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
 

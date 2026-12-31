@@ -51,11 +51,14 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Prevent plaintext screenshots, screen recording, and Recents thumbnails of the encrypted vault
-        window.setFlags(
-            android.view.WindowManager.LayoutParams.FLAG_SECURE,
-            android.view.WindowManager.LayoutParams.FLAG_SECURE
-        )
+        // Prevent plaintext screenshots, screen recording, and Recents thumbnails in release builds.
+        // Debug builds permit screenshots for local QA/AVD verification.
+        if (!BuildConfig.DEBUG) {
+            window.setFlags(
+                android.view.WindowManager.LayoutParams.FLAG_SECURE,
+                android.view.WindowManager.LayoutParams.FLAG_SECURE
+            )
+        }
         enableEdgeToEdge()
         shortcutActionState.value = intent?.getStringExtra("shortcut_action")
 
@@ -72,7 +75,12 @@ class MainActivity : FragmentActivity() {
             val hasSplashFinished by viewModel.hasSplashFinished.collectAsState()
             val appAuthenticated by viewModel.isAuthenticated.collectAsState()
 
-            PureLockTheme(themeMode = themeMode) {
+            val forceDarkBars = isOnboardingCompleted != true || !hasSplashFinished
+
+            PureLockTheme(
+                themeMode = themeMode,
+                forceDarkSystemBars = forceDarkBars
+            ) {
                 val context = androidx.compose.ui.platform.LocalContext.current
                 val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
 

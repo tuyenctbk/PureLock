@@ -1,11 +1,26 @@
 package com.example.ui.theme
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+
+private fun Context.findActivity(): Activity? {
+    var ctx = this
+    while (ctx is ContextWrapper) {
+        if (ctx is Activity) return ctx
+        ctx = ctx.baseContext
+    }
+    return null
+}
 
 private val DarkColorScheme = darkColorScheme(
     primary = SecurityBlueLight,
@@ -30,7 +45,7 @@ private val DarkColorScheme = darkColorScheme(
     surfaceVariant = MinimalDarkSurfaceVariant,
     onSurface = MinimalDarkOnSurface,
     onSurfaceVariant = Color(0xFF94A3B8),
-    outline = Color(0xFF334155),
+    outline = Color(0xFF475569),
     outlineVariant = Color(0xFF1E293B),
     surfaceContainer = Color(0xFF1E293B),
     surfaceContainerHigh = Color(0xFF334155)
@@ -59,7 +74,7 @@ private val AmoledDarkColorScheme = darkColorScheme(
     surfaceVariant = Color(0xFF111827),
     onSurface = Color(0xFFFFFFFF),
     onSurfaceVariant = Color(0xFF9CA3AF),
-    outline = Color(0xFF1F2937),
+    outline = Color(0xFF4B5563),
     outlineVariant = Color(0xFF111827),
     surfaceContainer = Color(0xFF0F172A),
     surfaceContainerHigh = Color(0xFF1E293B)
@@ -90,7 +105,7 @@ private val LightColorScheme = lightColorScheme(
     onSurfaceVariant = Color(0xFF334155),
     surfaceContainer = Color(0xFFEFF6FF),
     surfaceContainerHigh = Color(0xFFE2E8F0),
-    outline = MinimalLightOutline,
+    outline = Color(0xFF64748B),
     outlineVariant = Color(0xFFCBD5E1)
 )
 
@@ -111,7 +126,7 @@ private val EmeraldDarkColorScheme = darkColorScheme(
     surfaceVariant = EmeraldSurfaceVariant,
     onSurface = Color(0xFFECFDF5),
     onSurfaceVariant = Color(0xFF6EE7B7),
-    outline = Color(0xFF065F46),
+    outline = Color(0xFF10B981),
     outlineVariant = Color(0xFF042F2E)
 )
 
@@ -132,7 +147,7 @@ private val SapphireDarkColorScheme = darkColorScheme(
     surfaceVariant = SapphireSurfaceVariant,
     onSurface = Color(0xFFF0F9FF),
     onSurfaceVariant = Color(0xFF7DD3FC),
-    outline = Color(0xFF0369A1),
+    outline = Color(0xFF38BDF8),
     outlineVariant = Color(0xFF0C4A6E)
 )
 
@@ -145,6 +160,7 @@ fun PureLockTheme(
         else -> isSystemInDarkTheme()
     },
     dynamicColor: Boolean = false,
+    forceDarkSystemBars: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when (themeMode) {
@@ -171,6 +187,20 @@ fun PureLockTheme(
                 DarkColorScheme
             } else {
                 LightColorScheme
+            }
+        }
+    }
+
+    val view = LocalView.current
+    val useDarkBars = darkTheme || forceDarkSystemBars
+    if (!view.isInEditMode) {
+        androidx.compose.runtime.LaunchedEffect(useDarkBars, view) {
+            val window = view.context.findActivity()?.window
+            if (window != null) {
+                WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = !useDarkBars
+                    isAppearanceLightNavigationBars = !useDarkBars
+                }
             }
         }
     }
