@@ -1,6 +1,17 @@
 package com.example.ui
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -180,400 +191,444 @@ fun VaultEntryDetailPane(
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.18f))
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 88.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            // Header: Category, Title, Pin/Favorite Toggles & Actions
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top
+        AnimatedContent(
+            targetState = item,
+            contentKey = { it.id },
+            transitionSpec = {
+                fadeIn(tween(200)) togetherWith fadeOut(tween(140))
+            },
+            label = "DetailPaneItemTransition"
+        ) { displayItem ->
+            val detailCategoryColor = when (displayItem.category.uppercase()) {
+                "PASSWORD" -> MaterialTheme.colorScheme.primary
+                "NOTE" -> MaterialTheme.colorScheme.secondary
+                "CARD" -> StatusSuccess
+                "CODE_2FA" -> StatusPurpleAccent
+                "PIN" -> StatusWarning
+                else -> MaterialTheme.colorScheme.tertiary
+            }
+            val detailCategoryIcon = when (displayItem.category.uppercase()) {
+                "PASSWORD" -> Icons.Default.Key
+                "NOTE" -> Icons.Default.Description
+                "CARD" -> Icons.Default.CreditCard
+                "CODE_2FA" -> Icons.Default.QrCode
+                "PIN" -> Icons.Default.Pin
+                else -> Icons.Default.Lock
+            }
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 88.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                // Header: Category, Title, Pin/Favorite Toggles & Actions
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.Top
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(46.dp)
-                            .clip(CircleShape)
-                            .background(categoryColor.copy(alpha = 0.16f)),
-                        contentAlignment = Alignment.Center
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.weight(1f)
                     ) {
-                        Icon(
-                            imageVector = categoryIcon,
-                            contentDescription = null,
-                            tint = categoryColor,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Surface(
-                                shape = RoundedCornerShape(6.dp),
-                                color = categoryColor.copy(alpha = 0.15f)
-                            ) {
-                                Text(
-                                    text = item.category.uppercase(),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = categoryColor,
-                                    fontSize = 10.sp,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                )
-                            }
-                            if (item.isPinned) {
-                                Icon(
-                                    imageVector = Icons.Default.PushPin,
-                                    contentDescription = stringResource(R.string.cd_pinned),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(14.dp)
-                                )
-                            }
-                        }
-                        Text(
-                            text = item.title,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-
-                // Action Bar (Favorite, Pin, Edit, Trash/Restore)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (!isInTrash) {
-                        IconButton(
-                            onClick = onToggleFavorite,
-                            modifier = Modifier.testTag("btn_detail_fav")
+                        Box(
+                            modifier = Modifier
+                                .size(46.dp)
+                                .clip(CircleShape)
+                                .background(detailCategoryColor.copy(alpha = 0.16f)),
+                            contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = if (item.isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
-                                contentDescription = stringResource(R.string.cd_favorite),
-                                tint = if (item.isFavorite) StatusWarning else MaterialTheme.colorScheme.outline
+                                imageVector = detailCategoryIcon,
+                                contentDescription = null,
+                                tint = detailCategoryColor,
+                                modifier = Modifier.size(24.dp)
                             )
-                        }
-                        IconButton(
-                            onClick = onTogglePin,
-                            modifier = Modifier.testTag("btn_detail_pin")
-                        ) {
-                            Icon(
-                                imageVector = if (item.isPinned) Icons.Default.PushPin else Icons.Outlined.PushPin,
-                                contentDescription = stringResource(
-                                    if (item.isPinned) R.string.vault_action_unpin else R.string.vault_action_pin
-                                ),
-                                tint = if (item.isPinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
-                            )
-                        }
-                        IconButton(
-                            onClick = onEdit,
-                            modifier = Modifier.testTag("btn_detail_edit")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Edit,
-                                contentDescription = stringResource(R.string.cd_edit),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        IconButton(
-                            onClick = onMoveToTrash,
-                            modifier = Modifier.testTag("btn_detail_trash")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.DeleteOutline,
-                                contentDescription = stringResource(R.string.cd_trash),
-                                tint = MaterialTheme.colorScheme.error
-                            )
-                        }
-                    } else {
-                        IconButton(
-                            onClick = onRestore,
-                            modifier = Modifier.testTag("btn_detail_restore")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.RestoreFromTrash,
-                                contentDescription = stringResource(R.string.cd_restore),
-                                tint = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                        IconButton(
-                            onClick = onPermanentDelete,
-                            modifier = Modifier.testTag("btn_detail_delete_forever")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.DeleteForever,
-                                contentDescription = stringResource(R.string.cd_delete_permanently),
-                                tint = MaterialTheme.colorScheme.error
-                            )
-                        }
-                    }
-                }
-            }
-
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.12f))
-
-            // Live 2FA Authenticator Block if applicable
-            if (totpSnapshot != null) {
-                Text(
-                    text = stringResource(R.string.vault_filter_2fa),
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                TotpLiveCodeBlock(
-                    itemId = item.id,
-                    snapshot = totpSnapshot,
-                    rawSecret = item.secretContent,
-                    isSecretRevealed = isSecretRevealed,
-                    isRecentlyCopied = isRecentlyCopied,
-                    onCopyLiveCode = onCopyLiveTotp,
-                    onToggleRevealRawSecret = onToggleRevealSecret
-                )
-
-                // 2FA Actions (Show QR Code)
-                OutlinedButton(
-                    onClick = onShowTotpQr,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_detail_show_totp_qr")
-                ) {
-                    Icon(Icons.Default.QrCode2, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.totp_qr_menu_action))
-                }
-            }
-
-            // Secret / Password Card (for non-2FA entries; TotpLiveCodeBlock already displays raw secret for 2FA)
-            if (totpSnapshot == null) {
-                Text(
-                    text = when (item.category.uppercase()) {
-                        "NOTE" -> stringResource(R.string.vault_field_note_content_label)
-                        else -> stringResource(R.string.vault_field_secret_label)
-                    },
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.12f)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = if (isSecretRevealed || item.category == "NOTE") item.secretContent else "••••••••••••••••••••",
-                                fontFamily = MonoFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = if (isSecretRevealed || item.category == "NOTE") 14.sp else 16.sp,
-                                letterSpacing = if (isSecretRevealed || item.category == "NOTE") 0.sp else 2.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (item.category != "NOTE") {
-                                    IconButton(
-                                        onClick = onToggleRevealSecret,
-                                        modifier = Modifier.testTag("btn_detail_reveal_secret")
-                                    ) {
-                                        Icon(
-                                            imageVector = if (isSecretRevealed) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                            contentDescription = stringResource(
-                                                if (isSecretRevealed) R.string.cd_mask_secret else R.string.cd_reveal_secret
-                                            ),
-                                            tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    }
-                                }
-                                IconButton(
-                                    onClick = onCopySecret,
-                                    modifier = Modifier.testTag("btn_detail_copy_secret")
-                                ) {
-                                    Icon(
-                                        imageVector = if (isRecentlyCopied) Icons.Default.Check else Icons.Default.ContentCopy,
-                                        contentDescription = stringResource(R.string.cd_copy_to_clipboard),
-                                        tint = if (isRecentlyCopied) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
                         }
 
-                        // Password strength indicator
-                        if (strength != null) {
-                            val (strengthLabel, strengthColor) = when (strength) {
-                                PasswordStrength.WEAK -> stringResource(R.string.insights_strength_weak) to MaterialTheme.colorScheme.error
-                                PasswordStrength.MEDIUM -> stringResource(R.string.insights_strength_fair) to StatusWarning
-                                PasswordStrength.STRONG -> stringResource(R.string.insights_strength_strong) to StatusSuccess
-                                PasswordStrength.VERY_STRONG -> stringResource(R.string.insights_strength_very_strong) to StatusSuccess
-                            }
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(8.dp)
-                                        .clip(CircleShape)
-                                        .background(strengthColor)
+                                Surface(
+                                    shape = RoundedCornerShape(6.dp),
+                                    color = detailCategoryColor.copy(alpha = 0.15f)
+                                ) {
+                                    Text(
+                                        text = displayItem.category.uppercase(),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = detailCategoryColor,
+                                        fontSize = 10.sp,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                    )
+                                }
+                                if (displayItem.isPinned) {
+                                    Icon(
+                                        imageVector = Icons.Default.PushPin,
+                                        contentDescription = stringResource(R.string.cd_pinned),
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(14.dp)
+                                    )
+                                }
+                            }
+                            Text(
+                                text = displayItem.title,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+
+                    // Action Bar (Favorite, Pin, Edit, Trash/Restore)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (!isInTrash) {
+                            IconButton(
+                                onClick = onToggleFavorite,
+                                modifier = Modifier.testTag("btn_detail_fav")
+                            ) {
+                                Icon(
+                                    imageVector = if (displayItem.isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
+                                    contentDescription = stringResource(R.string.cd_favorite),
+                                    tint = if (displayItem.isFavorite) StatusWarning else MaterialTheme.colorScheme.outline
                                 )
-                                Text(
-                                    text = strengthLabel,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = strengthColor,
-                                    fontWeight = FontWeight.SemiBold
+                            }
+                            IconButton(
+                                onClick = onTogglePin,
+                                modifier = Modifier.testTag("btn_detail_pin")
+                            ) {
+                                Icon(
+                                    imageVector = if (displayItem.isPinned) Icons.Default.PushPin else Icons.Outlined.PushPin,
+                                    contentDescription = stringResource(
+                                        if (displayItem.isPinned) R.string.vault_action_unpin else R.string.vault_action_pin
+                                    ),
+                                    tint = if (displayItem.isPinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+                                )
+                            }
+                            IconButton(
+                                onClick = onEdit,
+                                modifier = Modifier.testTag("btn_detail_edit")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Edit,
+                                    contentDescription = stringResource(R.string.cd_edit),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            IconButton(
+                                onClick = onMoveToTrash,
+                                modifier = Modifier.testTag("btn_detail_trash")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.DeleteOutline,
+                                    contentDescription = stringResource(R.string.cd_trash),
+                                    tint = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        } else {
+                            IconButton(
+                                onClick = onRestore,
+                                modifier = Modifier.testTag("btn_detail_restore")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.RestoreFromTrash,
+                                    contentDescription = stringResource(R.string.cd_restore),
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            IconButton(
+                                onClick = onPermanentDelete,
+                                modifier = Modifier.testTag("btn_detail_delete_forever")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.DeleteForever,
+                                    contentDescription = stringResource(R.string.cd_delete_permanently),
+                                    tint = MaterialTheme.colorScheme.error
                                 )
                             }
                         }
                     }
                 }
-            }
 
-            // Username / Account Row
-            if (item.username.isNotBlank()) {
-                DetailAttributeRow(
-                    label = stringResource(R.string.vault_field_username_label),
-                    value = item.username,
-                    icon = Icons.Default.Person,
-                    onCopy = onCopyUsername,
-                    testTag = "detail_attr_username"
-                )
-            }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.12f))
 
-            // Website / App URL Row
-            if (item.websiteOrApp.isNotBlank()) {
-                DetailAttributeRow(
-                    label = stringResource(R.string.vault_field_website_label),
-                    value = item.websiteOrApp,
-                    icon = Icons.Default.Language,
-                    onCopy = onCopyWebsite,
-                    testTag = "detail_attr_website"
-                )
-            }
-
-            // Notes Section
-            if (item.notes.isNotBlank()) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                // Live 2FA Authenticator Block if applicable
+                if (totpSnapshot != null && displayItem.id == item.id) {
                     Text(
-                        text = stringResource(R.string.vault_field_notes_label),
+                        text = stringResource(R.string.vault_filter_2fa),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    TotpLiveCodeBlock(
+                        itemId = displayItem.id,
+                        snapshot = totpSnapshot,
+                        rawSecret = displayItem.secretContent,
+                        isSecretRevealed = isSecretRevealed,
+                        isRecentlyCopied = isRecentlyCopied,
+                        onCopyLiveCode = onCopyLiveTotp,
+                        onToggleRevealRawSecret = onToggleRevealSecret
+                    )
+
+                    // 2FA Actions (Show QR Code)
+                    OutlinedButton(
+                        onClick = onShowTotpQr,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("btn_detail_show_totp_qr")
+                    ) {
+                        Icon(Icons.Default.QrCode2, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(R.string.totp_qr_menu_action))
+                    }
+                }
+
+                // Secret / Password Card (for non-2FA entries; TotpLiveCodeBlock already displays raw secret for 2FA)
+                if (!(totpSnapshot != null && displayItem.id == item.id)) {
+                    Text(
+                        text = when (displayItem.category.uppercase()) {
+                            "NOTE" -> stringResource(R.string.vault_field_note_content_label)
+                            else -> stringResource(R.string.vault_field_secret_label)
+                        },
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.12f)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(
-                            text = item.notes,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(12.dp)
-                        )
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                val shownSecret = isSecretRevealed || displayItem.category == "NOTE"
+                                AnimatedContent(
+                                    targetState = shownSecret,
+                                    transitionSpec = {
+                                        (fadeIn(tween(180)) + slideInVertically { if (targetState) it / 4 else -it / 4 }) togetherWith
+                                            (fadeOut(tween(140)) + slideOutVertically { if (targetState) -it / 4 else it / 4 })
+                                    },
+                                    label = "DetailSecretRevealTransition",
+                                    modifier = Modifier.weight(1f)
+                                ) { revealed ->
+                                    Text(
+                                        text = if (revealed) displayItem.secretContent else "••••••••••••••••••••",
+                                        fontFamily = MonoFontFamily,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = if (revealed) 14.sp else 16.sp,
+                                        letterSpacing = if (revealed) 0.sp else 2.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    if (displayItem.category != "NOTE") {
+                                        IconButton(
+                                            onClick = onToggleRevealSecret,
+                                            modifier = Modifier.testTag("btn_detail_reveal_secret")
+                                        ) {
+                                            Icon(
+                                                imageVector = if (isSecretRevealed) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                                contentDescription = stringResource(
+                                                    if (isSecretRevealed) R.string.cd_mask_secret else R.string.cd_reveal_secret
+                                                ),
+                                                tint = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    }
+                                    IconButton(
+                                        onClick = onCopySecret,
+                                        modifier = Modifier.testTag("btn_detail_copy_secret")
+                                    ) {
+                                        AnimatedContent(
+                                            targetState = isRecentlyCopied,
+                                            transitionSpec = {
+                                                (scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy)) + fadeIn(tween(150))) togetherWith
+                                                    (scaleOut(tween(120)) + fadeOut(tween(120)))
+                                            },
+                                            label = "DetailCopyIconTransition"
+                                        ) { copied ->
+                                            Icon(
+                                                imageVector = if (copied) Icons.Default.Check else Icons.Default.ContentCopy,
+                                                contentDescription = stringResource(R.string.cd_copy_to_clipboard),
+                                                tint = if (copied) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+
+                            // Password strength indicator
+                            if (strength != null && displayItem.id == item.id) {
+                                val (strengthLabel, strengthColor) = when (strength) {
+                                    PasswordStrength.WEAK -> stringResource(R.string.insights_strength_weak) to MaterialTheme.colorScheme.error
+                                    PasswordStrength.MEDIUM -> stringResource(R.string.insights_strength_fair) to StatusWarning
+                                    PasswordStrength.STRONG -> stringResource(R.string.insights_strength_strong) to StatusSuccess
+                                    PasswordStrength.VERY_STRONG -> stringResource(R.string.insights_strength_very_strong) to StatusSuccess
+                                }
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(8.dp)
+                                            .clip(CircleShape)
+                                            .background(strengthColor)
+                                    )
+                                    Text(
+                                        text = strengthLabel,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = strengthColor,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
-            }
 
-            // Password History Section
-            if (passwordHistoryCount > 0 || item.category.equals("PASSWORD", ignoreCase = true) || item.category.equals("PIN", ignoreCase = true)) {
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.1f)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                // Username / Account Row
+                if (displayItem.username.isNotBlank()) {
+                    DetailAttributeRow(
+                        label = stringResource(R.string.vault_field_username_label),
+                        value = displayItem.username,
+                        icon = Icons.Default.Person,
+                        onCopy = onCopyUsername,
+                        testTag = "detail_attr_username"
+                    )
+                }
+
+                // Website / App URL Row
+                if (displayItem.websiteOrApp.isNotBlank()) {
+                    DetailAttributeRow(
+                        label = stringResource(R.string.vault_field_website_label),
+                        value = displayItem.websiteOrApp,
+                        icon = Icons.Default.Language,
+                        onCopy = onCopyWebsite,
+                        testTag = "detail_attr_website"
+                    )
+                }
+
+                // Notes Section
+                if (displayItem.notes.isNotBlank()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = stringResource(R.string.vault_field_notes_label),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = displayItem.notes,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(12.dp)
+                            )
+                        }
+                    }
+                }
+
+                // Password History Section
+                if (passwordHistoryCount > 0 || displayItem.category.equals("PASSWORD", ignoreCase = true) || displayItem.category.equals("PIN", ignoreCase = true)) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.1f)),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.History,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Column {
-                                Text(
-                                    text = stringResource(R.string.pw_history_dialog_title),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.SemiBold
-                                )
-                                Text(
-                                    text = if (passwordHistoryCount > 0) {
-                                        stringResource(R.string.pw_history_menu_action_count, passwordHistoryCount)
-                                    } else {
-                                        stringResource(R.string.pw_history_empty_state)
-                                    },
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-
-                        if (passwordHistoryCount > 0) {
-                            TextButton(
-                                onClick = onShowPasswordHistory,
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_detail_inspect_history")
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Text(stringResource(R.string.vault_detail_view_history_btn))
+                                Icon(
+                                    imageVector = Icons.Default.History,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.pw_history_dialog_title),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                    Text(
+                                        text = if (passwordHistoryCount > 0) {
+                                            stringResource(R.string.pw_history_menu_action_count, passwordHistoryCount)
+                                        } else {
+                                            stringResource(R.string.pw_history_empty_state)
+                                        },
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+
+                            if (passwordHistoryCount > 0) {
+                                TextButton(
+                                    onClick = onShowPasswordHistory,
+                                    modifier = Modifier
+                                        .heightIn(min = 48.dp)
+                                        .testTag("btn_detail_inspect_history")
+                                ) {
+                                    Text(stringResource(R.string.vault_detail_view_history_btn))
+                                }
                             }
                         }
                     }
                 }
-            }
 
-            // Timestamps Metadata
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    text = stringResource(R.string.vault_detail_created_format, LocaleDateFormatter.formatMediumDateTime(item.timestamp)),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                if (item.updatedTimestamp > item.timestamp) {
+                // Timestamps Metadata
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
                     Text(
-                        text = stringResource(R.string.vault_detail_updated_format, LocaleDateFormatter.formatMediumDateTime(item.updatedTimestamp)),
+                        text = stringResource(R.string.vault_detail_created_format, LocaleDateFormatter.formatMediumDateTime(displayItem.timestamp)),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    if (displayItem.updatedTimestamp > displayItem.timestamp) {
+                        Text(
+                            text = stringResource(R.string.vault_detail_updated_format, LocaleDateFormatter.formatMediumDateTime(displayItem.updatedTimestamp)),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         }

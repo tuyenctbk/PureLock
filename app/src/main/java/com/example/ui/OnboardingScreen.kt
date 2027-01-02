@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -222,9 +223,44 @@ fun OnboardingScreen(
 
 @Composable
 private fun OnboardingStepWelcome() {
+    val titleAlpha = remember { androidx.compose.animation.core.Animatable(0f) }
+    val titleOffsetY = remember { androidx.compose.animation.core.Animatable(24f) }
+    val descAlpha = remember { androidx.compose.animation.core.Animatable(0f) }
+    val descOffsetY = remember { androidx.compose.animation.core.Animatable(18f) }
+
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(100)
+        titleAlpha.animateTo(1f, androidx.compose.animation.core.tween(380))
+    }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(100)
+        titleOffsetY.animateTo(
+            0f,
+            androidx.compose.animation.core.spring(
+                dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
+                stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+            )
+        )
+    }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(220)
+        descAlpha.animateTo(1f, androidx.compose.animation.core.tween(380))
+    }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(220)
+        descOffsetY.animateTo(
+            0f,
+            androidx.compose.animation.core.spring(
+                dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
+                stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+            )
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -243,7 +279,11 @@ private fun OnboardingStepWelcome() {
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
             color = Color.White,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            modifier = Modifier.graphicsLayer {
+                alpha = titleAlpha.value
+                translationY = titleOffsetY.value
+            }
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -253,7 +293,12 @@ private fun OnboardingStepWelcome() {
             fontSize = 15.sp,
             color = Color(0xFF94A3B8),
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .graphicsLayer {
+                    alpha = descAlpha.value
+                    translationY = descOffsetY.value
+                }
         )
     }
 }
@@ -575,6 +620,7 @@ private fun OnboardingStepPermissions(context: android.content.Context) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -716,6 +762,7 @@ private fun OnboardingStepComplete() {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -743,7 +790,12 @@ private fun OnboardingStepComplete() {
                         imageVector = Icons.Default.VerifiedUser,
                         contentDescription = null,
                         tint = Color(0xFF4ADE80),
-                        modifier = Modifier.size((56 * badgeScale.value).dp)
+                        modifier = Modifier
+                            .size(56.dp)
+                            .graphicsLayer {
+                                scaleX = badgeScale.value
+                                scaleY = badgeScale.value
+                            }
                     )
                 }
             }

@@ -145,13 +145,22 @@ fun AppShieldScreen(
                                 color = MaterialTheme.colorScheme.primaryContainer,
                                 shape = RoundedCornerShape(8.dp)
                             ) {
-                                Text(
-                                    text = stringResource(R.string.shield_locked_count, activeCount, allApps.size),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                )
+                                AnimatedContent(
+                                    targetState = activeCount,
+                                    transitionSpec = {
+                                        (fadeIn(tween(180)) + slideInVertically { it / 3 }) togetherWith
+                                            (fadeOut(tween(140)) + slideOutVertically { -it / 3 })
+                                    },
+                                    label = "ShieldLockedCountTransition"
+                                ) { count ->
+                                    Text(
+                                        text = stringResource(R.string.shield_locked_count, count, allApps.size),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                    )
+                                }
                             }
                         }
                     }
@@ -716,13 +725,25 @@ private fun AppShieldItemCard(
         }
     }
 
-    Surface(
-        color = if (app.isLocked) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)
+    val cardBgColor by animateColorAsState(
+        targetValue = if (app.isLocked) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)
         else MaterialTheme.colorScheme.surface,
+        animationSpec = tween(durationMillis = 220),
+        label = "AppShieldCardBg"
+    )
+    val cardBorderColor by animateColorAsState(
+        targetValue = if (app.isLocked) primaryColor.copy(alpha = 0.35f)
+        else MaterialTheme.colorScheme.outline.copy(alpha = 0.15f),
+        animationSpec = tween(durationMillis = 220),
+        label = "AppShieldCardBorder"
+    )
+
+    Surface(
+        color = cardBgColor,
         shape = RoundedCornerShape(14.dp),
         border = androidx.compose.foundation.BorderStroke(
             width = 1.dp,
-            color = if (app.isLocked) primaryColor.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
+            color = cardBorderColor
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -799,29 +820,19 @@ private fun AppShieldItemCard(
                 }
             }
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                AnimatedLockToggleIcon(
-                    isLocked = app.isLocked,
-                    onToggle = null
-                )
-
-                Switch(
-                    checked = app.isLocked,
-                    onCheckedChange = {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onToggle()
-                    },
-                    thumbContent = if (app.isLocked) {
-                        { Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(12.dp)) }
-                    } else {
-                        { Icon(Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(12.dp)) }
-                    },
-                    modifier = Modifier.testTag("switch_lock_${app.packageName}")
-                )
-            }
+            Switch(
+                checked = app.isLocked,
+                onCheckedChange = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onToggle()
+                },
+                thumbContent = if (app.isLocked) {
+                    { Icon(Icons.Default.Lock, contentDescription = null, modifier = Modifier.size(12.dp)) }
+                } else {
+                    { Icon(Icons.Default.LockOpen, contentDescription = null, modifier = Modifier.size(12.dp)) }
+                },
+                modifier = Modifier.testTag("switch_lock_${app.packageName}")
+            )
         }
     }
 }

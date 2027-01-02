@@ -101,7 +101,7 @@
         <!-- Quick Lockdown Tile Service -->
         <service
             android:name=".service.QuickLockdownTileService"
-            android:icon="@drawable/splash_logo"
+            android:icon="@drawable/ic_qs_shield_lock"
             android:label="@string/tile_quick_lockdown_label"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
@@ -113,7 +113,7 @@
         <!-- Quick Biometric Re-Auth Quick Settings Tile Service -->
         <service
             android:name=".service.QuickBiometricAuthTileService"
-            android:icon="@drawable/splash_logo"
+            android:icon="@drawable/ic_qs_shield_lock"
             android:label="@string/tile_vault_reauth_label"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">

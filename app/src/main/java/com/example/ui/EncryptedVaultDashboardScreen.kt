@@ -205,7 +205,16 @@ fun EncryptedVaultDashboardScreen(
         modifier = Modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         floatingActionButton = {
-            if (selectedCategory != VaultFilterCategory.TRASH && !isSelectionMode) {
+            AnimatedVisibility(
+                visible = selectedCategory != VaultFilterCategory.TRASH && !isSelectionMode,
+                enter = scaleIn(
+                    animationSpec = androidx.compose.animation.core.spring(
+                        dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
+                        stiffness = androidx.compose.animation.core.Spring.StiffnessMedium
+                    )
+                ) + fadeIn(),
+                exit = scaleOut() + fadeOut()
+            ) {
                 FloatingActionButton(
                     onClick = {
                         editingItem = null
@@ -396,11 +405,11 @@ fun EncryptedVaultDashboardScreen(
                                 } else {
                                     IconButton(
                                         onClick = { showSupportDialog = true },
-                                        modifier = Modifier.testTag("btn_header_support")
+                                        modifier = Modifier.size(40.dp).testTag("btn_header_support")
                                     ) {
                                         Box(
                                             modifier = Modifier
-                                                .size(38.dp)
+                                                .size(34.dp)
                                                 .clip(CircleShape)
                                                 .background(MaterialTheme.colorScheme.surfaceVariant),
                                             contentAlignment = Alignment.Center
@@ -409,7 +418,7 @@ fun EncryptedVaultDashboardScreen(
                                                 imageVector = Icons.Outlined.FavoriteBorder,
                                                 contentDescription = stringResource(R.string.donation_dialog_title),
                                                 tint = MaterialTheme.colorScheme.primary,
-                                                modifier = Modifier.size(18.dp)
+                                                modifier = Modifier.size(17.dp)
                                             )
                                         }
                                     }
@@ -417,11 +426,11 @@ fun EncryptedVaultDashboardScreen(
 
                                 IconButton(
                                     onClick = { showScanQrFlow = true },
-                                    modifier = Modifier.testTag("btn_vault_scan_qr")
+                                    modifier = Modifier.size(40.dp).testTag("btn_vault_scan_qr")
                                 ) {
                                     Box(
                                         modifier = Modifier
-                                            .size(38.dp)
+                                            .size(34.dp)
                                             .clip(CircleShape)
                                             .background(MaterialTheme.colorScheme.surfaceVariant),
                                         contentAlignment = Alignment.Center
@@ -430,18 +439,18 @@ fun EncryptedVaultDashboardScreen(
                                             imageVector = Icons.Default.QrCodeScanner,
                                             contentDescription = stringResource(R.string.qr_scanner_dashboard_action_cd),
                                             tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(18.dp)
+                                            modifier = Modifier.size(17.dp)
                                         )
                                     }
                                 }
 
                                 IconButton(
                                     onClick = { showGeneratorStudioDialog = true },
-                                    modifier = Modifier.testTag("btn_vault_generator")
+                                    modifier = Modifier.size(40.dp).testTag("btn_vault_generator")
                                 ) {
                                     Box(
                                         modifier = Modifier
-                                            .size(38.dp)
+                                            .size(34.dp)
                                             .clip(CircleShape)
                                             .background(MaterialTheme.colorScheme.surfaceVariant),
                                         contentAlignment = Alignment.Center
@@ -450,18 +459,18 @@ fun EncryptedVaultDashboardScreen(
                                             imageVector = Icons.Default.AutoFixHigh,
                                             contentDescription = stringResource(R.string.gen_studio_cd),
                                             tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(18.dp)
+                                            modifier = Modifier.size(17.dp)
                                         )
                                     }
                                 }
 
                                 IconButton(
                                     onClick = { showInsightsDialog = true },
-                                    modifier = Modifier.testTag("btn_vault_insights")
+                                    modifier = Modifier.size(40.dp).testTag("btn_vault_insights")
                                 ) {
                                     Box(
                                         modifier = Modifier
-                                            .size(38.dp)
+                                            .size(34.dp)
                                             .clip(CircleShape)
                                             .background(MaterialTheme.colorScheme.surfaceVariant),
                                         contentAlignment = Alignment.Center
@@ -470,7 +479,7 @@ fun EncryptedVaultDashboardScreen(
                                             imageVector = Icons.Default.Analytics,
                                             contentDescription = stringResource(R.string.vault_insights_title),
                                             tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(18.dp)
+                                            modifier = Modifier.size(17.dp)
                                         )
                                     }
                                 }
@@ -820,7 +829,7 @@ fun EncryptedVaultDashboardScreen(
                                 onClickItem = {
                                     if (isWideScreen) {
                                         selectedDetailItemId = item.id
-                                    } else if (selectedCategory != VaultFilterCategory.TRASH && item.category != "NOTE") {
+                                    } else if (selectedCategory != VaultFilterCategory.TRASH) {
                                         revealedItemIds = if (isRevealed) revealedItemIds - item.id else revealedItemIds + item.id
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     }

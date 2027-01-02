@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.review.InAppReviewAndShareManager
 import com.example.service.InAppUpdateStatus
 import com.example.service.InAppUpdateUiState
 import com.example.util.SmartPromptsManager
@@ -142,7 +143,7 @@ fun InvisibleSuiteScreen(
         "backup export import restore verify integrity dry-run plk encrypted photo photos csv json chrome bitwarden 1password keepass password autofill portability"
     )
     val showSupport = activeSectionFilter == SettingsSectionFocus.ALL &&
-        (normalizedQuery.isEmpty() || "support donate coffee paypal kofi architecture version offline update play store upgrade".contains(normalizedQuery))
+        (normalizedQuery.isEmpty() || "support donate coffee paypal kofi share rate review architecture version offline update play store upgrade".contains(normalizedQuery))
     val anySectionVisible = showCredentials || showStealth || showTheme || showAutoLock || showBackup || showSupport
 
     Box(
@@ -890,6 +891,25 @@ fun InvisibleSuiteScreen(
                                 Text(stringResource(R.string.settings_support_cta))
                             }
                         }
+
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f))
+
+                        val reviewAndShareManager = remember(context) { InAppReviewAndShareManager(context) }
+                        SettingsActionRow(
+                            icon = Icons.Default.Share,
+                            title = stringResource(R.string.in_app_share_title),
+                            subtitle = stringResource(R.string.in_app_share_desc),
+                            onClick = { reviewAndShareManager.shareApp(context) },
+                            testTag = "btn_settings_share_app"
+                        )
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f))
+                        SettingsActionRow(
+                            icon = Icons.Default.StarRate,
+                            title = stringResource(R.string.in_app_rate_title),
+                            subtitle = stringResource(R.string.in_app_rate_desc),
+                            onClick = { reviewAndShareManager.openPlayStoreForManualRating(context) },
+                            testTag = "btn_settings_rate_app"
+                        )
                     }
                 }
 

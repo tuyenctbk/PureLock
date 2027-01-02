@@ -171,6 +171,7 @@ fun PrivatePhotoVaultTab(
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.16f)),
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .animateItem()
                                 .clip(RoundedCornerShape(14.dp))
                                 .clickable { onSelectPhoto(photo) }
                                 .testTag("card_private_photo_${photo.id}")

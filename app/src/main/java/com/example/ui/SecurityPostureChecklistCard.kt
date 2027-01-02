@@ -1,6 +1,10 @@
 package com.example.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -44,11 +48,16 @@ fun SecurityPostureChecklistCard(
         animationSpec = tween(durationMillis = 450),
         label = "PostureProgress"
     )
-    val accentColor = when {
+    val targetAccentColor = when {
         report.scorePercent >= 85 -> StatusSuccess
         report.scorePercent >= 50 -> StatusWarning
         else -> MaterialTheme.colorScheme.error
     }
+    val accentColor by animateColorAsState(
+        targetValue = targetAccentColor,
+        animationSpec = tween(durationMillis = 320),
+        label = "PostureAccentColor"
+    )
 
     Surface(
         color = MaterialTheme.colorScheme.surface,
@@ -56,6 +65,12 @@ fun SecurityPostureChecklistCard(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.16f)),
         modifier = modifier
             .fillMaxWidth()
+            .animateContentSize(
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessMediumLow
+                )
+            )
             .testTag("card_security_posture_checklist")
     ) {
         Column(

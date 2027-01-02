@@ -36,6 +36,7 @@ import com.example.R
 import com.example.data.model.IntruderSelfieEntity
 import com.example.service.PrivatePhotoEntry
 import com.example.util.LocaleDateFormatter
+import com.example.util.PermissionManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -97,6 +98,7 @@ fun IntruderVaultScreen(
     }
 
     val launchPhotoPicker: () -> Unit = {
+        PermissionManager.recordSettingsOpened()
         photoPickerLauncher.launch(
             PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
         )
@@ -106,7 +108,16 @@ fun IntruderVaultScreen(
         modifier = Modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         floatingActionButton = {
-            if (selectedTab == 1 && privatePhotos.isNotEmpty()) {
+            AnimatedVisibility(
+                visible = selectedTab == 1 && privatePhotos.isNotEmpty(),
+                enter = scaleIn(
+                    animationSpec = androidx.compose.animation.core.spring(
+                        dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy,
+                        stiffness = androidx.compose.animation.core.Spring.StiffnessMedium
+                    )
+                ) + fadeIn(),
+                exit = scaleOut() + fadeOut()
+            ) {
                 FloatingActionButton(
                     onClick = launchPhotoPicker,
                     containerColor = MaterialTheme.colorScheme.primary,
@@ -284,7 +295,13 @@ fun IntruderVaultScreen(
                 // Animated Tab Content
                 AnimatedContent(
                     targetState = selectedTab,
-                    transitionSpec = { fadeIn() togetherWith fadeOut() },
+                    transitionSpec = {
+                        val forward = targetState > initialState
+                        (fadeIn(androidx.compose.animation.core.tween(220)) +
+                            slideInHorizontally(androidx.compose.animation.core.tween(240)) { if (forward) it / 8 else -it / 8 }) togetherWith
+                            (fadeOut(androidx.compose.animation.core.tween(160)) +
+                                slideOutHorizontally(androidx.compose.animation.core.tween(200)) { if (forward) -it / 8 else it / 8 })
+                    },
                     label = "IntruderTabTransition",
                     modifier = Modifier.weight(1f)
                 ) { tabIndex ->
@@ -484,6 +501,7 @@ fun IntruderVaultScreen(
                 } else {
                     "${activePhoto.displayName}.jpg"
                 }
+                PermissionManager.recordSettingsOpened()
                 exportPhotoLauncher.launch(suggestedName)
             },
             onDeletePhoto = { activePhoto ->

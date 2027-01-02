@@ -1,6 +1,16 @@
 package com.example.ui
 
 import android.widget.Toast
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -15,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -70,6 +81,7 @@ fun PasswordGeneratorDialog(
     // Generated Secret & Ephemeral History
     var currentSecret by remember { mutableStateOf("") }
     var currentEntropy by remember { mutableDoubleStateOf(0.0) }
+    var regenerateCount by remember { mutableIntStateOf(0) }
     var history by remember { mutableStateOf(PasswordGeneratorService.sessionHistory.snapshot()) }
 
     fun regenerateAndRecord(mode: GeneratorMode = activeMode) {
@@ -123,12 +135,27 @@ fun PasswordGeneratorDialog(
     }
 
     val strength = remember(currentEntropy) { service.calculateStrengthForEntropy(currentEntropy) }
-    val strengthColor = when (strength) {
+    val targetStrengthColor = when (strength) {
         PasswordStrength.VERY_STRONG -> StatusSuccess
         PasswordStrength.STRONG -> StatusStrongGreen
         PasswordStrength.MEDIUM -> StatusWarning
         PasswordStrength.WEAK -> MaterialTheme.colorScheme.error
     }
+    val strengthColor by animateColorAsState(
+        targetValue = targetStrengthColor,
+        animationSpec = tween(durationMillis = 260),
+        label = "GeneratorStrengthColor"
+    )
+    val animatedEntropyProgress by animateFloatAsState(
+        targetValue = (currentEntropy / 100.0).toFloat().coerceIn(0.08f, 1f),
+        animationSpec = tween(durationMillis = 320, easing = FastOutSlowInEasing),
+        label = "GeneratorEntropyProgress"
+    )
+    val refreshRotation by animateFloatAsState(
+        targetValue = regenerateCount * 360f,
+        animationSpec = tween(durationMillis = 380, easing = FastOutSlowInEasing),
+        label = "GeneratorRefreshRotation"
+    )
     val strengthLabel = stringResource(
         when (strength) {
             PasswordStrength.VERY_STRONG -> R.string.insights_strength_very_strong
@@ -217,19 +244,28 @@ fun PasswordGeneratorDialog(
                         modifier = Modifier.padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text(
-                            text = currentSecret,
-                            fontFamily = FontFamily.Monospace,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = if (activeMode == GeneratorMode.PASSPHRASE) 15.sp else 18.sp,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("txt_generated_secret")
-                        )
+                        AnimatedContent(
+                            targetState = currentSecret,
+                            transitionSpec = {
+                                (fadeIn(tween(180)) + slideInVertically { it / 5 }) togetherWith
+                                    (fadeOut(tween(120)) + slideOutVertically { -it / 5 })
+                            },
+                            label = "GeneratedSecretTransition"
+                        ) { secretValue ->
+                            Text(
+                                text = secretValue,
+                                fontFamily = FontFamily.Monospace,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = if (activeMode == GeneratorMode.PASSPHRASE) 15.sp else 18.sp,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("txt_generated_secret")
+                            )
+                        }
 
                         LinearProgressIndicator(
-                            progress = { (currentEntropy / 100.0).toFloat().coerceIn(0.08f, 1f) },
+                            progress = { animatedEntropyProgress },
                             color = strengthColor,
                             trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.16f),
                             modifier = Modifier
@@ -261,12 +297,21 @@ fun PasswordGeneratorDialog(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             OutlinedButton(
-                                onClick = { regenerateAndRecord(activeMode) },
+                                onClick = {
+                                    regenerateCount++
+                                    regenerateAndRecord(activeMode)
+                                },
                                 modifier = Modifier
                                     .weight(1f)
                                     .testTag("btn_gen_regenerate")
                             ) {
-                                Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(
+                                    Icons.Default.Refresh,
+                                    contentDescription = null,
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .graphicsLayer { rotationZ = refreshRotation }
+                                )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(stringResource(R.string.gen_btn_regenerate), fontSize = 12.sp)
                             }

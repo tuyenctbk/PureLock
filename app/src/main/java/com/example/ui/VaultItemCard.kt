@@ -1,6 +1,20 @@
 package com.example.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -88,10 +102,35 @@ fun VaultItemCard(
         else -> MaterialTheme.colorScheme.tertiary
     }
 
+    val cardContainerColor by animateColorAsState(
+        targetValue = when {
+            isSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+            isDetailSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.22f)
+            else -> MaterialTheme.colorScheme.surface
+        },
+        animationSpec = tween(durationMillis = 220),
+        label = "VaultCardContainerColor"
+    )
+    val cardBorderColor by animateColorAsState(
+        targetValue = when {
+            isSelected -> MaterialTheme.colorScheme.primary
+            isDetailSelected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
+            item.isPinned -> MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+            else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.12f)
+        },
+        animationSpec = tween(durationMillis = 220),
+        label = "VaultCardBorderColor"
+    )
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .animateContentSize()
+            .animateContentSize(
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessMediumLow
+                )
+            )
             .combinedClickable(
                 onClick = {
                     if (isSelectionMode) onToggleSelect() else onClickItem()
@@ -102,21 +141,10 @@ fun VaultItemCard(
             )
             .testTag("card_vault_item_${item.id}"),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = when {
-                isSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                isDetailSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.22f)
-                else -> MaterialTheme.colorScheme.surface
-            }
-        ),
+        colors = CardDefaults.cardColors(containerColor = cardContainerColor),
         border = BorderStroke(
             width = if (isSelected || isDetailSelected) 2.dp else 1.dp,
-            color = when {
-                isSelected -> MaterialTheme.colorScheme.primary
-                isDetailSelected -> MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
-                item.isPinned -> MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
-                else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.12f)
-            }
+            color = cardBorderColor
         )
     ) {
         Column(
@@ -218,6 +246,14 @@ fun VaultItemCard(
                 // Top Actions with compliant 48.dp touch targets & clean overflow hierarchy
                 if (!isInTrash) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
+                        val favScale by animateFloatAsState(
+                            targetValue = if (item.isFavorite) 1.18f else 1.0f,
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessMedium
+                            ),
+                            label = "FavStarScale"
+                        )
                         IconButton(
                             onClick = onToggleFavorite,
                             modifier = Modifier.testTag("btn_fav_${item.id}")
@@ -226,7 +262,12 @@ fun VaultItemCard(
                                 imageVector = if (item.isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
                                 contentDescription = stringResource(R.string.cd_favorite),
                                 tint = if (item.isFavorite) StatusWarning else MaterialTheme.colorScheme.outline,
-                                modifier = Modifier.size(20.dp)
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .graphicsLayer {
+                                        scaleX = favScale
+                                        scaleY = favScale
+                                    }
                             )
                         }
 
@@ -393,16 +434,25 @@ fun VaultItemCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = if (isRevealed) item.secretContent else "••••••••••••••••",
-                                fontFamily = com.example.ui.theme.MonoFontFamily,
-                                fontWeight = if (isRevealed) FontWeight.Medium else FontWeight.Bold,
-                                fontSize = if (isRevealed) 13.sp else 15.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                letterSpacing = if (isRevealed) 0.sp else 2.sp,
-                                maxLines = if (isRevealed) 4 else 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                            AnimatedContent(
+                                targetState = isRevealed,
+                                transitionSpec = {
+                                    (fadeIn(animationSpec = tween(180)) + slideInVertically { if (targetState) it / 4 else -it / 4 }) togetherWith
+                                        (fadeOut(animationSpec = tween(140)) + slideOutVertically { if (targetState) -it / 4 else it / 4 })
+                                },
+                                label = "SecretRevealTransition"
+                            ) { revealed ->
+                                Text(
+                                    text = if (revealed) item.secretContent else "••••••••••••••••",
+                                    fontFamily = com.example.ui.theme.MonoFontFamily,
+                                    fontWeight = if (revealed) FontWeight.Medium else FontWeight.Bold,
+                                    fontSize = if (revealed) 13.sp else 15.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    letterSpacing = if (revealed) 0.sp else 2.sp,
+                                    maxLines = if (revealed) 4 else 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
 
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -429,12 +479,21 @@ fun VaultItemCard(
                                         .background(if (isRecentlyCopied) MaterialTheme.colorScheme.primaryContainer else Color.Transparent),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Icon(
-                                        imageVector = if (isRecentlyCopied) Icons.Default.Check else Icons.Default.ContentCopy,
-                                        contentDescription = stringResource(R.string.cd_copy_to_clipboard),
-                                        tint = if (isRecentlyCopied) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(17.dp)
-                                    )
+                                    AnimatedContent(
+                                        targetState = isRecentlyCopied,
+                                        transitionSpec = {
+                                            (scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy)) + fadeIn(tween(150))) togetherWith
+                                                (scaleOut(tween(120)) + fadeOut(tween(120)))
+                                        },
+                                        label = "CopyIconTransition"
+                                    ) { copied ->
+                                        Icon(
+                                            imageVector = if (copied) Icons.Default.Check else Icons.Default.ContentCopy,
+                                            contentDescription = stringResource(R.string.cd_copy_to_clipboard),
+                                            tint = if (copied) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(17.dp)
+                                        )
+                                    }
                                 }
                             }
                         }

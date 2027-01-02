@@ -25,6 +25,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.ui.theme.StatusPurpleAccent
+import com.example.ui.theme.StatusSuccess
 
 /**
  * Custom Empty State Illustration for Main Encrypted Notes & Secrets List.
@@ -157,10 +159,23 @@ fun EmptyCategoryIllustration(
             "PERSONAL" -> Icons.Default.Person to Color(0xFF10B981)
             "FINANCE" -> Icons.Default.AccountBalance to Color(0xFFF59E0B)
             "PASSWORD" -> Icons.Default.Key to Color(0xFF8B5CF6)
+            "CARD" -> Icons.Default.CreditCard to StatusSuccess
+            "CODE_2FA" -> Icons.Default.QrCode to StatusPurpleAccent
             "PIN" -> Icons.Default.Pin to Color(0xFFEC4899)
             else -> Icons.Default.Description to Color(0xFF06B6D4)
         }
     }
+
+    val infiniteTransition = rememberInfiniteTransition(label = "EmptyCategoryPulse")
+    val glowPulse by infiniteTransition.animateFloat(
+        initialValue = 0.25f,
+        targetValue = 0.55f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2200, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "CategoryGlowPulse"
+    )
 
     Column(
         modifier = modifier
@@ -180,7 +195,7 @@ fun EmptyCategoryIllustration(
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            accentColor.copy(alpha = 0.35f),
+                            accentColor.copy(alpha = glowPulse),
                             accentColor.copy(alpha = 0.08f),
                             Color.Transparent
                         ),

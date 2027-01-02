@@ -46,6 +46,7 @@ import com.example.service.PostureFixTarget
 import com.example.service.SecurityLogCsvExporter
 import com.example.service.SecurityPostureAnalyzer
 import com.example.util.DonationEngagementManager
+import com.example.util.PermissionManager
 import com.example.util.PermissionUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -668,6 +669,7 @@ fun PrivacyShieldScreen(
             confirmButton = {
                 Button(
                     onClick = {
+                        PermissionManager.recordSettingsOpened()
                         exportLogsCsvLauncher.launch(SecurityLogCsvExporter.defaultFileName())
                     },
                     modifier = Modifier.testTag("btn_save_audit_csv")

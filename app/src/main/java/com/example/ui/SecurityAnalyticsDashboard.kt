@@ -1,5 +1,6 @@
 package com.example.ui
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -93,7 +94,14 @@ fun SecurityAnalyticsDashboard(
                 EventCategoryFilter.DURESS -> log.action.contains("PANIC", ignoreCase = true) || log.action.contains("DURESS", ignoreCase = true)
                 EventCategoryFilter.UNLOCK -> log.action.contains("UNLOCK", ignoreCase = true) || log.action.contains("AUTH", ignoreCase = true)
                 EventCategoryFilter.TIMEOUT -> log.action.contains("TIMEOUT", ignoreCase = true) || log.action.contains("AUTO_LOCK", ignoreCase = true)
-                EventCategoryFilter.SYSTEM -> !log.action.contains("INTRUDER", ignoreCase = true) && !log.action.contains("UNLOCK", ignoreCase = true) && !log.action.contains("PANIC", ignoreCase = true)
+                EventCategoryFilter.SYSTEM -> !log.action.contains("INTRUDER", ignoreCase = true) &&
+                        !log.action.contains("FAILED", ignoreCase = true) &&
+                        !log.action.contains("UNLOCK", ignoreCase = true) &&
+                        !log.action.contains("AUTH", ignoreCase = true) &&
+                        !log.action.contains("PANIC", ignoreCase = true) &&
+                        !log.action.contains("DURESS", ignoreCase = true) &&
+                        !log.action.contains("TIMEOUT", ignoreCase = true) &&
+                        !log.action.contains("AUTO_LOCK", ignoreCase = true)
             }
             val matchesSearch = if (searchQuery.isBlank()) true else {
                 log.action.contains(searchQuery, ignoreCase = true) ||
@@ -309,11 +317,16 @@ fun ThreatLevelGaugeCard(
     onInfoClick: () -> Unit
 ) {
     val isThreatActive = threatCount > 0
-    val statusColor = when {
+    val targetStatusColor = when {
         isThreatActive -> MaterialTheme.colorScheme.error
         protectionScore >= 70 -> StatusSuccess
         else -> StatusWarning
     }
+    val statusColor by animateColorAsState(
+        targetValue = targetStatusColor,
+        animationSpec = tween(durationMillis = 300),
+        label = "ThreatStatusColor"
+    )
 
     val animatedScore = remember { Animatable(0f) }
     LaunchedEffect(protectionScore) {
@@ -373,14 +386,44 @@ fun ThreatLevelGaugeCard(
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(
-                        text = "${animatedScore.value.toInt()}%",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = statusColor
-                    )
+                    val trackColor = statusColor.copy(alpha = 0.16f)
+                    Box(
+                        modifier = Modifier.size(44.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            val strokeWidth = 3.5.dp.toPx()
+                            val inset = strokeWidth / 2f
+                            val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
+                            drawArc(
+                                color = trackColor,
+                                startAngle = 0f,
+                                sweepAngle = 360f,
+                                useCenter = false,
+                                topLeft = Offset(inset, inset),
+                                size = arcSize,
+                                style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                            )
+                            drawArc(
+                                color = statusColor,
+                                startAngle = -90f,
+                                sweepAngle = (animatedScore.value * 3.6f).coerceIn(0f, 360f),
+                                useCenter = false,
+                                topLeft = Offset(inset, inset),
+                                size = arcSize,
+                                style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                            )
+                        }
+                        Text(
+                            text = "${animatedScore.value.toInt()}%",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = statusColor,
+                            fontSize = 11.sp
+                        )
+                    }
                     IconButton(
                         onClick = onInfoClick
                     ) {
@@ -457,7 +500,8 @@ fun SecurityLogItemCard(
 ) {
     val isThreat = log.action.contains("INTRUDER", ignoreCase = true) ||
             log.action.contains("FAILED", ignoreCase = true) ||
-            log.action.contains("PANIC", ignoreCase = true)
+            log.action.contains("PANIC", ignoreCase = true) ||
+            log.action.contains("DURESS", ignoreCase = true)
     val isUnlock = log.action.contains("UNLOCK", ignoreCase = true) || log.action.contains("AUTH", ignoreCase = true)
     val isTimeout = log.action.contains("TIMEOUT", ignoreCase = true) || log.action.contains("AUTO_LOCK", ignoreCase = true)
 

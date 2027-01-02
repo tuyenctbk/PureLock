@@ -1,12 +1,24 @@
 package com.example.ui
 
 import android.graphics.Bitmap
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -144,17 +157,27 @@ fun CalculatorDisguiseView(
                     } else {
                         resultText
                     }
-                    Text(
-                        text = when {
-                            displayExpr.isEmpty() -> "0"
-                            hasEvaluated -> displayResultText
-                            else -> displayExpr
+                    val mainDisplayText = when {
+                        displayExpr.isEmpty() -> "0"
+                        hasEvaluated -> displayResultText
+                        else -> displayExpr
+                    }
+                    AnimatedContent(
+                        targetState = mainDisplayText,
+                        transitionSpec = {
+                            (fadeIn(tween(120)) + slideInVertically { it / 4 }) togetherWith
+                                (fadeOut(tween(80)) + slideOutVertically { -it / 4 })
                         },
-                        style = MaterialTheme.typography.headlineLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1
-                    )
+                        label = "CalculatorDisplayTransition"
+                    ) { textToDisplay ->
+                        Text(
+                            text = textToDisplay,
+                            style = MaterialTheme.typography.headlineLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1
+                        )
+                    }
                 }
             }
 
@@ -180,6 +203,16 @@ fun CalculatorDisguiseView(
                             val isAction = key in listOf("=", "÷", "×", "-", "+", "%")
                             val isSpecial = key in listOf("C", "⌫", "±")
                             val isEquals = key == "="
+                            val keyInteractionSource = remember { MutableInteractionSource() }
+                            val isKeyPressed by keyInteractionSource.collectIsPressedAsState()
+                            val keyScale by animateFloatAsState(
+                                targetValue = if (isKeyPressed) 0.92f else 1.0f,
+                                animationSpec = spring(
+                                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                                    stiffness = Spring.StiffnessHigh
+                                ),
+                                label = "CalcKeyScale_$key"
+                            )
 
                             Surface(
                                 onClick = {
@@ -212,6 +245,7 @@ fun CalculatorDisguiseView(
                                         }
                                     }
                                 },
+                                interactionSource = keyInteractionSource,
                                 shape = RoundedCornerShape(16.dp),
                                 color = when {
                                     isEquals -> MaterialTheme.colorScheme.primary
@@ -223,6 +257,10 @@ fun CalculatorDisguiseView(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(58.dp)
+                                    .graphicsLayer {
+                                        scaleX = keyScale
+                                        scaleY = keyScale
+                                    }
                                     .testTag("calc_key_$key")
                             ) {
                                 Box(contentAlignment = Alignment.Center) {

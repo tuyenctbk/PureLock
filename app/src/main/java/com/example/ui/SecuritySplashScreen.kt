@@ -229,22 +229,6 @@ fun SecuritySplashScreen(
                 topLeft = Offset(0f, (beamCenterY - 48.dp.toPx()).coerceAtLeast(0f)),
                 size = Size(w, 96.dp.toPx())
             )
-
-            // Concentric expanding sonar rings centered behind emblem
-            val emblemCenter = Offset(w * 0.5f, h * 0.41f)
-            val minR = 56.dp.toPx()
-            val maxR = 175.dp.toPx()
-
-            listOf(sonarWave1, sonarWave2).forEach { wave ->
-                val radius = minR + (maxR - minR) * wave
-                val ringAlpha = (1f - wave).coerceIn(0f, 1f) * 0.26f
-                drawCircle(
-                    color = stageAccentColor.copy(alpha = ringAlpha),
-                    radius = radius,
-                    center = emblemCenter,
-                    style = Stroke(width = 1.4.dp.toPx())
-                )
-            }
         }
 
         Column(
@@ -255,23 +239,42 @@ fun SecuritySplashScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Hero Cyber Emblem with spring entrance
+            // Hero Cyber Emblem with concentrically anchored sonar rings & spring entrance
             Box(
-                modifier = Modifier.graphicsLayer {
-                    scaleX = emblemScale.value
-                    scaleY = emblemScale.value
-                    alpha = emblemAlpha.value
-                }
+                modifier = Modifier.size(220.dp),
+                contentAlignment = Alignment.Center
             ) {
-                PureLockLogoEmblem(
-                    size = 112.dp,
-                    showGlowRing = true,
-                    showRadarScan = true,
-                    elevation = 20.dp
-                )
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val minR = 56.dp.toPx()
+                    val maxR = size.minDimension * 0.5f
+                    listOf(sonarWave1, sonarWave2).forEach { wave ->
+                        val radius = minR + (maxR - minR) * wave
+                        val ringAlpha = (1f - wave).coerceIn(0f, 1f) * 0.30f
+                        drawCircle(
+                            color = stageAccentColor.copy(alpha = ringAlpha),
+                            radius = radius,
+                            center = center,
+                            style = Stroke(width = 1.4.dp.toPx())
+                        )
+                    }
+                }
+                Box(
+                    modifier = Modifier.graphicsLayer {
+                        scaleX = emblemScale.value
+                        scaleY = emblemScale.value
+                        alpha = emblemAlpha.value
+                    }
+                ) {
+                    PureLockLogoEmblem(
+                        size = 112.dp,
+                        showGlowRing = true,
+                        showRadarScan = true,
+                        elevation = 20.dp
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(26.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
             // Brand Lockup with staggered spring rise
             Column(

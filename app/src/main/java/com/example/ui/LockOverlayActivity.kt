@@ -102,9 +102,10 @@ class LockOverlayActivity : FragmentActivity() {
             val isAutofillAuth by isAutofillAuthRequestState
             val dsTheme by repository.userSettings.themeMode.collectAsState(initial = "SYSTEM")
             val roomTheme by repository.roomThemeMode.collectAsState(initial = null)
+            val dynamicColorEnabled by repository.userSettings.dynamicColorEnabled.collectAsState(initial = false)
             val activeThemeMode = roomTheme ?: dsTheme
 
-            PureLockTheme(themeMode = activeThemeMode) {
+            PureLockTheme(themeMode = activeThemeMode, dynamicColor = dynamicColorEnabled) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     LockOverlayScreen(
                         packageName = lockedPackage,

@@ -421,45 +421,72 @@ fun LockOverlayScreen(
                 .verticalScroll(rememberScrollState())
         ) {
             // Header Shield Badge with smooth unlock animation feedback
+            val isSelfLock = packageName == context.packageName
             val animatedScale by animateFloatAsState(
-                targetValue = if (isUnlockingSuccess) 1.25f else 1.0f,
+                targetValue = if (isUnlockingSuccess) 1.18f else 1.0f,
                 animationSpec = spring(dampingRatio = 0.6f, stiffness = 300f),
                 label = "BadgeScale"
             )
 
             Box(
-                modifier = Modifier
-                    .size(64.dp)
-                    .graphicsLayer(scaleX = animatedScale, scaleY = animatedScale)
-                    .clip(CircleShape)
-                    .background(
-                        if (isUnlockingSuccess) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.primaryContainer
-                    ),
+                modifier = Modifier.graphicsLayer(scaleX = animatedScale, scaleY = animatedScale),
                 contentAlignment = Alignment.Center
             ) {
-                val iconBitmap = appIconBitmap
-                if (isUnlockingSuccess) {
-                    Icon(
-                        imageVector = Icons.Default.CheckCircle,
-                        contentDescription = stringResource(R.string.lock_access_granted),
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(44.dp)
-                    )
-                } else if (iconBitmap != null) {
-                    Image(
-                        bitmap = iconBitmap.asImageBitmap(),
-                        contentDescription = appName,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .clip(CircleShape)
-                    )
-                } else {
-                    PureLockLogoEmblem(
-                        size = 52.dp,
-                        showGlowRing = false,
-                        badgeBackground = Color.Transparent
-                    )
+                AnimatedContent(
+                    targetState = isUnlockingSuccess,
+                    transitionSpec = {
+                        (scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)) + fadeIn(tween(200))) togetherWith
+                            (scaleOut(tween(150)) + fadeOut(tween(150)))
+                    },
+                    label = "LockBadgeSuccessTransition"
+                ) { unlocked ->
+                    if (unlocked) {
+                        Box(
+                            modifier = Modifier
+                                .size(68.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = stringResource(R.string.lock_access_granted),
+                                tint = MaterialTheme.colorScheme.onPrimary,
+                                modifier = Modifier.size(44.dp)
+                            )
+                        }
+                    } else if (isSelfLock) {
+                        PureLockLogoEmblem(
+                            size = 64.dp,
+                            showGlowRing = true,
+                            elevation = 12.dp
+                        )
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .size(64.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primaryContainer),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            val iconBitmap = appIconBitmap
+                            if (iconBitmap != null) {
+                                Image(
+                                    bitmap = iconBitmap.asImageBitmap(),
+                                    contentDescription = appName,
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .clip(CircleShape)
+                                )
+                            } else {
+                                PureLockLogoEmblem(
+                                    size = 52.dp,
+                                    showGlowRing = false,
+                                    badgeBackground = Color.Transparent
+                                )
+                            }
+                        }
+                    }
                 }
             }
 
@@ -737,12 +764,14 @@ fun LockOverlayScreen(
 
                     "BIOMETRIC" -> {
                         LaunchedEffect(Unit) {
-                            launchBiometricPrompt(
-                                context = context,
-                                onSuccess = { handleSuccessUnlock() },
-                                onError = { err -> recordFailedAttempt(err) },
-                                onDismiss = { securityType = "PIN" }
-                            )
+                            if (!isUnlockingSuccess) {
+                                launchBiometricPrompt(
+                                    context = context,
+                                    onSuccess = { handleSuccessUnlock() },
+                                    onError = { err -> recordFailedAttempt(err) },
+                                    onDismiss = { securityType = "PIN" }
+                                )
+                            }
                         }
 
                         Column(
@@ -805,6 +834,7 @@ fun LockOverlayScreen(
 
             TextButton(
                 onClick = {
+                    if (isExiting) return@TextButton
                     scope.launch {
                         isExiting = true
                         delay(250)

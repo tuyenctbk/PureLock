@@ -139,7 +139,7 @@ class PureLockAutofillService : AutofillService() {
                     else -> item.category
                 }
                 val presentation = RemoteViews(context.packageName, android.R.layout.activity_list_item).apply {
-                    setImageViewResource(android.R.id.icon, R.drawable.splash_logo)
+                    setImageViewResource(android.R.id.icon, R.mipmap.ic_launcher_round)
                     setTextViewText(
                         android.R.id.text1,
                         context.getString(R.string.autofill_dataset_label, item.title, localizedCategory)
@@ -271,7 +271,7 @@ class PureLockAutofillService : AutofillService() {
                 ).intentSender
 
                 val authPresentation = RemoteViews(packageName, android.R.layout.activity_list_item).apply {
-                    setImageViewResource(android.R.id.icon, R.drawable.splash_logo)
+                    setImageViewResource(android.R.id.icon, R.mipmap.ic_launcher_round)
                     setTextViewText(android.R.id.text1, getString(R.string.autofill_service_label))
                 }
 

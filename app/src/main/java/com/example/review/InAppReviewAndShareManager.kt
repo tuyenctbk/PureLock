@@ -179,7 +179,11 @@ class InAppReviewAndShareManager(context: Context) {
         ).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        context.startActivity(chooser)
+        try {
+            context.startActivity(chooser)
+        } catch (e: Exception) {
+            Log.w(TAG, "Unable to open share sheet: ${e.message}")
+        }
     }
 
     /**
@@ -199,6 +203,10 @@ class InAppReviewAndShareManager(context: Context) {
         ).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        context.startActivity(chooser)
+        try {
+            context.startActivity(chooser)
+        } catch (e: Exception) {
+            Log.w(TAG, "Unable to open share sheet: ${e.message}")
+        }
     }
 }

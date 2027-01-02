@@ -16,7 +16,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:contentDescription="@string/widget_shield_cd"
-            android:src="@drawable/splash_logo" />
+            android:src="@mipmap/ic_launcher_round" />
 
         <TextView
             android:layout_width="0dp"

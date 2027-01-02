@@ -1,8 +1,20 @@
 package com.example.ui
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -80,10 +92,25 @@ fun TotpCountdownRing(
         animationSpec = tween(durationMillis = 250),
         label = "TotpRingColor"
     )
+    val urgentPulse by if (isUrgent) {
+        rememberInfiniteTransition(label = "TotpUrgentPulse").animateFloat(
+            initialValue = 1.0f,
+            targetValue = 0.55f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 480, easing = LinearEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "TotpUrgentAlpha"
+        )
+    } else {
+        rememberUpdatedState(1.0f)
+    }
     val trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
 
     Box(
-        modifier = modifier.size(40.dp),
+        modifier = modifier
+            .size(40.dp)
+            .graphicsLayer { alpha = urgentPulse },
         contentAlignment = Alignment.Center
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
@@ -209,15 +236,24 @@ fun TotpLiveCodeBlock(
                                 fontSize = 10.sp
                             )
                         }
-                        Text(
-                            text = snapshot.formattedCode,
-                            fontFamily = MonoFontFamily,
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 24.sp,
-                            letterSpacing = 2.sp,
-                            color = codeColor,
-                            modifier = Modifier.testTag("totp_code_text_$itemId")
-                        )
+                        AnimatedContent(
+                            targetState = snapshot.formattedCode,
+                            transitionSpec = {
+                                (fadeIn(tween(200)) + slideInVertically { it / 3 }) togetherWith
+                                    (fadeOut(tween(150)) + slideOutVertically { -it / 3 })
+                            },
+                            label = "TotpCodeRotation"
+                        ) { formattedCode ->
+                            Text(
+                                text = formattedCode,
+                                fontFamily = MonoFontFamily,
+                                fontWeight = FontWeight.ExtraBold,
+                                fontSize = 24.sp,
+                                letterSpacing = 2.sp,
+                                color = codeColor,
+                                modifier = Modifier.testTag("totp_code_text_$itemId")
+                            )
+                        }
                     }
                 }
 

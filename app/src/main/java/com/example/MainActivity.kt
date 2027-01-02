@@ -9,6 +9,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -19,6 +23,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -117,6 +122,7 @@ class MainActivity : FragmentActivity() {
 
         setContent {
             val themeMode by viewModel.themeMode.collectAsState()
+            val dynamicColorEnabled by viewModel.dynamicColorEnabled.collectAsState()
             val inactivityTimeoutSec by viewModel.inactivityTimeoutSec.collectAsState()
             val shakeToLockEnabled by viewModel.shakeToLockEnabled.collectAsState()
             val shakeSensitivity by viewModel.shakeSensitivity.collectAsState()
@@ -130,6 +136,7 @@ class MainActivity : FragmentActivity() {
 
             PureLockTheme(
                 themeMode = themeMode,
+                dynamicColor = dynamicColorEnabled,
                 forceDarkSystemBars = forceDarkBars
             ) {
                 val context = androidx.compose.ui.platform.LocalContext.current
@@ -304,6 +311,10 @@ class MainActivity : FragmentActivity() {
                                 onUnlocked = {
                                     viewModel.unlockApp()
                                     viewModel.recordVaultUnlock()
+                                    inAppReviewAndShareManager.recordPositiveAction(
+                                        this@MainActivity,
+                                        isOnboarding = false
+                                    )
                                 },
                                 onCancelled = { finish() }
                             )
@@ -381,32 +392,46 @@ class MainActivity : FragmentActivity() {
                                 val useNavigationRail = maxWidth >= 600.dp
 
                                 val navHostContent: @Composable (Modifier) -> Unit = { hostModifier ->
+                                    val routeIndex: (String?) -> Int = { route ->
+                                        when (route) {
+                                            "vault" -> 0
+                                            "shield" -> 1
+                                            "intruder" -> 2
+                                            "suite" -> 3
+                                            "audit" -> 4
+                                            else -> 0
+                                        }
+                                    }
                                     NavHost(
                                         navController = navController,
                                         startDestination = "vault",
                                         modifier = hostModifier,
                                         enterTransition = {
-                                            fadeIn(animationSpec = tween(250)) + slideInHorizontally(
-                                                initialOffsetX = { it / 10 },
-                                                animationSpec = tween(250)
+                                            val forward = routeIndex(targetState.destination.route) >= routeIndex(initialState.destination.route)
+                                            fadeIn(animationSpec = tween(260, easing = FastOutSlowInEasing)) + slideInHorizontally(
+                                                initialOffsetX = { if (forward) it / 8 else -it / 8 },
+                                                animationSpec = tween(260, easing = FastOutSlowInEasing)
                                             )
                                         },
                                         exitTransition = {
-                                            fadeOut(animationSpec = tween(200)) + slideOutHorizontally(
-                                                targetOffsetX = { -it / 10 },
-                                                animationSpec = tween(200)
+                                            val forward = routeIndex(targetState.destination.route) >= routeIndex(initialState.destination.route)
+                                            fadeOut(animationSpec = tween(200, easing = FastOutSlowInEasing)) + slideOutHorizontally(
+                                                targetOffsetX = { if (forward) -it / 8 else it / 8 },
+                                                animationSpec = tween(220, easing = FastOutSlowInEasing)
                                             )
                                         },
                                         popEnterTransition = {
-                                            fadeIn(animationSpec = tween(250)) + slideInHorizontally(
-                                                initialOffsetX = { -it / 10 },
-                                                animationSpec = tween(250)
+                                            val forward = routeIndex(targetState.destination.route) >= routeIndex(initialState.destination.route)
+                                            fadeIn(animationSpec = tween(260, easing = FastOutSlowInEasing)) + slideInHorizontally(
+                                                initialOffsetX = { if (forward) it / 8 else -it / 8 },
+                                                animationSpec = tween(260, easing = FastOutSlowInEasing)
                                             )
                                         },
                                         popExitTransition = {
-                                            fadeOut(animationSpec = tween(200)) + slideOutHorizontally(
-                                                targetOffsetX = { it / 10 },
-                                                animationSpec = tween(200)
+                                            val forward = routeIndex(targetState.destination.route) >= routeIndex(initialState.destination.route)
+                                            fadeOut(animationSpec = tween(200, easing = FastOutSlowInEasing)) + slideOutHorizontally(
+                                                targetOffsetX = { if (forward) -it / 8 else it / 8 },
+                                                animationSpec = tween(220, easing = FastOutSlowInEasing)
                                             )
                                         }
                                     ) {
@@ -494,6 +519,14 @@ class MainActivity : FragmentActivity() {
                                             navDestinations.forEach { (route, labelRes, icons) ->
                                                 val isSelected = currentRoute == route
                                                 val label = androidx.compose.ui.res.stringResource(labelRes)
+                                                val iconScale by animateFloatAsState(
+                                                    targetValue = if (isSelected) 1.12f else 1.0f,
+                                                    animationSpec = spring(
+                                                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                                                        stiffness = Spring.StiffnessMedium
+                                                    ),
+                                                    label = "RailIconScale_$route"
+                                                )
                                                 NavigationRailItem(
                                                     selected = isSelected,
                                                     colors = railColors,
@@ -501,7 +534,11 @@ class MainActivity : FragmentActivity() {
                                                     icon = {
                                                         Icon(
                                                             imageVector = if (isSelected) icons.first else icons.second,
-                                                            contentDescription = label
+                                                            contentDescription = label,
+                                                            modifier = Modifier.graphicsLayer {
+                                                                scaleX = iconScale
+                                                                scaleY = iconScale
+                                                            }
                                                         )
                                                     },
                                                     label = {
@@ -548,42 +585,58 @@ class MainActivity : FragmentActivity() {
                                     Scaffold(
                                         modifier = Modifier.fillMaxSize(),
                                         bottomBar = {
-                                            NavigationBar(
-                                                containerColor = MaterialTheme.colorScheme.surface,
-                                                contentColor = MaterialTheme.colorScheme.onSurface,
-                                                modifier = Modifier
-                                                    .windowInsetsPadding(WindowInsets.navigationBars)
-                                                    .testTag("main_navigation_bar")
-                                            ) {
-                                                val navColors = NavigationBarItemDefaults.colors(
-                                                    selectedIconColor = MaterialTheme.colorScheme.onPrimary,
-                                                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                                                    indicatorColor = MaterialTheme.colorScheme.primary,
-                                                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                                            Column {
+                                                HorizontalDivider(
+                                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
                                                 )
-                                                navDestinations.forEach { (route, labelRes, icons) ->
-                                                    val isSelected = currentRoute == route
-                                                    val label = androidx.compose.ui.res.stringResource(labelRes)
-                                                    NavigationBarItem(
-                                                        selected = isSelected,
-                                                        colors = navColors,
-                                                        onClick = { navigateToTab(route) },
-                                                        icon = {
-                                                            Icon(
-                                                                imageVector = if (isSelected) icons.first else icons.second,
-                                                                contentDescription = label
-                                                            )
-                                                        },
-                                                        label = {
-                                                            Text(
-                                                                text = label,
-                                                                fontSize = 11.sp,
-                                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
-                                                            )
-                                                        },
-                                                        modifier = Modifier.testTag("nav_item_$route")
+                                                NavigationBar(
+                                                    containerColor = MaterialTheme.colorScheme.surface,
+                                                    contentColor = MaterialTheme.colorScheme.onSurface,
+                                                    tonalElevation = 0.dp,
+                                                    modifier = Modifier.testTag("main_navigation_bar")
+                                                ) {
+                                                    val navColors = NavigationBarItemDefaults.colors(
+                                                        selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                                                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                                                        indicatorColor = MaterialTheme.colorScheme.primary,
+                                                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                                                     )
+                                                    navDestinations.forEach { (route, labelRes, icons) ->
+                                                        val isSelected = currentRoute == route
+                                                        val label = androidx.compose.ui.res.stringResource(labelRes)
+                                                        val iconScale by animateFloatAsState(
+                                                            targetValue = if (isSelected) 1.12f else 1.0f,
+                                                            animationSpec = spring(
+                                                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                                                stiffness = Spring.StiffnessMedium
+                                                            ),
+                                                            label = "NavIconScale_$route"
+                                                        )
+                                                        NavigationBarItem(
+                                                            selected = isSelected,
+                                                            colors = navColors,
+                                                            onClick = { navigateToTab(route) },
+                                                            icon = {
+                                                                Icon(
+                                                                    imageVector = if (isSelected) icons.first else icons.second,
+                                                                    contentDescription = label,
+                                                                    modifier = Modifier.graphicsLayer {
+                                                                        scaleX = iconScale
+                                                                        scaleY = iconScale
+                                                                    }
+                                                                )
+                                                            },
+                                                            label = {
+                                                                Text(
+                                                                    text = label,
+                                                                    fontSize = 11.sp,
+                                                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                                                                )
+                                                            },
+                                                            modifier = Modifier.testTag("nav_item_$route")
+                                                        )
+                                                    }
                                                 }
                                             }
                                         }

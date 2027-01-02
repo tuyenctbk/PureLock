@@ -1,11 +1,19 @@
 package com.example.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -49,6 +58,7 @@ fun PatternGridDrawer(
     val latestOnNodeSelected by rememberUpdatedState(onNodeSelected)
     val latestOnPatternCompleted by rememberUpdatedState(onPatternCompleted)
     val latestHapticEnabled by rememberUpdatedState(hapticEnabled)
+    var activeFingerOffset by remember { mutableStateOf<Offset?>(null) }
 
     Box(
         modifier = Modifier
@@ -57,6 +67,7 @@ fun PatternGridDrawer(
             .pointerInput(Unit) {
                 detectDragGestures(
                     onDragStart = { offset ->
+                        activeFingerOffset = offset
                         val node = getNodeAtOffset(offset, size.width, size.height)
                         if (node != null && !latestSelectedNodes.contains(node)) {
                             if (latestHapticEnabled) {
@@ -66,6 +77,7 @@ fun PatternGridDrawer(
                         }
                     },
                     onDrag = { change, _ ->
+                        activeFingerOffset = change.position
                         val node = getNodeAtOffset(change.position, size.width, size.height)
                         if (node != null && !latestSelectedNodes.contains(node)) {
                             if (latestHapticEnabled) {
@@ -74,13 +86,19 @@ fun PatternGridDrawer(
                             latestOnNodeSelected(node)
                         }
                     },
-                    onDragEnd = { latestOnPatternCompleted() },
-                    onDragCancel = { latestOnPatternCompleted() }
+                    onDragEnd = {
+                        activeFingerOffset = null
+                        latestOnPatternCompleted()
+                    },
+                    onDragCancel = {
+                        activeFingerOffset = null
+                        latestOnPatternCompleted()
+                    }
                 )
             },
         contentAlignment = Alignment.Center
     ) {
-        // Draw path lines on Canvas
+        // Draw path lines + live rubber-band trailing line on Canvas
         if (!hidePath && selectedNodes.isNotEmpty()) {
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val colWidth = size.width / 3f
@@ -106,6 +124,21 @@ fun PatternGridDrawer(
                         cap = StrokeCap.Round
                     )
                 }
+
+                val finger = activeFingerOffset
+                if (finger != null) {
+                    val lastNodeCenter = getNodeOffset(selectedNodes.last())
+                    drawLine(
+                        color = lineColor.copy(alpha = 0.55f),
+                        start = lastNodeCenter,
+                        end = Offset(
+                            x = finger.x.coerceIn(0f, size.width),
+                            y = finger.y.coerceIn(0f, size.height)
+                        ),
+                        strokeWidth = 5.dp.toPx(),
+                        cap = StrokeCap.Round
+                    )
+                }
             }
         }
 
@@ -128,6 +161,14 @@ fun PatternGridDrawer(
                     for (col in 0..2) {
                         val nodeIndex = row * 3 + col + 1
                         val isSelected = selectedNodes.contains(nodeIndex)
+                        val ringSize by animateDpAsState(
+                            targetValue = if (isSelected) 34.dp else 16.dp,
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessMedium
+                            ),
+                            label = "PatternNodeSize_$nodeIndex"
+                        )
 
                         Box(
                             modifier = Modifier
@@ -139,7 +180,7 @@ fun PatternGridDrawer(
                             // Outer pulsing ring + inner solid dot
                             Box(
                                 modifier = Modifier
-                                    .size(if (isSelected) 32.dp else 16.dp)
+                                    .size(ringSize)
                                     .clip(CircleShape)
                                     .background(
                                         if (isSelected && !hidePath) primaryColor.copy(alpha = 0.25f)
@@ -299,17 +340,42 @@ private fun KnockQuadrant(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val tintColor by animateColorAsState(
+        targetValue = if (isPressed) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f) else Color.Transparent,
+        animationSpec = tween(120),
+        label = "KnockTint_$number"
+    )
+    val labelScale by animateFloatAsState(
+        targetValue = if (isPressed) 0.88f else 1.0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessHigh
+        ),
+        label = "KnockScale_$number"
+    )
+
     Box(
         modifier = modifier
-            .clickable { onClick() }
+            .background(tintColor)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick
+            )
             .testTag("knock_quadrant_$number"),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Light,
-            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+            fontWeight = if (isPressed) FontWeight.SemiBold else FontWeight.Light,
+            color = if (isPressed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.6f),
+            modifier = Modifier.graphicsLayer {
+                scaleX = labelScale
+                scaleY = labelScale
+            }
         )
     }
 }

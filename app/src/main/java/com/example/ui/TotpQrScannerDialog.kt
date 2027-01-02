@@ -328,6 +328,7 @@ fun TotpQrScannerDialog(
 
                     FilledTonalButton(
                         onClick = {
+                            PermissionManager.recordSettingsOpened()
                             photoPickerLauncher.launch(
                                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
                             )

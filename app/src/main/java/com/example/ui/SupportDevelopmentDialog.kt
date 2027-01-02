@@ -2,7 +2,15 @@ package com.example.ui
 
 import android.content.Context
 import android.widget.Toast
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -213,24 +221,34 @@ fun SupportDevelopmentDialog(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    when (selectedTab) {
-                        DonationChannelTab.GOOGLE_PLAY -> {
-                            GooglePlayDonationTabContent(
-                                selectedTier = selectedTier,
-                                onSelectTier = { selectedTier = it },
-                                billingState = billingState,
-                                onLaunchPurchase = {
-                                    onLaunchGooglePlay(activityLaunchContext, selectedTier)
-                                }
-                            )
-                        }
+                    AnimatedContent(
+                        targetState = selectedTab,
+                        transitionSpec = {
+                            val forward = targetState.ordinal >= initialState.ordinal
+                            (fadeIn(tween(200)) + slideInHorizontally(tween(220)) { if (forward) it / 8 else -it / 8 }) togetherWith
+                                (fadeOut(tween(140)) + slideOutHorizontally(tween(180)) { if (forward) -it / 8 else it / 8 })
+                        },
+                        label = "DonationChannelTabTransition"
+                    ) { tab ->
+                        when (tab) {
+                            DonationChannelTab.GOOGLE_PLAY -> {
+                                GooglePlayDonationTabContent(
+                                    selectedTier = selectedTier,
+                                    onSelectTier = { selectedTier = it },
+                                    billingState = billingState,
+                                    onLaunchPurchase = {
+                                        onLaunchGooglePlay(activityLaunchContext, selectedTier)
+                                    }
+                                )
+                            }
 
-                        DonationChannelTab.PAYPAL_QR -> {
-                            PayPalQrDonationTabContent(context = activityLaunchContext)
-                        }
+                            DonationChannelTab.PAYPAL_QR -> {
+                                PayPalQrDonationTabContent(context = activityLaunchContext)
+                            }
 
-                        DonationChannelTab.KOFI -> {
-                            KofiDonationTabContent(context = activityLaunchContext)
+                            DonationChannelTab.KOFI -> {
+                                KofiDonationTabContent(context = activityLaunchContext)
+                            }
                         }
                     }
                 }
@@ -250,20 +268,30 @@ private fun GooglePlayDonationTabContent(
         DonationTier.entries.forEach { tier ->
             val isSelected = selectedTier == tier
             val displayPrice = billingState.localizedPrices[tier.productId] ?: tier.defaultPriceLabel
-            Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = if (isSelected) {
+            val tierBgColor by animateColorAsState(
+                targetValue = if (isSelected) {
                     MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
                 } else {
                     MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
                 },
+                animationSpec = tween(200),
+                label = "TierCardBg_${tier.productId}"
+            )
+            val tierBorderColor by animateColorAsState(
+                targetValue = if (isSelected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.outline.copy(alpha = 0.16f)
+                },
+                animationSpec = tween(200),
+                label = "TierCardBorder_${tier.productId}"
+            )
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = tierBgColor,
                 border = BorderStroke(
                     width = if (isSelected) 1.5.dp else 1.dp,
-                    color = if (isSelected) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.outline.copy(alpha = 0.16f)
-                    }
+                    color = tierBorderColor
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
